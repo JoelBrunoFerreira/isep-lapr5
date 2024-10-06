@@ -1,0 +1,30 @@
+# Super Book App
+# --------------
+
+# Logs
+super-book-app/logs/
+
+# Dependencies
+super-book-app/node_modules/
+
+# Testing
+super-book-app/coverage/
+
+# Production
+super-book-app/build/
+
+
+# WebServer
+# -------------
+# JetBrains Rider
+WebServer/.idea/ *.sln.iml
+
+# Exclude appsettings files
+WebServer/**/appsettings*.json
+
+# Exclude launchSettings files
+WebServer/**/launchSettings*.json
+
+# .NET Core build folders
+WebServer/bin/
+WebServer/obj/

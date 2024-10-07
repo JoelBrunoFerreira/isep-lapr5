@@ -8,7 +8,16 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
   </ItemGroup>
 
@@ -18,10 +27,10 @@
     <Folder Include="Domain\Families\" />
     <Folder Include="Domain\Products\" />
     <Folder Include="Domain\Shared\" />
-    <Folder Include="Infraestructure\Categories\" />
-    <Folder Include="Infraestructure\Families\" />
-    <Folder Include="Infraestructure\Products\" />
-    <Folder Include="Infraestructure\Shared\" />
+    <Folder Include="Infrastructure\Categories\" />
+    <Folder Include="Infrastructure\Families\" />
+    <Folder Include="Infrastructure\Products\" />
+    <Folder Include="Infrastructure\Shared\" />
   </ItemGroup>
 
   <ItemGroup>

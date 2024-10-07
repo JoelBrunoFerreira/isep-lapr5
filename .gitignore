@@ -19,11 +19,17 @@ super-book-app/build/
 # JetBrains Rider
 WebServer/.idea/ *.sln.iml
 
+# VSCode
+WebServer/.vscode/
+
+# Visual Studio
+WebServer/.vs/
+
 # Exclude appsettings files
 WebServer/**/appsettings*.json
 
 # Exclude launchSettings files
-WebServer/**/launchSettings*.json
+# WebServer/**/launchSettings*.json
 
 # .NET Core build folders
 WebServer/bin/

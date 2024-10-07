@@ -8,13 +8,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e9536a33-1145-40aa-8cc8-05128af82610" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Infrastructure/ApplicationDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.WebServer.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.WebServer.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DB_Script.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/WebServer.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/WebServer.csproj" afterDir="false" />
-    </list>
+    <list default="true" id="e9536a33-1145-40aa-8cc8-05128af82610" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -97,7 +91,7 @@
       <workItem from="1727645132413" duration="1269000" />
       <workItem from="1727751053581" duration="64000" />
       <workItem from="1727798099861" duration="18000" />
-      <workItem from="1728267061854" duration="1349000" />
+      <workItem from="1728267061854" duration="1473000" />
     </task>
     <servers />
   </component>

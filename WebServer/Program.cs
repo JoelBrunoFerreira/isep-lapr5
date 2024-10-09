@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.Example;
 using WebServer.Infrastructure;
+using WebServer.Infrastructure.Example;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,7 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 });
 
 // Dependency Injection
-// builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
+builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
 
 var app = builder.Build();
 

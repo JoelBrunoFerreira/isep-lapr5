@@ -20,7 +20,6 @@ public static class ExampleMapper
     {
         return new Example
         {
-            Id = exampleDto.Id,
             Name = exampleDto.Name,
             Job = exampleDto.Job,
         };

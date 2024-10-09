@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Example;
 
 namespace WebServer.Infrastructure.Example;
@@ -13,28 +14,52 @@ public class ExampleRepository : IExampleRepository
         _context = context;
     }
     
-    public Task<List<Domain.Example.Example>> GetAllAsync()
+    // Methods
+    // ----------------------------------------
+    public async Task<List<Domain.Example.Example>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        return await _context.Examples.ToListAsync();
     }
 
-    public Task<Domain.Example.Example?> GetByIdAsync(int id)
+    public async Task<Domain.Example.Example?> GetByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        return await _context.Examples.FindAsync(id);
     }
 
-    public Task<Domain.Example.Example> CreateAsync(Domain.Example.Example exampleModel)
+    public async Task<Domain.Example.Example> CreateAsync(Domain.Example.Example exampleModel)
     {
-        throw new NotImplementedException();
+        await _context.Examples.AddAsync(exampleModel);
+        await _context.SaveChangesAsync();
+        return exampleModel;
     }
 
-    public Task<Domain.Example.Example?> UpdateAsync(int id, UpdateExampleRequestDto exampleDto)
+    public async Task<Domain.Example.Example?> UpdateAsync(int id, UpdateExampleRequestDto exampleDto)
     {
-        throw new NotImplementedException();
+        var existingExample = await _context.Examples.FirstOrDefaultAsync(x => x.Id == id);
+        
+        if (existingExample == null)
+        {
+            return null;
+        }
+        
+        existingExample.Name = exampleDto.Name;
+        existingExample.Job = exampleDto.Job;
+        
+        await _context.SaveChangesAsync();
+        return existingExample;
     }
 
-    public Task<Domain.Example.Example?> DeleteAsync(int id)
+    public async Task<Domain.Example.Example?> DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        var exampleModel = await _context.Examples.FirstOrDefaultAsync(x => x.Id == id);
+        
+        if (exampleModel == null)
+        {
+            return null;
+        }
+        
+        _context.Examples.Remove(exampleModel);
+        await _context.SaveChangesAsync();
+        return exampleModel;
     }
 }

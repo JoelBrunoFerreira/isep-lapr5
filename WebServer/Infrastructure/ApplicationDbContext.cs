@@ -4,14 +4,19 @@ namespace WebServer.Infrastructure;
 
 public class ApplicationDbContext : DbContext
 {
+    
     // Constructor
     // -------------------------------------
     public ApplicationDbContext(DbContextOptions dbContextOptions) : base(dbContextOptions)
     {
-        
+        // Empty constructor to allow instantiation
     }
     
-    // Will create DB with the following Tables
-    // ----------------------------------------
-    // public DbSet<Entity> Entity { get; set; }   <-- Example
+    // Will create DB with the following tables
+    public DbSet<Domain.Example.Example> Examples { get; set; }
+    
+    // Note:
+    // After adding DbSet... you need to run the following:
+    // $ dotnet ef migrations add init
+    // $ dotnet ef database update
 }

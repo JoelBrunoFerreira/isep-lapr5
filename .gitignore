@@ -33,6 +33,9 @@ WebServer/**/appsettings*.json
 # Exclude launchSettings files
 # WebServer/**/launchSettings*.json
 
+# Migrations 
+WebServer/Migrations/
+
 # .NET Core build folders
 WebServer/bin/
 WebServer/obj/

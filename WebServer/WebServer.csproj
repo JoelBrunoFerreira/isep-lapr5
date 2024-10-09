@@ -23,14 +23,6 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
-    <Folder Include="Domain\Categories\" />
-    <Folder Include="Domain\Families\" />
-    <Folder Include="Domain\Products\" />
-    <Folder Include="Domain\Shared\" />
-    <Folder Include="Infrastructure\Categories\" />
-    <Folder Include="Infrastructure\Families\" />
-    <Folder Include="Infrastructure\Products\" />
-    <Folder Include="Infrastructure\Shared\" />
   </ItemGroup>
 
   <ItemGroup>

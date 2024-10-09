@@ -13,6 +13,7 @@ public class ApplicationDbContext : DbContext
     }
     
     // Will create DB with the following tables
+    // The name of the Table will be the name -> Examples
     public DbSet<Domain.Example.Example> Examples { get; set; }
     
     // Note:

@@ -23,4 +23,8 @@ GO
 -- ====================================================================================
 
 -- INSERT
-
+INSERT INTO example (Name, Job) VALUES ('Joel', 'DevOps');
+INSERT INTO example (Name, Job) VALUES ('Fábio', 'System Administrator');
+INSERT INTO example (Name, Job) VALUES ('Jorge', 'Developer');
+INSERT INTO example (Name, Job) VALUES ('Victor', 'Hacker');
+GO

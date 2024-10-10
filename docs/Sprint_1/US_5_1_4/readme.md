@@ -7,7 +7,10 @@ details and preferences.*
 
 ## 2. Requirements
 
-*NA*
+- Patients can log in and update their profile details (e.g., name, contact information, preferences).
+- Changes to sensitive data, such as email, trigger an additional verification step (e.g., confirmation email).
+- All profile updates are securely stored in the system.
+- The system logs all changes made to the patient's profile for audit purposes.
 
 ## 3. Analysis
 

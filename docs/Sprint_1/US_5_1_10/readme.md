@@ -7,7 +7,10 @@ are no longer under car.*
 
 ## 2. Requirements
 
-*NA*
+- Admins can search for a patient profile and mark it for deletion.
+- Before deletion, the system prompts the admin to confirm the action.
+- Once deleted, all patient data is permanently removed from the system within a predefined time frame.
+- The system logs the deletion for audit and GDPR compliance purposes.
 
 ## 3. Analysis
 

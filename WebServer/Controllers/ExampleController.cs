@@ -1,91 +1,84 @@
 using Microsoft.AspNetCore.Mvc;
+using WebServer.Domain.Example;
 using WebServer.Infrastructure;
 
-namespace WebServer.Domain.Example;
+namespace WebServer.Controllers;
 
 [Route("api/example")]
 [ApiController]
 public class ExampleController : ControllerBase
 {
-
-    private readonly ApplicationDbContext _context;
-    private readonly IExampleRepository _exampleRepository;
+    private readonly IExampleService _exampleService;
     
     
     // Constructor
     // -----------------------------------------
-    public ExampleController(ApplicationDbContext context, IExampleRepository exampleRepository)
+    public ExampleController(IExampleService exampleService)
     {
-        _exampleRepository = exampleRepository;
-        _context = context;
+        _exampleService = exampleService;
     }
     
-    
-    // Get Request - Read from DB
+    // GET Requests - Read from DB
     // ------------------------------------------------------------------------------
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var examples = await _exampleRepository.GetAllAsync();
-        var exampleDto = examples.Select(s => s.ToExampleDto());
-
+        var examples = await _exampleService.GetAllAsync();
+        
         return Ok(examples);
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById([FromRoute] int id)
     {
-        var example = await _exampleRepository.GetByIdAsync(id);
+        var example = await _exampleService.GetByIdAsync(id);
 
         if (example == null)
         {
             return NotFound();
         }
-        
-        return Ok(example.ToExampleDto());
+
+        return Ok(example);
     }
     
-    // Post Request - Create/Insert from DB
-    // Note:
-    // The Data will be passed in JSON format through the body and not through the URL
+    // POST Request - Create/Insert from DB
+    // The Data will be passed in JSON format through the body 
     // --------------------------------------------------------------------------------
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateExampleRequestDto exampleDto)
     {
-        var exampleModel = exampleDto.ToExampleFromCreateDto();
+        var createdExample = await _exampleService.CreateAsync(exampleDto);
         
-        await _exampleRepository.CreateAsync(exampleModel);
-        
-        return CreatedAtAction(nameof(GetById), new { id = exampleModel.Id }, exampleModel.ToExampleDto());
+        return CreatedAtAction(nameof(GetById), new { id = createdExample.Id }, createdExample);
     }
     
-    // Put Request - Update from DB
+    // PUT Request - Update from DB
     // ----------------------------------------------------------------------------------
     [HttpPut("{id}")]
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateExampleRequestDto updateDto)
     {
-        var exampleModel = await _exampleRepository.UpdateAsync(id, updateDto);
+        var updatedExample = await _exampleService.UpdateAsync(id, updateDto);
 
-        if (exampleModel == null)
+        if (updatedExample == null)
         {
             return NotFound();
         }
-        
-        return Ok(exampleModel.ToExampleDto());
+
+        return Ok(updatedExample);
     }
     
-    // Delete Request - Delete from DB
+    // DELETE Request - Delete from DB
     // ----------------------------------------------------------------------------------
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete([FromRoute] int id)
     {
-        var exampleModel = await _exampleRepository.DeleteAsync(id);
-        
-        if (exampleModel == null)
+        var isDeleted = await _exampleService.DeleteAsync(id);
+
+        if (!isDeleted)
         {
             return NotFound();
         }
-        
+
         return NoContent();
     }
 }

@@ -17,6 +17,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Dependency Injection
 builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
+builder.Services.AddScoped<IExampleService, ExampleService>();
 
 var app = builder.Build();
 

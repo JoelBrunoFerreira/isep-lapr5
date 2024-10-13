@@ -9,25 +9,27 @@ public class Patient : Entity<MedicalRecordNumber>, IAggregateRoot
     public string LastName { get; private set; } = string.Empty;
     public string FullName { get; private set; } = string.Empty;
     public DateTime DateOfBirth { get; private set; }
-    public string Gender { get; private set; }
+    public Gender Gender { get; private set; }
     public int PhoneNumber { get;private set; }
     public string Email { get; private set; }
     public int EmergencyContact { get; private set; }
     public string MedicalRecord { get; private set; }
     public string AppointmentHistory { get; private set; }
+    public bool Verified { get; private set; }
     public bool Active{ get;  private set; }
 
-    public Patient(string firstName, string lastName, DateTime dateOfBirth, string gender, int phoneNumber, string email, int emergencyContact, string medicalRecord, string appointmentHistory){
-        this.FirstName = firstName;
-        this.LastName = lastName;
-        this.DateOfBirth = dateOfBirth;
-        this.Gender = gender;
-        this.PhoneNumber = phoneNumber;
-        this.Email = email;
-        this.EmergencyContact = emergencyContact;
-        this.MedicalRecord = medicalRecord;
-        this.AppointmentHistory = appointmentHistory;
-        this.Active = true;
+    public Patient(string firstName, string lastName, String fullName, DateTime dateOfBirth, Gender gender, int phoneNumber, string email, int emergencyContact, string medicalRecord, string appointmentHistory, bool active){
+        FirstName = firstName;
+        LastName = lastName;
+        FullName = fullName;
+        DateOfBirth = dateOfBirth;
+        Gender = gender;
+        PhoneNumber = phoneNumber;
+        Email = email;
+        EmergencyContact = emergencyContact;
+        MedicalRecord = medicalRecord;
+        AppointmentHistory = appointmentHistory;
+        Active = active;
     }
 
 }

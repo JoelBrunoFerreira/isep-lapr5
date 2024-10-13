@@ -1,7 +1,6 @@
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using  WebServer.Domain.Shared;
-
 namespace WebServer.Domain.Patients;
 
 public class PatientService
@@ -14,38 +13,44 @@ public class PatientService
         _unitOfWork = unitOfWork;
     }
 
-    // GET
+  // GET
     // ----------------------------------------------------------
-    public async Task<List<PatientDTO>> GetAllAsync()
+    public async Task<List<ExampleDto>> GetAllAsync()
     {
-        var examples = await _patientRepository.GetAllAsync();
-        return examples.Select(s => s.ToPatientDto()).ToList();
-        
+        var examples = await _exampleRepository.GetAllAsync();
+        return examples.Select(s => s.ToExampleDto()).ToList();
     }
 
     // GET by id
     // ------------------------------------------------------------
     public async Task<ExampleDto?> GetByIdAsync(int id)
     {
+        var example = await _exampleRepository.GetByIdAsync(id);
+        return example?.ToExampleDto();
     }
 
     // POST
     // -------------------------------------------------------------
-    public async Task<ExampleDto> CreateAsync(CreateExampleRequestDto exampleDto)
+    public async Task<AddPatientDTO> AddAsync(AddPatientDTO dto)
     {
-      
+        var patient = dto.ToPatientFromAddPatientDto();
+        var createdPatient = await _patientRepository.AddAsync(patient);
+        return createdPatient.ToAddPatientDto();
+
     }
 
     // UPDATE
     // ---------------------------------------------------------------
     public async Task<ExampleDto?> UpdateAsync(int id, UpdateExampleRequestDto updateDto)
     {
-     
+     var updatedExample = await _exampleRepository.UpdateAsync(id, updateDto);
+        return updatedExample?.ToExampleDto();
     }
 
     // DELETE
     public async Task<bool> DeleteAsync(int id)
     {
-     
+      var deletedExample = await _exampleRepository.DeleteAsync(id);
+        return deletedExample != null;
     }
 }

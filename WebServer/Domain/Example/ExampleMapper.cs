@@ -24,4 +24,5 @@ public static class ExampleMapper
             Job = exampleDto.Job,
         };
     }
+    
 }

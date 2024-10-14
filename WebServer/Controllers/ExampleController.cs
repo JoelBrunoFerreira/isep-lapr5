@@ -67,6 +67,21 @@ public class ExampleController : ControllerBase
         return Ok(updatedExample);
     }
     
+    // PATCH Request - Update specific field from DB
+    // ----------------------------------------------------------------------------------
+    [HttpPatch("{id}")]
+    public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] PatchExampleRequestDto patchDto)
+    {
+        var updatedExample = await _exampleService.PatchAsync(id, patchDto);
+
+        if (updatedExample == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(updatedExample);
+    }
+    
     // DELETE Request - Delete from DB
     // ----------------------------------------------------------------------------------
     [HttpDelete("{id}")]

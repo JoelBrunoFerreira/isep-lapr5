@@ -1,9 +1,15 @@
-using WebServer.Domain.Shared;
-
 namespace WebServer.Domain.Patients;
+using WebServer.Domain.Shared;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+public interface IPatientRepository
 
-public interface IPatientRepository : IRepository<Patient, MedicalRecordNumber>{
-
-}
+ {
+        Task<List<Patient>> GetAllPatientsAsync();
+        Task<Patient> GetPatientByIdAsync(string medicalRecordNumber);
+        Task AddPatientAsync(Patient patient);
+        Task UpdatePatientAsync(Patient patient);
+        Task DeletePatientAsync(string medicalRecordNumber);
+    }
 
 

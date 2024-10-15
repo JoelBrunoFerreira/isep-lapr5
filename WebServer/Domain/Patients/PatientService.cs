@@ -1,56 +1,46 @@
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using  WebServer.Domain.Shared;
+using WebServer.Infrastructure.Patients;
+
 namespace WebServer.Domain.Patients;
 
-public class PatientService
+public class PatientService : IPatientService
 {
     private readonly IPatientRepository _patientRepository;
-    private readonly IUnitOfWork _unitOfWork;
 
-    public PatientService(IPatientRepository patientRepository, IUnitOfWork unitOfWork){
+    public PatientService(IPatientRepository patientRepository)
+    {
         _patientRepository = patientRepository;
-        _unitOfWork = unitOfWork;
     }
 
-  // GET
-    // ----------------------------------------------------------
-    public async Task<List<ExampleDto>> GetAllAsync()
+    public async Task<List<Patient>> GetAllPatientsAsync()
     {
-        var examples = await _exampleRepository.GetAllAsync();
-        return examples.Select(s => s.ToExampleDto()).ToList();
+        return await _patientRepository.GetAllPatientsAsync();
     }
 
-    // GET by id
-    // ------------------------------------------------------------
-    public async Task<ExampleDto?> GetByIdAsync(int id)
+    public async Task<Patient> GetPatientByIdAsync(string medicalRecordNumber)
     {
-        var example = await _exampleRepository.GetByIdAsync(id);
-        return example?.ToExampleDto();
+        return await _patientRepository.GetPatientByIdAsync(medicalRecordNumber);
     }
 
-    // POST
-    // -------------------------------------------------------------
-    public async Task<AddPatientDTO> AddAsync(AddPatientDTO dto)
+    public async Task AddPatientAsync(PatientDTO patientDto)
     {
-        var patient = dto.ToPatientFromAddPatientDto();
-        var createdPatient = await _patientRepository.AddAsync(patient);
-        return createdPatient.ToAddPatientDto();
-
+        var patient = PatientMapper.MapToPatient(patientDto);
+        await _patientRepository.AddPatientAsync(patient);
     }
 
-    // UPDATE
-    // ---------------------------------------------------------------
-    public async Task<ExampleDto?> UpdateAsync(int id, UpdateExampleRequestDto updateDto)
+
+    public async Task DeletePatientAsync(string medicalRecordNumber)
     {
-     var updatedExample = await _exampleRepository.UpdateAsync(id, updateDto);
-        return updatedExample?.ToExampleDto();
+        var existingPatient = await _patientRepository.GetPatientByIdAsync(medicalRecordNumber);
+        if (existingPatient == null)
+        {
+            throw new Exception("Patient not found");
+        }
+
+        await _patientRepository.DeletePatientAsync(medicalRecordNumber);
     }
 
-    // DELETE
-    public async Task<bool> DeleteAsync(int id)
+    public Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO patientDto)
     {
-      var deletedExample = await _exampleRepository.DeleteAsync(id);
-        return deletedExample != null;
+        throw new NotImplementedException();
     }
 }

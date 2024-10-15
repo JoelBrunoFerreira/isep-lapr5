@@ -1,18 +1,35 @@
-namespace WebServer.Domain.Patients;
+using System;
 
-public static class PatientMapper
+namespace WebServer.Domain.Patients
 {
-    // For GET
-    // Data that you will return from GET...
-    public static AddPatientDTO ToAddPatientDto(this Patient patient)
+    public static class PatientMapper
     {
-        return new AddPatientDTO(patient.FirstName, patient.LastName, patient.FullName, patient.DateOfBirth, patient.Gender, patient.PhoneNumber, patient.Email, patient.EmergencyContact);
-    }
+        public static Patient MapToPatient(PatientDTO dto)
+        {
+            return new Patient(
+                fullName: dto.FullName,
+                dateOfBirth: dto.DateOfBirth,
+                gender: dto.Gender,
+                email: dto.Email,
+                phoneNumber: dto.PhoneNumber,
+                emergencyContact: dto.EmergencyContact,
+                medicalRecord: dto.MedicalRecord
+            );
+        }
 
-    // For POST
-    // Data that you will be able to submit from POST....
-    public static Patient ToPatientFromAddPatientDto(this AddPatientDTO dto)
-    {
-        return new Patient(dto.FirstName,dto.LastName,dto.FullName,dto.DateOfBirth,dto.Gender,dto.PhoneNumber,dto.Email,dto.EmergencyContact, null, null, dto.Active);
+        // Optionally, if you need to map from `Patient` back to `PatientDTO`
+        public static PatientDTO MapToPatientDTO(Patient patient)
+        {
+            return new PatientDTO
+            {
+                FullName = patient.FullName,
+                DateOfBirth = patient.DateOfBirth,
+                Gender = patient.Gender.ToString(),
+                Email = patient.Email,
+                PhoneNumber = patient.PhoneNumber,
+                EmergencyContact = patient.EmergencyContact,
+                MedicalRecord = patient.MedicalRecord
+            };
+        }
     }
 }

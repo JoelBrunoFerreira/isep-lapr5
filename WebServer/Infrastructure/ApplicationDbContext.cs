@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.Patients;
 
 namespace WebServer.Infrastructure;
 
@@ -15,7 +16,8 @@ public class ApplicationDbContext : DbContext
     // Will create DB with the following tables
     // The name of the Table will be the name -> Examples
     public DbSet<Domain.Example.Example> Examples { get; set; }
-    
+    public DbSet<Domain.Patients.Patient> Patients { get; set; }
+
     // Note:
     // After adding DbSet... you need to run the following:
     // $ dotnet ef migrations add Init

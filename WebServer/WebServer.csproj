@@ -25,4 +25,8 @@
     <Compile Remove="Startup.cs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Domain\Example\OperationType\" />
+  </ItemGroup>
+
 </Project>

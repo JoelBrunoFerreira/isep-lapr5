@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.Patients;
 using WebServer.Domain.Example;
 using WebServer.Infrastructure;
 using WebServer.Infrastructure.Example;
+using WebServer.Infrastructure.Patients;
+using WebServer.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +21,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Dependency Injection
 builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
 builder.Services.AddScoped<IExampleService, ExampleService>();
+
+builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<IPatientRepository, PatientRepository>();
 
 var app = builder.Build();
 

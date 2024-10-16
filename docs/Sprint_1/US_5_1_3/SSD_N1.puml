@@ -1,0 +1,30 @@
+@startuml ssd_n1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Patient as Actor
+participant "Healthcare Application" as App <<presentation>>
+participant "IAM System" as IAM
+
+Actor -> App: Initiate registration (name, email, phone, etc)
+
+activate App
+    App -> App: Validate input
+    App -> IAM: Register patient
+
+    activate IAM
+        IAM -> IAM: Process information
+        IAM --> Actor: Send verification email
+        Actor --> IAM: Confirm verification
+        IAM -> App: Confirm registration
+    deactivate IAM
+
+    App -> Actor: Ask for required information
+    Actor -> App: Provide information
+    App -> Actor: Registration successful
+    Actor -> App: Access profile and book appointments
+
+deactivate App
+@enduml

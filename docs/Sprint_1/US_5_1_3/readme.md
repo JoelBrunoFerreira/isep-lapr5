@@ -11,11 +11,11 @@
      - Gather essential personal information, including:
         - First Name
         - Last Name
-        - Email Address
-        - Phone Number
-   - Email Verification:
-        - Send a verification email upon registration submission.
-          - Include a confirmation link in the email that, when clicked, validates the email address.
+        - Full Name
+        - Date of Birth
+        - Gender
+        - Contact Information (Email, Phone Number)
+        - Emergency Contact
    - Access Control:
      - Ensure patients cannot view or book appointments without completing the registration and verification process.
 
@@ -35,10 +35,10 @@ Q1 - In IAM external system, if a patient is signed in with a Google account and
 A1 - Assume the system only supports one IAM integration at a time. The patient will need to choose one account to continue with and may need to reset or recover the other account if they wish to use it.
 
 ## 4. Acceptance Criteria
-   Patients can self-register using the external IAM system.
-   During registration, patients provide personal details (e.g., name, email, phone) and create a profile.
-   The system validates the email address by sending a verification email with a confirmation link.
-   Patients cannot list their appointments without completing the registration process.
+   - Patients can self-register using the external IAM system.
+   - During registration, patients provide personal details (e.g., name, email, phone) and create a profile.
+   - The system validates the email address by sending a verification email with a confirmation link.
+   - Patients cannot list their appointments without completing the registration process.
 
 ## 5. Analysis
    Analyze the user flow to ensure a smooth registration experience.
@@ -47,9 +47,14 @@ A1 - Assume the system only supports one IAM integration at a time. The patient 
 ## 6. Design
    
 ### 6.2. Class Diagram
-   Patient Class
-   Attributes: firstName, lastName, email, phone, allergies, medicalConditions, isVerified
-   Methods: register(), sendVerificationEmail(), verifyEmail()
+   Patient Class 
+   - Attributes: 
+      - String: fullName, firstName, lastName, email, medicalRecord
+      - Integer: phoneNumber, emergencyContact
+      - Bollean: isVerified, isActive
+      - Enum: gender
+      - List: appointmentHistory
+      - DateTime: dateOfBirth
 
 ### 6.2. SSD
 Level 1: ![ssd_n1.svg](ssd_n1.svg)
@@ -63,15 +68,7 @@ Level 3: ![ssd_n3.svg](ssd_n3.svg)
    - Test Case 4: Validate that the system handles duplicate email registrations appropriately.
    - Test Case 5: Confirm that optional data fields can be submitted without errors.
 
-## 7. Implementation
-   Implement the registration backend services using [chosen technology stack].
-   Create the front-end registration interface following best UI/UX practices.
-
-## 8. Integration/Demonstration
-   Integrate the registration system with the external IAM and perform user acceptance testing.
-   Demonstrate the registration flow, including email verification, in a user session.
-
-## 9. Observations
+## 7. Observations
    Ensure compliance with GDPR regarding the collection and processing of personal data during registration.
    Consider accessibility features to ensure that the registration process is inclusive for all users.
    Monitor registration metrics to identify and improve any areas of friction in the process.

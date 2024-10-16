@@ -5,14 +5,19 @@ namespace WebServer.Domain.OperationRequest;
 public class OperationRequest
 {
     [Key]
+    [Required]
     public int Id { get; set; }
 
+    [Required]
     public int PatientId { get; set; }
 
+    [Required]
     public int DoctorId { get; set; }
 
+    [Required]
     public int OperationTypeId { get; set; }
     
+    [Required]
     public DateTime DeadLineDate { get; set; }
     
     [Required]

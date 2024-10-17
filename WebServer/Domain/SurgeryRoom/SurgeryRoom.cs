@@ -10,9 +10,9 @@ public class SurgeryRoom
 
     [Required]
     public RoomType RoomTypeType { get; set; }
-
-    [Range(2, 10)]
+    
     [Required]
+    [Range(2, 10)]
     public int Capacity { get; set; }
     
     [Required]
@@ -21,5 +21,6 @@ public class SurgeryRoom
     [Required]
     public CurrentStatus CurrentStatus { get; set; }
 
-    public List<DateTime> MaintenanceSlots{ get; set; } = new List<DateTime>();
+    public List<AvailabilitySlot.AvailabilitySlot> MaintenanceSlots { get; set; } =
+        new List<AvailabilitySlot.AvailabilitySlot>();
 }

@@ -18,7 +18,8 @@ public class OperationRequest
     public int OperationTypeId { get; set; }
     
     [Required]
-    public DateTime DeadLineDate { get; set; }
+    [DataType(DataType.DateTime)]
+    public DateTime DeadLineDate { get; set; } 
     
     [Required]
     public PriorityLevel Priority { get; set; }

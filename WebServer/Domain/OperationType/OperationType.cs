@@ -18,5 +18,5 @@ public class OperationType
     
     [Required]
     [MaxLength(5)]
-    public string Duration { get; set; } = DateTime.Now.ToString("HH:mm");
+    public string Duration { get; set; } = string.Empty;
 }

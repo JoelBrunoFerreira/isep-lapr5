@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.Example;
-using WebServer.Infrastructure;
 
 namespace WebServer.Controllers;
 

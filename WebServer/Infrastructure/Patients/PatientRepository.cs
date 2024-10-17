@@ -1,5 +1,3 @@
-using System;
-using System.Threading.Tasks;
 using WebServer.Domain.Patients;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,7 +18,7 @@ public class PatientRepository : IPatientRepository
 
         public async Task<Patient> GetPatientByIdAsync(string medicalRecordNumber)
         {
-            return await _context.Set<Patient>().FindAsync(medicalRecordNumber);
+            return (await _context.Set<Patient>().FindAsync(medicalRecordNumber))!;
         }
 
         public async Task AddPatientAsync(Patient patient)

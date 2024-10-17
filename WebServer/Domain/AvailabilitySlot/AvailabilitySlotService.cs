@@ -1,0 +1,46 @@
+namespace WebServer.Domain.AvailabilitySlot;
+
+public class AvailabilitySlotService : IAvailabilitySlotService
+{
+    private readonly IAvailabilitySlotRepository _availabilitySlotRepository;
+    
+    // Constructor
+    // -------------------------------------------------
+    public AvailabilitySlotService(IAvailabilitySlotRepository availabilitySlotRepository)
+    {
+        _availabilitySlotRepository = availabilitySlotRepository;
+    }
+    
+    // GET
+    // ----------------------------------------------------------
+    public async Task<List<AvailabilitySlotDto>> GetAllAsync()
+    {
+        var slots = await _availabilitySlotRepository.GetAllAsync();
+        return slots.Select(s => s.ToAvailabilitySlotDto()).ToList();
+    }
+
+    // GET by id
+    // ------------------------------------------------------------
+    public async Task<AvailabilitySlotDto?> GetByIdAsync(int id)
+    {
+        var slot = await _availabilitySlotRepository.GetByIdAsync(id);
+        return slot?.ToAvailabilitySlotDto();
+    }
+    
+    // POST
+    // -------------------------------------------------------------
+    public async Task<AvailabilitySlotDto> CreateAsync(CreateSlotRequestDto availabilityRequestDto)
+    {
+        var availabilitySlotModel = availabilityRequestDto.ToAvailabilitySlotFromCreateDto();
+        var createdSlot = await _availabilitySlotRepository.CreateAsync(availabilitySlotModel);
+        return createdSlot.ToAvailabilitySlotDto();
+    }
+
+    // DELETE
+    // -------------------------------------------------------------
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var deletedSlot = await _availabilitySlotRepository.DeleteAsync(id);
+        return deletedSlot != null;
+    }
+}

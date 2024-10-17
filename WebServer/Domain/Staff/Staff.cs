@@ -30,6 +30,7 @@ public class Staff
     public int PhoneNumber { get; set; }
     
     // Ono to Many Relationship
-    public List<DateTime> AvailabilitySlots  { get; set; } = new List<DateTime>();
-    
+    public List<AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; } =
+        new List<AvailabilitySlot.AvailabilitySlot>();
+
 }

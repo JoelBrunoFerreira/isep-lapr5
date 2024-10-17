@@ -1,5 +1,3 @@
-using System;
-
 namespace WebServer.Domain.Patients
 {
     public static class PatientMapper

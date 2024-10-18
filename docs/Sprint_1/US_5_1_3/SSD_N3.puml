@@ -1,4 +1,5 @@
 @startuml ssd_n3
+@startuml ssd_n3
 skinparam monochrome false
 skinparam packageStyle rect
 skinparam defaultFontName FG Virgil
@@ -12,7 +13,7 @@ participant "PatientDTO" as DTO <<dto>>
 participant "Service" as Service <<service>>
 participant "Patient" as Patient <<domain>>
 participant "Repository" as Repository <<repository>>
-database Database as database<<database>>
+database Database as Database<<database>>
 
 Actor -> UI: Initiate registration (name, email, phone, etc)
 

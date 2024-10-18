@@ -1,7 +1,7 @@
 namespace WebServer.Domain.Patients;
 public static class MedicalRecordNumberGenerator
 {
-    private static int sequenceNumber = 0;
+    private static int sequenceNumber = 3;
 
     public static string Generate()
     {

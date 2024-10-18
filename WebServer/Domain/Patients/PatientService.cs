@@ -11,14 +11,33 @@ public class PatientService : IPatientService
         _patientRepository = patientRepository;
     }
 
-    public async Task<List<Patient>> GetAllPatientsAsync()
+    //GET ALL
+    public async Task<List<GetPatientDTO>> GetAllPatientsAsync()
     {
-        return await _patientRepository.GetAllPatientsAsync();
+        var patients = await _patientRepository.GetAllPatientsAsync();
+        return patients.Select(PatientMapper.MapToGetPatientDTO).ToList();
     }
 
-    public async Task<Patient> GetPatientByIdAsync(string medicalRecordNumber)
+    //GET
+    public async Task<GetPatientDTO> GetPatientByIdAsync(string medicalRecordNumber)
     {
-        return await _patientRepository.GetPatientByIdAsync(medicalRecordNumber);
+        // Validate medicalRecordNumber
+        if (string.IsNullOrWhiteSpace(medicalRecordNumber))
+        {
+            throw new ArgumentException("Medical record number cannot be null or empty.", nameof(medicalRecordNumber));
+        }
+
+        // Fetch the patient
+        var patient = await _patientRepository.GetPatientByIdAsync(medicalRecordNumber);
+
+        // Check if the patient was found
+        if (patient == null)
+        {
+            throw new KeyNotFoundException($"Patient with medical record number '{medicalRecordNumber}' not found.");
+        }
+
+        // Map the Patient to PatientDTO
+        return PatientMapper.MapToGetPatientDTO(patient);
     }
 
     public async Task AddPatientAsync(PatientDTO patientDto)
@@ -39,8 +58,41 @@ public class PatientService : IPatientService
         await _patientRepository.DeletePatientAsync(medicalRecordNumber);
     }
 
-    public Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO patientDto)
+    public async Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO patientDto)
     {
-        throw new NotImplementedException();
+        // Validate input parameters
+        if (string.IsNullOrWhiteSpace(medicalRecordNumber))
+        {
+            throw new ArgumentException("Medical record number cannot be null or empty.", nameof(medicalRecordNumber));
+        }
+
+        if (patientDto == null)
+        {
+            throw new ArgumentNullException(nameof(patientDto), "Patient data cannot be null.");
+        }
+
+        // Fetch the existing patient record from the repository
+        var existingPatient = await _patientRepository.GetPatientByIdAsync(medicalRecordNumber);
+
+        // Check if the patient exists
+        if (existingPatient == null)
+        {
+            throw new KeyNotFoundException($"Patient with medical record number '{medicalRecordNumber}' not found.");
+        }
+
+        // Map DTO to the existing Patient entity
+        var updatedPatient = PatientMapper.MapToPatient(patientDto);
+
+        // Update properties of the existing patient as needed
+        existingPatient.FullName = updatedPatient.FullName;
+        existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
+        existingPatient.Gender = updatedPatient.Gender;
+        existingPatient.Email = updatedPatient.Email;
+        existingPatient.PhoneNumber = updatedPatient.PhoneNumber;
+        existingPatient.EmergencyContact = updatedPatient.EmergencyContact;
+        existingPatient.MedicalRecord = updatedPatient.MedicalRecord;
+
+        // Save the changes back to the repository
+        await _patientRepository.UpdatePatientAsync(existingPatient);
     }
 }

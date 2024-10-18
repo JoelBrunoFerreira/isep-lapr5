@@ -4,20 +4,20 @@ namespace WebServer.Domain.Patients
 {
     public class GetPatientDTO
     {
-        public string MedicalRecordNumber { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
+        public string MedicalRecordNumber { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
 
         public DateTime DateOfBirth { get; set; }
 
-        public string Gender { get; set; }  // Gender as string, assuming you will validate and convert it later.
+        public string Gender { get; set; } = string.Empty;
 
-        public int PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; } = string.Empty;
 
-        public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
 
-        public int EmergencyContact { get; set; }
+        public string EmergencyContact { get; set; } = string.Empty;
 
-        public string MedicalRecord { get; set; }  // Optional, so not marked as required.
+        public string MedicalRecord { get; set; }  = string.Empty;
     }
 }

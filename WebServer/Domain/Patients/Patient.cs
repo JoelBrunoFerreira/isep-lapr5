@@ -23,31 +23,31 @@ public class Patient
         public string FullName { get; set; } = string.Empty;
 
         [Required]
-        public DateTime DateOfBirth { get; set; }  // Changed to DateTime for proper date handling.
+        public DateTime DateOfBirth { get; set; } 
 
         [Required]
         public Genders Gender { get; set; }
 
         [Required]
         [MaxLength(9, ErrorMessage = "Must have 9 numbers!"), MinLength(9)]
-        public int PhoneNumber { get; set; }  // Changed to string to handle leading zeros.
+        public string PhoneNumber { get; set; } = string.Empty;
 
         [Required]
-        [EmailAddress]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
         [MaxLength(50)]
         public string Email { get; set; } = string.Empty;
 
         [Required]
         [MaxLength(9, ErrorMessage = "Must have 9 numbers!"), MinLength(9)]
-        public int EmergencyContact { get; set; }  // Changed to string for similar reasons.
+        public string EmergencyContact { get; set; } = string.Empty;
 
         [MaxLength(50)]
         public string MedicalRecord { get; set; } = string.Empty;
 
         // Constructor to initialize a patient
-        public Patient(string fullName, DateTime dateOfBirth, string gender, string email, int phoneNumber, int emergencyContact, string medicalRecord)
+        public Patient(string fullName, DateTime dateOfBirth, string gender, string email, string phoneNumber, string emergencyContact, string medicalRecord)
         {
-            MedicalRecordNumber = MedicalRecordNumberGenerator.Generate(); // External GUID generation
+            MedicalRecordNumber = MedicalRecordNumberGenerator.Generate(); 
             FirstName = NameHelper.GetFirstName(fullName);
             LastName = NameHelper.GetLastName(fullName);
             FullName = fullName;

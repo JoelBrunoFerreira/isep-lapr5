@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.Example;
-using WebServer.Infrastructure;
 
 namespace WebServer.Controllers;
 
@@ -58,6 +57,21 @@ public class ExampleController : ControllerBase
     public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateExampleRequestDto updateDto)
     {
         var updatedExample = await _exampleService.UpdateAsync(id, updateDto);
+
+        if (updatedExample == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(updatedExample);
+    }
+    
+    // PATCH Request - Update specific field from DB
+    // ----------------------------------------------------------------------------------
+    [HttpPatch("{id}")]
+    public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] PatchExampleRequestDto patchDto)
+    {
+        var updatedExample = await _exampleService.PatchAsync(id, patchDto);
 
         if (updatedExample == null)
         {

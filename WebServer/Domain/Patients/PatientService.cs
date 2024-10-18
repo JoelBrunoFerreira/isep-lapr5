@@ -1,5 +1,3 @@
-using WebServer.Infrastructure.Patients;
-
 namespace WebServer.Domain.Patients;
 
 public class PatientService : IPatientService

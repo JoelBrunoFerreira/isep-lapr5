@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace WebServer.Domain.Patients;
 
 public interface IPatientService

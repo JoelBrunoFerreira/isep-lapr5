@@ -6,17 +6,21 @@ public class Patient
 {
         [Key]
         [Required]
-        public string MedicalRecordNumber { get; set; }
+        [MaxLength(15)]
+        public string MedicalRecordNumber { get; set; } = string.Empty;
 
         [Required]
-        public string FirstName { get; set; }
+        [MaxLength(15)]
+        public string FirstName { get; set; } = string.Empty;
 
         [Required]
-        public string LastName { get; set; }
+        [MaxLength(15)]
+        public string LastName { get; set; } = string.Empty;
 
         [Required]
-        [MinLength(5)]
-        public string FullName { get; set; }
+        [MinLength(15)]
+        [MaxLength(50)]
+        public string FullName { get; set; } = string.Empty;
 
         [Required]
         public DateTime DateOfBirth { get; set; }  // Changed to DateTime for proper date handling.
@@ -29,13 +33,16 @@ public class Patient
         public int PhoneNumber { get; set; }  // Changed to string to handle leading zeros.
 
         [Required]
-        public string Email { get; set; }
+        [EmailAddress]
+        [MaxLength(50)]
+        public string Email { get; set; } = string.Empty;
 
         [Required]
         [MaxLength(9, ErrorMessage = "Must have 9 numbers!"), MinLength(9)]
         public int EmergencyContact { get; set; }  // Changed to string for similar reasons.
 
-        public string MedicalRecord { get; set; }
+        [MaxLength(50)]
+        public string MedicalRecord { get; set; } = string.Empty;
 
         // Constructor to initialize a patient
         public Patient(string fullName, DateTime dateOfBirth, string gender, string email, int phoneNumber, int emergencyContact, string medicalRecord)

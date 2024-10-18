@@ -14,6 +14,9 @@ public interface IExampleRepository
     // PUT
     Task<Example?> UpdateAsync(int id, UpdateExampleRequestDto exampleDto);
     
+    // PATCH
+    Task<Example?> PatchAsync(int id, PatchExampleRequestDto exampleDto);
+    
     // Delete
     Task<Example?> DeleteAsync(int id);
 }

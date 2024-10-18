@@ -1,5 +1,5 @@
 namespace WebServer.Domain.Patients;
-using WebServer.Domain.Shared;
+
 using System.Collections.Generic;
 using System.Threading.Tasks;
 public interface IPatientRepository

@@ -35,12 +35,20 @@ public class ExampleService : IExampleService
         var createdExample = await _exampleRepository.CreateAsync(exampleModel);
         return createdExample.ToExampleDto();
     }
-
-    // UPDATE
+    
+    // PUT
     // ---------------------------------------------------------------
     public async Task<ExampleDto?> UpdateAsync(int id, UpdateExampleRequestDto updateDto)
     {
         var updatedExample = await _exampleRepository.UpdateAsync(id, updateDto);
+        return updatedExample?.ToExampleDto();
+    }
+    
+    // PATCH
+    // ---------------------------------------------------------------
+    public async Task<ExampleDto?> PatchAsync(int id, PatchExampleRequestDto patchDto)
+    {
+        var updatedExample = await _exampleRepository.PatchAsync(id, patchDto);
         return updatedExample?.ToExampleDto();
     }
 

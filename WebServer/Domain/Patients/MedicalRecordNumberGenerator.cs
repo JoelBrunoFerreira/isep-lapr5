@@ -1,15 +1,17 @@
-namespace WebServer.Domain.Patients;
-public static class MedicalRecordNumberGenerator
+namespace WebServer.Domain.Patients
 {
-    private static int _sequenceNumber = 0; //get from repository sequence number!
-
-    public static string Generate()
+    public static class MedicalRecordNumberGenerator
     {
-        string year = DateTime.Now.Year.ToString();
-        string month = DateTime.Now.Month.ToString("D2");
-        _sequenceNumber++;
-        string sequentialPart = _sequenceNumber.ToString("D6");
 
-        return $"{year}{month}{sequentialPart}";
+        // Generate a new MedicalRecordNumber (YYYYMMNNNNNN)
+        public static string Generate(int sequenceNumber)
+        {
+            string year = DateTime.Now.Year.ToString();
+            string month = DateTime.Now.Month.ToString("D2");
+            string sequentialPart = sequenceNumber.ToString("D6"); // Ensure it's a 6-digit number
+
+            // Return the new Medical Record Number in the format YYYYMMNNNNNN
+            return $"{year}{month}{sequentialPart}";
+        }
     }
 }

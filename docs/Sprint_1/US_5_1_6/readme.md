@@ -1,45 +1,34 @@
 # US 5.1.6
 
-## 1. Context
-
-*As a (non-authenticated) Backoffice User, I want to log in to the system using my
+## 1. Requirements Engineering
+As a (non-authenticated) Backoffice User, I want to log in to the system using my
 credentials, so that I can access the backoffice features according to my assigned
-role.*
+role.
 
-## 2. Requirements
+## 2. Customer Specifications and Clarifications
+From the client clarifications:
+* Question: 
 
-*NA*
+> Anwer:
 
-## 3. Analysis
+* Question:
 
-*NA*
+> Anwer:
 
-## 4. Design
 
-### 4.1. Realization
+## 3. Acceptance Criteria
+    AC1: Backoffice users log in using their username and password.
 
-*NA*
+    AC2: Role-based access control ensures that users only have access to features appropriate to their role (e.g., doctors can manage appointments, admins can manage users and settings).
 
-### 4.2. Class Diagram
+    AC3: After five failed login attempts, the user account is temporarily locked, and a notification is sent to the admin.
 
-*NA*
+    AC4: Login sessions expire after a period of inactivity to ensure security.
+    
 
-### 4.3. Applied Patterns
 
-*NA*
 
-### 4.4. Tests
 
-*NA*
 
-## 5. Implementation
+### Work in progress......
 
-*NA*
-
-## 6. Integration/Demonstration
-
-*NA*
-
-## 7. Observations
-
-*NA*

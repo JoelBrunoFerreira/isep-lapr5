@@ -10,6 +10,8 @@ using WebServer.Infrastructure.Patients;
 using WebServer.Infrastructure.SurgeryRoom;
 
 using WebServer.Controllers;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 
 
 var builder = WebApplication.CreateBuilder(args);

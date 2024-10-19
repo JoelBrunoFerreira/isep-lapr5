@@ -1,44 +1,35 @@
 # US 5.1.2
 
-## 1. Context
+## 1. Requirements Engineering
+As a Backoffice User (Admin, Doctor, Nurse, Technician), I want to reset my
+password if I forget it, so that I can regain access to the system securely.
 
-*As a Backoffice User (Admin, Doctor, Nurse, Technician), I want to reset my
-password if I forget it, so that I can regain access to the system securely.*
 
-## 2. Requirements
+## 2. Customer Specifications and Clarifications
+From the client clarifications:
+* Question: \
+If there is no login with a password, for example with google authentication the US 5.1.2 - As a Backoffice user (Admin, Doctor, Nurse, Technician), I want to reset my password if I forget it, so that I can access the system securely again, doesn't that make sense?
 
-*NA*
+> Anwer: \
+Right. that requirement only applies if you use an internal IAM.
 
-## 3. Analysis
+* Question:
 
-*NA*
+> Anwer:
 
-## 4. Design
 
-### 4.1. Realization
+## 3. Acceptance Criteria
+    AC1: Patients can self-register using the external IAM system.
 
-*NA*
+    AC2: During registration, patients provide personal details (e.g., name, email, phone) and create a profile.
 
-### 4.2. Class Diagram
+    AC3: The system validates the email address by sending a verification email with a confirmation link.
 
-*NA*
+    AC4: Patients cannot list their appointments without completing the registration process.
+    
 
-### 4.3. Applied Patterns
 
-*NA*
 
-### 4.4. Tests
 
-*NA*
 
-## 5. Implementation
-
-*NA*
-
-## 6. Integration/Demonstration
-
-*NA*
-
-## 7. Observations
-
-*NA*
+### Work in progress......

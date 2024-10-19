@@ -1,0 +1,44 @@
+-------------
+## ASP.NET ##
+-------------
+
+1) Run server
+-------------
+$ dotnet watch run
+OR
+$ dotnet watch run --launch-profile https
+
+
+2) Installed Packages for Entity Framework
+------------------------------------------
+$ dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+$ dotnet add package Microsoft.EntityFrameworkCore.Tools
+$ dotnet add package Microsoft.EntityFrameworkCore.Design
+$ dotnet tool install --global dotnet-ef
+
+Update tool (Optional)
+-----------------------
+$ dotnet tool update --global dotnet-ef
+
+
+3) Start Migrations and update DB
+------------------------------------
+$ dotnet ef migrations add Init
+$ dotnet ef database update
+
+
+4) Install Newton Soft JSON
+------------------------------
+$ dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
+
+
+5) Google Oauth 
+----------------
+$ dotnet add package Microsoft.AspNetCore.Authentication.Google
+
+
+
+
+
+## EOF ##
+---------

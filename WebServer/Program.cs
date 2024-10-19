@@ -11,6 +11,8 @@ using WebServer.Domain.AvailabilitySlot;
 using WebServer.Domain.OperationRequests;
 using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
+using WebServer.Domain.Staff;
+using WebServer.Infrastructure.Staff;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,7 +44,9 @@ builder.Services.AddScoped<IAvailabilitySlotRepository, AvailabilitySlotReposito
 // Operation Request
 builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
 builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
-
+// Staff 
+builder.Services.AddScoped<IStaffService, StaffService>();
+builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline, aka Middleware

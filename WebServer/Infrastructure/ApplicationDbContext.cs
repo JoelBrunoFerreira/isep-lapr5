@@ -21,6 +21,6 @@ public class ApplicationDbContext : DbContext
 
     // Note:
     // After adding DbSet... you need to run the following:
-    // $ dotnet ef migrations add Init
+    // $ dotnet ef migrations add Init : 
     // $ dotnet ef database update
 }

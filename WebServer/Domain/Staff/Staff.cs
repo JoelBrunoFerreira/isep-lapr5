@@ -4,32 +4,40 @@ namespace WebServer.Domain.Staff;
 
 public class Staff
 {
+
     [Key]
     [Required]
-    public int LicenseNumberId { get; set; }
+    public int StaffId { get; set; }
     
-    [MaxLength(15)]
     [Required]
+    public string LicenseNumberId { get; set; } = string.Empty;
+    
+    [Required]
+    [MaxLength(15)]
     public string FirstName { get; set; } = string.Empty;
     
+    [Required] 
     [MaxLength(15)]
-    [Required]
     public string LastName { get; set; } = string.Empty;
     
-    [MaxLength(100)]
     [Required]
+    [MinLength(15)]
+    [MaxLength(50)]
     public string FullName { get; set; } = string.Empty;
     
     [Required]
     public Specialization Specialization { get; set; }
     
+    [Required]
     [EmailAddress(ErrorMessage = "Invalid Email Address")]
     public string Email { get; set; } = string.Empty;
 
+    [Required]
     [MaxLength(9), MinLength(9, ErrorMessage = "Phone number must have 9 digits.")]
     public int PhoneNumber { get; set; }
     
-    // Ono to Many Relationship
+    
+    // One to Many Relationship
     public List<AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; } =
         new List<AvailabilitySlot.AvailabilitySlot>();
 

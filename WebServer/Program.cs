@@ -5,6 +5,8 @@ using WebServer.Infrastructure;
 using WebServer.Infrastructure.Example;
 using WebServer.Infrastructure.Patients;
 using WebServer.Controllers;
+using WebServer.Infrastructure.OperationRequests;
+using WebServer.Domain.OperationRequests;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +26,9 @@ builder.Services.AddScoped<IExampleService, ExampleService>();
 
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+
+builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
+builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
 
 var app = builder.Build();
 

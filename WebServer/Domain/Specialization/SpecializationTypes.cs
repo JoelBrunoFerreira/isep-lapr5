@@ -1,6 +1,6 @@
-namespace WebServer.Domain.Staff;
+namespace WebServer.Domain.Specialization;
 
-public enum Specialization
+public enum SpecializationTypes
 {
     Cardiology,
     Neurology,

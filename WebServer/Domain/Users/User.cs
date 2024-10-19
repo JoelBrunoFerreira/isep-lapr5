@@ -8,9 +8,16 @@ public class User
     [Required]
     public Guid Id { get; set; }
     
-    public string Username { get; set; } = string.Empty;
+    [Required]
+    [EmailAddress]
+    public string Username { get; set; } = string.Empty;  // <-- Email 
+
+    [Required]
+    [DataType(DataType.Password)]
+    public string Password { get; set; } = string.Empty;
     
-    public string Email { get; set; } = string.Empty;
+    public Roles Role { get; set; } 
     
-    public string Role { get; set; } = string.Empty;
+    public bool IsActive { get; set; } = false;
+    
 }

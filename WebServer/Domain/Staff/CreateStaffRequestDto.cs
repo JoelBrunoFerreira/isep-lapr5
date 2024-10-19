@@ -11,8 +11,8 @@ public class CreateStaffRequestDto  // <-- To POST Requests
   
     public string FullName { get; set; } = string.Empty;
   
-    public Specialization Specialization { get; set; }
-    
+    public Specialization.Specialization Specialization { get; set; } = null!;
+
     public string Email { get; set; } = string.Empty;
 
     public int PhoneNumber { get; set; }

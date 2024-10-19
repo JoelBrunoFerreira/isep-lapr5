@@ -26,8 +26,8 @@ public class Staff
     public string FullName { get; set; } = string.Empty;
     
     [Required]
-    public Specialization Specialization { get; set; }
-    
+    public Specialization.Specialization Specialization { get; set; } = null!;
+
     [Required]
     [EmailAddress(ErrorMessage = "Invalid Email Address")]
     public string Email { get; set; } = string.Empty;

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace WebServer.Domain.OperationRequest;
+namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequest
 {

@@ -42,6 +42,9 @@ builder.Services.AddScoped<ISurgeryRoomRepository, SurgeryRoomRepository>();
 // Availability Slot
 builder.Services.AddScoped<IAvailabilitySlotService, AvailabilitySlotService>();
 builder.Services.AddScoped<IAvailabilitySlotRepository, AvailabilitySlotRepository>();
+// Operation Request
+builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
+builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
 
 var app = builder.Build();
 

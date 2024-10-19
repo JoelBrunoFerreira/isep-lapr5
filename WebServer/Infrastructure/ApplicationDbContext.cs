@@ -17,10 +17,11 @@ public class ApplicationDbContext : DbContext
     public DbSet<Domain.Example.Example> Examples { get; set; }
     public DbSet<Domain.Patients.Patient> Patients { get; set; }
     public DbSet<Domain.AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; }
+    public DbSet<Domain.OperationRequests.OperationRequest> OperationRequests { get; set; }
     public DbSet<Domain.SurgeryRoom.SurgeryRoom> SurgeryRooms { get; set; }
 
     // Note:
     // After adding DbSet... you need to run the following:
-    // $ dotnet ef migrations add Init : 
+    // $ dotnet ef migrations add Init
     // $ dotnet ef database update
 }

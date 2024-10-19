@@ -1,4 +1,4 @@
-namespace WebServer.Domain.OperationRequest;
+namespace WebServer.Domain.OperationRequests;
 
 public enum PriorityLevel
 {

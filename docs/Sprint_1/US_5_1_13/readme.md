@@ -12,8 +12,11 @@
 
 * Data Collection:
    * Staff personal information:
-      * Contact information (mail, phone)
+      * Name
+      * Staff ID
+      * Phone number
       * Specialization
+      * License number
 
    * Staff professional information:
       * Availability slots
@@ -21,7 +24,7 @@
 ### 2.1  Customer specifications and clarifications
 
 >* Q1 - What is the staff profile search criteria?
->* A1 - 
+>* A1 - Staff shall be able to be found by staffID, license number, name, specialization or phone number.
 
 
 ### 2.2 Acceptance criteria
@@ -52,15 +55,17 @@ Level 3:
 
 ## 5. Tests
 
-- Test Case 1: Admin searches for an existing staff profile  - AC1.
-- Test Case 2: Unsuccessful staff profile search - AC1.
-- Test Case 3: Admin searches for an existing staff profile  - AC2
-- Test Case 4: Admin updates availability slots. - AC2
-- Test Case 5: Admin edits staff specialization. - AC2
-- Test Case 6: Check if profiles changes are logged. - AC3
-- Test Case 7: Changes to contact information trigger an email confirmation to updated staff contact - AC3
-- Test Case 8: Check if staff's availabilty slots changes are updated in scheduling system - AC4
-- 
+- Test Case 1: Admin searches for an existing staff profile by name - AC1.
+- Test Case 2: Admin searches for an existing staff profile by staffID - AC1.
+- Test Case 3: Admin searches for an existing staff profile by license number - AC1.
+- Test Case 4: Admin searches for an existing staff profile by specialization - AC1.
+- Test Case 5: Admin searches for an existing staff profile by phone number  - AC1
+- Test Case 6: Admin edits availability slots. - AC2
+- Test Case 7: Admin edits staff specialization. - AC2
+- Test Case 8: Admin edits staff contact information. - AC2
+- Test Case 9: Check if profiles changes are logged. - AC3
+- Test Case 10: Changes to contact information trigger an email confirmation to updated staff member. - AC3
+- Test Case 11: Check if staff's availabilty slots changes are updated in scheduling system. - AC4
 
 ## 5. Implementation
 

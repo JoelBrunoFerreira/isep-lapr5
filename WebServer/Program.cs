@@ -3,17 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Patients;
 using WebServer.Domain.Example;
 using WebServer.Domain.SurgeryRoom;
-
 using WebServer.Infrastructure;
 using WebServer.Infrastructure.Example;
 using WebServer.Infrastructure.Patients;
 using WebServer.Infrastructure.SurgeryRoom;
-
-using WebServer.Controllers;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.Google;
 using WebServer.Domain.AvailabilitySlot;
+using WebServer.Domain.OperationRequests;
 using WebServer.Infrastructure.AvailabilitySlot;
+using WebServer.Infrastructure.OperationRequests;
 
 
 var builder = WebApplication.CreateBuilder(args);

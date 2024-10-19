@@ -23,15 +23,15 @@
 
 ### 2.1  Customer specifications and clarifications
 
->* Q1 - What is the staff profile search criteria?
->* A1 - Staff shall be able to be found by staffID, license number, name, specialization or phone number.
+* **Q1** - What is the staff profile search criteria?
+* **A1** - Staff shall be able to be found by staffID, license number, name, specialization or phone number.
 
 
 ### 2.2 Acceptance criteria
-   >* **AC1:** Admins can search for and select a staff profile to edit.
-   >* **AC2:** Editable fields include contact information, availability slots, and specialization.
-   >* **AC3:** The system logs all profile changes, and any changes to contact information trigger a confirmation email to the staff member.
-   >* **AC4:** The edited data is updated in real-time across the system.
+   * **AC1:** Admins can search for and select a staff profile to edit.
+   * **AC2:** Editable fields include contact information, availability slots, and specialization.
+   * **AC3:** The system logs all profile changes, and any changes to contact information trigger a confirmation email to the staff member.
+   * **AC4:** The edited data is updated in real-time across the system.
    
    
 

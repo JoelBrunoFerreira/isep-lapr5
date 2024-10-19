@@ -12,6 +12,8 @@ using WebServer.Infrastructure.SurgeryRoom;
 using WebServer.Controllers;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
+using WebServer.Domain.AvailabilitySlot;
+using WebServer.Infrastructure.AvailabilitySlot;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -30,13 +32,16 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
 builder.Services.AddScoped<IExampleService, ExampleService>();
 
-// Register the MedicalRecordNumberGenerator
+// Patient
 builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
-
+// Surgery Room
 builder.Services.AddScoped<ISurgeryRoomService, SurgeryRoomService>();
 builder.Services.AddScoped<ISurgeryRoomRepository, SurgeryRoomRepository>();
+// Availability Slot
+builder.Services.AddScoped<IAvailabilitySlotService, AvailabilitySlotService>();
+builder.Services.AddScoped<IAvailabilitySlotRepository, AvailabilitySlotRepository>();
 
 var app = builder.Build();
 

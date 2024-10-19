@@ -1,10 +1,16 @@
 using Microsoft.EntityFrameworkCore;
+
 using WebServer.Domain.Patients;
 using WebServer.Domain.Example;
+using WebServer.Domain.SurgeryRoom;
+
 using WebServer.Infrastructure;
 using WebServer.Infrastructure.Example;
 using WebServer.Infrastructure.Patients;
+using WebServer.Infrastructure.SurgeryRoom;
+
 using WebServer.Controllers;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +32,9 @@ builder.Services.AddScoped<IExampleService, ExampleService>();
 builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+
+builder.Services.AddScoped<ISurgeryRoomService, SurgeryRoomService>();
+builder.Services.AddScoped<ISurgeryRoomRepository, SurgeryRoomRepository>();
 
 var app = builder.Build();
 

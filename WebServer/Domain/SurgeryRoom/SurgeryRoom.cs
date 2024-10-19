@@ -23,4 +23,5 @@ public class SurgeryRoom
 
     public List<AvailabilitySlot.AvailabilitySlot> MaintenanceSlots { get; set; } =
         new List<AvailabilitySlot.AvailabilitySlot>();
+
 }

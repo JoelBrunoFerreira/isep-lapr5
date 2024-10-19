@@ -11,5 +11,6 @@ public enum Specialization
     Gastroenterology,
     Psychiatry,
     Obstetrics,
-    Pulmonology
+    Pulmonology,
+    Anesthesiology
 }

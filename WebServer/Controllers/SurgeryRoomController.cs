@@ -3,7 +3,7 @@ using WebServer.Domain.SurgeryRoom;
 
 namespace WebServer.Controllers;
 
-[Route("api/room")]
+[Route("api/v1/room")]
 [ApiController]
 public class SurgeryRoomController : ControllerBase
 {

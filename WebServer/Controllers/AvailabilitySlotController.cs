@@ -3,7 +3,7 @@ using WebServer.Domain.AvailabilitySlot;
 
 namespace WebServer.Controllers;
 
-[Route("api/slot")]
+[Route("api/v1/slot")]
 [ApiController]
 public class AvailabilitySlotController : ControllerBase
 {

@@ -6,7 +6,7 @@ using WebServer.Domain.Patients;
 
 namespace WebServer.Controllers
 {
-    [Route("api/patient")]
+    [Route("api/v1/patient")]
     [ApiController]
     public class PatientsController : ControllerBase
     {

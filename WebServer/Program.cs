@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using WebServer.Domain.Patients;
 using WebServer.Domain.Example;
 using WebServer.Domain.SurgeryRoom;
@@ -22,6 +23,35 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Built in JWT in Swagger GUI
+builder.Services.AddSwaggerGen(option =>
+{
+    option.SwaggerDoc("v1", new OpenApiInfo { Title = "Demo API", Version = "v1" });
+    option.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        In = ParameterLocation.Header,
+        Description = "Please enter a valid token",
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        BearerFormat = "JWT",
+        Scheme = "Bearer"
+    });
+    option.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type=ReferenceType.SecurityScheme,
+                    Id="Bearer"
+                }
+            },
+            new string[]{}
+        }
+    });
+});
+
 // Connection to Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -39,6 +69,8 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Password.RequiredLength = 12;
     // Unique Email
     options.User.RequireUniqueEmail = true;
+    // Allow Full names
+    options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+/ ";
     
 }).AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -62,7 +94,7 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = builder.Configuration["Jwt:Audience"],
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(
-            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SigninKey"] ?? 
+            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:SigninKey"] ?? 
                                                throw new InvalidOperationException("JWT:SigninKey is empty."))),
     };
 });
@@ -70,7 +102,6 @@ builder.Services.AddAuthentication(options =>
 // Dependency Injection
 builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
 builder.Services.AddScoped<IExampleService, ExampleService>();
-
 // Patient
 builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
@@ -84,6 +115,8 @@ builder.Services.AddScoped<IAvailabilitySlotRepository, AvailabilitySlotReposito
 // Operation Request
 builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
 builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
+// Users
+builder.Services.AddScoped<IUsersService, UsersService>();
 
 var app = builder.Build();
 

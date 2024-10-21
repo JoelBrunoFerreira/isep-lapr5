@@ -5,11 +5,11 @@ namespace WebServer.Domain.Users;
 public class RegisterPatientDto
 {
     [Required]
-    public string? Username { get; set; }
+    public string? Name { get; set; }
     
     [Required]
     [MinLength(9), MaxLength(9)]
-    public int PhoneNumber { get; set; }
+    public string? PhoneNumber { get; set; }
     
     [Required]
     [EmailAddress]

@@ -6,7 +6,7 @@ namespace WebServer.Controllers
     using System.Threading.Tasks;
     using WebServer.Domain.OperationRequests;
 
-    [Route("api/v1/operationRequest")]
+    [Route("api/v1/operation/request")]
     [ApiController]
     public class OperationRequestController : ControllerBase
     {
@@ -21,7 +21,13 @@ namespace WebServer.Controllers
         public async Task<ActionResult<IEnumerable<OperationRequest>>> GetAllOperationRequests()
         {
             var operationRequests = await _operationRequestService.GetAllOperationRequestsAsync();
-            return Ok(operationRequests);
+
+            if (operationRequests == null || !operationRequests.Any())
+            {
+                return NoContent(); // This will return a 204 No Content status
+            }
+
+    return Ok(operationRequests);
         }
 
         [HttpGet("{id}")]
@@ -45,7 +51,6 @@ namespace WebServer.Controllers
 
             await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
     
-            // Assuming AddOperationRequestAsync in the service adds the entity and updates the DTO with the new ID
             return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
         }
 

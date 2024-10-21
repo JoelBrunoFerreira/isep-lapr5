@@ -11,7 +11,7 @@ using WebServer.Domain.AvailabilitySlot;
 using WebServer.Domain.OperationRequests;
 using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
-
+using WebServer.Domain.OperationTypes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +42,11 @@ builder.Services.AddScoped<IAvailabilitySlotRepository, AvailabilitySlotReposito
 // Operation Request
 builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
 builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
+
+builder.Services.AddScoped<IOperationTypeService, OperationTypeService>();
+builder.Services.AddScoped<IOperationTypeRepository, OperationTypeRepository>();
+
+
 
 var app = builder.Build();
 

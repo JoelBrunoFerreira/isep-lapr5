@@ -6,8 +6,6 @@ namespace WebServer.Domain.OperationTypes;
 
 public class OperationType
 {
-    [Key]
-    [Required]
     public int Id { get; set; }
 
     [Required]

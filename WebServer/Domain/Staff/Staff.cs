@@ -4,12 +4,11 @@ namespace WebServer.Domain.Staff;
 
 public class Staff
 {
-
-    [Key]
-    [Required]
+    
     public int StaffId { get; set; }
     
     [Required]
+    [MaxLength(15)]
     public string LicenseNumberId { get; set; } = string.Empty;
     
     [Required]

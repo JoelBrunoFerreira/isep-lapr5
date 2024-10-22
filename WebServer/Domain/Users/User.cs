@@ -9,4 +9,11 @@ public class User : IdentityUser
     
     // Check the RegisterBackOfficeDto to see what attributes are required to register a BackOfficeUser
     
+    // ##################################################################################################
+    // Extra columns to AspNetUsers table add here....
+    
+    public override string? PhoneNumber { get; set; } = string.Empty;
+    
+    public bool IsActive { get; set; }
+    
 }

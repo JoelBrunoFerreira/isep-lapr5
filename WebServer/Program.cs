@@ -71,7 +71,7 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.User.RequireUniqueEmail = true;
     // Allow Full names
     options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+/ ";
-    
+
 }).AddEntityFrameworkStores<ApplicationDbContext>();
 
 // Authentication + JWT

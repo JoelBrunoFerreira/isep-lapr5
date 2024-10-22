@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +24,11 @@ public class AccountController : ControllerBase
         _signInManager = signInManager;
     }
     
+    
+    // ###########################################################################
+    // ############################# For Patients ###########################
+    // ###########################################################################
+    
     // POST <-- Register new Patient
     [HttpPost("register-Patient")]
     public async Task<IActionResult> Register([FromBody] RegisterPatientDto registerPatientDto)
@@ -44,9 +49,11 @@ public class AccountController : ControllerBase
                 
             };
             
+            // Check if patient already exists in Patients repository, if not, will create the user.
             var createdPatient = await _userManager.CreateAsync(user, registerPatientDto.Password ?? 
                                                                       throw new InvalidOperationException("Password is empty."));
 
+            // Todo send verification email...
             if (createdPatient.Succeeded)
             {
                 var assignRole = await _userManager.AddToRoleAsync(user, "Patient");
@@ -109,6 +116,134 @@ public class AccountController : ControllerBase
                 PhoneNumber = user.PhoneNumber,
                 Token = _usersService.CreateToken(user)
             });
+    }
+    
+    // ###########################################################################
+    // ############################# For BackOffice ###########################
+    // ###########################################################################
+    
+    // POST <-- Register new BackOffice User
+    [HttpPost("register-BackOfficeUser")]
+    public async Task<IActionResult> RegisterBackOfficeUser([FromBody] RegisterBackOfficeDto registerBackOfficeDto)
+    {
+        try
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            
+            var user = new User
+            {
+                UserName = registerBackOfficeDto.Email,
+                Email = registerBackOfficeDto.Email,
+                IsActive = true
+                
+            };
+            
+            var createdUser = await _userManager.CreateAsync(user, registerBackOfficeDto.Password ?? 
+                                                                   throw new InvalidOperationException("Password is empty."));
+            
+            if (createdUser.Succeeded)
+            {
+                var assignRole = await _userManager.AddToRoleAsync(user, registerBackOfficeDto.Role ?? 
+                                                                         throw new InvalidOperationException("Role is empty."));
+
+                if (assignRole.Succeeded)
+                {
+                    return Ok(new
+                    {
+                        user.UserName,
+                        user.Email, // <-- Will also be the Username
+                        registerBackOfficeDto.Role,
+                        IsActive = true,
+                        Token = _usersService.CreateToken(user)
+                    });
+                }
+                else
+                {
+                    return BadRequest(assignRole.Errors);
+                }
+            }
+            else
+            {
+                return BadRequest(createdUser.Errors);
+            }
+        }
+        catch (Exception e)
+        {
+            return StatusCode(500, e.Message);
+        }
+    }
+    
+    // POST <-- Login for BackOffice Users
+    [HttpPost("login-BackOfficeUser")]
+    public async Task<IActionResult> LoginBackofficeUser([FromBody] LoginBackOfficeUserDto loginBackOfficeUserDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginBackOfficeUserDto.Email);
+
+        if (user == null)
+        {
+            return Unauthorized("Invalid username.");
+        }
+        
+        var result = await _signInManager.CheckPasswordSignInAsync(user, loginBackOfficeUserDto.Password, false);
+
+        if (!result.Succeeded)
+        {
+            return Unauthorized("Username not found or password is incorrect :(");
+        }
+        
+        var roles = await _userManager.GetRolesAsync(user);
+        
+        var role = roles.FirstOrDefault(); 
+
+        return Ok(
+            new NewBackOfficeUserDto
+            {
+                Email = user.Email,
+                Role = role,
+                IsActive = user.IsActive,
+                Token = _usersService.CreateToken(user)
+            });
+    }
+    
+    [HttpPatch("update-password")]
+    public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequestDto updatePasswordDto) 
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        // Search user by email
+        var user = await _userManager.FindByEmailAsync(updatePasswordDto.Email ?? 
+                                                       throw new InvalidOperationException("No user found."));
+
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+        
+        var result = await _userManager.RemovePasswordAsync(user);
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors);
+        }
+        
+        result = await _userManager.AddPasswordAsync(user, updatePasswordDto.NewPassword ?? 
+                                                           throw new InvalidOperationException("Must provide the new password."));
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors);
+        }
+
+        return Ok("Password updated successfully.");
     }
     
 }

@@ -15,7 +15,7 @@ using WebServer.Domain.OperationRequests;
 using WebServer.Domain.Users;
 using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
-
+using WebServer.Domain.OperationTypes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -117,6 +117,11 @@ builder.Services.AddScoped<IOperationRequestService, OperationRequestService>();
 builder.Services.AddScoped<IOperationRequestRepository, OperationRequestRepository>();
 // Users
 builder.Services.AddScoped<IUsersService, UsersService>();
+
+builder.Services.AddScoped<IOperationTypeService, OperationTypeService>();
+builder.Services.AddScoped<IOperationTypeRepository, OperationTypeRepository>();
+
+
 
 var app = builder.Build();
 

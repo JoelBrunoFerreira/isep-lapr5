@@ -23,6 +23,7 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
     
     public DbSet<Domain.OperationRequests.OperationRequest> OperationRequests { get; set; }
     public DbSet<Domain.SurgeryRoom.SurgeryRoom> SurgeryRooms { get; set; }
+    public DbSet<Domain.OperationTypes.OperationType> OperationTypes { get; set; }
 
     // Defining Roles
     protected override void OnModelCreating(ModelBuilder builder)

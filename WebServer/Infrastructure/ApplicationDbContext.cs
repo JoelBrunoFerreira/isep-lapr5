@@ -20,10 +20,10 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
     public DbSet<Domain.Example.Example> Examples { get; set; }
     public DbSet<Domain.Patients.Patient> Patients { get; set; }
     public DbSet<Domain.AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; }
-    
     public DbSet<Domain.OperationRequests.OperationRequest> OperationRequests { get; set; }
     public DbSet<Domain.SurgeryRoom.SurgeryRoom> SurgeryRooms { get; set; }
     public DbSet<Domain.OperationTypes.OperationType> OperationTypes { get; set; }
+    public DbSet<Domain.Staff.Staff> Staffs { get; set; }
 
     // Defining Roles
     protected override void OnModelCreating(ModelBuilder builder)

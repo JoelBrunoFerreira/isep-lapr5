@@ -71,6 +71,11 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
     // 2) After implement IdentityDbContext<User>... you need to run the following
     // $ dotnet ef migrations add Identity
     // $ dotnet ef database update
+    //
+    //
+    // 3) After implement Identity Roles... you need to run the following
+    // $ dotnet ef migrations add SeedRoles
+    // $ dotnet ef database update
     
     
 }

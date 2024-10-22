@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Staff;
 
-namespace WebServer.Infrastructure.Staff;
+namespace WebServer.Infrastructure.Staffs;
 
 public class StaffRepository : IStaffRepository
 {
@@ -80,15 +80,15 @@ public class StaffRepository : IStaffRepository
             existingStaff.PhoneNumber = patchDto.PhoneNumber.Value;
         }
 
-     if (!string.IsNullOrEmpty(patchDto.Specialization.ToString()))
+        if (!string.IsNullOrEmpty(patchDto.Specialization.ToString()))
         {
             existingStaff.Specialization = patchDto.Specialization;
         }
 
-    if (!string.IsNullOrEmpty(patchDto.AvailabilitySlots.ToString()))
-            {
-                existingStaff.AvailabilitySlots = patchDto.AvailabilitySlots;
-            }
+        if (!string.IsNullOrEmpty(patchDto.AvailabilitySlots.ToString()))
+        {
+            existingStaff.AvailabilitySlots = patchDto.AvailabilitySlots;
+        }
 
         await _context.SaveChangesAsync();
         return existingStaff;

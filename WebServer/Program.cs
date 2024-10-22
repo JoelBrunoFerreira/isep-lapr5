@@ -17,7 +17,7 @@ using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
 using WebServer.Domain.OperationTypes;
 using WebServer.Domain.Staff;
-using WebServer.Infrastructure.Staff;
+using WebServer.Infrastructure.Staffs;
 
 var builder = WebApplication.CreateBuilder(args);
 

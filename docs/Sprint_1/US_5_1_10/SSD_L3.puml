@@ -1,4 +1,4 @@
-@startuml ssd_n3
+@startuml ssd_l3
 skinparam monochrome false
 skinparam packageStyle rect
 skinparam defaultFontName FG Virgil
@@ -6,15 +6,51 @@ skinparam shadowing true
 
 actor "Admin" as admin
 participant "Healthcare Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "PatientDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "Patient" as patient <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
 
 admin -> ui: search for patient profile (MedicalRecordNumber)
 activate ui
 
+    ui -> controller : GET AllPatients
+    activate controller
+        controller -> service : getAllPatients()
+        activate service
+            service -> repo : getAllPatients()
+            activate repo
+                repo->db : getAllPatients()
+               activate db
+                    db --> repo : List of patients
+               deactivate db
+               repo --> patient : List of patients
+               deactivate repo
+            patient --> service
+            service --> dto : list of patientDTOs
+        deactivate service
+            dto --> controller
+        controller --> ui : list of patients
+    deactivate controller
     ui --> admin : select patient profile
     admin -> ui : selected patient profile (MedicalRecordNumber)
     ui --> admin : confirm deletion
     admin -> ui : confirm
-
-    ui --> admin : successful operation
+    ui -> controller : DELETE patient profile (MedicalRecordNumber)
+    activate controller
+        controller -> service : deletePatient(MedicalRecordNumber)
+        activate service
+            service -> repo : deletePatient(MedicalRecordNumber)
+            activate repo
+                repo -> db : deletePatient(MedicalRecordNumber)
+                repo --> service : patient profile deleted
+            deactivate repo
+            service --> controller : patient profile deleted
+         deactivate service
+         controller --> ui : patient profile deleted
+    deactivate controller
+    ui --> admin : Patient profile deleted successfully         
 deactivate ui
 @enduml

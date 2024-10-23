@@ -14,7 +14,7 @@ public interface IPatientService
         //PUT
         Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO putDto);
         // PATCH
-        Task<PatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO);
+        Task<GetPatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO);
         //DELETE
         Task DeletePatientAsync(string patientID);
 }

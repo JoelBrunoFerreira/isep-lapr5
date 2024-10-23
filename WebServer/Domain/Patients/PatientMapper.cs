@@ -3,7 +3,7 @@ namespace WebServer.Domain.Patients
     public static class PatientMapper
     {
         // Map PatientDTO to Patient entity (POST)
-        public static Patient MapToPatient(PatientDTO dto)
+       public static Patient MapToPatient(PatientDTO dto)
         {
             if (dto == null)
             {
@@ -25,25 +25,6 @@ namespace WebServer.Domain.Patients
             };
         }
 
-        // Map Patient entity to PatientDTO (POST)
-        public static PatientDTO MapToPatientDTO(Patient patient)
-        {
-            if (patient == null)
-            {
-                throw new ArgumentNullException(nameof(patient), "Patient cannot be null.");
-            }
-
-            return new PatientDTO
-            {
-                FullName = patient.FullName,
-                DateOfBirth = patient.DateOfBirth,
-                Gender = patient.Gender.ToString(),
-                Email = patient.Email,
-                PhoneNumber = patient.PhoneNumber,
-                EmergencyContact = patient.EmergencyContact,
-                MedicalRecord = patient.MedicalRecord
-            };
-        }
 
         // Map Patient entity to GetPatientDTO (GET)
         public static GetPatientDTO MapToGetPatientDTO(Patient patient)

@@ -41,33 +41,6 @@ namespace WebServer.Infrastructure.Patients
             await _context.SaveChangesAsync();
         }
 
-        //DELETE
-        public async Task DeletePatientAsync(string medicalRecordNumber)
-        {
-            var patient = await GetPatientByIdAsync(medicalRecordNumber);
-            if (patient != null)
-            {
-                _context.Set<Patient>().Remove(patient);
-                await _context.SaveChangesAsync();
-            }
-        }
-
-        public int GetNextSequenceNumber()
-        {
-            var mostRecentPatient = _context.Patients
-                .OrderByDescending(p => p.MedicalRecordNumber)
-                .FirstOrDefault();
-
-            if (mostRecentPatient == null)
-            {
-                return 0; // Start with the first sequence number if no patients exist
-            }
-
-            string latestMedicalRecordNumber = mostRecentPatient.MedicalRecordNumber;
-            string sequentialPart = latestMedicalRecordNumber.Substring(6, 6); // Assuming this is the sequential part of the number
-            return int.Parse(sequentialPart) + 1;
-        }
-
         // PATCH
         public async Task<Patient?> PatchAsync(string id, PatchPatientDTO patchDTO)
         {
@@ -118,5 +91,46 @@ namespace WebServer.Infrastructure.Patients
             await _context.SaveChangesAsync();
             return existingPatient;
         }
+        //DELETE
+        public async Task DeletePatientAsync(string medicalRecordNumber)
+        {
+            var patient = await GetPatientByIdAsync(medicalRecordNumber);
+            if (patient != null)
+            {
+                _context.Set<Patient>().Remove(patient);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        // Generate a new Medical Record Number
+        public string GenerateMedicalRecordNumber()
+        {
+            string actualYear = DateTime.Now.Year.ToString();
+            string actualMonth = DateTime.Now.Month.ToString("D2");
+            string sequentialPart = "000000";
+
+            var mostRecentPatient = _context.Patients
+                .OrderByDescending(p => p.MedicalRecordNumber)
+                .FirstOrDefault();
+
+            if (mostRecentPatient == null)
+            {
+                return $"{actualYear}{actualMonth}{sequentialPart}";
+            }
+
+            string latestYear = mostRecentPatient.MedicalRecordNumber[..4];
+            string latestMonth = mostRecentPatient.MedicalRecordNumber.Substring(4, 2);
+
+            if (latestYear == actualYear && latestMonth == actualMonth)
+            {
+                int nextSequenceNumber = int.Parse(mostRecentPatient.MedicalRecordNumber.Substring(6, 6)) + 1;
+                string newSequentialPart = nextSequenceNumber.ToString("D6");
+                return $"{latestYear}{latestMonth}{newSequentialPart}";
+
+            }
+            return $"{actualYear}{actualMonth}{sequentialPart}";
+        }
+
+    
     }
 }

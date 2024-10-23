@@ -17,6 +17,7 @@ namespace WebServer.Domain.Patients
         Task<Patient?> PatchAsync(string id, PatchPatientDTO patchDTO);
         //DELETE by MedicalRecordNumber
         Task DeletePatientAsync(string patientID);
-        int GetNextSequenceNumber();
+        string GenerateMedicalRecordNumber();
+        //int GetNextSequenceNumber();
     }
 }

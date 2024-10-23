@@ -10,7 +10,7 @@ public interface IPatientService
 
         //POST
         Task AddPatientAsync(PatientDTO postDto);
-        
+
         //PUT
         Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO putDto);
         // PATCH
@@ -19,4 +19,6 @@ public interface IPatientService
         Task DeletePatientAsync(string patientID);
         // SEARCH by filters
         Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
+        //Verify Patient Profile exists
+        Task<GetPatientDTO?> VerifyPatientProfileExistsAsync(string email, string phoneNumber);
 }

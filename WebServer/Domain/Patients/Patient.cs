@@ -47,6 +47,7 @@ public class Patient
     public string MedicalRecord { get; set; } = string.Empty;
 
     //public Boolean ForDeletion { get; set; } = false;
+     //public bool? IsActive { get; set; }
     // Ono to Many Relationship
     public List<Appointment.Appointment> Appointments { get; set; } =
         new List<Appointment.Appointment>();

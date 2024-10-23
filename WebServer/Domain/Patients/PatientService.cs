@@ -123,5 +123,14 @@ namespace WebServer.Domain.Patients
             // Call repository method to search for patients based on the provided criteria
             return await _patientRepository.SearchPatientsAsync(searchDTO);
         }
+
+        //Verify Patient Profile exists
+        public async Task<GetPatientDTO?> VerifyPatientProfileExistsAsync(string email, string phoneNumber){
+            var existingPatient = await _patientRepository.GetPatientByEmailAndPhoneNumberAsync(email, phoneNumber);
+            if (existingPatient == null){
+                return null;
+            }
+           return PatientMapper.MapToGetPatientDTO(existingPatient);
+        }
     }
 }

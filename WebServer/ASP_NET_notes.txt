@@ -37,6 +37,11 @@ $ dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
 $ dotnet add package Microsoft.AspNetCore.Authentication.Google
 
 
+6) Installed Packages for Identity Framework + JWT
+---------------------------------------------------
+$ dotnet add package Microsoft.Extensions.Identity.Core
+$ dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
+$ dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
 
 
 

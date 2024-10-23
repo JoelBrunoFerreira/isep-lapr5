@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.Users;
 
 namespace WebServer.Infrastructure;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build User Table
 {
     
     // Constructor
@@ -19,9 +22,60 @@ public class ApplicationDbContext : DbContext
     public DbSet<Domain.AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; }
     public DbSet<Domain.OperationRequests.OperationRequest> OperationRequests { get; set; }
     public DbSet<Domain.SurgeryRoom.SurgeryRoom> SurgeryRooms { get; set; }
+    public DbSet<Domain.OperationTypes.OperationType> OperationTypes { get; set; }
+    public DbSet<Domain.Staff.Staff> Staffs { get; set; }
 
-    // Note:
-    // After adding DbSet... you need to run the following:
+    // Defining Roles
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        List<IdentityRole> roles = new List<IdentityRole>
+        {
+            new IdentityRole
+            {
+                Name = "Admin",
+                NormalizedName = "ADMIN"
+            },
+            new IdentityRole
+            {
+                Name = "Doctor",
+                NormalizedName = "DOCTOR"
+            },
+            new IdentityRole
+            {
+                Name = "Nurse",
+                NormalizedName = "NURSE"
+            },
+            new IdentityRole
+            {
+                Name = "Technician",
+                NormalizedName = "TECHNICIAN"
+            },
+            new IdentityRole
+            {
+                Name = "Patient",
+                NormalizedName = "PATIENT"
+            }
+        };
+        builder.Entity<IdentityRole>().HasData(roles);
+    }
+
+    // Notes:
+    // ------------------------------------------------------------------------
+    // 1) After adding DbSet... you need to run the following:
     // $ dotnet ef migrations add Init
     // $ dotnet ef database update
+    //
+    //
+    // 2) After implement IdentityDbContext<User>... you need to run the following
+    // $ dotnet ef migrations add Identity
+    // $ dotnet ef database update
+    //
+    //
+    // 3) After implement Identity Roles... you need to run the following
+    // $ dotnet ef migrations add SeedRoles
+    // $ dotnet ef database update
+    
+    
 }

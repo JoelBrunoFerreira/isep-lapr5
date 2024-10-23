@@ -9,7 +9,6 @@ public class ExampleController : ControllerBase
 {
     private readonly IExampleService _exampleService;
     
-    
     // Constructor
     // -----------------------------------------
     public ExampleController(IExampleService exampleService)

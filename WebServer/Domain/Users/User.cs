@@ -1,23 +1,19 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace WebServer.Domain.Users;
 
-public class User
+public class User : IdentityUser
 {
-    [Key]
-    [Required]
-    public Guid Id { get; set; }
+    // Check the RegisterPatientDto to see what attributes are required to register a Patient
     
-    [Required]
-    [EmailAddress]
-    public string Username { get; set; } = string.Empty;  // <-- Email 
-
-    [Required]
-    [DataType(DataType.Password)]
-    public string Password { get; set; } = string.Empty;
+    // Check the RegisterBackOfficeDto to see what attributes are required to register a BackOfficeUser
     
-    public Roles Role { get; set; } 
+    // ##################################################################################################
+    // Extra columns to AspNetUsers table add here....
     
-    public bool IsActive { get; set; } = false;
+    public override string? PhoneNumber { get; set; } = string.Empty;
+    
+    public bool IsActive { get; set; }
     
 }

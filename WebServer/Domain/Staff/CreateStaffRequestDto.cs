@@ -16,4 +16,8 @@ public class CreateStaffRequestDto  // <-- To POST Requests
     public string Email { get; set; } = string.Empty;
 
     public int PhoneNumber { get; set; }
-}
+
+    //One to many relationship
+    public List<AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; } = new List<AvailabilitySlot.AvailabilitySlot>();
+    
+    }

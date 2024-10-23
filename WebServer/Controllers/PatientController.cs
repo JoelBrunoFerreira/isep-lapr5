@@ -74,5 +74,20 @@ namespace WebServer.Controllers
                 return NotFound(new { message = ex.Message });
             }
         }
+
+        // PATCH Request - Update specific field from DB
+        // ----------------------------------------------------------------------------------
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> Patch([FromRoute] string id, [FromBody] PatchPatientDTO patchDTO)
+        {
+            var updatedPatient = await _patientService.PatchAsync(id, patchDTO);
+
+            if (updatedPatient == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(updatedPatient);
+        }
     }
 }

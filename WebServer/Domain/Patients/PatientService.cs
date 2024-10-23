@@ -64,7 +64,7 @@ namespace WebServer.Domain.Patients
             await _patientRepository.DeletePatientAsync(medicalRecordNumber);
         }
 
-        // UPDATE
+        // PUT
         public async Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO patientDto)
         {
             if (string.IsNullOrWhiteSpace(medicalRecordNumber))
@@ -85,6 +85,8 @@ namespace WebServer.Domain.Patients
 
             // Update properties of the existing patient
             existingPatient.FullName = updatedPatient.FullName;
+            existingPatient.FirstName = NameHelper.GetFirstName(updatedPatient.FullName);
+            existingPatient.LastName = NameHelper.GetLastName(updatedPatient.FullName);
             existingPatient.DateOfBirth = updatedPatient.DateOfBirth;
             existingPatient.Gender = updatedPatient.Gender;
             existingPatient.Email = updatedPatient.Email;
@@ -93,6 +95,16 @@ namespace WebServer.Domain.Patients
             existingPatient.MedicalRecord = updatedPatient.MedicalRecord;
 
             await _patientRepository.UpdatePatientAsync(existingPatient);
+        }
+
+        // PATCH
+        public async Task<PatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO)
+        {
+            var patchedPatient = await _patientRepository.PatchAsync(id, patchDTO);
+            if (patchedPatient == null){
+                return null;
+            }
+            return PatientMapper.MapToPatientDTO(patchedPatient);
         }
     }
 }

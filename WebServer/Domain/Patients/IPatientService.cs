@@ -6,13 +6,15 @@ public interface IPatientService
         Task<List<GetPatientDTO>> GetAllPatientsAsync();
 
         //GET
-        Task<GetPatientDTO> GetPatientByIdAsync(string medicalRecordNumber);
+        Task<GetPatientDTO> GetPatientByIdAsync(string patientID);
 
         //POST
-        Task AddPatientAsync(PatientDTO patientDto);
+        Task AddPatientAsync(PatientDTO postDto);
         
         //PUT
-        Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO patientDto);
+        Task UpdatePatientAsync(string medicalRecordNumber, PatientDTO putDto);
+        // PATCH
+        Task<PatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO);
         //DELETE
-        Task DeletePatientAsync(string medicalRecordNumber);
+        Task DeletePatientAsync(string patientID);
 }

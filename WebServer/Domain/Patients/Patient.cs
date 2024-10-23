@@ -24,6 +24,7 @@ public class Patient
     public string FullName { get; set; } = string.Empty;
 
     [Required]
+    [DataType(DataType.Date)]
     public DateTime DateOfBirth { get; set; }
 
     [Required]

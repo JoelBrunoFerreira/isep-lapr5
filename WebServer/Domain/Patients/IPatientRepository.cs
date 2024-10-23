@@ -18,6 +18,9 @@ namespace WebServer.Domain.Patients
         //DELETE by MedicalRecordNumber
         Task DeletePatientAsync(string patientID);
         string GenerateMedicalRecordNumber();
-        //int GetNextSequenceNumber();
+        Task<Patient?> GetPatientByEmailAndPhoneNumberAsync(string email, string phoneNumber);
+        Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
+        
+        
     }
 }

@@ -108,5 +108,20 @@ namespace WebServer.Domain.Patients
             await _patientRepository.DeletePatientAsync(medicalRecordNumber);
         }
 
+        //GET by filters
+        public async Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO)
+        {
+             // Example of additional business logic: ensure at least one search criterion is provided
+            if (string.IsNullOrWhiteSpace(searchDTO.Name) &&
+                string.IsNullOrWhiteSpace(searchDTO.Email) &&
+                !searchDTO.DateOfBirth.HasValue &&
+                string.IsNullOrWhiteSpace(searchDTO.MedicalRecordNumber))
+            {
+                throw new ArgumentException("At least one search criterion must be provided.");
+            }
+
+            // Call repository method to search for patients based on the provided criteria
+            return await _patientRepository.SearchPatientsAsync(searchDTO);
+        }
     }
 }

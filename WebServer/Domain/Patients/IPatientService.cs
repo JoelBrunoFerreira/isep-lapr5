@@ -17,4 +17,6 @@ public interface IPatientService
         Task<GetPatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO);
         //DELETE
         Task DeletePatientAsync(string patientID);
+        // SEARCH by filters
+        Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
 }

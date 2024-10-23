@@ -1,74 +1,59 @@
 # US 5.1.3
 
 ## 1. Context
-   As a Patient, I want to register for the healthcare application, so that I can create a user profile and book appointments online.
+*As a Patient, I want to register for the healthcare application, so that I can create a user profile and book appointments online.*
 
 ## 2. Requirements
-   - Self-Registration:
-     - Implement a registration interface that integrates with the external IAM system.
-     - Allow patients to create an account by providing required details.
-   - Data Collection:
-     - Gather essential personal information, including:
-        - First Name
-        - Last Name
-        - Full Name
-        - Date of Birth
-        - Gender
-        - Contact Information (Email, Phone Number)
-        - Emergency Contact
-   - Access Control:
-     - Ensure patients cannot view or book appointments without completing the registration and verification process.
 
-## 2.1 Non-Functional Requirements
-   - Usability:
-     - The registration interface must be user-friendly, with clear instructions and feedback mechanisms.
-   - Security:
-     - Implement secure handling of personal data in compliance with GDPR. 
-     - Use secure protocols for email verification and data storage.
-   - Performance:
-     - The registration process should be quick and responsive, ensuring minimal delay for users.
-   - Scalability:
-     - The system should handle a growing number of registrations without degradation in performance.
+### Q&A
+* Q1: Can patients update their medical history in the same way as profile details?
+* A1: No, updates to medical history require approval by a healthcare professional. Patients can view their medical history but cannot directly modify it.
 
-## 3. Q&A
-Q1 - In IAM external system, if a patient is signed in with a Google account and later uses another external system like Facebook, and both have different credentials, what happens?
-A1 - Assume the system only supports one IAM integration at a time. The patient will need to choose one account to continue with and may need to reset or recover the other account if they wish to use it.
+* Q2: The first acceptance criteria mentions that patients can update profile details, such as contact information. However, contact information typically belongs to the patient profile, not the user profile. Can patients update both their user profile and patient profile information?
+* A2:Yes, patients can update their contact information, which is part of the patient profile. When updating sensitive data, such as a phone number or email, the system will require verification (e.g., sending a confirmation email) before changes are applied. This ensures data integrity and security.
 
-## 4. Acceptance Criteria
-   - Patients can self-register using the external IAM system.
-   - During registration, patients provide personal details (e.g., name, email, phone) and create a profile.
-   - The system validates the email address by sending a verification email with a confirmation link.
-   - Patients cannot list their appointments without completing the registration process.
+* Q3: The feature 5.1.3 asks for the full registration, but doesn't say anything about profiles that already exist.
+* A3: There is no option for someone who is not a patient of the system to register as a user.
 
-## 5. Analysis
-   Analyze the user flow to ensure a smooth registration experience.
-   Identify potential bottlenecks in the email verification process.
+### Acceptance Criteria
+- Patients can self-register using the external IAM system.
+- During registration, patients provide personal details (e.g., name, email, phone) and create a profile.
+- The system validates the email address by sending a verification email with a confirmation link.
+- Patients cannot list their appointments without completing the registration process.
 
-## 6. Design
-   
-### 6.2. Class Diagram
-   Patient Class 
-   - Attributes: 
-      - String: fullName, firstName, lastName, email, medicalRecord
-      - Integer: phoneNumber, emergencyContact
-      - Bollean: isVerified, isActive
-      - Enum: gender
-      - List: appointmentHistory
-      - DateTime: dateOfBirth
 
-### 6.2. SSD
-Level 1: ![ssd_n1.svg](ssd_n1.svg)
-Level 2: ![ssd_n2.svg](ssd_n2.svg)
-Level 3: ![ssd_n3.svg](ssd_n3.svg)
-   
-### 6.4. Tests
-   - Test Case 1: Verify that a patient can successfully self-register and receive a verification email.
-   - Test Case 2: Check that the verification email contains a valid confirmation link.
-   - Test Case 3: Ensure that a patient cannot access appointment features until email verification is completed.
-   - Test Case 4: Validate that the system handles duplicate email registrations appropriately.
-   - Test Case 5: Confirm that optional data fields can be submitted without errors.
+## 3. Analysis
 
-## 7. Observations
-   Ensure compliance with GDPR regarding the collection and processing of personal data during registration.
-   Consider accessibility features to ensure that the registration process is inclusive for all users.
-   Monitor registration metrics to identify and improve any areas of friction in the process.
+### Inputs & Outputs
+* Inputs:
+    * Patient provides email and password.
+
+* Outputs:
+    * Patient profile.
+
+### Domain Concepts
+* Patient: Represents an individual receiving medical care with attributes such as name, date of birth, contact info, and medical history.
+* User: Represents a system user with roles like Patient, Admin, or Staff (Doctor, Nurse, etc.).
+
+### Rules:
+* Patients self-register using IAM and have profiles linked in the backoffice system.
+* Patients as users can only verify their information after being linked with their profile.
+
+## 4. Design
+
+### Class Diagram
+
+* Patient
+    * Attributes: firstName, lastName, dateOfBirth, gender, medicalRecordNumber, contactInformation, allergies, emergencyContact, appointmentHistory
+
+* User
+    * Attributes: username, role, status 
+
+### SSD
+
+
+### Tests
+- Test Case 1: Verify that a patient can successfully self-register and receive a verification email.
+- Test Case 2: Check that the verification email contains a valid confirmation link.
+- Test Case 3: Ensure that a patient cannot access appointment features until email verification is completed.
+- Test Case 4: Validate that the system handles duplicate email registrations appropriately.

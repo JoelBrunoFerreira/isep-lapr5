@@ -8,13 +8,13 @@ public interface IStaffRepository
     Task<Staff?> GetByIdAsync(int id);
     
     // POST
-    Task<Staff> CreateAsync(Staff StaffModel);
+    Task<Staff> CreateAsync(Staff staffModel);
     
     // PUT
-    Task<Staff?> UpdateAsync(int id, UpdateStaffRequestDto StaffDto);
+    Task<Staff?> UpdateAsync(int id, UpdateStaffRequestDto staffDto);
     
     // PATCH
-    Task<Staff?> PatchAsync(int id, PatchStaffRequestDto StaffDto);
+    Task<Staff?> PatchAsync(int id, PatchStaffRequestDto staffDto);
     
     // Delete
     Task<Staff?> DeleteAsync(int id);

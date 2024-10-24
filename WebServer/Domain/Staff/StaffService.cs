@@ -2,37 +2,37 @@ namespace WebServer.Domain.Staff;
 
 public class StaffService : IStaffService
 {
-    private readonly IStaffRepository _StaffRepository;
+    private readonly IStaffRepository _staffRepository;
 
     // Constructor
     // ---------------------------------------------------------
-    public StaffService(IStaffRepository StaffRepository)
+    public StaffService(IStaffRepository staffRepository)
     {
-        _StaffRepository = StaffRepository;
+        _staffRepository = staffRepository;
     }
 
     // GET
     // ----------------------------------------------------------
     public async Task<List<StaffDto>> GetAllAsync()
     {
-        var Staffs = await _StaffRepository.GetAllAsync();
-        return Staffs.Select(s => s.ToStaffDto()).ToList();
+        var staffs = await _staffRepository.GetAllAsync();
+        return staffs.Select(s => s.ToStaffDto()).ToList();
     }
 
     // GET by id
     // ------------------------------------------------------------
     public async Task<StaffDto?> GetByIdAsync(int id)
     {
-        var Staff = await _StaffRepository.GetByIdAsync(id);
-        return Staff?.ToStaffDto();
+        var staff = await _staffRepository.GetByIdAsync(id);
+        return staff?.ToStaffDto();
     }
 
     // POST
     // -------------------------------------------------------------
-    public async Task<StaffDto> CreateAsync(CreateStaffRequestDto StaffDto)
+    public async Task<StaffDto> CreateAsync(CreateStaffRequestDto staffDto)
     {
-        var StaffModel = StaffDto.ToStaffFromCreateDto();
-        var createdStaff = await _StaffRepository.CreateAsync(StaffModel);
+        var staffModel = staffDto.ToStaffFromCreateDto();
+        var createdStaff = await _staffRepository.CreateAsync(staffModel);
         return createdStaff.ToStaffDto();
     }
     
@@ -40,7 +40,7 @@ public class StaffService : IStaffService
     // ---------------------------------------------------------------
     public async Task<StaffDto?> UpdateAsync(int id, UpdateStaffRequestDto updateDto)
     {
-        var updatedStaff = await _StaffRepository.UpdateAsync(id, updateDto);
+        var updatedStaff = await _staffRepository.UpdateAsync(id, updateDto);
         return updatedStaff?.ToStaffDto();
     }
     
@@ -48,14 +48,14 @@ public class StaffService : IStaffService
     // ---------------------------------------------------------------
     public async Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto patchDto)
     {
-        var updatedStaff = await _StaffRepository.PatchAsync(id, patchDto);
+        var updatedStaff = await _staffRepository.PatchAsync(id, patchDto);
         return updatedStaff?.ToStaffDto();
     }
 
     // DELETE
     public async Task<bool> DeleteAsync(int id)
     {
-        var deletedStaff = await _StaffRepository.DeleteAsync(id);
+        var deletedStaff = await _staffRepository.DeleteAsync(id);
         return deletedStaff != null;
     }
 }

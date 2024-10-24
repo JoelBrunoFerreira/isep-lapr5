@@ -1,7 +1,14 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace WebServer.Domain.AvailabilitySlot;
 
 public class CreateSlotRequestDto // <-- To POST Requests
 {
-    public DateTime Start { get; set; } 
-    public DateTime End { get; set; } 
+    [Required]
+    [DataType(DataType.Date)]
+    public DateTime Start { get; set; } = DateTime.UtcNow;
+    
+    [Required]
+    [DataType(DataType.Date)]
+    public DateTime End { get; set; } = DateTime.UtcNow;
 }

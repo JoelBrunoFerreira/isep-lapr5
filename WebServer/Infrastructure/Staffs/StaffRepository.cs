@@ -30,15 +30,15 @@ public class StaffRepository : IStaffRepository
     }
 
     // POST
-    public async Task<Domain.Staff.Staff> CreateAsync(Domain.Staff.Staff StaffModel)
+    public async Task<Domain.Staff.Staff> CreateAsync(Domain.Staff.Staff staffModel)
     {
-        await _context.Staffs.AddAsync(StaffModel);
+        await _context.Staffs.AddAsync(staffModel);
         await _context.SaveChangesAsync();
-        return StaffModel;
+        return staffModel;
     }
 
     // PUT
-    public async Task<Domain.Staff.Staff?> UpdateAsync(int id, UpdateStaffRequestDto StaffDto)
+    public async Task<Domain.Staff.Staff?> UpdateAsync(int id, UpdateStaffRequestDto staffDto)
     {
         var existingStaff = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
         
@@ -47,13 +47,12 @@ public class StaffRepository : IStaffRepository
             return null;
         }
         
-        existingStaff.LicenseNumberId = StaffDto.LicenseNumberId;
-        existingStaff.FirstName = StaffDto.FirstName;
-        existingStaff.LastName = StaffDto.LastName;
-        existingStaff.FullName = StaffDto.FullName;
-        existingStaff.Specialization = StaffDto.Specialization;
-        existingStaff.Email = StaffDto.Email;
-        existingStaff.PhoneNumber = StaffDto.PhoneNumber;
+        existingStaff.LicenseNumberId = staffDto.LicenseNumberId;
+        existingStaff.FirstName = staffDto.FirstName;
+        existingStaff.LastName = staffDto.LastName;
+        existingStaff.FullName = staffDto.FullName;
+        existingStaff.Email = staffDto.Email;
+        existingStaff.PhoneNumber = staffDto.PhoneNumber;
         
         await _context.SaveChangesAsync();
         return existingStaff;
@@ -75,21 +74,11 @@ public class StaffRepository : IStaffRepository
             existingStaff.Email = patchDto.Email;
         }
     
-        if (!string.IsNullOrEmpty(patchDto.PhoneNumber.ToString()))
+        if (!string.IsNullOrEmpty(patchDto.PhoneNumber))
         {
-            existingStaff.PhoneNumber = patchDto.PhoneNumber.Value;
+            existingStaff.PhoneNumber = patchDto.PhoneNumber;
         }
-
-        if (!string.IsNullOrEmpty(patchDto.Specialization.ToString()))
-        {
-            existingStaff.Specialization = patchDto.Specialization;
-        }
-
-        if (!string.IsNullOrEmpty(patchDto.AvailabilitySlots.ToString()))
-        {
-            existingStaff.AvailabilitySlots = patchDto.AvailabilitySlots;
-        }
-
+        
         await _context.SaveChangesAsync();
         return existingStaff;
     }
@@ -97,15 +86,15 @@ public class StaffRepository : IStaffRepository
     // DELETE
     public async Task<Domain.Staff.Staff?> DeleteAsync(int id)
     {
-        var StaffModel = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
+        var staffModel = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
         
-        if (StaffModel == null)
+        if (staffModel == null)
         {
             return null;
         }
         
-        _context.Staffs.Remove(StaffModel);
+        _context.Staffs.Remove(staffModel);
         await _context.SaveChangesAsync();
-        return StaffModel;
+        return staffModel;
     }
 }

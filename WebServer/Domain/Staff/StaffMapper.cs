@@ -1,37 +1,40 @@
+using WebServer.Domain.AvailabilitySlot;
+using WebServer.Domain.Specialization;
+
 namespace WebServer.Domain.Staff;
 
 public static class StaffMapper
 {
     // For GET
     // Data that you will return from GET...
-    public static StaffDto ToStaffDto(this Staff StaffModel)
+    public static StaffDto ToStaffDto(this Staff staffModel)
     {
         return new StaffDto
         {
-            StaffId = StaffModel.StaffId,
-            LicenseNumberId = StaffModel.LicenseNumberId,
-            FirstName = StaffModel.FirstName,
-            LastName = StaffModel.LastName,
-            FullName = StaffModel.FullName,
-            Specialization = StaffModel.Specialization,
-            Email = StaffModel.Email,
-            PhoneNumber = StaffModel.PhoneNumber
+            StaffId = staffModel.StaffId,
+            LicenseNumberId = staffModel.LicenseNumberId,
+            FirstName = staffModel.FirstName,
+            LastName = staffModel.LastName,
+            FullName = staffModel.FullName,
+            Email = staffModel.Email,
+            PhoneNumber = staffModel.PhoneNumber,
+            Specializations = staffModel.Specializations.Select(s => s.ToSpecializationDto()).ToList(),
+            AvailabilitySlots = staffModel.AvailabilitySlots.Select(a => a.ToAvailabilitySlotDto()).ToList()
         };
     }
 
     // For POST
     // Data that you will be able to submit from POST....
-    public static Staff ToStaffFromCreateDto(this CreateStaffRequestDto StaffDto)
+    public static Staff ToStaffFromCreateDto(this CreateStaffRequestDto staffDto)
     {
         return new Staff
         {
-            LicenseNumberId = StaffDto.LicenseNumberId,
-            FirstName = StaffDto.FirstName,
-            LastName = StaffDto.LastName,
-            FullName = StaffDto.FullName,
-            Specialization = StaffDto.Specialization,
-            Email = StaffDto.Email,
-            PhoneNumber = StaffDto.PhoneNumber
+            LicenseNumberId = staffDto.LicenseNumberId,
+            FirstName = staffDto.FirstName,
+            LastName = staffDto.LastName,
+            FullName = staffDto.FullName,
+            Email = staffDto.Email,
+            PhoneNumber = staffDto.PhoneNumber
         };
     }
     

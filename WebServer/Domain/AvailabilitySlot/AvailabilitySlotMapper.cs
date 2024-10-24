@@ -9,7 +9,8 @@ public static class AvailabilitySlotMapper
         {
             SlotId = availabilitySlotModel.SlotId,
             Start = availabilitySlotModel.Start,
-            End = availabilitySlotModel.End
+            End = availabilitySlotModel.End,
+            StaffId = availabilitySlotModel.StaffId,
         };
     }
     
@@ -19,7 +20,7 @@ public static class AvailabilitySlotMapper
         return new AvailabilitySlot
         {
             Start = availabilitySlotDto.Start,
-            End = availabilitySlotDto.End
+            End = availabilitySlotDto.End,
         };
     }
     

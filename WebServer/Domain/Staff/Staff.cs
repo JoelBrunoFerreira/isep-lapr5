@@ -1,10 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using WebServer.Domain.AvailabilitySlot;
 
 namespace WebServer.Domain.Staff;
 
 public class Staff
 {
-    
+    [Required]
     public int StaffId { get; set; }
     
     [Required]
@@ -25,19 +26,19 @@ public class Staff
     public string FullName { get; set; } = string.Empty;
     
     [Required]
-    public Specialization.Specialization Specialization { get; set; } = null!;
-
-    [Required]
-    [EmailAddress(ErrorMessage = "Invalid Email Address")]
+    [DataType(DataType.EmailAddress)]
+    [MaxLength(50)]
     public string Email { get; set; } = string.Empty;
 
     [Required]
     [MaxLength(9), MinLength(9, ErrorMessage = "Phone number must have 9 digits.")]
-    public int PhoneNumber { get; set; }
+    public string PhoneNumber { get; set; } = string.Empty;
+    
+    // ###############################################################################################
+    // One-to-Many Relationships
+    public List<Specialization.Specialization> Specializations { get; set; } = new List<Specialization.Specialization>();
+    public List<AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; } = new List<AvailabilitySlot.AvailabilitySlot>();
     
     
-    // One to Many Relationship
-    public List<AvailabilitySlot.AvailabilitySlot> AvailabilitySlots { get; set; } =
-        new List<AvailabilitySlot.AvailabilitySlot>();
-
+    
 }

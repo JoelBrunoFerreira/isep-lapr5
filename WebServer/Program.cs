@@ -16,7 +16,9 @@ using WebServer.Domain.Users;
 using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
 using WebServer.Domain.OperationTypes;
+using WebServer.Domain.Specialization;
 using WebServer.Domain.Staff;
+using WebServer.Infrastructure.Specialization;
 using WebServer.Infrastructure.Staffs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +26,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Newtonsoft Json
+builder.Services.AddControllers().AddNewtonsoftJson(options =>
+{
+    options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+});
 
 // Built in JWT in Swagger GUI
 builder.Services.AddSwaggerGen(option =>
@@ -125,6 +133,9 @@ builder.Services.AddScoped<IOperationTypeRepository, OperationTypeRepository>();
 // Staff 
 builder.Services.AddScoped<IStaffService, StaffService>();
 builder.Services.AddScoped<IStaffRepository, StaffRepository>();
+// Specialization
+builder.Services.AddScoped<ISpecializationService, SpecializationService>();
+builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
 
 
 var app = builder.Build();

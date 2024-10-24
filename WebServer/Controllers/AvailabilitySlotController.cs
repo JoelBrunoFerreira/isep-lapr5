@@ -29,10 +29,10 @@ public class AvailabilitySlotController : ControllerBase
 
     // GET by id
     // ---------------------------------------------------------------
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetById([FromRoute] int id)
+    [HttpGet("{slotId:int}")]
+    public async Task<IActionResult> GetById([FromRoute] int slotId)
     {
-        var slot = await _availabilitySlotService.GetByIdAsync(id);
+        var slot = await _availabilitySlotService.GetByIdAsync(slotId);
 
         if (slot == null)
         {
@@ -54,10 +54,10 @@ public class AvailabilitySlotController : ControllerBase
     
     // DELETE
     // --------------------------------------------------------------------
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete([FromRoute] int id)
+    [HttpDelete("{slotId:int}")]
+    public async Task<IActionResult> Delete([FromRoute] int slotId)
     {
-        var isDeleted = await _availabilitySlotService.DeleteAsync(id);
+        var isDeleted = await _availabilitySlotService.DeleteAsync(slotId);
 
         if (!isDeleted)
         {

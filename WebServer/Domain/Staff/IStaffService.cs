@@ -9,13 +9,13 @@ public interface IStaffService
     Task<StaffDto?> GetByIdAsync(int id);
     
     // POST
-    Task<StaffDto> CreateAsync(CreateStaffRequestDto StaffDto);
+    Task<StaffDto> CreateAsync(CreateStaffRequestDto staffDto);
     
     // PUT
-    Task<StaffDto?> UpdateAsync(int id, UpdateStaffRequestDto StaffDto);
+    Task<StaffDto?> UpdateAsync(int id, UpdateStaffRequestDto staffDto);
     
     // PATCH
-    Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto StaffDto);
+    Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto staffDto);
     // DELETE
     Task<bool> DeleteAsync(int id);
 }

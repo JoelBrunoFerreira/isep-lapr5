@@ -34,7 +34,7 @@ public async Task<IActionResult> GetById([FromRoute] int id){
 
 [HttpPost] //POST 5.1.12
 
-public async Task<IActionResult> Create([FromBody] CreateStaffRequestDto staffDto){
+public async Task<IActionResult> CreateStaff([FromBody] CreateStaffRequestDto staffDto){
   var createdStaff = await _staffService.CreateAsync(staffDto);
   return CreatedAtAction(nameof(GetById), new {id = createdStaff.StaffId}, createdStaff);
 }

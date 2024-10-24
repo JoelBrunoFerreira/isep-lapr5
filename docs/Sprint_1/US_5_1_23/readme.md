@@ -21,9 +21,7 @@ edit, and remove operation types.*
       
 
 ### 3.  Customer specifications and clarifications
-
-* **Q1** - Which filters the doctor can apply to the Operation Requisition search?
-* **A1** - The doctor can search and filter by operation type, patient name, patient medical record number, date range.
+   * NA
 
 
 ### 4. Acceptance criteria

@@ -1,0 +1,53 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as Admin
+participant "Healthcare Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "OperationTypeDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "OperationType" as OperationType <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
+
+Admin -> ui : ask to list Operation Types
+activate ui
+ui --> Admin : get filters name, specialization, status. (AND/OR)
+Admin -> ui: select filters
+
+    ui -> controller : GET by (name, specialization, status )
+    note left
+      if no filters are selected GET ALL is applied
+    end note
+
+    activate controller
+        controller -> service : getOperationTypesBy( name, specialization, status)
+        activate service
+            service -> repo : getOperationTypesBy( name, specialization, status)
+            activate repo
+                repo->db : getOperationTypesBy( name, specialization, status)
+               activate db
+                    db --> repo : OperationTypes
+               deactivate db
+               repo --> OperationType : OperationTypes
+               deactivate repo
+               activate OperationType
+            OperationType --> service :List of filtered OperationTypes
+            deactivate OperationType
+            service --> dto : list of filtered OperationTypes
+        deactivate service
+            activate dto
+            dto --> controller :list of filtered OperationTypeDTOs
+            deactivate dto
+        controller --> ui : list of filtered OperationTypes
+    deactivate controller
+    ui --> Admin : list of filtered OperationType 
+    Admin -> ui : selected specific OperationType 
+
+    ui --> Admin : show specific OperationType profile
+    Admin -> ui : delete, edit, deactivate
+deactivate ui
+@enduml

@@ -104,7 +104,7 @@ namespace WebServer.Controllers
             try
             {
                 // Call the service to search for patients
-                List<Patient> patients = await _patientService.SearchPatientsAsync(dto);
+                List<GetPatientDTO> patients = await _patientService.SearchPatientsAsync(dto);
 
                 // If no patients found, return 404
                 if (patients == null || patients.Count == 0)

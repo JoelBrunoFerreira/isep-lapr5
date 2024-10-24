@@ -48,12 +48,12 @@ namespace WebServer.Domain.Patients
                 throw new ArgumentNullException(nameof(patientDto), "Patient data cannot be null.");
             }
             //TODO verify if the patient already exists
-            
+
             // Use the PatientFactory to create a new patient
             var newPatient = _patientFactory.CreateNewPatient(patientDto);
 
             await _patientRepository.AddPatientAsync(newPatient);
-            await LogPatientChangeAsync(newPatient, "POST","user"); //TODO add user that made the change
+            await LogPatientChangeAsync(newPatient, "POST", "user"); //TODO add user that made the change
         }
 
         // PUT
@@ -84,8 +84,8 @@ namespace WebServer.Domain.Patients
             existingPatient.MedicalRecord = patientDto.MedicalRecord;
 
             await _patientRepository.UpdatePatientAsync(existingPatient);
-            
-            await LogPatientChangeAsync(existingPatient, "PUT","user"); //TODO add user that made the change
+
+            await LogPatientChangeAsync(existingPatient, "PUT", "user"); //TODO add user that made the change
         }
 
         // PATCH
@@ -96,7 +96,7 @@ namespace WebServer.Domain.Patients
             {
                 return null;
             }
-            await LogPatientChangeAsync(patchedPatient, "PATCH","user"); //TODO add user that made the change
+            await LogPatientChangeAsync(patchedPatient, "PATCH", "user"); //TODO add user that made the change
             return PatientMapper.MapToGetPatientDTO(patchedPatient);
 
         }
@@ -113,11 +113,11 @@ namespace WebServer.Domain.Patients
                                   ?? throw new KeyNotFoundException($"Patient with medical record number '{medicalRecordNumber}' not found.");
 
             await _patientRepository.DeletePatientAsync(medicalRecordNumber);
-            await LogPatientChangeAsync(existingPatient, "DELETE","user"); //TODO add user that made the change
+            await LogPatientChangeAsync(existingPatient, "DELETE", "user"); //TODO add user that made the change
         }
 
         //GET by filters
-        public async Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO)
+        public async Task<List<GetPatientDTO>> SearchPatientsAsync(PatientSearchDTO searchDTO)
         {
             // Example of additional business logic: ensure at least one search criterion is provided
             if (string.IsNullOrWhiteSpace(searchDTO.Name) &&
@@ -125,11 +125,13 @@ namespace WebServer.Domain.Patients
                 !searchDTO.DateOfBirth.HasValue &&
                 string.IsNullOrWhiteSpace(searchDTO.MedicalRecordNumber))
             {
-                throw new ArgumentException("At least one search criterion must be provided.");
+                var allPatients = await _patientRepository.GetAllPatientsAsync();
+                return allPatients.Select(PatientMapper.MapToGetPatientDTO).ToList();
             }
 
             // Call repository method to search for patients based on the provided criteria
-            return await _patientRepository.SearchPatientsAsync(searchDTO);
+            var filteredPatients = await _patientRepository.SearchPatientsAsync(searchDTO);
+            return filteredPatients.Select(PatientMapper.MapToGetPatientDTO).ToList();
         }
 
         //Verify Patient Profile exists
@@ -147,7 +149,7 @@ namespace WebServer.Domain.Patients
 
         public async Task LogPatientChangeAsync(Patient patient, string action, string userName)
         {
-             // Create a log entry for auditing
+            // Create a log entry for auditing
             var auditLog = new PatientLog
             {
                 MedicalRecordNumber = patient.MedicalRecordNumber,

@@ -1,8 +1,10 @@
+using System;
+using System.Text.RegularExpressions;
+
 namespace WebServer.Domain.Patients
 {
     public class PatientFactory
     {
-
         private readonly IPatientRepository _patientRepository;
 
         public PatientFactory(IPatientRepository patientRepository)
@@ -12,10 +14,13 @@ namespace WebServer.Domain.Patients
 
         public Patient CreateNewPatient(PatientDTO patientDTO)
         {
+            // Validate the DTO (throws an exception if validation fails)
+            ValidateDTO(patientDTO);
+
             // Generate a new Medical Record Number
             string medicalRecordNumber = _patientRepository.GenerateMedicalRecordNumber();
 
-            // Create a new patient entity
+            // Create and return a new patient entity
             return new Patient
             {
                 MedicalRecordNumber = medicalRecordNumber,
@@ -29,6 +34,32 @@ namespace WebServer.Domain.Patients
                 EmergencyContact = patientDTO.EmergencyContact,
                 MedicalRecord = patientDTO.MedicalRecord
             };
+        }
+
+        private void ValidateDTO(PatientDTO patientDTO)
+        {
+
+            // Validate Phone Number
+            if (string.IsNullOrWhiteSpace(patientDTO.PhoneNumber) || !IsValidPhoneNumber(patientDTO.PhoneNumber))
+            {
+                throw new ArgumentException("Invalid Phone Number provided");
+            }
+
+            // Validate Emergency Contact
+            if (string.IsNullOrWhiteSpace(patientDTO.EmergencyContact) || !IsValidPhoneNumber(patientDTO.EmergencyContact))
+            {
+                throw new ArgumentException("Invalid Emergency Contact provided");
+            }
+            // Validate Date of Birth
+            if (patientDTO.DateOfBirth >= DateTime.Today)
+            {
+                throw new ArgumentException("Date of Birth cannot be today or in the future");
+            }
+        }
+        private bool IsValidPhoneNumber(string phoneNumber)
+        {
+            // Example: valid phone numbers contain exactly 10 digits
+            return Regex.IsMatch(phoneNumber, @"^\d{9}$");
         }
     }
 }

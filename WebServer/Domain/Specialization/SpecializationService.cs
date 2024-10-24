@@ -24,11 +24,11 @@ public class SpecializationService : ISpecializationService
         var specialization = await _specializationRepository.GetByIdAsync(id);
         return specialization?.ToSpecializationDto();
     }
-
+    
     // POST
-    public async Task<SpecializationDto> CreateAsync(CreateSpecializationRequestDto specializationRequestDto)
+    public async Task<SpecializationDto> CreateAsync(CreateSpecializationRequestDto specializationRequestDto, int id)
     {
-        var specializationModel = specializationRequestDto.ToSpecializationFromCreateDto();
+        var specializationModel = specializationRequestDto.ToSpecializationFromCreateDto(id);
         var createdSpecialization = await _specializationRepository.CreateAsync(specializationModel);
         return createdSpecialization.ToSpecializationDto();
     }

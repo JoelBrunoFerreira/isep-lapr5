@@ -4,8 +4,6 @@ namespace WebServer.Domain.Staff;
 
 public class CreateStaffRequestDto  // <-- To POST Requests
 {
-    
-    public int StaffId { get; set; }
     public string LicenseNumberId { get; set; } = string.Empty;
     
     public string FirstName { get; set; } = string.Empty;

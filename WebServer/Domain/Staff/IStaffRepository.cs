@@ -18,4 +18,7 @@ public interface IStaffRepository
     
     // Delete
     Task<Staff?> DeleteAsync(int id);
+    
+    // Check if id exists
+    Task<bool> StaffExists(int id);
 }

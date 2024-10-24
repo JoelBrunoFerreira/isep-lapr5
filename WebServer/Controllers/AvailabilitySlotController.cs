@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.AvailabilitySlot;
+using WebServer.Domain.Staff;
+using WebServer.Infrastructure;
 
 namespace WebServer.Controllers;
 
@@ -7,13 +9,21 @@ namespace WebServer.Controllers;
 [ApiController]
 public class AvailabilitySlotController : ControllerBase
 {
+    private readonly ApplicationDbContext _context;
     private readonly IAvailabilitySlotService _availabilitySlotService;
+    private readonly IAvailabilitySlotRepository _availabilitySlotRepository;
+    private readonly IStaffRepository _staffRepository;
     
     // Constructor
     // -----------------------------------------------------------
-    public AvailabilitySlotController(IAvailabilitySlotService availabilitySlotService)
+    public AvailabilitySlotController(IAvailabilitySlotService availabilitySlotService, 
+        ApplicationDbContext context, IAvailabilitySlotRepository availabilitySlotRepository, 
+        IStaffRepository staffRepository)
     {
+        _context = context;
         _availabilitySlotService = availabilitySlotService;
+        _staffRepository = staffRepository;
+        _availabilitySlotRepository = availabilitySlotRepository;
     }
     
     
@@ -44,12 +54,24 @@ public class AvailabilitySlotController : ControllerBase
     
     // POST 
     // --------------------------------------------------------------------
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateSlotRequestDto availabilitySlotRequestDto)
+    [HttpPost("{staffId:int}")]
+    public async Task<IActionResult> Create([FromRoute] int staffId, CreateSlotRequestDto availabilitySlotRequestDto)
     {
-        var createdSlot = await _availabilitySlotService.CreateAsync(availabilitySlotRequestDto);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
         
-        return CreatedAtAction(nameof(GetById), new { slotId = createdSlot.SlotId }, createdSlot);
+        if (!await _staffRepository.StaffExists(staffId))
+        {
+            return BadRequest("Staff Id not found");
+        }
+        
+        var availabilityModel = availabilitySlotRequestDto.ToAvailabilitySlotFromCreateDto(staffId);
+        
+        await _availabilitySlotRepository.CreateAsync(availabilityModel);
+        
+        return CreatedAtAction(nameof(GetById), new { slotId = availabilityModel.SlotId }, availabilityModel);
     }
     
     // DELETE

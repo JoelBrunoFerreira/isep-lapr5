@@ -9,7 +9,7 @@ public interface ISpecializationService
     Task<SpecializationDto?> GetByIdAsync(int id);
     
     // POST
-    Task<SpecializationDto> CreateAsync(CreateSpecializationRequestDto specializationRequestDto);
+    Task<SpecializationDto> CreateAsync(CreateSpecializationRequestDto specializationRequestDt, int id);
     
     // DELETE
     Task<bool> DeleteAsync(int id);

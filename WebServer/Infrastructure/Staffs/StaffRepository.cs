@@ -18,19 +18,29 @@ public class StaffRepository : IStaffRepository
     // ----------------------------------------
     
     // GET
-    public async Task<List<Domain.Staff.Staff>> GetAllAsync()
+    public async Task<List<Staff>> GetAllAsync()
     {
-        return await _context.Staffs.ToListAsync();
+        var staffs = await _context.Staffs
+            .Include(staff => staff.Specializations)  
+            .Include(staff => staff.AvailabilitySlots)
+            .ToListAsync();
+
+        return staffs;
     }
 
     // GET by id
-    public async Task<Domain.Staff.Staff?> GetByIdAsync(int id)
+    public async Task<Staff?> GetByIdAsync(int id)
     {
-        return await _context.Staffs.FindAsync(id);
-    }
+        var staff = await _context.Staffs
+            .Include(staff => staff.Specializations)  
+            .Include(staff => staff.AvailabilitySlots)
+            .FirstOrDefaultAsync(staff => staff.StaffId == id);
 
+        return staff;
+    }
+    
     // POST
-    public async Task<Domain.Staff.Staff> CreateAsync(Domain.Staff.Staff staffModel)
+    public async Task<Staff> CreateAsync(Staff staffModel)
     {
         await _context.Staffs.AddAsync(staffModel);
         await _context.SaveChangesAsync();
@@ -38,7 +48,7 @@ public class StaffRepository : IStaffRepository
     }
 
     // PUT
-    public async Task<Domain.Staff.Staff?> UpdateAsync(int id, UpdateStaffRequestDto staffDto)
+    public async Task<Staff?> UpdateAsync(int id, UpdateStaffRequestDto staffDto)
     {
         var existingStaff = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
         
@@ -59,7 +69,7 @@ public class StaffRepository : IStaffRepository
     }
     
     // PATCH
-    public async Task<Domain.Staff.Staff?> PatchAsync(int id, PatchStaffRequestDto patchDto)
+    public async Task<Staff?> PatchAsync(int id, PatchStaffRequestDto patchDto)
     {
         var existingStaff = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
     
@@ -84,7 +94,7 @@ public class StaffRepository : IStaffRepository
     }
 
     // DELETE
-    public async Task<Domain.Staff.Staff?> DeleteAsync(int id)
+    public async Task<Staff?> DeleteAsync(int id)
     {
         var staffModel = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
         
@@ -96,5 +106,11 @@ public class StaffRepository : IStaffRepository
         _context.Staffs.Remove(staffModel);
         await _context.SaveChangesAsync();
         return staffModel;
+    }
+    
+    // Check if staff exists
+    public Task<bool> StaffExists(int id)
+    {
+        return _context.Staffs.AnyAsync(i => i.StaffId == id);
     }
 }

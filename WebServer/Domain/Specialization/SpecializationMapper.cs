@@ -12,11 +12,12 @@ public static class SpecializationMapper
         };
     }
 
-    public static Specialization ToSpecializationFromCreateDto(this CreateSpecializationRequestDto specializationDto)
+    public static Specialization ToSpecializationFromCreateDto(this CreateSpecializationRequestDto specializationDto, int staffId)
     {
         return new Specialization
         {
             SpecializationTypes = specializationDto.SpecializationTypes,
+            StaffId = staffId
         };
     }
 }

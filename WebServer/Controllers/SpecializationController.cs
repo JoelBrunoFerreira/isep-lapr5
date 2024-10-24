@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.Specialization;
+using WebServer.Domain.Staff;
+using WebServer.Infrastructure;
 
 namespace WebServer.Controllers;
 
@@ -8,13 +10,20 @@ namespace WebServer.Controllers;
 
 public class SpecializationController : ControllerBase
 {
+    private readonly ApplicationDbContext _context;
     private readonly ISpecializationService _specializationService;
+    private readonly ISpecializationRepository _specializationRepository;
+    private readonly IStaffRepository _staffRepository;
 
     // Constructor
     // -----------------------------------------
-    public SpecializationController(ISpecializationService specializationService)
+    public SpecializationController(ISpecializationService specializationService,
+        ApplicationDbContext context, IStaffRepository staffRepository, ISpecializationRepository specializationRepository)
     {
+        _context = context;
         _specializationService = specializationService;
+        _staffRepository = staffRepository;
+        _specializationRepository = specializationRepository;
     }
     
     
@@ -45,12 +54,24 @@ public class SpecializationController : ControllerBase
     }
     
     // POST Request
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateSpecializationRequestDto createSpecializationRequestDto)
+    [HttpPost("{staffId:int}")]
+    public async Task<IActionResult> Create([FromRoute] int staffId ,CreateSpecializationRequestDto createSpecializationRequestDto)
     {
-        var createdSpecialization = await _specializationService.CreateAsync(createSpecializationRequestDto);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        if (!await _staffRepository.StaffExists(staffId))
+        {
+            return BadRequest("Staff Id not found");
+        }
+
+        var specializationModel = createSpecializationRequestDto.ToSpecializationFromCreateDto(staffId);
         
-        return CreatedAtAction(nameof(GetById), new { id = createdSpecialization.Id }, createdSpecialization);
+        await _specializationRepository.CreateAsync(specializationModel);
+        
+        return CreatedAtAction(nameof(GetById), new { id = specializationModel.Id }, specializationModel.ToSpecializationDto());
     }
     
     // DELETE Request

@@ -29,9 +29,9 @@ public class AvailabilitySlotService : IAvailabilitySlotService
     
     // POST
     // -------------------------------------------------------------
-    public async Task<AvailabilitySlotDto> CreateAsync(CreateSlotRequestDto availabilityRequestDto)
+    public async Task<AvailabilitySlotDto> CreateAsync(CreateSlotRequestDto availabilityRequestDto, int id)
     {
-        var availabilitySlotModel = availabilityRequestDto.ToAvailabilitySlotFromCreateDto();
+        var availabilitySlotModel = availabilityRequestDto.ToAvailabilitySlotFromCreateDto(id);
         var createdSlot = await _availabilitySlotRepository.CreateAsync(availabilitySlotModel);
         return createdSlot.ToAvailabilitySlotDto();
     }

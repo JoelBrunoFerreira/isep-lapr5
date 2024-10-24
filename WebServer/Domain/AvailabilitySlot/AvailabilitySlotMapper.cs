@@ -15,12 +15,13 @@ public static class AvailabilitySlotMapper
     }
     
     // For POST
-    public static AvailabilitySlot ToAvailabilitySlotFromCreateDto(this CreateSlotRequestDto availabilitySlotDto)
+    public static AvailabilitySlot ToAvailabilitySlotFromCreateDto(this CreateSlotRequestDto availabilitySlotDto, int staffId)
     {
         return new AvailabilitySlot
         {
             Start = availabilitySlotDto.Start,
             End = availabilitySlotDto.End,
+            StaffId = staffId
         };
     }
     

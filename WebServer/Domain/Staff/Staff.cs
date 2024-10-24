@@ -5,7 +5,6 @@ namespace WebServer.Domain.Staff;
 
 public class Staff
 {
-    [Required]
     public int StaffId { get; set; }
     
     [Required]

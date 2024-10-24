@@ -21,13 +21,16 @@
    * Staff professional information:
       * Availability slots
 
-### 2.1  Customer specifications and clarifications
+   * Access Control:
+      * Ensure only admin user can perform this action.
+
+### 3.  Customer specifications and clarifications
 
 * **Q1** - What is the staff profile search criteria?
 * **A1** - Staff shall be able to be found by staffID, license number, name, specialization or phone number.
 
 
-### 2.2 Acceptance criteria
+### 4 Acceptance criteria
    * **AC1:** Admins can search for and select a staff profile to edit.
    * **AC2:** Editable fields include contact information, availability slots, and specialization.
    * **AC3:** The system logs all profile changes, and any changes to contact information trigger a confirmation email to the staff member.
@@ -35,16 +38,16 @@
    
    
 
-## 3. Analysis
+## 5. Analysis
 
 
 
-## 4. Design
+## 6. Design
    
-### 4.1. Class Diagram
+### 6.1. Class Diagram
 
 
-### 4.2. SSD
+### 6.2. SSD
 
 Level 1: 
 
@@ -53,7 +56,7 @@ Level 2:
 Level 3: 
 
 
-## 5. Tests
+## 7. Tests
 
 - Test Case 1: Admin searches for an existing staff profile by name - AC1.
 - Test Case 2: Admin searches for an existing staff profile by staffID - AC1.
@@ -67,14 +70,7 @@ Level 3:
 - Test Case 10: Changes to contact information trigger an email confirmation to updated staff member. - AC3
 - Test Case 11: Check if staff's availabilty slots changes are updated in scheduling system. - AC4
 
-## 5. Implementation
 
-*NA*
-
-## 6. Integration/Demonstration
-
-*NA*
-
-## 7. Observations
+## 8. Observations
 
 *NA*

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.Patients;
 using WebServer.Domain.Users;
 
 namespace WebServer.Controllers;
@@ -14,14 +15,16 @@ public class AccountController : ControllerBase
     private readonly UserManager<User> _userManager;
     private readonly IUsersService _usersService;
     private readonly SignInManager<User> _signInManager;
+    private readonly IPatientService _patientService;
     
     // Constructor
     // -----------------------------------------
-    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager)
+    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService)
     {
         _userManager = userManager;
         _usersService = usersService;
         _signInManager = signInManager;
+        _patientService = patientService;
     }
     
     
@@ -39,7 +42,11 @@ public class AccountController : ControllerBase
             {
                 return BadRequest(ModelState);
             }
-
+             var getPatientDTO = await _patientService.VerifyPatientProfileExistsAsync(registerPatientDto.Email ?? string.Empty, registerPatientDto.PhoneNumber?? string.Empty);
+                if (getPatientDTO == null){
+                    return BadRequest("Patient profile doesn't exist!");
+                }
+          
             // Will create a new User with email has Username and assign the role as Patient
             var user = new User
             {

@@ -1,0 +1,67 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Patient as Actor
+participant "Healthcare Application" as UI <<presentation>>
+participant "IAM System" as IAM
+participant "Controller" as Controller <<application>>
+participant "PatientDTO" as DTO <<dto>>
+participant "Service" as Service <<service>>
+participant "Patient" as Patient <<domain>>
+participant "Repository" as Repository <<repository>>
+database Database as Database<<database>>
+
+Actor -> UI: Initiate registration (email, phoneNumber)
+
+activate UI
+    UI -> UI: Validate input
+    UI -> IAM: Register patient
+
+    activate IAM
+        IAM -> IAM: Process information
+        IAM -> Actor: Send verification email
+        Actor -> IAM: Confirm verification
+        IAM -> UI: Confirm registration
+    deactivate IAM
+
+    UI -> Controller : Confirm Patient Profile exists GET(email, phoneNumber)
+
+    activate Controller
+        Controller -> DTO : getPatientProfile(email, phoneNumber)
+        DTO -> Service
+        activate Service
+            Service -> Repository : getPatientProfile(email, phoneNumber)
+            activate Repository
+                Repository -> Database : getPatientProfile(email, phoneNumber)
+                activate Database
+                    Database --> Repository : patientProfile
+                deactivate Database
+               Repository --> Patient : patientProfile
+               Patient --> Service
+            deactivate Repository
+            Service -> Service : Link patientUser to PatientProfile
+
+            Service -> Repository: addPatient(patient)
+            
+            activate Repository
+                Repository -> Database: addPatient(patient)
+                activate Database
+                    Database --> Repository: patient
+                deactivate Database
+                Repository --> Service: patient
+            deactivate Repository
+            
+            Service -> DTO
+            DTO ->Controller : PatientDTO
+        
+        deactivate Service
+        Controller -> UI: patientDTO
+    deactivate Controller
+    UI -> Actor: Registration successful
+    Actor -> UI: Access profile and book Appointments
+
+deactivate UI
+@enduml

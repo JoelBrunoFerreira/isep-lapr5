@@ -5,11 +5,22 @@ namespace WebServer.Domain.Patients
 {
     public interface IPatientRepository
     {
+        //GET all
         Task<List<Patient>> GetAllPatientsAsync();
-        Task<Patient> GetPatientByIdAsync(string medicalRecordNumber);
+        //GET by MedicalRecordNumber
+        Task<Patient> GetPatientByIdAsync(string patientID);
+        // POST
         Task AddPatientAsync(Patient patient);
+        // PUT
         Task UpdatePatientAsync(Patient patient);
-        Task DeletePatientAsync(string medicalRecordNumber);
-        int GetNextSequenceNumber();
+         // PATCH
+        Task<Patient?> PatchAsync(string id, PatchPatientDTO patchDTO);
+        //DELETE by MedicalRecordNumber
+        Task DeletePatientAsync(string patientID);
+        string GenerateMedicalRecordNumber();
+        Task<Patient?> GetPatientByEmailAndPhoneNumberAsync(string email, string phoneNumber);
+        Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
+        
+        
     }
 }

@@ -18,6 +18,8 @@ using WebServer.Infrastructure.OperationRequests;
 using WebServer.Domain.OperationTypes;
 using WebServer.Domain.Staff;
 using WebServer.Infrastructure.Staffs;
+using WebServer.Domain.PatientsLog;
+using WebServer.Infrastructure.PatientsLog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -108,6 +110,8 @@ builder.Services.AddScoped<IExampleService, ExampleService>();
 builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+// Patient Log
+builder.Services.AddScoped<IPatientLogRepository, PatientLogRepository>();
 // Surgery Room
 builder.Services.AddScoped<ISurgeryRoomService, SurgeryRoomService>();
 builder.Services.AddScoped<ISurgeryRoomRepository, SurgeryRoomRepository>();

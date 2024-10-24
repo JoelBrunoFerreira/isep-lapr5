@@ -21,4 +21,5 @@ public interface IPatientService
         Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
         //Verify Patient Profile exists
         Task<GetPatientDTO?> VerifyPatientProfileExistsAsync(string email, string phoneNumber);
+        Task LogPatientChangeAsync(Patient patient, string action, string userName);
 }

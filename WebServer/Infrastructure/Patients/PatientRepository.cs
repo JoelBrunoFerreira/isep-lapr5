@@ -134,42 +134,42 @@ namespace WebServer.Infrastructure.Patients
         // Get Patient by Email and Phone Number, check if patient exists for USER registration
         public async Task<Patient?> GetPatientByEmailAndPhoneNumberAsync(string email, string phoneNumber)
         {
-           return await _context.Patients
-            .FirstOrDefaultAsync(p => p.Email == email && p.PhoneNumber == phoneNumber);
+            return await _context.Patients
+             .FirstOrDefaultAsync(p => p.Email == email && p.PhoneNumber == phoneNumber);
         }
 
         public async Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO)
         {
             var query = _context.Patients.AsQueryable();
 
-        // Apply filters based on the search criteria
-        if (!string.IsNullOrWhiteSpace(searchDTO.Name))
-        {
-            query = query.Where(p => p.FullName.Contains(searchDTO.Name));
-        }
-        
-        if (!string.IsNullOrWhiteSpace(searchDTO.Email))
-        {
-            query = query.Where(p => p.Email.Contains(searchDTO.Email));
-        }
-        
-        if (searchDTO.DateOfBirth.HasValue)
-        {
-            query = query.Where(p => p.DateOfBirth == searchDTO.DateOfBirth.Value);
-        }
+            // Apply filters based on the search criteria
+            if (!string.IsNullOrWhiteSpace(searchDTO.Name))
+            {
+                query = query.Where(p => p.FullName.Contains(searchDTO.Name));
+            }
 
-        if (!string.IsNullOrWhiteSpace(searchDTO.MedicalRecordNumber))
-        {
-            query = query.Where(p => p.MedicalRecordNumber == searchDTO.MedicalRecordNumber);
-        }
+            if (!string.IsNullOrWhiteSpace(searchDTO.Email))
+            {
+                query = query.Where(p => p.Email.Contains(searchDTO.Email));
+            }
 
-        /*if (searchDTO.IsActive.HasValue)
-        {
-            query = query.Where(p => p.IsActive == searchDTO.IsActive.Value);
-        }*/
+            if (searchDTO.DateOfBirth.HasValue)
+            {
+                query = query.Where(p => p.DateOfBirth == searchDTO.DateOfBirth.Value);
+            }
 
-        // Return the list of matching patients
-        return await query.ToListAsync();
+            if (!string.IsNullOrWhiteSpace(searchDTO.MedicalRecordNumber))
+            {
+                query = query.Where(p => p.MedicalRecordNumber == searchDTO.MedicalRecordNumber);
+            }
+
+            /*if (searchDTO.IsActive.HasValue)
+            {
+                query = query.Where(p => p.IsActive == searchDTO.IsActive.Value);
+            }*/
+
+            // Return the list of matching patients
+            return await query.ToListAsync();
         }
     }
 }

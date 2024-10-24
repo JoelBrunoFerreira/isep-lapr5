@@ -11,16 +11,12 @@ public class Patient
     public string MedicalRecordNumber { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(15)]
     public string FirstName { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(15)]
     public string LastName { get; set; } = string.Empty;
 
     [Required]
-    [MinLength(15)]
-    [MaxLength(50)]
     public string FullName { get; set; } = string.Empty;
 
     [Required]
@@ -31,7 +27,7 @@ public class Patient
     public Genders Gender { get; set; }
 
     [Required]
-    [MaxLength(9, ErrorMessage = "Must have 9 numbers!"), MinLength(9)]
+    [RegularExpression(@"^\d{9}$", ErrorMessage = "Phone number must be 9 digits.")]
     public string PhoneNumber { get; set; } = string.Empty;
 
     [Required]
@@ -40,10 +36,10 @@ public class Patient
     public string Email { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(9, ErrorMessage = "Must have 9 numbers!"), MinLength(9)]
+    [RegularExpression(@"^\d{9}$", ErrorMessage = "Phone number must be 9 digits.")]
     public string EmergencyContact { get; set; } = string.Empty;
 
-    [MaxLength(50)]
+    
     public string MedicalRecord { get; set; } = string.Empty;
 
     //public Boolean ForDeletion { get; set; } = false;

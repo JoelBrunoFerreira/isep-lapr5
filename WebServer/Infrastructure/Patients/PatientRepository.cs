@@ -135,7 +135,7 @@ namespace WebServer.Infrastructure.Patients
         public async Task<Patient?> GetPatientByEmailAndPhoneNumberAsync(string email, string phoneNumber)
         {
             return await _context.Patients
-             .FirstOrDefaultAsync(p => p.Email == email && p.PhoneNumber == phoneNumber);
+             .FirstOrDefaultAsync(p => p.Email == email || p.PhoneNumber == phoneNumber);
         }
 
         public async Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO)

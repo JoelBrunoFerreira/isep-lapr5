@@ -17,6 +17,10 @@ namespace WebServer.Domain.Patients
             // Validate the DTO (throws an exception if validation fails)
             ValidateDTO(patientDTO);
 
+            if (_patientRepository.GetPatientByEmailAndPhoneNumberAsync(patientDTO.Email, patientDTO.PhoneNumber).Result != null){
+                throw new ArgumentException("Patient with the same email or phone number already exists.");
+            }
+
             // Generate a new Medical Record Number
             string medicalRecordNumber = _patientRepository.GenerateMedicalRecordNumber();
 

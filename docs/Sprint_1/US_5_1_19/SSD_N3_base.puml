@@ -1,0 +1,35 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+participant "OperationRequisitionController" as Controller <<controller>>
+participant "OperationRequisitionService" as Service <<service>>
+participant "OperationRequisitionRepository" as Repository <<repository>>
+database "Application Database" as Database <<database>>
+
+Doctor ->> UI: Access operation requisitions list/search
+activate UI
+
+UI ->> Controller: GET /api/operation-requisitions?filters
+activate Controller
+
+Controller ->> Service: GetOperationRequisitions(filters)
+activate Service
+
+Service ->> Repository: FindRequisitions(filters)
+activate Repository
+
+Repository ->> Database: Query operation requisitions
+Database -->> Repository: Operation requisitions data
+deactivate Repository
+
+Repository -->> Service: Operation requisitions data
+deactivate Service
+
+Service -->> Controller: List of requisitions
+deactivate Controller
+
+Controller -->> UI: Return list of requisitions
+deactivate UI
+
+UI ->> Doctor: Display operation requisitions with actions
+@enduml

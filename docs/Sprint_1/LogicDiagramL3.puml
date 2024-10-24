@@ -1,0 +1,36 @@
+@startuml
+
+circle APIBackOffice
+circle UIBackOffice
+
+circle 3DVisualizationModule
+
+circle PlanningModule
+
+component Superbook {
+  component "Backoffice module" as BackofficeComponent{
+    component "Backend" as BackofficeBackEndComponent{
+    }
+    component "Database" as BackofficeDatabaseComponent{
+    }
+
+  }
+  component "3D visualization module" as 3DVisualizationComponent{
+  }
+  component "UI module" as UIComponent{
+      }
+  component "Planning module" as PlanningComponent{
+  }
+}
+
+UIBackOffice -- UIComponent
+UIComponent -- BackofficeBackEndComponent
+
+APIBackOffice -- BackofficeBackEndComponent
+BackofficeDatabaseComponent -- BackofficeBackEndComponent
+
+3DVisualizationModule -- 3DVisualizationComponent
+
+PlanningModule -- PlanningComponent
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml ssd_l1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+
+admin -> ui : ask to list Staff Profiles
+activate ui
+ui --> admin : get filters name, email, specialization (AND/OR)
+admin -> ui: select filters
+
+
+    ui --> admin : list of filtered staff profiles
+    admin -> ui : select specific staff profile
+
+    ui --> admin : show specific staff profile
+    admin -> ui : remove, edit, view...
+deactivate ui
+@enduml

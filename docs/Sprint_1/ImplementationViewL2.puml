@@ -1,0 +1,21 @@
+@startuml
+' Second Diagram: Superbook with Backoffice Module
+
+package Superbook {
+  package "Backoffice module [port:5212]" as BackofficeComponent{
+  }
+  package "3D visualization module" as 3DVisualizationComponent{
+  }
+  package "Planning module" as PlanningComponent{
+  }
+  package "WebApp" as WebApp{
+  }
+
+  WebApp ..> BackofficeComponent : http/https
+  PlanningComponent ..> BackofficeComponent
+
+}
+
+
+
+@enduml

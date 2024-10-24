@@ -1,0 +1,59 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin as actor
+participant "Superbook Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "PatientDTO" as dto <<dto>>
+participant "Service" as service <<service>>
+participant "Patient" as patient <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db<<database>>
+
+actor -> ui : ask to update patient profile
+
+activate ui
+    ui--> actor : what is to be updated
+    actor -> ui : fields to be updated
+    ui -> controller : PUT/PATCH(fields)
+
+    activate controller
+        controller -> dto : updatePatientProfile(fields)
+        activate dto
+            dto --> controller
+        deactivate dto
+        controller -> service : updatePatientProfile(PatientDTO)
+        activate service
+            service -> repo : getPatientByID(dto.id)
+            activate repo
+                repo -> db : getPatientByID(dt0.id)
+                activate db
+                    db --> repo : Patient Profile
+                deactivate db
+                repo --> patient
+            deactivate repo
+                activate patient
+                    patient --> service
+
+            service -> patient : update fields
+            deactivate patient
+            service -> repo : savePatientProfile (Patient)
+                activate repo
+                    repo -> db : savePatientProfile
+                    activate db
+                    db --> repo :success
+                    deactivate db
+                    repo --> service : updated profile success
+                deactivate repo
+            service --> controller : updated profile success
+            deactivate service
+            controller--> ui : update success
+            deactivate controller
+             ui --> actor : update success
+             deactivate ui
+
+
+@enduml

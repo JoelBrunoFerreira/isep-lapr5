@@ -1,0 +1,20 @@
+@startuml ssd_l1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+
+admin -> ui: search for operation type
+activate ui
+
+    ui --> admin : select operation type
+    admin -> ui : selected operation type
+    ui --> admin : confirm deletion
+    admin -> ui : confirm
+
+    ui --> admin : successful operation
+deactivate ui
+@enduml

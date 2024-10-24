@@ -1,0 +1,24 @@
+@startuml ssd_l1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Patient" as patient
+participant "Superbook Application" as ui <<presentation>>
+participant "Backoffice" as controller <<application>>
+
+patient -> ui: request for account deletion
+activate ui
+
+
+    ui --> patient : confirm deletion
+
+        activate controller
+        ui -> controller : DELETE account
+        controller -> ui : request successfully processed
+        deactivate controller
+
+    ui --> patient : successful operation
+deactivate ui
+@enduml

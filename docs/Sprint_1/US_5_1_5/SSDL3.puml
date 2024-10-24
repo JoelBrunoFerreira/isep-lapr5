@@ -1,0 +1,39 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Patient" as patient
+participant "Superbook Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "OperarionTypeDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "OperationType" as operationType <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
+
+admin -> ui: search for operation type 
+activate ui
+
+    
+    patient -> ui: request for account deletion
+    admin -> ui : selected OperationType (id)
+    ui --> admin : confirm inactivation
+    admin -> ui : confirm
+    ui -> controller : PUT Inactivate OperationType (id)
+    activate controller
+        controller -> service : inactivateOperationType (id)
+        activate service
+            service -> repo : inactivateOperationType (id)
+            activate repo
+                repo -> db : set OperationType IsActive = false (id)
+                repo --> service : operation type inactivated
+            deactivate repo
+            service --> controller : operation type inactivated
+         deactivate service
+         controller --> ui : operation type inactivated
+    deactivate controller
+    ui --> admin : Operation type inactivated successfully
+deactivate ui
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+' First Diagram: Superbook with API
+
+interface APIBackOffice
+interface UIBackOffice
+
+interface 3DVisualizationModule
+
+interface PlanningModule
+
+component Superbook
+
+APIBackOffice -- Superbook
+UIBackOffice -- Superbook
+3DVisualizationModule -- Superbook
+PlanningModule -- Superbook
+
+
+
+@enduml

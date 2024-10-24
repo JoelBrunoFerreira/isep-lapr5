@@ -1,0 +1,32 @@
+@startuml
+' Second Diagram: Superbook with Backoffice Module
+
+circle APIBackOffice
+circle UIBackOffice
+
+circle 3DVisualizationModule
+
+circle PlanningModule
+
+component Superbook {
+  component "Backoffice module" as BackofficeComponent{
+  }
+  component "UI module" as UIComponent{
+    }
+  component "3D visualization module" as 3DVisualizationComponent{
+  }
+  component "Planning module" as PlanningComponent{
+  }
+}
+
+
+APIBackOffice -- BackofficeComponent
+UIComponent -- BackofficeComponent
+UIBackOffice -- UIComponent
+
+3DVisualizationModule -- 3DVisualizationComponent
+
+PlanningModule -- PlanningComponent
+
+
+@enduml

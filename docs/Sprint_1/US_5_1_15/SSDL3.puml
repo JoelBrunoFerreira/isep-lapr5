@@ -1,0 +1,53 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "StaffDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "Staff" as staff <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
+
+admin -> ui : ask to list staff Profiles
+activate ui
+ui --> admin : get filters name, email, specialization (AND/OR)
+admin -> ui: select filters
+
+    ui -> controller : GET by (name, email, specialization)
+    note left
+      if no filters are selected GET ALL is applied
+    end note
+
+    activate controller
+        controller -> service : getStaffsBy(name, email, specialization)
+        activate service
+            service -> repo : getStaffssBy(name, email, specialization)
+            activate repo
+                repo->db : getStaffsBy(name, email, specialization)
+               activate db
+                    db --> repo : staff
+               deactivate db
+               repo --> staff : staff
+               deactivate repo
+               activate staff
+            staff --> service :List of filtered staffs
+            deactivate staff
+            service --> dto : list of filtered staffs
+        deactivate service
+            activate dto
+            dto --> controller :list of filtered staffDTOs
+            deactivate dto
+        controller --> ui : list of filtered staffs
+    deactivate controller
+    ui --> admin : list of filtered staff profiles
+    admin -> ui : selected specific staff profile
+
+    ui --> admin : show specific staff profile
+    admin -> ui : remove, edit...
+deactivate ui
+@enduml

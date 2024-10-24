@@ -1,0 +1,64 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+package Superbook {
+  package "Backoffice module [port:5212]" as BackofficeImplementationComponent{
+    package "Backend" as BackendImplementationComponent{
+
+    }
+    package "DB" as DBImplementationComponent{
+
+    }
+  }
+  package "3D visualization module" as 3DVisualizationImplementationComponent{
+  }
+  package "Planning module" as PlanningImplementationComponent{
+  }
+  package "WebApp" as WebApp{
+  }
+
+  WebApp ..> BackendImplementationComponent : http/https
+  PlanningImplementationComponent ..> BackendImplementationComponent : http/https
+  BackendImplementationComponent ..> DBImplementationComponent
+}
+
+
+circle APIBackOffice
+circle UIBackOffice
+circle 3DVisualizationModule
+circle PlanningModule
+
+component SuperbookImplemetation {
+  component "Backoffice module" as BackofficeComponent{
+    component "Backend" as BackofficeBackEndComponent{
+    }
+    component "Database" as BackofficeDatabaseComponent{
+    }
+
+  }
+  component "3D visualization module" as 3DVisualizationComponent{
+  }
+  component "UI module" as UIComponent{
+      }
+  component "Planning module" as PlanningComponent{
+  }
+}
+
+UIBackOffice -- UIComponent
+UIComponent -- BackofficeBackEndComponent
+
+APIBackOffice -- BackofficeBackEndComponent
+BackofficeDatabaseComponent -- BackofficeBackEndComponent
+
+3DVisualizationModule -- 3DVisualizationComponent
+
+PlanningModule -- PlanningComponent
+
+UIComponent -- WebApp
+PlanningComponent -- PlanningImplementationComponent
+BackofficeComponent -- BackofficeImplementationComponent
+3DVisualizationComponent -- 3DVisualizationImplementationComponent
+
+
+
+@enduml

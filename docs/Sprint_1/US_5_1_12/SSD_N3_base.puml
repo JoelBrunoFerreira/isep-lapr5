@@ -1,0 +1,46 @@
+@startuml
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "StaffController" as Controller <<controller>>
+participant "CreateStaffRequestDto" as DTO <<dto>>
+participant "StaffService" as Service <<service>>
+participant "StaffMapper" as Mapper <<mapper>>
+participant "StaffRepository" as Repository <<repository>>
+database "Application Database" as Database <<database>>
+
+Admin ->> UI: Initiate creation of new staff profile
+activate UI
+
+UI ->> Admin: Validate Credentials
+Admin -->> UI: Credentials valid
+
+UI ->> Admin: Request Required Information
+Admin -->> UI: Provide Required Information
+activate UI
+
+UI ->> Controller: POST /api/staff (staffDto)
+activate Controller
+
+Controller ->> Service: CreateAsync(staffDto)
+activate Service
+
+Service ->> Mapper: ToStaffFromCreateDto(staffDto)
+activate Mapper
+Mapper -->> Service: StaffModel
+deactivate Mapper
+
+Service ->> Repository: CreateAsync(StaffModel)
+activate Repository
+Repository ->> Database: Insert StaffModel
+Database -->> Repository: Acknowledge Insert
+deactivate Repository
+
+Service -->> Controller: Created StaffDto
+deactivate Service
+
+Controller -->> UI: Return Created StaffDto
+deactivate Controller
+
+UI ->> Admin: Staff profile creation successful
+deactivate UI
+@enduml

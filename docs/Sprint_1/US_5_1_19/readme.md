@@ -18,7 +18,7 @@
       * Status
       
 
-### 2.1  Customer specifications and clarifications
+### 3.  Customer specifications and clarifications
 
 * **Q1** - Which filters the doctor can apply to the Operation Requisition search?
 * **A1** - The doctor can search and filter by operation type, patient name, patient medical record number, date range.
@@ -29,7 +29,7 @@ When listing operation requests, should only the operation requests associated t
 * **A2** - Adoctor can see the operation requests they have submitted as well as the operation requests of a certain patient.
 
 
-### 2.2 Acceptance criteria
+### 4. Acceptance criteria
    * **AC1:** Doctors can search operation requests by patient name, operation type, priority, and status.
    * **AC2:** The system displays a list of operation requests in a searchable and filterable view.
    * **AC3:** Each entry in the list includes operation request details (e.g., patient name, operation type, status).
@@ -37,16 +37,16 @@ When listing operation requests, should only the operation requests associated t
    
    
 
-## 3. Analysis
+## 5. Analysis
 
 
 
-## 4. Design
+## 6. Design
    
-### 4.1. Class Diagram
+### 6.1. Class Diagram
 
 
-### 4.2. SSD
+### 6.2. SSD
 
 Level 1: 
 
@@ -55,7 +55,7 @@ Level 2:
 Level 3: 
 
 
-## 5. Tests
+## 7. Tests
 
 - Test Case 1: Doctor searches for operation requests by patient name - AC1.
 - Test Case 2: Doctor searches for operation requests by operation type - AC1.
@@ -74,14 +74,6 @@ Level 3:
 
 
 
-## 5. Implementation
-
-*NA*
-
-## 6. Integration/Demonstration
-
-*NA*
-
-## 7. Observations
+## 8. Observations
 
 *NA*

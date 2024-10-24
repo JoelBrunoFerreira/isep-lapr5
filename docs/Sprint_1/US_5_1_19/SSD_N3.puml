@@ -1,0 +1,53 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Doctor" as Doctor
+participant "Healthcare Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "OperationRequestDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "OperationRequest" as OperationRequest <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
+
+Doctor -> ui : ask to list Operation Requests
+activate ui
+ui --> Doctor : get filters patient name, operation type, priority, status (AND/OR)
+Doctor -> ui: select filters
+
+    ui -> controller : GET by (patient name, operation type, priority, status)
+    note left
+      if no filters are selected GET ALL is applied
+    end note
+
+    activate controller
+        controller -> service : getOperationRequestsBy(patient name, operation type, priority, status)
+        activate service
+            service -> repo : getOperationRequestsBy(patient name, operation type, priority, status)
+            activate repo
+                repo->db : getOperationRequestsBy(patient name, operation type, priority, status)
+               activate db
+                    db --> repo : OperationRequests
+               deactivate db
+               repo --> OperationRequest : OperationRequests
+               deactivate repo
+               activate OperationRequest
+            OperationRequest --> service :List of filtered OperationRequests
+            deactivate OperationRequest
+            service --> dto : list of filtered OperationRequests
+        deactivate service
+            activate dto
+            dto --> controller :list of filtered OperationRequestDTOs
+            deactivate dto
+        controller --> ui : list of filtered OperationRequests
+    deactivate controller
+    ui --> Doctor : list of filtered OperationRequest 
+    Doctor -> ui : selected specific OperationRequest 
+
+    ui --> Doctor : show specific OperationRequest profile
+    Doctor -> ui : remove, edit...
+deactivate ui
+@enduml

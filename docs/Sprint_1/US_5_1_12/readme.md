@@ -8,7 +8,7 @@ hospital’s roster.*
 ## 2. Requirements
 
 * Registration:
-   * Admins create new staff user profiles
+   * Admins create new staff user profiles.
 
 
 * Data Collection:
@@ -26,7 +26,10 @@ hospital’s roster.*
       * Role (Doctor, Nurse, Technician)
       * Availability slots
 
-### 2.1  Customer specifications and clarifications
+   * Access Control:
+      * Ensure only admin user can perform this action.
+
+### 3.  Customer specifications and clarifications
 
 >* Q1 - How is the staff availablity slots?
 >* A1 - The slots are in periods of 15 minutes each.
@@ -45,35 +48,33 @@ nnnnn is a sequencial number. (e.g N202401234)
 > 
 >   License Number is a unique number that is provided to the healthcare professional by it's the professional board. The Admin shall register it in the system.
 
-### 2.2 Acceptance criteria
+### 4. Acceptance criteria
    >* **AC1:** Admins can input staff details such as first name, last name, contact information, and specialization.
    >* **AC2:** A unique staff ID is generated upon profile creation.
    >* **AC3:** The system ensures that the staff’s email and phone number are unique.
    >* **AC4:** The profile is stored securely, and access is based on role-based permissions.
    
 
-## 3. Analysis
+## 5. Analysis
 
 
 
-## 4. Design
+## 6. Design
    
-### 4.1. Class Diagram
+### 6.1. Class Diagram
 >* Staff Class:
    >* Attributes: staffID, firstName, lastName, fullName, email, phoneNumber, licenseNumber, availabilitySlots.
    >
    >* Methods:
 
-### 4.2. SSD
+### 6.2. SSD
 
-Level 1: 
-
-Level 2: 
-
-Level 3: 
+Level 1: ![ssd_n1.svg](ssd_n1.svg)
+Level 2: ![ssd_n2.svg](ssd_n2.svg)
+Level 3: ![ssd_n3.svg](ssd_n3.svg)
 
 
-## 5. Tests
+## 7. Tests
 
 - Test Case 1: Successful staff profile creation - AC1.
 - Test Case 2: Warning about missing mandatory fields - AC1.
@@ -83,14 +84,6 @@ Level 3:
 - Test Case 6: Check if profiles data are encripted. - AC4
 - Test Case 7: Check if profile database is displayed only by Admin role. - AC4
 
-## 5. Implementation
+## 8. Observations
 
-*NA*
-
-## 6. Integration/Demonstration
-
-*NA*
-
-## 7. Observations
-
-*NA*
+Ensure compliance with GDPR regarding the collection and processing of personal data during registration.

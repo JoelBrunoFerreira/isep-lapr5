@@ -1,8 +1,5 @@
 @startuml ssd_l3
-skinparam monochrome false
-skinparam packageStyle rect
-skinparam defaultFontName FG Virgil
-skinparam shadowing true
+
 
 actor "Admin" as Admin
 participant "Healthcare Application" as ui <<presentation>>
@@ -15,7 +12,7 @@ database "Database" as db <<database>>
 
 Admin -> ui : ask to list Operation Types
 activate ui
-ui --> Admin : get filters name, specialization, status. (AND/OR)
+ui --> Admin : get filters (name, specialization, status (AND/OR))
 Admin -> ui: select filters
 
     ui -> controller : GET by (name, specialization, status )
@@ -40,14 +37,14 @@ Admin -> ui: select filters
             service --> dto : list of filtered OperationTypes
         deactivate service
             activate dto
-            dto --> controller :list of filtered OperationTypeDTOs
+            dto --> controller :list of filtered OperationTypeDTO
             deactivate dto
         controller --> ui : list of filtered OperationTypes
     deactivate controller
-    ui --> Admin : list of filtered OperationType 
-    Admin -> ui : selected specific OperationType 
+    ui --> Admin : list of filtered Operation Type 
+    Admin -> ui : selected specific Operation Type 
 
-    ui --> Admin : show specific OperationType profile
-    Admin -> ui : delete, edit, deactivate
+    ui --> Admin : show specific Operation Type 
+    Admin -> ui : view, edit, deactivate
 deactivate ui
 @enduml

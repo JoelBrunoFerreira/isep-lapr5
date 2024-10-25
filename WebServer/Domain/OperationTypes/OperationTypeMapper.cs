@@ -17,6 +17,7 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationType.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationType.SurgeryProcessDuration,
                 CleaningDuration = operationType.CleaningDuration,
+                IsActive = operationType.IsActive,
                 RequiredStaff = operationType.RequiredStaff.StaffRequirements
                     .Select(sr => new StaffRequirementDTO
                     {
@@ -43,6 +44,7 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationTypeDTO.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationTypeDTO.SurgeryProcessDuration,
                 CleaningDuration = operationTypeDTO.CleaningDuration,
+                IsActive = operationTypeDTO.IsActive,
                 RequiredStaff = requiredStaff
             };
         }

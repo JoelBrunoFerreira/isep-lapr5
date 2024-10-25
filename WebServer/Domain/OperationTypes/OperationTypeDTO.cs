@@ -9,5 +9,6 @@ public class OperationTypeDTO
     public int AnaesthesiaPreparationDuration { get; set; } // Duration in minutes
     public int SurgeryProcessDuration { get; set; } // Duration in minutes
     public int CleaningDuration { get; set; } // Duration in minutes
+    public bool IsActive {get; set;}
     public List<StaffRequirementDTO> RequiredStaff { get; set; } = new List<StaffRequirementDTO>();
 }

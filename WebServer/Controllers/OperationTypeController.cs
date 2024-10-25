@@ -47,6 +47,17 @@ namespace WebServer.Controllers
             return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
         }
 
+        [HttpPatch("deactivate/{id}")]
+        public async Task<IActionResult> DeactivateAsync([FromRoute] int id, [FromBody] DeactivateOperationTypeDto deactivateDto)
+        {
+            var updated = await _service.PatchDeactivateAsync(id, deactivateDto);
+            if (updated == null)
+            {
+                return NotFound();
+            }
+            return Ok(updated);
+        }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateAsync(int id, [FromBody] OperationTypeDTO operationTypeDTO)
         {

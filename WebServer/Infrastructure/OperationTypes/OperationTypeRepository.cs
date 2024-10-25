@@ -55,4 +55,18 @@ public class OperationTypeRepository : IOperationTypeRepository
         }
         return false;
     }
+
+    //PATCH - deactivate
+    public async Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+        var operationType = await _context.OperationTypes.FirstOrDefaultAsync(x => x.Id == id);
+        
+        if (operationType == null){
+            return null;
+        }
+
+        operationType.IsActive = false;
+
+        await _context.SaveChangesAsync();
+        return operationType;
+    }
 }

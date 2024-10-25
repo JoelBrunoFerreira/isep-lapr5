@@ -41,5 +41,13 @@ namespace WebServer.Domain.OperationTypes
         {
             return _repository.DeleteOperationType(id);
         }
+
+        public async Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+            var updatedOperationType = await _repository.PatchDeactivateAsync(id, operationTypeDto);
+            if(updatedOperationType == null){
+                return null;
+            }
+            return OperationTypeMapper.MapToOperationTypeDTO(updatedOperationType);
+        }
     }
 }

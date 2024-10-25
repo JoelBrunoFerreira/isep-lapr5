@@ -9,4 +9,5 @@ public interface IOperationTypeService
     OperationTypeDTO AddOperationType(OperationTypeDTO operationTypeDTO);
     bool UpdateOperationType(OperationTypeDTO operationTypeDTO);
     bool DeleteOperationType(int id);
+    Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
 }

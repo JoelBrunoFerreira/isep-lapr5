@@ -12,17 +12,15 @@ namespace WebServer.Domain.Patients
             _patientRepository = patientRepository;
         }
 
-        public Patient CreateNewPatient(PatientDTO patientDTO)
+        public Patient CreateNewPatient(PatientDTO patientDTO, string medicalRecordNumber)
         {
             // Validate the DTO (throws an exception if validation fails)
             ValidateDTO(patientDTO);
-
+            // Verify if the patient already exists
             if (_patientRepository.GetPatientByEmailAndPhoneNumberAsync(patientDTO.Email, patientDTO.PhoneNumber).Result != null){
                 throw new ArgumentException("Patient with the same email or phone number already exists.");
             }
-
-            // Generate a new Medical Record Number
-            string medicalRecordNumber = _patientRepository.GenerateMedicalRecordNumber();
+    
 
             // Create and return a new patient entity
             return new Patient

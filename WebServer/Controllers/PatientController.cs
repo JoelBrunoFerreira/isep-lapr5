@@ -25,18 +25,6 @@ namespace WebServer.Controllers
             var patients = await _patientService.GetAllPatientsAsync();
             return Ok(patients);
         }
-        // GET by MedicalRecordNumber
-        // ----------------------------------------------------------------------------------
-        [HttpGet("{medicalRecordNumber}")]
-        public async Task<ActionResult<GetPatientDTO>> GetPatientById(string medicalRecordNumber)
-        {
-            var patient = await _patientService.GetPatientByIdAsync(medicalRecordNumber);
-            if (patient == null)
-            {
-                return NotFound();
-            }
-            return Ok(patient);
-        }
         // POST
         // ----------------------------------------------------------------------------------
         [HttpPost]
@@ -49,6 +37,48 @@ namespace WebServer.Controllers
 
             await _patientService.AddPatientAsync(patientDto);
             return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientDto);
+        }
+        // GET by MedicalRecordNumber
+        // ----------------------------------------------------------------------------------
+        [HttpGet("{medicalRecordNumber}")]
+        public async Task<ActionResult<GetPatientDTO>> GetPatientById(string medicalRecordNumber)
+        {
+            var patient = await _patientService.GetPatientByIdAsync(medicalRecordNumber);
+            if (patient == null)
+            {
+                return NotFound();
+            }
+            return Ok(patient);
+        }
+        // Get by filters
+        // ----------------------------------------------------------------------------------
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchPatients([FromQuery] PatientSearchDTO dto)
+        {
+            try
+            {
+                // Call the service to search for patients
+                List<GetPatientDTO> patients = await _patientService.SearchPatientsAsync(dto);
+
+                // If no patients found, return 404
+                if (patients == null || patients.Count == 0)
+                {
+                    return NotFound("No patients found matching the search criteria.");
+                }
+
+                // Return 200 OK with the list of patients
+                return Ok(patients);
+            }
+            catch (ArgumentException ex)
+            {
+                // Return 400 Bad Request if the search criteria are invalid
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                // Return 500 Internal Server Error for any unexpected issues
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
         }
         // PUT
         // ----------------------------------------------------------------------------------
@@ -80,6 +110,7 @@ namespace WebServer.Controllers
 
             return Ok(updatedPatient);
         }
+
         // DELETE
         // ----------------------------------------------------------------------------------
         [HttpDelete("{medicalRecordNumber}")]
@@ -93,37 +124,6 @@ namespace WebServer.Controllers
             catch (Exception ex)
             {
                 return NotFound(new { message = ex.Message });
-            }
-        }
-
-         // Get by filters
-        // ----------------------------------------------------------------------------------
-        [HttpGet("search")]
-        public async Task<IActionResult> SearchPatients([FromQuery] PatientSearchDTO dto)
-        {
-            try
-            {
-                // Call the service to search for patients
-                List<GetPatientDTO> patients = await _patientService.SearchPatientsAsync(dto);
-
-                // If no patients found, return 404
-                if (patients == null || patients.Count == 0)
-                {
-                    return NotFound("No patients found matching the search criteria.");
-                }
-
-                // Return 200 OK with the list of patients
-                return Ok(patients);
-            }
-            catch (ArgumentException ex)
-            {
-                // Return 400 Bad Request if the search criteria are invalid
-                return BadRequest(ex.Message);
-            }
-            catch (Exception ex)
-            {
-                // Return 500 Internal Server Error for any unexpected issues
-                return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }
     }

@@ -35,8 +35,8 @@ namespace WebServer.Controllers
                 return BadRequest(ModelState);
             }
 
-            await _patientService.AddPatientAsync(patientDto);
-            return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientDto);
+            var patientResult = await _patientService.AddPatientAsync(patientDto);
+            return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientResult);
         }
         // GET by MedicalRecordNumber
         // ----------------------------------------------------------------------------------

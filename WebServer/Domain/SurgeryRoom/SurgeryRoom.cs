@@ -9,7 +9,7 @@ public class SurgeryRoom
     public int RoomNumberId { get; set; }
 
     [Required]
-    public RoomType RoomTypeType { get; set; }
+    public RoomType RoomType { get; set; }
     
     [Required]
     [Range(2, 10)]

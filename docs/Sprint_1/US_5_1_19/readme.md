@@ -24,9 +24,8 @@
 * **A1** - The doctor can search and filter by operation type, patient name, patient medical record number, date range.
 
 
-* **Q2** - 
-When listing operation requests, should only the operation requests associated to the logged-in doctor be displayed?
-* **A2** - Adoctor can see the operation requests they have submitted as well as the operation requests of a certain patient.
+* **Q2** - When listing operation requests, should only the operation requests associated to the logged-in doctor be displayed?
+* **A2** - A doctor can see the operation requests they have submitted as well as the operation requests of a certain patient.
 
 
 ### 4. Acceptance criteria

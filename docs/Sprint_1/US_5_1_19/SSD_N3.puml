@@ -1,8 +1,5 @@
 @startuml ssd_l3
-skinparam monochrome false
-skinparam packageStyle rect
-skinparam defaultFontName FG Virgil
-skinparam shadowing true
+
 
 actor "Doctor" as Doctor
 participant "Healthcare Application" as ui <<presentation>>
@@ -15,7 +12,7 @@ database "Database" as db <<database>>
 
 Doctor -> ui : ask to list Operation Requests
 activate ui
-ui --> Doctor : get filters patient name, operation type, priority, status (AND/OR)
+ui --> Doctor : get filters (patient name, operation type, priority, status (AND/OR))
 Doctor -> ui: select filters
 
     ui -> controller : GET by (patient name, operation type, priority, status)
@@ -40,14 +37,14 @@ Doctor -> ui: select filters
             service --> dto : list of filtered OperationRequests
         deactivate service
             activate dto
-            dto --> controller :list of filtered OperationRequestDTOs
+            dto --> controller :list of filtered OperationRequestDTO
             deactivate dto
-        controller --> ui : list of filtered OperationRequests
+        controller --> ui : list of filtered Operation Requests
     deactivate controller
-    ui --> Doctor : list of filtered OperationRequest 
-    Doctor -> ui : selected specific OperationRequest 
+    ui --> Doctor : list of filtered Operation Requests 
+    Doctor -> ui : selected specific Operation Requests
 
-    ui --> Doctor : show specific OperationRequest profile
-    Doctor -> ui : remove, edit...
+    ui --> Doctor : show specific Operation Request 
+    Doctor -> ui : view, remove or edit specific Operation Request
 deactivate ui
 @enduml

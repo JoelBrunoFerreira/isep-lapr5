@@ -7,4 +7,7 @@ public interface IOperationRequestService
     Task AddOperationRequestAsync(OperationRequestDTO operationRequestDto);
     Task UpdateOperationRequestAsync(int id, OperationRequestDTO operationRequest);
     Task DeleteOperationRequestAsync(int id);
+
+   // SEARCH by filters
+    Task<List<OperationRequestSearchDTO>> SearchOperationRequests(string patientId, string operationTypeId, string priority, string status);
 }

@@ -9,7 +9,7 @@ public class OperationRequest
     public int Id { get; set; }
 
     [Required]
-    public int PatientId { get; set; }
+    public string PatientId { get; set; } = string.Empty;
 
     [Required]
     public int DoctorId { get; set; }
@@ -18,10 +18,11 @@ public class OperationRequest
     public int OperationTypeId { get; set; }
     
     [Required]
-    [DataType(DataType.DateTime)]
     public DateTime DeadLineDate { get; set; } 
     
     [Required]
-    public PriorityLevel Priority { get; set; }
+    public PriorityLevel Priority { get; set; } = PriorityLevel.Low;
     
+    public OperationRequestStatus Status { get; set; } = OperationRequestStatus.Requested;
+
 }

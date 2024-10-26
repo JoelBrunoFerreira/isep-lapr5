@@ -11,4 +11,7 @@ public interface IOperationRequestRepository
     Task AddOperationRequestAsync(OperationRequest operationRequest);
     Task UpdateOperationRequestAsync(int id,OperationRequest operationRequest);
     Task DeleteOperationRequestAsync(int id);
+
+    Task<List<OperationRequest>> SearchOperationRequestAsync(string patientId, int operationTypeId, PriorityLevel priority, OperationRequestStatus status);
+
 }

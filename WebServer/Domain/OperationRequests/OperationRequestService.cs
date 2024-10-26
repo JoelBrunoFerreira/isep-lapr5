@@ -1,3 +1,4 @@
+
 namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequestService : IOperationRequestService
@@ -38,4 +39,33 @@ public class OperationRequestService : IOperationRequestService
         await _operationRequestRepository.DeleteOperationRequestAsync(id);
     }
 
+    public Task<List<OperationRequestSearchDTO>> SearchOperationRequests(string patientId, string operationTypeId, string priority, string status)
+    {
+        throw new NotImplementedException();
+    }
+
+
+
+    /* public Task<List<OperationRequestSearchDTO>> SearchOperationRequests(int operationRequestId, int patientId, int staffId, int operationTypeId, DateTime deadLineDate, PriorityLevel priority)
+    {
+        // Ensure at least one search criterion is provided
+        if (string.IsNullOrWhiteSpace(licenceNumber) &&
+            string.IsNullOrWhiteSpace(firstName) &&
+            string.IsNullOrWhiteSpace(lastName) &&
+            string.IsNullOrWhiteSpace(fullName) &&
+            string.IsNullOrWhiteSpace(email) &&
+            string.IsNullOrWhiteSpace(phoneNumber) &&
+            (patientId <= 0)&&
+            (staffId <= 0)&&
+            (operationRequestId <= 0)&&
+            (operationTypeId <= 0));
+        {
+            var allOperationRequests = await _operationRequestRepository.GetAllOperationRequestsAsync();
+            return allOperationRequests.Select(OperationRequestMapper.ToStaffDto).ToList();
+        }
+
+        // Call repository method to search for staff based on the provided criteria
+        var filteredStaff = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, fullName, email, phoneNumber);
+        return filteredStaff.Select(StaffMapper.ToStaffDto).ToList();
+    } */
 }

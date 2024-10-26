@@ -1,4 +1,5 @@
 
+using WebServer.Domain.OperationRequests.DTO;
 using WebServer.Domain.Patients;
 
 namespace WebServer.Domain.OperationRequests;

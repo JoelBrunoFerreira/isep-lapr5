@@ -23,6 +23,6 @@ public class OperationRequest
     [Required]
     public PriorityLevel Priority { get; set; } = PriorityLevel.Low;
     
-    public OperationRequestStatus Status { get; set; } = OperationRequestStatus.Requested;
+    public OperationRequestStatus? Status { get; set; } = OperationRequestStatus.Requested;
 
 }

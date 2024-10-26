@@ -9,5 +9,5 @@ public interface IOperationRequestService
     Task DeleteOperationRequestAsync(int id);
 
    // SEARCH by filters
-    Task<List<OperationRequestSearchDTO>> SearchOperationRequests(string patientId, string operationTypeId, string priority, string status);
+    Task<List<OperationRequestDTO>> SearchOperationRequests(string patientId, string operationTypeId, string priority, string status);
 }

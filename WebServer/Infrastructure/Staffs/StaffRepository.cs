@@ -129,7 +129,7 @@ public class StaffRepository : IStaffRepository
         return _context.Staffs.AnyAsync(i => i.StaffId == id);
     }
     // SEARCH by filters
-    async Task<List<Staff>> IStaffRepository.SearchStaffAsync(int staffID, string licenceNumber, string firstName, string lastName, string email, string phoneNumber)
+    async Task<List<Staff>> IStaffRepository.SearchStaffAsync(int staffID, string licenceNumber, string firstName, string lastName, string fullName, string email, string phoneNumber)
     {
         var query = _context.Staffs.AsQueryable();
 
@@ -151,6 +151,10 @@ public class StaffRepository : IStaffRepository
         {
             query = query.Where(s => s.LastName.Contains(lastName));
         }
+        if (!string.IsNullOrWhiteSpace(fullName)){
+            query = query.Where(s => s.FullName.Contains(fullName));
+        }
+
         if (!string.IsNullOrWhiteSpace(email))
         {
             query = query.Where(s => s.Email.Contains(email));
@@ -165,4 +169,8 @@ public class StaffRepository : IStaffRepository
          return await query.ToListAsync();
     }
 
+    public Task<List<Staff>> SearchStaffAsync(int staffID, string licenceNumber, string firstName, string lastName, string fullName, string email, string phoneNumber)
+    {
+        throw new NotImplementedException();
+    }
 }

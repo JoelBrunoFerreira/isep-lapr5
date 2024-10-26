@@ -93,6 +93,7 @@ public class StaffController : Controller
           dto.LicenseNumberId,
           dto.FirstName,
           dto.LastName,
+          dto.FullName,
           dto.Email,
           dto.PhoneNumber
       );

@@ -59,12 +59,13 @@ public class StaffService : IStaffService
         return deletedStaff != null;
     }
 
-    public async Task<List<StaffDto>> SearchStaff(int staffID, string licenceNumber, string firstName, string lastName, string email, string phoneNumber)
+    public async Task<List<StaffDto>> SearchStaff(int staffID, string licenceNumber, string firstName, string lastName, string fullName, string email, string phoneNumber)
     {
         // Ensure at least one search criterion is provided
         if (string.IsNullOrWhiteSpace(licenceNumber) &&
             string.IsNullOrWhiteSpace(firstName) &&
             string.IsNullOrWhiteSpace(lastName) &&
+            string.IsNullOrWhiteSpace(fullName) &&
             string.IsNullOrWhiteSpace(email) &&
             string.IsNullOrWhiteSpace(phoneNumber) &&
             (staffID <= 0))
@@ -74,7 +75,7 @@ public class StaffService : IStaffService
         }
 
         // Call repository method to search for staff based on the provided criteria
-        var filteredStaff = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, email, phoneNumber);
+        var filteredStaff = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, fullName, email, phoneNumber);
         return filteredStaff.Select(StaffMapper.ToStaffDto).ToList();
     }
 

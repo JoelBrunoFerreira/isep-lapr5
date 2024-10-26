@@ -7,7 +7,6 @@ public class Patient
 {
     [Key]
     [Required]
-    [MaxLength(15)]
     public string MedicalRecordNumber { get; set; } = string.Empty;
 
     [Required]

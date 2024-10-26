@@ -119,6 +119,7 @@ builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
 // Patient Log
+builder.Services.AddScoped<IPatientLogService, PatientLogService>();
 builder.Services.AddScoped<IPatientLogRepository, PatientLogRepository>();
 // Surgery Room
 builder.Services.AddScoped<ISurgeryRoomService, SurgeryRoomService>();

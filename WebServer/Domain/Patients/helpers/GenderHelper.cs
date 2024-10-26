@@ -15,6 +15,6 @@ public static class GenderHelper
         }
         
         // Throw an exception if parsing fails or the value is not defined in the enum
-        throw new ArgumentException($"Invalid gender value provided: {gender}");
+        throw new ArgumentException($"Please provide a valid gender! (Male, Female, Other)");
     }
 }

@@ -23,6 +23,7 @@ $ dotnet tool update --global dotnet-ef
 
 3) Start Migrations and update DB
 ------------------------------------
+$ dotnet ef database drop
 $ dotnet ef migrations add Init
 $ dotnet ef database update
 

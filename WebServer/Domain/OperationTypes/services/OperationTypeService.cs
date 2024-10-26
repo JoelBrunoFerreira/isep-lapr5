@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
+using WebServer.Domain.OperationTypes.interfaces;
 
 namespace WebServer.Domain.OperationTypes
 
@@ -41,6 +40,14 @@ namespace WebServer.Domain.OperationTypes
         public async Task<bool> DeleteOperationType(int id)
         {
             return await _repository.DeleteOperationType(id);
+        }
+        
+        public async Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+            var updatedOperationType = await _repository.PatchDeactivateAsync(id, operationTypeDto);
+            if(updatedOperationType == null){
+                return null;
+            }
+            return OperationTypeMapper.MapToDTO(updatedOperationType);
         }
     }
 }

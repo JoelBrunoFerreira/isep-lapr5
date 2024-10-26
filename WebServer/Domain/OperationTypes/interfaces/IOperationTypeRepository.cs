@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-
-namespace WebServer.Domain.OperationTypes
+namespace WebServer.Domain.OperationTypes.interfaces
 {
     public interface IOperationTypeRepository
     {
@@ -9,5 +7,7 @@ namespace WebServer.Domain.OperationTypes
         Task<bool> AddOperationType(OperationType operationType);
         Task<bool> UpdateOperationTypeAsync(OperationType operationType);
         Task<bool> DeleteOperationType(int id);
+        //PATCH - to deactivate
+        Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
     }
 }

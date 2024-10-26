@@ -1,7 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System;
-using System.Threading.Tasks;
 using WebServer.Domain.OperationTypes;
 
 namespace WebServer.Controllers
@@ -45,6 +42,17 @@ namespace WebServer.Controllers
 
             var createdOperationType = await _service.AddOperationType(operationTypeDTO);
             return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
+        }
+
+        [HttpPatch("deactivate/{id}")]
+        public async Task<IActionResult> DeactivateAsync([FromRoute] int id, [FromBody] DeactivateOperationTypeDto deactivateDto)
+        {
+            var updated = await _service.PatchDeactivateAsync(id, deactivateDto);
+            if (updated == null)
+            {
+                return NotFound();
+            }
+            return Ok(updated);
         }
 
         [HttpPut("{id}")]

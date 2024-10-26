@@ -1,0 +1,26 @@
+@startuml ssd_l2
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+participant "Backoffice" as controller <<application>>
+
+admin -> ui: search for Staff profiles
+activate ui
+
+    ui -> controller : GET AllStaffs
+    activate controller
+        controller --> ui : list of Staffs
+    ui --> admin : select staff profile
+    admin -> ui : selected staff profile
+    ui --> admin : confirm deactivation
+    admin -> ui : confirm
+    ui -> controller : PATCH Deactivate StaffProfile (id)
+        controller --> ui : Staff deactivated
+    deactivate controller
+    ui --> admin : successful operation
+deactivate ui
+@enduml

@@ -49,7 +49,7 @@ public class SurgeryRoomController : ControllerBase
     {
         var createdRoom = await _surgeryRoomService.CreateAsync(surgeryRoomRequestDto);
         
-        return CreatedAtAction(nameof(GetById), new { roomNumberId = createdRoom.RoomNumberId }, createdRoom);
+        return CreatedAtAction(nameof(GetById), new { id = createdRoom.RoomNumberId }, createdRoom);
     }
     
     // DELETE

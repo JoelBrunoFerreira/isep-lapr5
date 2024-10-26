@@ -1,0 +1,26 @@
+@startuml ssd_l2
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+participant "Backoffice" as controller <<application>>
+
+admin -> ui: search for operation type
+activate ui
+
+    ui -> controller : GET AllOperationTypes
+    activate controller
+        controller --> ui : list of operationTypes
+    ui --> admin : select operation type
+    admin -> ui : selected operation type
+    ui --> admin : confirm deletion
+    admin -> ui : confirm
+    ui -> controller : PATCH Deactivate OperationType (id)
+        controller --> ui : operation type deactivated
+    deactivate controller
+    ui --> admin : successful operation
+deactivate ui
+@enduml

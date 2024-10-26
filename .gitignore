@@ -26,6 +26,7 @@ WebServer/.vscode/
 
 # Visual Studio
 WebServer/.vs/
+.vs
 
 # Exclude appsettings files
 WebServer/**/appsettings*.json

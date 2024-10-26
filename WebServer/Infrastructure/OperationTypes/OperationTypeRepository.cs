@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using WebServer.Domain.OperationTypes;
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.OperationTypes.interfaces;
 using WebServer.Infrastructure;
 
 public class OperationTypeRepository : IOperationTypeRepository
@@ -54,5 +55,19 @@ public class OperationTypeRepository : IOperationTypeRepository
             return await _context.SaveChangesAsync() > 0;
         }
         return false;
+    }
+
+    //PATCH - deactivate
+    public async Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+        var operationType = await _context.OperationTypes.FirstOrDefaultAsync(x => x.Id == id);
+        
+        if (operationType == null){
+            return null;
+        }
+
+        operationType.IsActive = operationTypeDto.IsActive;
+
+        await _context.SaveChangesAsync();
+        return operationType;
     }
 }

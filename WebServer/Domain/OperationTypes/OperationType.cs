@@ -29,10 +29,13 @@ public class OperationType
      [Range(1, int.MaxValue, ErrorMessage = "Duration must be greater than zero.")]
     public int CleaningDuration { get; set; } // Duration in minutes
 
+    [Required]
+    public bool IsActive {get; set; } 
+   
     public void AddStaffRequirement(string role, int quantity, List<SurgeryPhase> requiredPhases)
     {
         RequiredStaff.AddStaffRequirement(new StaffRequirement(role, quantity, requiredPhases));
     }
 
-    public bool IsActive { get; set; } = true; // Default to active
+    
 }

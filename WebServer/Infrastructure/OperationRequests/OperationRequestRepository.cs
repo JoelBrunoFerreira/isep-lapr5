@@ -65,4 +65,35 @@ public class OperationRequestRepository : IOperationRequestRepository
             await _context.SaveChangesAsync();
         }
     }
+
+   public async Task<List<OperationRequest>> SearchOperationRequestAsync(string patientId, int operationTypeId, PriorityLevel priority, OperationRequestStatus status)
+{
+    // Start with the full dataset
+    var query = _context.Set<OperationRequest>().AsQueryable();
+
+    // Apply filters conditionally based on the provided parameters
+    if (!string.IsNullOrEmpty(patientId))
+    {
+        query = query.Where(or => or.PatientId == patientId);
+    }
+
+    if (operationTypeId > 0) // Assuming 0 is an invalid or default ID
+    {
+        query = query.Where(or => or.OperationTypeId == operationTypeId);
+    }
+
+    if (priority == PriorityLevel.High || priority == PriorityLevel.Medium || priority == PriorityLevel.Low) // Adjust as necessary
+    {
+        query = query.Where(or => or.Priority == priority);
+    }
+
+    if (status == OperationRequestStatus.Planned || status == OperationRequestStatus.Requested) // Adjust as necessary 
+    {
+        query = query.Where(or => or.Status == status);
+    }
+
+    // Execute the query and return results
+    return await query.ToListAsync();
+}
+
 }

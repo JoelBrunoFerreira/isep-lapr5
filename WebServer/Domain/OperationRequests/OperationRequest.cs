@@ -9,7 +9,7 @@ public class OperationRequest
     public int Id { get; set; }
 
     [Required]
-    public int PatientId { get; set; }
+    public string PatientId { get; set; } = string.Empty;
 
     [Required]
     public int DoctorId { get; set; }

@@ -19,5 +19,5 @@ public interface IStaffService
     // DELETE
     Task<bool> DeleteAsync(int id);
     // SEARCH by filters
-    Task<List<StaffDto>> SearchStaff(int staffID, string licenceNumber, string firstName, string lastName, string email, string phoneNumber);
+    Task<List<StaffDto>> SearchStaff(int staffID, string licenceNumber, string firstName, string lastName, string fullName, string email, string phoneNumber);
 }

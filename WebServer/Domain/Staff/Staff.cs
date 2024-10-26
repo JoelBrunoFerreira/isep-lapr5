@@ -9,6 +9,7 @@ public class Staff
     
     [Required]
     [MaxLength(15)]
+    [UniqueLicenseNumberId] // Aplica o validador personalizado
     public string LicenseNumberId { get; set; } = string.Empty;
     
     [Required]

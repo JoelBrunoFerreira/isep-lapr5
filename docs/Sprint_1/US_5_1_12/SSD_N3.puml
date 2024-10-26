@@ -4,7 +4,7 @@ participant "Healthcare Application" as UI <<presentation>>
 participant "IAM System" as IAM
 participant "Controller" as Controller <<application>>
 participant "StaffDTO" as DTO <<dto>>
-participant "Service" as Service <<service>>
+participant "StaffService" as StaffService <<service>>
 participant "Staff" as Staff <<domain>>
 participant "Repository" as Repository <<repository>>
 database Database as Database <<database>>
@@ -21,29 +21,29 @@ UI -->> Admin: Request staff Information
 Admin ->> UI: Provide staff Information
 
 
-UI ->> Controller: POST (Staff information)
+UI ->> Controller: POST (Staff information: First name, Last name, Full name, License number, Email, Phone number)
 activate Controller
-Controller ->> DTO: CreateStaff(required information)
+Controller ->> DTO: CreateStaff(Staff information)
 activate DTO
 DTO -->> Controller: staffDTO
 deactivate DTO
 
-Controller ->> Service: CreateStaff(staffDTO)
-activate Service
-Service ->> Staff: CreateStaff(StaffDTO)
+Controller ->> StaffService: CreateStaff(staffDTO)
+activate StaffService
+StaffService ->> Staff: CreateStaff(StaffDTO)
 activate Staff
-Staff -->> Service: Staff
+Staff -->> StaffService: Staff
 deactivate Staff
 
-Service ->> Repository: CreatePatient(Staff)
+StaffService ->> Repository: CreatePatient(Staff)
 activate Repository
 Repository ->> Database: CreateStaff(Staff)
 Database -->> Repository: Staff
-Repository -->> Service: Staff
+Repository -->> StaffService: Staff
 deactivate Repository
 
-Service -->> Controller: StaffDto
-deactivate Service
+StaffService -->> Controller: StaffDto
+deactivate StaffService
 
 Controller -->> UI: StaffDto
 deactivate Controller

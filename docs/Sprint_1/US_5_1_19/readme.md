@@ -24,9 +24,8 @@
 * **A1** - The doctor can search and filter by operation type, patient name, patient medical record number, date range.
 
 
-* **Q2** - 
-When listing operation requests, should only the operation requests associated to the logged-in doctor be displayed?
-* **A2** - Adoctor can see the operation requests they have submitted as well as the operation requests of a certain patient.
+* **Q2** - When listing operation requests, should only the operation requests associated to the logged-in doctor be displayed?
+* **A2** - A doctor can see the operation requests they have submitted as well as the operation requests of a certain patient.
 
 
 ### 4. Acceptance criteria
@@ -48,11 +47,11 @@ When listing operation requests, should only the operation requests associated t
 
 ### 6.2. SSD
 
-Level 1: 
+Level 1: [SSD_N1](SSD_N1.puml)
 
-Level 2: 
+Level 2: [SSD_N2](SSD_N2.puml)
 
-Level 3: 
+Level 3: [SSD_N3](SSD_N3.puml)
 
 
 ## 7. Tests

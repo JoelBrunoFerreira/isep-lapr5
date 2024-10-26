@@ -83,11 +83,26 @@ public class StaffRepository : IStaffRepository
         {
             existingStaff.Email = patchDto.Email;
         }
-
-        if (!string.IsNullOrEmpty(patchDto.PhoneNumber))
+         if (!string.IsNullOrEmpty(patchDto.PhoneNumber))
         {
             existingStaff.PhoneNumber = patchDto.PhoneNumber;
         }
+
+        if (!string.IsNullOrEmpty(patchDto.FirstName)){
+            existingStaff.FirstName = patchDto.FirstName;
+        }
+
+        if (!string.IsNullOrEmpty(patchDto.LastName)){
+            existingStaff.LastName = patchDto.LastName;
+        }
+        if (!string.IsNullOrEmpty(patchDto.FullName)){
+            existingStaff.FullName = patchDto.FullName;
+        }
+        if (!string.IsNullOrEmpty(patchDto.LicenseNumberId)){
+            existingStaff.LicenseNumberId = patchDto.LicenseNumberId;
+        }
+        
+       
 
         await _context.SaveChangesAsync();
         return existingStaff;

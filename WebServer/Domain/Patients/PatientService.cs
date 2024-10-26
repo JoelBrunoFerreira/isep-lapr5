@@ -114,7 +114,7 @@ namespace WebServer.Domain.Patients
             }
 
             var existingPatient = await _patientRepository.GetPatientByIdAsync(medicalRecordNumber)
-                                  ?? throw new KeyNotFoundException($"Patient with medical record number '{medicalRecordNumber}' not found.");
+                                  ?? throw new ArgumentException($"Patient with medical record number '{medicalRecordNumber}' not found.");
 
             await _patientRepository.DeletePatientAsync(medicalRecordNumber);
             await _patientLogService.LogPatientChangeAsync(existingPatient, "DELETE", "user"); //TODO add user that made the change
@@ -150,5 +150,10 @@ namespace WebServer.Domain.Patients
             return PatientMapper.MapToGetPatientDTO(existingPatient);
         }
 
+        // Get patientID by fullName
+        public Task<string> GetPatientIdByFullName(string fullName)
+        {
+            return _patientRepository.GetPatientIdByNameAsync(fullName);
+        }
     }
 }

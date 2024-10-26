@@ -1,12 +1,13 @@
 # US 5.1.1
 
-## 1. Requirements Engineering
+## 1 - Context
 As an Admin, I want to register new backoffice users (e.g., doctors, nurses,
 technicians, admins) via an out-of-band process, so that they can access the
 backoffice system with appropriate permissions
 
 
-## 2. Customer Specifications and Clarifications
+## 2 - Requirements Engineering
+### 2.1 - Customer Specifications and Clarifications
 From the client clarifications:
 * Question: \
 I'd like to clarify a point about user story 5.1.1, specifically in relation to the requirement that mentions that backoffice users receive a configuration link to set their password and activate their accounts. 
@@ -24,8 +25,7 @@ If we use a DNS domain like the one above and, so, those emails do not actually 
 The username is the "official" email address of the user. for backoffice users, this is the mechanographic number of the collaborator, e.g., D240003 or N190345, and the DNS domain of the system. For instance, Doctor Manuela Fernandes has email "D180023@myhospital.com". The system must allow for an easy configuration of the DNS domain (e.g., environment variable).
 For patients, the username is the email address provided in the patient record and used as identity in the external IAM. for instance patient Carlos Silva has provided his email csilva98@gmail.com the first time he entered the hospital. That email address will be his username when he self-registers in the system
 
-
-## 3. Acceptance Criteria
+### 2.2 Acceptance Criteria
     AC1: Backoffice users (e.g., doctors, nurses, technicians) are registered by an Admin via an internal process, not via self-registration.
 
     AC2: Admin assigns roles (e.g., Doctor, Nurse, Technician) during the registration process.
@@ -36,7 +36,60 @@ For patients, the username is the email address provided in the patient record a
     
     AC5: A confirmation email is sent to verify the user’s registration.
 
+### 2.3 - Key aspects
+    + Only Admins can register new backoffice users.
+
+    + Admin assigns roles during registration.
+
+    + The system enforces strong passwords and verifies registration via a confirmation email.
+
+
+## 3 - Analysis
+### 3.1 - Input Data:
+
+    Typed data:
+        - User's email (string)
+        - Role (string)
+        - User's password (string)
+        - IsActive (boolean)
+        
+### 3.2 - Output Data:
+
+    Generated data:
+        - Username (string)
+        - Email (string)
+        - Role (string)
+        - IsActive (boolean)
+        - Token (string)
+
+### 3.3 - Success Scenario (Backoffice User Registration)
+    Http status code 200 - Success
+
+### 3.4 - Failure Scenarios (Backoffice User Registration)
+    Http status code 400 - Bad Request
+    Messages:
+    - Invalid email format
+    - Invalid role
+    - Invalid password format
+    - Username 'string@string.com' is already taken
 
 
 
-### Work in progress......
+## 4 - Design
+### 4.1 - Use-Case Diagram (optional)
+
+### 4.2 - Class Diagram
+
+### 4.3 - Sequence Diagrams
+
+### 4.4 - State Diagrams
+
+
+## 5 - Tests
+
+
+## 7 - Observations
+*NA*
+
+
+

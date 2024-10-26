@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using WebServer.Domain.AvailabilitySlot;
 using WebServer.Domain.Specialization;
 
@@ -17,6 +18,7 @@ public class StaffDto
     
     public string Email { get; set; } = string.Empty;
 
+    [RegularExpression(@"^\d{9}$", ErrorMessage = "Please provide a valid Phone Number! (9 digits)")]
     public string PhoneNumber { get; set; } = string.Empty;
     
     // ###############################################################################################

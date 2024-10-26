@@ -9,12 +9,12 @@ namespace WebServer.Tests.Domain.Patients
     {
         private readonly Mock<IPatientRepository> _mockPatientRepository;
         private readonly PatientFactory _patientFactory;
-
+        private string _medicalRecordNumber =  "202410000000";
         public PatientFactoryTests()
         {
             // Setup a mock repository
             _mockPatientRepository = new Mock<IPatientRepository>();
-            _mockPatientRepository.Setup(repo => repo.GenerateMedicalRecordNumber()).Returns("202410000000");
+            _mockPatientRepository.Setup(repo => repo.GenerateMedicalRecordNumber()).Returns(_medicalRecordNumber);
 
             // Initialize the PatientFactory with the mocked repository
             _patientFactory = new PatientFactory(_mockPatientRepository.Object);
@@ -34,8 +34,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Invalid Phone Number provided", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO, _medicalRecordNumber));
+            Assert.Equal("Please provide a valid Phone Number! (9 digits)", exception.Message);
         }
         [Fact]
         public void CreateNewPatient_InvalidPhoneNumberLength2_ThrowsArgumentException()
@@ -52,8 +52,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Invalid Phone Number provided", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO, _medicalRecordNumber));
+            Assert.Equal("Please provide a valid Phone Number! (9 digits)", exception.Message);
         }
         [Fact]
         public void CreateNewPatient_InvalidPhoneNumberNULL_ThrowsArgumentException()
@@ -70,8 +70,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Invalid Phone Number provided", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO,_medicalRecordNumber));
+            Assert.Equal("Please provide a valid Phone Number! (9 digits)", exception.Message);
         }
         [Fact]
         public void CreateNewPatient_InvalidPhoneNumberString_ThrowsArgumentException()
@@ -88,8 +88,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Invalid Phone Number provided", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO,_medicalRecordNumber));
+            Assert.Equal("Please provide a valid Phone Number! (9 digits)", exception.Message);
         }
         [Fact]
         public void CreateNewPatient_InvalidEmergencyContact_ThrowsArgumentException()
@@ -106,8 +106,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Invalid Emergency Contact provided", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO,_medicalRecordNumber));
+            Assert.Equal("Please provide a valid Emergency Contact Number! (9 digits)", exception.Message);
         }
 
         [Fact]
@@ -125,8 +125,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Date of Birth cannot be today or in the future", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO,_medicalRecordNumber));
+            Assert.Equal("Please provide a valid Date of Birth! (cannot be today or in the future)", exception.Message);
         }
 
         [Fact]
@@ -144,8 +144,8 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act & Assert
-            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO));
-            Assert.Equal("Date of Birth cannot be today or in the future", exception.Message);
+            var exception = Assert.Throws<ArgumentException>(() => _patientFactory.CreateNewPatient(patientDTO,_medicalRecordNumber));
+            Assert.Equal("Please provide a valid Date of Birth! (cannot be today or in the future)", exception.Message);
         }
         [Fact]
         public void CreateNewPatient_ValidDTO_ReturnsPatient()
@@ -163,7 +163,7 @@ namespace WebServer.Tests.Domain.Patients
             };
 
             // Act
-            var patient = _patientFactory.CreateNewPatient(patientDTO);
+            var patient = _patientFactory.CreateNewPatient(patientDTO, _medicalRecordNumber);
 
             // Assert
             Assert.NotNull(patient);

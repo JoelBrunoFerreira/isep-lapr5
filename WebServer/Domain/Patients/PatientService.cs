@@ -151,9 +151,9 @@ namespace WebServer.Domain.Patients
         }
 
         // Get patientID by fullName
-        public Task<string> GetPatientIdByFullName(string fullName)
+        public async Task<string> GetPatientIdByFullName(string fullName)
         {
-            return _patientRepository.GetPatientIdByNameAsync(fullName);
+            return await _patientRepository.GetPatientIdByNameAsync(fullName);
         }
     }
 }

@@ -182,7 +182,8 @@ namespace WebServer.Infrastructure.Patients
                 throw new KeyNotFoundException($"Patient '{fullName}' not found.");
             }
 
-            return patient.MedicalRecordNumber;
+            return patient.MedicalRecordNumber.ToString();
         }
     }
+
 }

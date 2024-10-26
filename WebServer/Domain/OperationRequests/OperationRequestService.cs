@@ -1,15 +1,18 @@
 
-namespace WebServer.Domain.OperationRequests;
+using WebServer.Domain.Patients;
 
-using WebServer.Domain.OperationRequests.DTO;
+namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequestService : IOperationRequestService
 {
     private readonly IOperationRequestRepository _operationRequestRepository;
 
-    public OperationRequestService(IOperationRequestRepository operationRequestRepository)
+    private readonly IPatientRepository _patientRepository;
+
+    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IPatientRepository patientRepository)
     {
         _operationRequestRepository = operationRequestRepository;
+        _patientRepository = patientRepository;
     }
 
     public async Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync()
@@ -26,11 +29,11 @@ public class OperationRequestService : IOperationRequestService
         return operationRequestDTO;
     }
 
-       public async Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO)
+    public async Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO)
     {
         var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
         await _operationRequestRepository.AddOperationRequestAsync(operationRequest);
-        
+
         operationRequestDTO.Id = operationRequest.Id;
     }
 
@@ -44,9 +47,21 @@ public class OperationRequestService : IOperationRequestService
         await _operationRequestRepository.DeleteOperationRequestAsync(id);
     }
 
-    public Task<List<OperationRequestSearchDTO>> SearchOperationRequests(string patientId, string operationTypeId, string priority, string status)
+    public async Task<List<OperationRequestDTO>> SearchOperationRequests(string patientName, string operationTypeId, string priority, string status)
     {
-        throw new NotImplementedException();
+        var patientId = _patientRepository.GetPatientIdByNameAsync(patientName);
+
+        if (string.IsNullOrWhiteSpace(patientName) &&
+                string.IsNullOrWhiteSpace(operationTypeId) &&
+                string.IsNullOrWhiteSpace(priority) &&
+                string.IsNullOrWhiteSpace(status))
+        {
+            var allOperationRequests = await _operationRequestRepository.GetAllOperationRequestsAsync();
+            return allOperationRequests.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
+        }
+        int operationTypeIdInt = string.IsNullOrEmpty(operationTypeId) ? 0 : int.Parse(operationTypeId);
+         var filteredOperationRequest = await _operationRequestRepository.SearchOperationRequestAsync(patientId.ToString(), operationTypeIdInt, PriorityLevel.High, OperationRequestStatus.Requested);
+        return filteredOperationRequest.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
     }
 
 
@@ -70,7 +85,7 @@ public class OperationRequestService : IOperationRequestService
         }
 
         // Call repository method to search for staff based on the provided criteria
-        var filteredStaff = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, fullName, email, phoneNumber);
-        return filteredStaff.Select(StaffMapper.ToStaffDto).ToList();
+        var filteredOperationRequest = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, fullName, email, phoneNumber);
+        return filteredOperationRequest.Select(StaffMapper.ToStaffDto).ToList();
     } */
 }

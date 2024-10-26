@@ -44,18 +44,18 @@ namespace WebServer.Domain.Patients
             // Validate Phone Number
             if (string.IsNullOrWhiteSpace(patientDTO.PhoneNumber) || !IsValidPhoneNumber(patientDTO.PhoneNumber))
             {
-                throw new ArgumentException("Invalid Phone Number provided");
+                throw new ArgumentException("Please provide a valid Phone Number! (9 digits)");
             }
 
             // Validate Emergency Contact
             if (string.IsNullOrWhiteSpace(patientDTO.EmergencyContact) || !IsValidPhoneNumber(patientDTO.EmergencyContact))
             {
-                throw new ArgumentException("Invalid Emergency Contact provided");
+                throw new ArgumentException("Please provide a valid Emergency Contact Number! (9 digits)");
             }
             // Validate Date of Birth
             if (patientDTO.DateOfBirth >= DateTime.Today)
             {
-                throw new ArgumentException("Date of Birth cannot be today or in the future");
+                throw new ArgumentException("Please provide a valid Date of Birth! (cannot be today or in the future)");
             }
         }
         private bool IsValidPhoneNumber(string phoneNumber)

@@ -30,16 +30,30 @@ namespace WebServer.Controllers
         [HttpPost]
         public async Task<ActionResult> AddPatient(PatientDTO patientDto)
         {
-            if (!ModelState.IsValid)
+
+            try
             {
-                return BadRequest(ModelState);
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
+                var patientResult = await _patientService.AddPatientAsync(patientDto);
+                return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientResult);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                // Return a generic error response for other exceptions
+                return StatusCode(500, new { error = "An unexpected error occurred." });
+
             }
 
-            var patientResult = await _patientService.AddPatientAsync(patientDto);
-            return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientResult);
         }
         // GET by MedicalRecordNumber
-        // ----------------------------------------------------------------------------------
+        // ------\----------------------------------------------------------------------------
         [HttpGet("{medicalRecordNumber}")]
         public async Task<ActionResult<GetPatientDTO>> GetPatientById(string medicalRecordNumber)
         {

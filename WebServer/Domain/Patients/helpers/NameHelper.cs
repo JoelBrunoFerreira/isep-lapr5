@@ -22,7 +22,7 @@ public static class NameHelper
     {
         if (string.IsNullOrWhiteSpace(fullName) || fullName.Trim().Split(' ').Length < 2)
         {
-            throw new ArgumentException("Please provide a valid full name. (min 2 names)");
+            throw new ArgumentException("Please provide a valid full name! (min 2 names)");
         }
     }
 }

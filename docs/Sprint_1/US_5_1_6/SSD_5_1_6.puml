@@ -1,0 +1,44 @@
+@startuml SSD_5_1_6
+
+actor "Backoffice User" as User
+
+participant "AccountController" as Controller
+participant "UserManager" as Manager
+participant "SignInManager" as SignInManager
+participant "User Database" as DB
+participant "UsersService" as Service
+
+User -> Controller: POST /login-BackOfficeUser\n(LoginBackOfficeUserDto)
+Controller -> Controller: Validate LoginBackOfficeUserDto
+
+alt Invalid ModelState
+    Controller -> User: HTTP 400 Bad Request
+else Valid Request
+    Controller -> Manager: Users.FirstOrDefaultAsync(email)
+    Manager -> DB: Fetch User by Email
+
+    alt User Not Found
+        Manager --> Controller: Null User
+        Controller -> User: HTTP 401 Unauthorized\nInvalid username
+    else User Found
+        Manager --> Controller: User Object
+        Controller -> SignInManager: CheckPasswordSignInAsync(User, Password)
+        
+        alt Invalid Password
+            SignInManager --> Controller: Login Failed
+            Controller -> User: HTTP 401 Unauthorized\nInvalid password
+        else Valid Password
+            SignInManager --> Controller: Login Success
+
+            Controller -> Manager: GetRolesAsync(User)
+            Manager --> Controller: User Roles
+
+            Controller -> Service: CreateToken(User)
+            Service --> Controller: JWT Token
+            
+            Controller -> User: HTTP 200 OK\nLogin success\nUser details + Token
+        end
+    end
+end
+
+@enduml

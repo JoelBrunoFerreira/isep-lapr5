@@ -24,6 +24,9 @@ namespace WebServer.Domain.Patients
         Task<List<Patient>> SearchPatientsAsync(PatientSearchDTO searchDTO);
         // Generate MedicalRecordNumber
         string GenerateMedicalRecordNumber();
+
+        // Get patient ID (Medical Record Number) by name
+        Task<string> GetPatientIdByNameAsync(string fullName);
         
     }
 }

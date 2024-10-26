@@ -150,5 +150,10 @@ namespace WebServer.Domain.Patients
             return PatientMapper.MapToGetPatientDTO(existingPatient);
         }
 
+        // Get patientID by fullName
+        public Task<string> GetPatientIdByFullName(string fullName)
+        {
+            return _patientRepository.GetPatientIdByNameAsync(fullName);
+        }
     }
 }

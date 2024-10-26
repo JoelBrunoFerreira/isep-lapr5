@@ -21,4 +21,6 @@ public interface IStaffRepository
     
     // Check if id exists
     Task<bool> StaffExists(int id);
+    // GET by filters
+    Task<List<Staff>> SearchStaffAsync(int staffID, string licenceNumber, string firstName, string lastName, string email, string phoneNumber);
 }

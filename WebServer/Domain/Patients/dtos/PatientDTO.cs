@@ -11,13 +11,13 @@ namespace WebServer.Domain.Patients
 
         public string Gender { get; set; } = string.Empty; // Gender as string, which we will validate later.
 
-        [RegularExpression(@"^\d{9}$", ErrorMessage = "Emergency contact must be exactly 9 digits.")]
+        [RegularExpression(@"^\d{9}$", ErrorMessage = "Please provide a valid Phone Number! (9 digits)")]
         public string PhoneNumber { get; set; } = string.Empty;
 
         [EmailAddress]
         public string Email { get; set; } = string.Empty;
 
-        [RegularExpression(@"^\d{9}$", ErrorMessage = "Emergency contact must be exactly 9 digits.")]
+       [RegularExpression(@"^\d{9}$", ErrorMessage = "Please provide a valid Phone Number! (9 digits)")]
         public string EmergencyContact { get; set; } = string.Empty;
 
         public string MedicalRecord { get; set; } = string.Empty; // Optional field

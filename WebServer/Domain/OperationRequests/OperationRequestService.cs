@@ -1,5 +1,7 @@
 namespace WebServer.Domain.OperationRequests;
 
+using WebServer.Domain.OperationRequests.DTO;
+
 public class OperationRequestService : IOperationRequestService
 {
     private readonly IOperationRequestRepository _operationRequestRepository;
@@ -9,14 +11,18 @@ public class OperationRequestService : IOperationRequestService
         _operationRequestRepository = operationRequestRepository;
     }
 
-    public async Task<List<OperationRequest>> GetAllOperationRequestsAsync()
+    public async Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync()
     {
-        return await _operationRequestRepository.GetAllOperationRequestsAsync();
+         var operationRequests = await _operationRequestRepository.GetAllOperationRequestsAsync();
+        var operationRequestDTOs = operationRequests.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
+        return operationRequestDTOs;
     }
 
-    public async Task<OperationRequest> GetOperationRequestByIdAsync(int id)
+    public async Task<OperationRequestDTO> GetOperationRequestByIdAsync(int id)
     {
-        return await _operationRequestRepository.GetOperationRequestByIdAsync(id);
+        var operationRequest = await _operationRequestRepository.GetOperationRequestByIdAsync(id);
+        var operationRequestDTO = OperationRequestMapper.MapToOperationRequestDTO(operationRequest);
+        return operationRequestDTO;
     }
 
        public async Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO)
@@ -27,10 +33,9 @@ public class OperationRequestService : IOperationRequestService
         operationRequestDTO.Id = operationRequest.Id;
     }
 
-    public async Task UpdateOperationRequestAsync(int id, OperationRequestDTO operationRequestDTO)
+    public async Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDTO)
     {   
-    var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
-        await _operationRequestRepository.UpdateOperationRequestAsync(id, operationRequest);
+        await _operationRequestRepository.UpdateOperationRequestAsync(id, operationRequestDTO);
     }
 
     public async Task DeleteOperationRequestAsync(int id)

@@ -5,6 +5,7 @@ namespace WebServer.Controllers
     using System.Collections.Generic;
     using System.Threading.Tasks;
     using WebServer.Domain.OperationRequests;
+    using WebServer.Domain.OperationRequests.DTO;
 
     [Route("api/v1/operation/request")]
     [ApiController]
@@ -55,16 +56,17 @@ namespace WebServer.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateOperationRequest(int id, [FromBody] OperationRequestDTO operationRequestDTO)
+        public async Task<IActionResult> UpdateOperationRequest(int id, [FromBody] PatchOperationRequestDTO operationRequestDTO)
         {
-            if (operationRequestDTO == null || id != operationRequestDTO.Id)
+            try
             {
-                return BadRequest();
+                await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
+                return NoContent();
             }
-
-            await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
-            
-            return NoContent();
+            catch (Exception)
+            {
+                return NotFound($"OperationRequest with ID {id} not found");
+            }
         }
 
         [HttpDelete("{id}")]

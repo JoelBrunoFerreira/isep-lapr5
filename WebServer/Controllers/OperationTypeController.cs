@@ -18,16 +18,16 @@ namespace WebServer.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<OperationTypeDTO>>> GetAllAsync()
+        public async Task<ActionResult<List<OperationTypeDTO>>> GetAllAsync()
         {
-            var operationTypes = _service.GetAllOperationTypes();
+            var operationTypes = await _service.GetAllOperationTypes();
             return Ok(operationTypes);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<OperationTypeDTO>> GetByIdAsync(int id)
         {
-            var operationType = _service.GetOperationTypeById(id);
+            var operationType = await _service.GetOperationTypeById(id);
             if (operationType == null)
             {
                 return NotFound();
@@ -43,7 +43,7 @@ namespace WebServer.Controllers
                 return BadRequest(ModelState);
             }
 
-            var createdOperationType = _service.AddOperationType(operationTypeDTO);
+            var createdOperationType = await _service.AddOperationType(operationTypeDTO);
             return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
         }
 
@@ -60,7 +60,7 @@ namespace WebServer.Controllers
                 return BadRequest(ModelState);
             }
 
-            var updated = _service.UpdateOperationType(operationTypeDTO);
+            var updated = await _service.UpdateOperationType(operationTypeDTO);
             if (!updated)
             {
                 return NotFound();
@@ -72,7 +72,7 @@ namespace WebServer.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(int id)
         {
-            var deleted = _service.DeleteOperationType(id);
+            var deleted = await _service.DeleteOperationType(id);
             if (!deleted)
             {
                 return NotFound();

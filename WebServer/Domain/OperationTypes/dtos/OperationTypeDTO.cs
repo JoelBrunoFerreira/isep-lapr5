@@ -10,4 +10,5 @@ public class OperationTypeDTO
     public int SurgeryProcessDuration { get; set; } // Duration in minutes
     public int CleaningDuration { get; set; } // Duration in minutes
     public List<StaffRequirementDTO> RequiredStaff { get; set; } = new List<StaffRequirementDTO>();
+    public bool IsActive { get; set; }
 }

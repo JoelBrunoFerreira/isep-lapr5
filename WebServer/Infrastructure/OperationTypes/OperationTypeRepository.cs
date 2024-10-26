@@ -13,18 +13,18 @@ public class OperationTypeRepository : IOperationTypeRepository
         _context = context;
     }
 
-    public IEnumerable<OperationType> GetAllOperationTypes()
+    public async Task<List<OperationType>> GetAllOperationTypes()
     {
-        return _context.OperationTypes.Include(o => o.RequiredStaff).ToList();
+        return await _context.OperationTypes.Include(o => o.RequiredStaff).ToListAsync();
     }
 
-    public OperationType GetOperationTypeById(int id)
+    public async Task<OperationType> GetOperationTypeById(int id)
     {
     // Start Generation Here
-    var operationType = _context.OperationTypes
+    var operationType = await _context.OperationTypes
         .Include(o => o.RequiredStaff)
             .ThenInclude(rs => rs.StaffRequirements)
-        .FirstOrDefault(o => o.Id == id);
+        .FirstOrDefaultAsync(o => o.Id == id);
     if (operationType == null)
     {
         throw new Exception("OperationType not found.");
@@ -33,25 +33,25 @@ public class OperationTypeRepository : IOperationTypeRepository
 
     }
 
-    public bool AddOperationType(OperationType operationType)
+    public async Task<bool> AddOperationType(OperationType operationType)
     {
-        _context.OperationTypes.Add(operationType);
-        return _context.SaveChanges() > 0;
+        await _context.OperationTypes.AddAsync(operationType);
+        return await _context.SaveChangesAsync() > 0;
     }
 
-    public bool UpdateOperationTypeAsync(OperationType operationType)
+    public async Task<bool> UpdateOperationTypeAsync(OperationType operationType)
     {
         _context.OperationTypes.Update(operationType);
-        return _context.SaveChanges() > 0;
+        return await _context.SaveChangesAsync() > 0;
     }
 
-    public bool DeleteOperationType(int id)
+    public async Task<bool> DeleteOperationType(int id)
     {
-        var operationType = _context.OperationTypes.Find(id);
+        var operationType = await _context.OperationTypes.FindAsync(id);
         if (operationType != null)
         {
             _context.OperationTypes.Remove(operationType);
-            return _context.SaveChanges() > 0;
+            return await _context.SaveChangesAsync() > 0;
         }
         return false;
     }

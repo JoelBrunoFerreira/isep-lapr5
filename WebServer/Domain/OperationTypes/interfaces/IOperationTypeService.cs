@@ -1,0 +1,12 @@
+using System.Collections.Generic;
+
+namespace WebServer.Domain.OperationTypes;
+
+public interface IOperationTypeService
+{
+    Task<List<OperationTypeDTO>> GetAllOperationTypes();
+    Task<OperationTypeDTO> GetOperationTypeById(int id);
+    Task<OperationTypeDTO> AddOperationType(OperationTypeDTO operationTypeDTO);
+    Task<bool> UpdateOperationType(OperationTypeDTO operationTypeDTO);
+    Task<bool> DeleteOperationType(int id);
+}

@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Collections.Generic;
 using WebServer.Domain.OperationTypes;
+using System.Linq.Expressions;
+using WebServer.Domain.Surgeries;
 
 namespace WebServer.Domain.OperationTypes
 
@@ -8,7 +10,7 @@ namespace WebServer.Domain.OperationTypes
     public static class OperationTypeMapper
     {
         // Maps OperationType to OperationTypeDTO
-        public static OperationTypeDTO MapToOperationTypeDTO(OperationType operationType)
+        public static OperationTypeDTO MapToDTO(OperationType operationType)
         {
             return new OperationTypeDTO
             {
@@ -17,13 +19,13 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationType.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationType.SurgeryProcessDuration,
                 CleaningDuration = operationType.CleaningDuration,
-                RequiredStaff = operationType.RequiredStaff.StaffRequirements
-                    .Select(sr => new StaffRequirementDTO
-                    {
-                        Role = sr.Role,
-                        Quantity = sr.Quantity,
-                        RequiredPhases = sr.RequiredPhases
-                    }).ToList()
+                RequiredStaff = operationType.RequiredStaff.StaffRequirements.Select(sr => new StaffRequirementDTO
+                {
+                    Role = sr.Role,
+                    Quantity = sr.Quantity,
+                    RequiredPhases = sr.RequiredPhases
+                }).ToList(),
+                IsActive = operationType.IsActive
             };
         }      
         
@@ -43,7 +45,8 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationTypeDTO.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationTypeDTO.SurgeryProcessDuration,
                 CleaningDuration = operationTypeDTO.CleaningDuration,
-                RequiredStaff = requiredStaff
+                RequiredStaff = requiredStaff,
+                IsActive = operationTypeDTO.IsActive
             };
         }
     }

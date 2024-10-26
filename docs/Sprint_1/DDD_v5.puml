@@ -1,7 +1,21 @@
-EmergencyContact@startuml Domain Model
+@startuml Domain Model
 'left to right direction
+
 note "PlanningService \n <<Service>>" as Service
 
+'=== User Aggregate ===
+package User_Aggregate <<Rectangle>>{
+    entity User <<Root>>
+    class UserID <<Value Object>>
+    class Username <<Value Object>>
+    class Role <<Enum>>
+    class Active <<Value Object>>
+
+    User -- "1" UserID
+    User -- "1" Username
+    User -- "1" Role
+    User -- "1" Active
+}
 '=== OperationType Aggregate ===
 package OperationType_Aggregate <<Rectangle>> {
     entity OperationType <<Root>> {
@@ -13,11 +27,13 @@ package OperationType_Aggregate <<Rectangle>> {
     class Description <<Value Object>> {
     }
     class Phase <<Enum>>
+    class Duration <<Value Object>>
 
-    OperationType --> "3" Phase
-    OperationType --> "1" OperationTypeID
-    OperationType --> "1" EstimateDuration
-    OperationType --> "1" Description
+    OperationType -- "3" Phase
+    OperationType -- "1" OperationTypeID
+    OperationType -- "1" EstimateDuration
+    OperationType -- "1" Description
+    Phase -- "1" Duration
 }
 
 '=== OperationRequest Aggregate ===
@@ -30,10 +46,10 @@ package OperationRequest_Aggregate <<Rectangle>> {
     }
     class OperationPriority <<Value Object>> {
     }
-    OperationRequest --> "1" OperationRequestID
-    OperationRequest --> "1" Deadline
-    OperationRequest --> "1" OperationPriority
-    OperationRequest --> "1" OperationType
+    OperationRequest -- "1" OperationRequestID
+    OperationRequest -- "1" Deadline
+    OperationRequest -- "1" OperationPriority
+    OperationRequest -- "1" OperationType
 }
 
 '=== Patient Aggregate ===
@@ -61,33 +77,19 @@ package Patient_Aggregate <<Rectangle>> {
     class AppointmentHistory <<List>> {
     }
 
-    Patient  --> "1" MedicalRecordNumber
-    Patient  --> "1" MedicalRecord
-    Patient --> "1" FullName
-    Patient --> "1" DateOfBirth
-    Patient --> "1" Gender
-    Patient --> "1...*" EmergencyContact
-    Patient --> "1" Email
-    Patient --> "1" PhoneNumber
-    Patient --> "0...*" AppointmentHistory
+    Patient  -- "1" MedicalRecordNumber
+    Patient  -- "1" MedicalRecord
+    Patient -- "1" FullName
+    Patient -- "1" DateOfBirth
+    Patient -- "1" Gender
+    Patient -- "1...*" EmergencyContact
+    Patient -- "1" Email
+    Patient -- "1" PhoneNumber
+    Patient -- "0...*" AppointmentHistory
 }
-/'
-    class MedicalRecordNumber <<Unique / Value Object>> {
-    }
-    class FamilyHistory <<Value Object>> {
-    }
-    class Allergies <<Value Object>>
-    class ChronicConditions <<Value Object>>
-    class UpdateDateTime <<Value Object>>MedicalRecord --> "1" MedicalRecordNumber
-      MedicalRecord --> "1" FamilyHistory
-      MedicalRecord --> "1...*" UpdateDateTime
-      MedicalRecord --> "1" Allergies
-      MedicalRecord --> "1" ChronicConditions
-      MedicalRecord --> "1" Staff
-'/
 
 
-'=== Doctor/Staff? Aggregate ===
+'=== Staff Aggregate ===
 package Staff_Aggregate <<Rectangle>>{
     entity Staff <<Aggregate Root>> {
     }
@@ -96,19 +98,16 @@ package Staff_Aggregate <<Rectangle>>{
     }
     class LicenseNumber <<Unique>> {
     }
-    class AvailabilitySlots <<Value Object>> {
-    }
     class Email <<Value Object>> {
     }
     class PhoneNumber <<Value Object>> {
     }
 
-    Staff --> "1" StaffID
-    Staff --> "1" FullName
-    Staff --> "1" LicenseNumber
-    Staff --> "1...*" AvailabilitySlots
-    Staff --> "1" Email
-    Staff --> "1" PhoneNumber
+    Staff -- "1" StaffID
+    Staff -- "1" FullName
+    Staff -- "1" LicenseNumber
+    Staff -- "1" Email
+    Staff -- "1" PhoneNumber
 }
 
 '=== Specialization Aggregate ===
@@ -119,8 +118,8 @@ package Specialization_Aggregate <<Rectangle>>{
     }
     class Name <<Value Object>> {
     }
-    Specialization --> "1" SpecializationID
-    Specialization --> "1" Name
+    Specialization -- "1" SpecializationID
+    Specialization -- "1" Name
 }
 
 '=== Appointment Aggregate ===
@@ -133,11 +132,23 @@ package Appointment_Aggregate <<Rectangle>>{
     }
     class Status <<Enum>> {
     }
-    Appointment --> "1" AppointmentID
-    Appointment --> "1" DateTime
-    Appointment --> "1" Status
+    Appointment -- "1" AppointmentID
+    Appointment -- "1" DateTime
+    Appointment -- "1" Status
 }
+'=== AvailabilitySlot Aggregate ===
+package AvailabilitySlot_Aggregate <<Rectangle>>{
+    entity AvailabilitySlot <<Root>> {
+    }
+    class SlotID<<Value Object>>
+    class StartDateTime <<ValueObject>>
+    class EndDateTime <<Value Object>>
 
+    AvailabilitySlot -- "1" SlotID
+    AvailabilitySlot -- "1" StartDateTime
+    AvailabilitySlot -- "1" EndDateTime
+
+}
 '=== Room Aggregate ===
 package SurgeryRoom_Aggregate <<Rectangle>>{
     entity SurgeryRoom <<Root>> {
@@ -152,15 +163,12 @@ package SurgeryRoom_Aggregate <<Rectangle>>{
     }
     class Status <<Value Object>> {
     }
-    class MaintenanceSlots <<Value Object>> {
-    }
 
-    SurgeryRoom --> "1" RoomNumber
-    SurgeryRoom --> "1" Type
-    SurgeryRoom --> "1" Capacity
-    SurgeryRoom --> "1...*" Equipment
-    SurgeryRoom --> "1" Status
-    SurgeryRoom --> "1...*" MaintenanceSlots
+    SurgeryRoom -- "1" RoomNumber
+    SurgeryRoom -- "1" Type
+    SurgeryRoom -- "1" Capacity
+    SurgeryRoom -- "1...*" Equipment
+    SurgeryRoom -- "1" Status
 }
 
 SurgeryRoom .. Service
@@ -175,8 +183,13 @@ Appointment --> "1" SurgeryRoom
 OperationRequest --> "1" Patient
 OperationRequest --> "1" Staff : Doctor
 
-Staff --> "1" Specialization
+Staff o-- "1" Specialization
+
+Staff --> "1" User
+Patient --> "0|1" User
 
 OperationType --> "2...*" Specialization  : Required Staff
 
+Staff --> "0...*" AvailabilitySlot
+SurgeryRoom --> "0...*" AvailabilitySlot : MaintenanceSlots
 @enduml

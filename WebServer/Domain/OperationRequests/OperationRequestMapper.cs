@@ -6,11 +6,13 @@ public static class OperationRequestMapper
     {
         return new OperationRequestDTO
         {
+            Id = operationRequest.Id,
             PatientId = operationRequest.PatientId,
             DoctorId = operationRequest.DoctorId,
             OperationTypeId = operationRequest.OperationTypeId,
             DeadLineDate = operationRequest.DeadLineDate,
-            Priority = operationRequest.Priority
+            Priority = operationRequest.Priority,
+            Status = operationRequest.Status
         };
     }
     
@@ -18,11 +20,14 @@ public static class OperationRequestMapper
     {
         return new OperationRequest
         {
+            Id = operationRequestDTO.Id,
             PatientId = operationRequestDTO.PatientId,
             DoctorId = operationRequestDTO.DoctorId,
             OperationTypeId = operationRequestDTO.OperationTypeId,
             DeadLineDate = operationRequestDTO.DeadLineDate,
-            Priority = operationRequestDTO.Priority
+            Priority = operationRequestDTO.Priority,
+            Status = operationRequestDTO.Status
         };
     }
+
 }

@@ -2,7 +2,7 @@ namespace WebServer.Domain.OperationRequests.DTO;
 
 public class CreateOperationRequestDTO
 {
-    public int PatientId { get; set; }
+    public string PatientId { get; set; }
     public int DoctorId { get; set; }
     public int OperationTypeId { get; set; }
     public DateTime DeadLineDate { get; set; }

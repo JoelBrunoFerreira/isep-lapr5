@@ -44,7 +44,7 @@ namespace WebServer.Controllers
             {
                 return BadRequest(new { error = ex.Message });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // Return a generic error response for other exceptions
                 return StatusCode(500, new { error = "An unexpected error occurred." });

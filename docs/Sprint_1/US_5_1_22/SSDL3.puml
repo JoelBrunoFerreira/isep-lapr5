@@ -7,7 +7,7 @@ skinparam shadowing true
 actor "Admin" as admin
 participant "Superbook Application" as ui <<presentation>>
 participant "Controller" as controller <<application>>
-participant "OperarionTypeDTO" as dto <<DTO>>
+participant "OperationTypeDTO" as dto <<DTO>>
 participant "Service" as service <<service>>
 participant "OperationType" as operationType <<domain>>
 participant "Repository" as repo <<repository>>
@@ -16,40 +16,41 @@ database "Database" as db <<database>>
 admin -> ui: search for operation type 
 activate ui
 
-    ui -> controller : GET AllOperationTypes
+    ui -> controller : GET api/v1/operationtype
     activate controller
         controller -> service : getAllOperationTypes()
         activate service
             service -> repo : getAllOperationTypes()
             activate repo
                 repo->db : getAllOperationTypes()
-               activate db
+                activate db
                     db --> repo : List of OperationTypes
-               deactivate db
-               repo --> operationType : List of operation types
-               deactivate repo
+                deactivate db
+                repo --> operationType : List of operation types
+                deactivate repo
             operationType --> service
             service --> dto : list of OperationTypeDTOs
         deactivate service
-            dto --> controller
+        dto --> controller
         controller --> ui : list of OperationTypes
     deactivate controller
-    ui --> admin : select OperationType
-    admin -> ui : selected OperationType (id)
+    ui --> admin : display operation types
+    admin -> ui : select OperationType (id)
     ui --> admin : confirm inactivation
     admin -> ui : confirm
-    ui -> controller : PUT Inactivate OperationType (id)
+    ui -> controller : PUT api/v1/operationtype/{id}/inactivate
     activate controller
-        controller -> service : inactivateOperationType (id)
+        controller -> service : inactivateOperationType(id)
         activate service
-            service -> repo : inactivateOperationType (id)
+            service -> repo : inactivateOperationType(id)
             activate repo
-                repo -> db : set OperationType IsActive = false (id)
+                repo -> db : inactivateOperationType(id)
+                db --> repo : result
                 repo --> service : operation type inactivated
             deactivate repo
             service --> controller : operation type inactivated
-         deactivate service
-         controller --> ui : operation type inactivated
+        deactivate service
+        controller --> ui : 200 OK
     deactivate controller
     ui --> admin : Operation type inactivated successfully
 deactivate ui

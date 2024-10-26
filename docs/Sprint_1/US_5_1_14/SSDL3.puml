@@ -1,0 +1,57 @@
+@startuml ssd_l3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Admin" as admin
+participant "Superbook Application" as ui <<presentation>>
+participant "Controller" as controller <<application>>
+participant "StaffDTO" as dto <<DTO>>
+participant "Service" as service <<service>>
+participant "Staff" as staff <<domain>>
+participant "Repository" as repo <<repository>>
+database "Database" as db <<database>>
+
+admin -> ui: search for staff
+activate ui
+
+    ui -> controller : GET api/v1/staff
+    activate controller
+        controller -> service : getAllStaff()
+        activate service
+            service -> repo : getAllStaff()
+            activate repo
+                repo->db : getAllStaff()
+                activate db
+                    db --> repo : List of Staff
+                deactivate db
+                repo --> staff : List of staff members
+                deactivate repo
+            staff --> service
+            service --> dto : list of StaffDTOs
+        deactivate service
+        dto --> controller
+        controller --> ui : list of Staff
+    deactivate controller
+    ui --> admin : display staff members
+    admin -> ui : select Staff (id)
+    ui --> admin : confirm deactivation
+    admin -> ui : confirm
+    ui -> controller : PUT api/v1/staff/{id}/deactivate
+    activate controller
+        controller -> service : deactivateStaff(id)
+        activate service
+            service -> repo : deactivateStaff(id)
+            activate repo
+                repo -> db : deactivateStaff(id)
+                db --> repo : result
+                repo --> service : staff deactivated
+            deactivate repo
+            service --> controller : staff deactivated
+        deactivate service
+        controller --> ui : 200 OK
+    deactivate controller
+    ui --> admin : Staff member deactivated successfully
+deactivate ui
+@enduml

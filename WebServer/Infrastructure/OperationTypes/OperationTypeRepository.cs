@@ -64,7 +64,7 @@ public class OperationTypeRepository : IOperationTypeRepository
             return null;
         }
 
-        operationType.IsActive = false;
+        operationType.IsActive = operationTypeDto.IsActive;
 
         await _context.SaveChangesAsync();
         return operationType;

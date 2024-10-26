@@ -17,10 +17,11 @@ namespace WebServer.Domain.Patients
             // Validate the DTO (throws an exception if validation fails)
             ValidateDTO(patientDTO);
             // Verify if the patient already exists
-            if (_patientRepository.GetPatientByEmailAndPhoneNumberAsync(patientDTO.Email, patientDTO.PhoneNumber).Result != null){
+            if (_patientRepository.GetPatientByEmailAndPhoneNumberAsync(patientDTO.Email, patientDTO.PhoneNumber).Result != null)
+            {
                 throw new ArgumentException("Patient with the same email or phone number already exists.");
             }
-    
+
 
             // Create and return a new patient entity
             return new Patient
@@ -40,7 +41,6 @@ namespace WebServer.Domain.Patients
 
         private void ValidateDTO(PatientDTO patientDTO)
         {
-
             // Validate Phone Number
             if (string.IsNullOrWhiteSpace(patientDTO.PhoneNumber) || !IsValidPhoneNumber(patientDTO.PhoneNumber))
             {
@@ -52,15 +52,17 @@ namespace WebServer.Domain.Patients
             {
                 throw new ArgumentException("Please provide a valid Emergency Contact Number! (9 digits)");
             }
+
             // Validate Date of Birth
             if (patientDTO.DateOfBirth >= DateTime.Today)
             {
                 throw new ArgumentException("Please provide a valid Date of Birth! (cannot be today or in the future)");
             }
         }
+
         private bool IsValidPhoneNumber(string phoneNumber)
         {
-            // Example: valid phone numbers contain exactly 10 digits
+            // Adjusting regex to exactly 9 digits
             return Regex.IsMatch(phoneNumber, @"^\d{9}$");
         }
     }

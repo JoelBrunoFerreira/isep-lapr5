@@ -24,7 +24,7 @@ namespace WebServer.Tests.Domain.Patients
 
         [Theory]
         [InlineData("InvalidGender")]
-        [InlineData("")]
+        [InlineData("")] // Uncommented to test empty string
         [InlineData("123")]
         public void GetGender_InvalidGenderString_ThrowsArgumentException(string invalidGender)
         {

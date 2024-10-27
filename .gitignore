@@ -40,3 +40,9 @@ WebServer/Migrations/
 # .NET Core build folders
 WebServer/bin/
 WebServer/obj/
+
+# .NET Core build folders from xunit
+Domain.Tests/bin
+Domain.Tests/obj
+
+

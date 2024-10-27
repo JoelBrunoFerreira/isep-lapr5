@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {}
+    "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/Domain.Tests/Domain.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {
+    "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/Domain.Tests/Domain.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
+        "projectUniqueName": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/Domain.Tests/Domain.Tests.csproj",
         "projectName": "Domain.Tests",
-        "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
-        "packagesPath": "C:\\Users\\vns30\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\obj\\",
+        "projectPath": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/Domain.Tests/Domain.Tests.csproj",
+        "packagesPath": "/home/joelbruno/.nuget/packages/",
+        "outputPath": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/Domain.Tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\vns30\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/joelbruno/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -26,8 +26,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
-                "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj"
+              "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/WebServer.csproj": {
+                "projectPath": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/WebServer.csproj"
               }
             }
           }
@@ -36,11 +36,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -87,26 +82,32 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.8, 8.0.8]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.108/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
+    "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/WebServer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
+        "projectUniqueName": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/WebServer.csproj",
         "projectName": "WebServer",
-        "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
-        "packagesPath": "C:\\Users\\vns30\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\obj\\",
+        "projectPath": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/WebServer.csproj",
+        "packagesPath": "/home/joelbruno/.nuget/packages/",
+        "outputPath": "/home/joelbruno/RiderProjects/sem5_pi2425_3na_g76/WebServer/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\vns30\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/joelbruno/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -124,11 +125,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -182,6 +178,12 @@
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.4.0, )"
+            },
+            "coverlet.collector": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[6.0.2, )"
             }
           },
           "imports": [
@@ -195,6 +197,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.8, 8.0.8]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -203,7 +211,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.108/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

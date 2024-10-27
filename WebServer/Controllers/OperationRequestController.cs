@@ -6,6 +6,7 @@ namespace WebServer.Controllers
     using System.Threading.Tasks;
     using WebServer.Domain.OperationRequests;
     using WebServer.Domain.OperationRequests.DTO;
+    using WebServer.Domain.OperationTypes;
     using WebServer.Domain.Patients;
 
     [Route("api/v1/operation/request")]
@@ -15,11 +16,13 @@ namespace WebServer.Controllers
         private readonly IOperationRequestService _operationRequestService;
 
         private readonly IPatientService _patientService;
+        private  readonly IOperationTypeService _operationTypeService;
 
-        public OperationRequestController(IOperationRequestService operationRequestService, IPatientService patientService)
+        public OperationRequestController(IOperationRequestService operationRequestService, IPatientService patientService, IOperationTypeService operationTypeService)
         {
             _operationRequestService = operationRequestService;
             _patientService = patientService;
+            _operationTypeService = operationTypeService;
         }
 
         [HttpGet]
@@ -32,7 +35,7 @@ namespace WebServer.Controllers
                 return NoContent(); // This will return a 204 No Content status
             }
 
-    return Ok(operationRequests);
+            return Ok(operationRequests);
         }
 
         [HttpGet("{id}")]
@@ -85,37 +88,37 @@ namespace WebServer.Controllers
         {
             try
             {
-               // var patientId = _patientService.GetPatientIdByFullName(dto.PatientFullName);
-                
-                //TODO
-                //var operationTypeId = _operationTypeService.GetOperationTypeIdByName(dto.OperationTypeName);
-                
-                // Call the service to search for staff based on the provided criteria
-                var operationRequestList = await _operationRequestService.SearchOperationRequests(
-                 dto.PatientFullName,
-                dto.OperationTypeName,
-                dto.Priority.ToString(),
-                dto.Status.ToString()
+                string? patientId = null;
+                int? operationTypeId = null;
 
+                if (!string.IsNullOrWhiteSpace(dto.PatientFullName)){
+                    patientId = await _patientService.GetPatientIdByFullName(dto.PatientFullName);
+                } 
+                if (!string.IsNullOrWhiteSpace(dto.OperationTypeName)){
+                    operationTypeId = await _operationTypeService.GetOperationTypeIdByOperationTypeNameAsync(dto.OperationTypeName);
+                }
+                
+                // Now safely call your search operation
+                var operationRequestList = await _operationRequestService.SearchOperationRequests(
+                    patientId,
+                    operationTypeId,
+                    dto.Priority,
+                    dto.Status
                 );
 
-                // If no staff members are found, return 404 Not Found
                 if (operationRequestList == null || operationRequestList.Count == 0)
                 {
-                    return NotFound("No staff members found matching the search criteria.");
+                    return NotFound("No operation requests found matching the search criteria.");
                 }
 
-                // Return 200 OK with the list of staff members
                 return Ok(operationRequestList);
             }
             catch (ArgumentException ex)
             {
-                // Return 400 Bad Request if the search criteria are invalid
                 return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {
-                // Return 500 Internal Server Error for any unexpected issues
                 return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }

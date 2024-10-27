@@ -13,6 +13,6 @@ public interface IOperationRequestRepository
     Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDTO);
     Task DeleteOperationRequestAsync(int id);
 
-    Task<List<OperationRequest>> SearchOperationRequestAsync(string patientId, int operationTypeId, PriorityLevel priority, OperationRequestStatus status);
+    Task<List<OperationRequest>> SearchOperationRequestAsync(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status);
 
 }

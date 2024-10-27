@@ -73,7 +73,27 @@ public class AvailabilitySlotController : ControllerBase
         
         return CreatedAtAction(nameof(GetById), new { slotId = availabilityModel.SlotId }, availabilityModel);
     }
-    
+    /* // POST 
+    // --------------------------------------------------------------------
+    [HttpPost("{surgeryRoomId:int}")]
+    public async Task<IActionResult> CreateMaintenanceSlot([FromRoute] int surgeryRoomId, CreateSlotRequestDto availabilitySlotRequestDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        
+        if (!await _staffRepository.StaffExists(surgeryRoomId))
+        {
+            return BadRequest("Staff Id not found");
+        }
+        
+        var availabilityModel = availabilitySlotRequestDto.ToAvailabilitySlotFromCreateDto(surgeryRoomId);
+        
+        await _availabilitySlotRepository.CreateAsync(availabilityModel);
+        
+        return CreatedAtAction(nameof(GetById), new { slotId = availabilityModel.SlotId }, availabilityModel);
+    } */
     // DELETE
     // --------------------------------------------------------------------
     [HttpDelete("{slotId:int}")]

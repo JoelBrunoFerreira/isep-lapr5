@@ -25,7 +25,7 @@ public class OperationRequestRepository : IOperationRequestRepository
     public async Task<OperationRequest> GetOperationRequestByIdAsync(int id)
     {
         _logger.LogInformation("Getting operation request by id: {id}", id);
-        return await _context.Set<OperationRequest>().FindAsync(id) 
+        return await _context.Set<OperationRequest>().FindAsync(id)
             ?? throw new KeyNotFoundException($"Operation request with id {id} not found.");
     }
 
@@ -34,7 +34,7 @@ public class OperationRequestRepository : IOperationRequestRepository
         _logger.LogInformation("Adding operation request: {operationRequest}", operationRequest);
         await _context.Set<OperationRequest>().AddAsync(operationRequest);
         await _context.SaveChangesAsync();
-    }   
+    }
 
     public async Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDTO)
     {
@@ -46,11 +46,11 @@ public class OperationRequestRepository : IOperationRequestRepository
             return;
         }
 
-         // Update excluding Id, DoctorId, PatientId, OperationTypeId
+        // Update excluding Id, DoctorId, PatientId, OperationTypeId
         existingRequest.DeadLineDate = operationRequestDTO.DeadLineDate;
         existingRequest.Priority = operationRequestDTO.Priority;
         existingRequest.Status = operationRequestDTO.Status;
-        
+
         await _context.SaveChangesAsync();
         _logger.LogInformation($"Successfully updated OperationRequest with ID: {id}");
     }
@@ -66,34 +66,34 @@ public class OperationRequestRepository : IOperationRequestRepository
         }
     }
 
-   public async Task<List<OperationRequest>> SearchOperationRequestAsync(string patientId, int operationTypeId, PriorityLevel priority, OperationRequestStatus status)
-{
-    // Start with the full dataset
-    var query = _context.Set<OperationRequest>().AsQueryable();
-
-    // Apply filters conditionally based on the provided parameters
-    if (!string.IsNullOrEmpty(patientId))
+    public async Task<List<OperationRequest>> SearchOperationRequestAsync(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status)
     {
-        query = query.Where(or => or.PatientId == patientId);
-    }
+        // Start with the full dataset
+        var query = _context.Set<OperationRequest>().AsQueryable();
 
-    if (operationTypeId > 0) // Assuming 0 is an invalid or default ID
-    {
-        query = query.Where(or => or.OperationTypeId == operationTypeId);
-    }
+        // Apply filters conditionally based on the provided parameters
+        if (!string.IsNullOrEmpty(patientId))
+        {
+            query = query.Where(or => or.PatientId == patientId);
+        }
 
-    if (priority == PriorityLevel.High || priority == PriorityLevel.Medium || priority == PriorityLevel.Low) // Adjust as necessary
-    {
-        query = query.Where(or => or.Priority == priority);
-    }
+        if (operationTypeId > 0) // Assuming 0 is an invalid or default ID
+        {
+            query = query.Where(or => or.OperationTypeId == operationTypeId);
+        }
 
-    if (status == OperationRequestStatus.Planned || status == OperationRequestStatus.Requested) // Adjust as necessary 
-    {
-        query = query.Where(or => or.Status == status);
-    }
+        if (priority == PriorityLevel.High || priority == PriorityLevel.Medium || priority == PriorityLevel.Low) // Adjust as necessary
+        {
+            query = query.Where(or => or.Priority == priority);
+        }
 
-    // Execute the query and return results
-    return await query.ToListAsync();
-}
+        if (status == OperationRequestStatus.Planned || status == OperationRequestStatus.Requested) // Adjust as necessary 
+        {
+            query = query.Where(or => or.Status == status);
+        }
+
+        // Execute the query and return results
+        return await query.ToListAsync();
+    }
 
 }

@@ -7,33 +7,27 @@ skinparam shadowing true
 actor "Patient" as patient
 participant "Superbook Application" as ui <<presentation>>
 participant "Controller" as controller <<application>>
-participant "OperarionTypeDTO" as dto <<DTO>>
 participant "Service" as service <<service>>
-participant "OperationType" as operationType <<domain>>
 participant "Repository" as repo <<repository>>
 database "Database" as db <<database>>
 
-admin -> ui: search for operation type 
+patient -> ui: request account deletion
 activate ui
-
-    
-    patient -> ui: request for account deletion
-    admin -> ui : selected OperationType (id)
-    ui --> admin : confirm inactivation
-    admin -> ui : confirm
-    ui -> controller : PUT Inactivate OperationType (id)
+    ui --> patient: confirm deletion request
+    patient -> ui: confirm
+    ui -> controller: DELETE /api/v1/patients/{id}
     activate controller
-        controller -> service : inactivateOperationType (id)
+        controller -> service: DeleteAsync(id)
         activate service
-            service -> repo : inactivateOperationType (id)
+            service -> repo: DeleteAsync(id)
             activate repo
-                repo -> db : set OperationType IsActive = false (id)
-                repo --> service : operation type inactivated
+                repo -> db: DeleteAsync(id)
+                repo --> service: deletion confirmed
             deactivate repo
-            service --> controller : operation type inactivated
-         deactivate service
-         controller --> ui : operation type inactivated
+            service --> controller: deletion successful
+        deactivate service
+        controller --> ui: 204 No Content
     deactivate controller
-    ui --> admin : Operation type inactivated successfully
+    ui --> patient: Account deleted successfully
 deactivate ui
 @enduml

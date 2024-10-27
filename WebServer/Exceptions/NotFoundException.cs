@@ -1,4 +1,4 @@
-namespace WebServer.Domain.Exceptions;
+namespace WebServer.Exceptions;
 
 public class NotFoundException : Exception
 {

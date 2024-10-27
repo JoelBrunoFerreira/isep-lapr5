@@ -2,6 +2,9 @@
 using WebServer.Exceptions;
 using WebServer.Domain.Patients;
 using WebServer.Domain.OperationTypes;
+using WebServer.Domain.Staff;
+using Microsoft.Extensions.Logging;
+
 namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequestService : IOperationRequestService
@@ -9,12 +12,16 @@ public class OperationRequestService : IOperationRequestService
     private readonly IOperationRequestRepository _operationRequestRepository;
     private readonly IOperationTypeRepository _operationTypeRepository;
     private readonly IPatientRepository _patientRepository;
+    private readonly IStaffRepository _staffRepository;
+    private readonly ILogger<OperationRequestService> _logger;
 
-    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IOperationTypeRepository operationTypeRepository, IPatientRepository patientRepository)
+    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IOperationTypeRepository operationTypeRepository, IPatientRepository patientRepository, IStaffRepository staffRepository, ILogger<OperationRequestService> logger)
     {
         _operationRequestRepository = operationRequestRepository;
         _operationTypeRepository = operationTypeRepository;
         _patientRepository = patientRepository;
+        _staffRepository = staffRepository;
+        _logger = logger;
     }
     
 
@@ -39,6 +46,22 @@ public class OperationRequestService : IOperationRequestService
     {
         throw new OperationNotFoundException($"OperationType with ID {operationRequestDTO.OperationTypeId} does not exist.");
     }
+
+    var staffExists = await _staffRepository.GetByIdAsync(operationRequestDTO.DoctorId);
+     if (staffExists == null)
+        {
+            _logger.LogWarning($"Attempted to create operation request with non-existent StaffId: {operationRequestDTO.DoctorId}");
+            throw new NotFoundException($"Staff with ID {operationRequestDTO.DoctorId} does not exist.");
+        }
+    /*
+     var patientExists = await _patientRepository.GetPatientByIdAsync(operationRequestDTO.PatientId);
+        if (patientExists == null)
+        {
+            _logger.LogWarning($"Attempted to create operation request with non-existent PatientId: {operationRequestDTO.PatientId}");
+            throw new NotFoundException($"Patient with ID {operationRequestDTO.PatientId} does not exist.");
+        }
+    */
+
 
     var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
     await _operationRequestRepository.AddOperationRequestAsync(operationRequest);

@@ -20,6 +20,8 @@ public class StaffDto
 
     [RegularExpression(@"^\d{9}$", ErrorMessage = "Please provide a valid Phone Number! (9 digits)")]
     public string PhoneNumber { get; set; } = string.Empty;
+
+    public bool  IsActive { get; set; }
     
     // ###############################################################################################
     // One to Many Relationship

@@ -54,9 +54,9 @@ Level 3: [SSDL3](SSDL3.puml)
 - Test Case 2: Admin searches for staffs by specialization - AC1.
 - Test Case 3: Admin searches for staffs by status (active/inactive). - AC1.
 - Test Case 4: Admin combines search filters for operation types (name, specialization, status). - AC1.
-- Test Case 6: Admin can view staff details. - AC3
-- Test Case 7: Admin can update staff details. - AC3
-- Test Case 8: Admin can deactivate staff. - AC3
+- Test Case 5: Admin can view staff details. - AC3
+- Test Case 6: Admin can update staff details. - AC3
+- Test Case 7: Admin can deactivate staff. - AC3
 
 
 ## 8. Observations

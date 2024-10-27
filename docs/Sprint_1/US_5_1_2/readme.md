@@ -59,15 +59,14 @@ Right. that requirement only applies if you use an internal IAM.
     - Passwords must have at least one uppercase ('A'-'Z').
 
 
-
 ## 4 - Design
-### 4.1 - Use-Case Diagram (optional)
-
-### 4.2 - Class Diagram
-
 ### 4.3 - Sequence Diagrams
-
-### 4.4 - State Diagrams
+#### Logic View - Level 1
+![Sequence Diagram - Level 1](SSD_L1.puml)
+#### Logic View - Level 2
+![Sequence Diagram - Level 2](SSD_L2.puml)
+#### Logic View - Level 3
+![Sequence Diagram - Level 3](SSD_L3.puml)
 
 
 ## 5 - Tests

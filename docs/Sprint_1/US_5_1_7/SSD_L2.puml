@@ -1,0 +1,38 @@
+@startuml SSD_L2
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor "Patient" as Actor
+participant "Healthcare Application" as UI <<presentation>>
+participant "Account Service" as AccountService <<business logic>>
+participant "Authentication Service" as AuthService <<infrastructure>>
+database "User Database" as DB
+
+Actor -> UI: Log in (email, password)
+
+activate UI
+    UI -> AccountService: AuthenticatePatient(email, password)
+
+    activate AccountService
+        AccountService -> DB: Fetch Patient by Email
+        DB --> AccountService: Patient Object or Null
+
+        AccountService -> AuthService: Validate Password (Patient, Password)
+        
+        alt Password Valid
+            AuthService --> AccountService: Success
+            AccountService -> AuthService: Generate JWT Token
+            AuthService --> AccountService: JWT Token
+            AccountService --> UI: Login Success + Token
+        else Password Invalid
+            AuthService --> AccountService: Login Failed
+            AccountService --> UI: Login Failure
+        end
+    deactivate AccountService
+
+    UI -> Actor: Display login success or failure
+deactivate UI
+
+@enduml

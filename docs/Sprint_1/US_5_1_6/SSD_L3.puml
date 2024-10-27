@@ -1,12 +1,12 @@
-@startuml SSD_5_1_6
+@startuml SSD_L3
 
 actor "Backoffice User" as User
 
 participant "AccountController" as Controller
 participant "UserManager" as Manager
 participant "SignInManager" as SignInManager
-participant "User Database" as DB
 participant "UsersService" as Service
+database "User Database" as DB
 
 User -> Controller: POST /login-BackOfficeUser\n(LoginBackOfficeUserDto)
 Controller -> Controller: Validate LoginBackOfficeUserDto

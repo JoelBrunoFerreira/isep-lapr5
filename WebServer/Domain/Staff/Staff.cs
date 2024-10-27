@@ -32,6 +32,9 @@ public class Staff
     [Required]
     [MaxLength(9), MinLength(9, ErrorMessage = "Phone number must have 9 digits.")]
     public string PhoneNumber { get; set; } = string.Empty;
+
+    [Required]
+    public bool  IsActive { get; set; }
     
     // ###############################################################################################
     // One-to-Many Relationships

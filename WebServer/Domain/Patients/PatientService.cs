@@ -48,16 +48,16 @@ namespace WebServer.Domain.Patients
             {
                 throw new ArgumentNullException(nameof(patientDto), "Patient data cannot be null.");
             }
-            
+
             // Use the PatientFactory to create a new patient
             // Generate a new Medical Record Number
             string medicalRecordNumber = _patientRepository.GenerateMedicalRecordNumber();
             var newPatient = _patientFactory.CreateNewPatient(patientDto, medicalRecordNumber);
 
             await _patientRepository.AddPatientAsync(newPatient);
-            await _patientLogService.LogPatientChangeAsync(newPatient, "POST", "user"); //TODO add user that made the change
+            await _patientLogService.LogPatientChangeAsync(newPatient, newPatient, "POST", "TODO"); //TODO add user that made the change
             return PatientMapper.MapToGetPatientDTO(newPatient);
-            
+
         }
 
         // PUT
@@ -76,6 +76,9 @@ namespace WebServer.Domain.Patients
             var existingPatient = await _patientRepository.GetPatientByIdAsync(medicalRecordNumber)
                                   ?? throw new KeyNotFoundException($"Patient with medical record number '{medicalRecordNumber}' not found.");
 
+            // Create a copy of the existing patient for logging
+            var oldPatient = CreatePatientCopy(existingPatient);
+
             // Update properties of the existing patient
             existingPatient.FullName = patientDto.FullName;
             existingPatient.FirstName = NameHelper.GetFirstName(patientDto.FullName);
@@ -88,22 +91,42 @@ namespace WebServer.Domain.Patients
             existingPatient.MedicalRecord = patientDto.MedicalRecord;
 
             await _patientRepository.UpdatePatientAsync(existingPatient);
-            await _patientLogService.LogPatientChangeAsync(existingPatient, "PUT", "user"); //TODO add user that made the change
 
-        
+            // Log the changes
+            await _patientLogService.LogPatientChangeAsync(oldPatient, existingPatient, "UPDATE", "TODO");
+
         }
 
-        // PATCH
+
         public async Task<GetPatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO)
         {
-            var patchedPatient = await _patientRepository.PatchAsync(id, patchDTO);
-            if (patchedPatient == null)
+            if (string.IsNullOrWhiteSpace(id))
             {
-                return null;
+                throw new ArgumentException("Patient ID cannot be null or empty.", nameof(id));
             }
-            await _patientLogService.LogPatientChangeAsync(patchedPatient, "PATCH", "user"); //TODO add user that made the change
-            return PatientMapper.MapToGetPatientDTO(patchedPatient);
+
+            if (patchDTO == null)
+            {
+                throw new ArgumentNullException(nameof(patchDTO), "Patch data cannot be null.");
+            }
+
+            // Retrieve the existing patient before applying patches
+            var existingPatient = await _patientRepository.GetPatientByIdAsync(id);
+            if (existingPatient == null)
+            {
+                throw new ArgumentException($"Patient with medical record number '{id}' not found.");
+            }
+            var oldPatient = CreatePatientCopy(existingPatient);
+            // Apply patches to the existing patient
+            await _patientRepository.PatchAsync(id, patchDTO);
+
+            // Log the changes
+            await _patientLogService.LogPatientChangeAsync(oldPatient, existingPatient, "PATCH", "TODO");
+
+            return PatientMapper.MapToGetPatientDTO(existingPatient);
         }
+
+
 
         // DELETE
         public async Task DeletePatientAsync(string medicalRecordNumber)
@@ -117,8 +140,8 @@ namespace WebServer.Domain.Patients
                                   ?? throw new ArgumentException($"Patient with medical record number '{medicalRecordNumber}' not found.");
 
             await _patientRepository.DeletePatientAsync(medicalRecordNumber);
-            await _patientLogService.LogPatientChangeAsync(existingPatient, "DELETE", "user"); //TODO add user that made the change
-          
+            await _patientLogService.LogPatientChangeAsync(existingPatient, existingPatient, "DELETE", "TODO"); //TODO add user that made the change
+
         }
 
         //GET by filters
@@ -155,5 +178,25 @@ namespace WebServer.Domain.Patients
         {
             return await _patientRepository.GetPatientIdByNameAsync(fullName);
         }
+
+        // Create a copy of the existing patient for logging
+        private Patient CreatePatientCopy(Patient existingPatient)
+        {
+            return new Patient
+            {
+                MedicalRecordNumber = existingPatient.MedicalRecordNumber,
+                FullName = existingPatient.FullName,
+                FirstName = existingPatient.FirstName,
+                LastName = existingPatient.LastName,
+                DateOfBirth = existingPatient.DateOfBirth,
+                Gender = existingPatient.Gender,
+                Email = existingPatient.Email,
+                PhoneNumber = existingPatient.PhoneNumber,
+                EmergencyContact = existingPatient.EmergencyContact,
+                MedicalRecord = existingPatient.MedicalRecord,
+                Appointments = new List<Appointment.Appointment>(existingPatient.Appointments) // If you want to copy appointments too
+            };
+        }
+
     }
 }

@@ -50,10 +50,10 @@ public class AccountController : ControllerBase
         return Ok(userDtos);
     }
 
-    [HttpDelete("{userId}")]
-    public async Task<IActionResult> DeleteUser([FromRoute] string userId)
+    [HttpDelete("{email}")]
+    public async Task<IActionResult> DeleteUser([FromRoute] string email)
     {
-        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId);
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == email);
 
         if (user == null)
         {

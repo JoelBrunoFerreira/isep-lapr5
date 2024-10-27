@@ -8,12 +8,10 @@ public class OperationRequestService : IOperationRequestService
 {
     private readonly IOperationRequestRepository _operationRequestRepository;
 
-    private readonly IPatientRepository _patientRepository;
 
-    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IPatientRepository patientRepository)
+    public OperationRequestService(IOperationRequestRepository operationRequestRepository)
     {
         _operationRequestRepository = operationRequestRepository;
-        _patientRepository = patientRepository;
     }
 
     public async Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync()
@@ -48,20 +46,18 @@ public class OperationRequestService : IOperationRequestService
         await _operationRequestRepository.DeleteOperationRequestAsync(id);
     }
 
-    public async Task<List<OperationRequestDTO>> SearchOperationRequests(string patientName, string operationTypeId, string priority, string status)
+    public async Task<List<OperationRequestDTO>> SearchOperationRequests(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status)
     {
-        var patientId = _patientRepository.GetPatientIdByNameAsync(patientName);
+  
 
-        if (string.IsNullOrWhiteSpace(patientName) &&
-                string.IsNullOrWhiteSpace(operationTypeId) &&
-                string.IsNullOrWhiteSpace(priority) &&
-                string.IsNullOrWhiteSpace(status))
+        if (string.IsNullOrWhiteSpace(patientId) &&
+                operationTypeId == null &&
+                priority == null && status == null)
         {
             var allOperationRequests = await _operationRequestRepository.GetAllOperationRequestsAsync();
             return allOperationRequests.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
         }
-        int operationTypeIdInt = string.IsNullOrEmpty(operationTypeId) ? 0 : int.Parse(operationTypeId);
-         var filteredOperationRequest = await _operationRequestRepository.SearchOperationRequestAsync(patientId.ToString(), operationTypeIdInt, PriorityLevel.High, OperationRequestStatus.Requested);
+        var filteredOperationRequest = await _operationRequestRepository.SearchOperationRequestAsync(patientId, operationTypeId, priority, status);
         return filteredOperationRequest.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
     }
 

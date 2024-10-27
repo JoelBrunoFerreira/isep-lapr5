@@ -66,7 +66,7 @@ public class OperationRequestRepository : IOperationRequestRepository
         }
     }
 
-   public async Task<List<OperationRequest>> SearchOperationRequestAsync(string patientId, int operationTypeId, PriorityLevel priority, OperationRequestStatus status)
+   public async Task<List<OperationRequest>> SearchOperationRequestAsync(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status)
 {
     // Start with the full dataset
     var query = _context.Set<OperationRequest>().AsQueryable();

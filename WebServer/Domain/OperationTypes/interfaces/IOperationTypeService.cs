@@ -10,4 +10,5 @@ public partial interface IOperationTypeService
     Task<bool> UpdateOperationType(OperationTypeDTO operationTypeDTO);
     Task<bool> DeleteOperationType(int id);
     Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
+    Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName);
 }

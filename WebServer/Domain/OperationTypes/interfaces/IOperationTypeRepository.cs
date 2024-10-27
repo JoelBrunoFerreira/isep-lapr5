@@ -9,5 +9,6 @@ namespace WebServer.Domain.OperationTypes.interfaces
         Task<bool> DeleteOperationType(int id);
         //PATCH - to deactivate
         Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
+        Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName);
     }
 }

@@ -49,5 +49,10 @@ namespace WebServer.Domain.OperationTypes
             }
             return OperationTypeMapper.MapToDTO(updatedOperationType);
         }
+
+        public Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
+        {
+            return _repository.GetOperationTypeIdByOperationTypeNameAsync(operationTypeName);
+        }
     }
 }

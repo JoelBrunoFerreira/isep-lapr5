@@ -70,4 +70,10 @@ public class OperationTypeRepository : IOperationTypeRepository
         await _context.SaveChangesAsync();
         return operationType;
     }
+
+    public async Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
+    {
+        return await _context.OperationTypes.Where(o => o.Name == operationTypeName).Select(o => o.Id).FirstOrDefaultAsync();
+    
+    }
 }

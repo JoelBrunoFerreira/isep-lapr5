@@ -41,10 +41,12 @@ namespace WebServer.Domain.OperationTypes
         {
             return await _repository.DeleteOperationType(id);
         }
-        
-        public async Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+
+        public async Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto)
+        {
             var updatedOperationType = await _repository.PatchDeactivateAsync(id, operationTypeDto);
-            if(updatedOperationType == null){
+            if (updatedOperationType == null)
+            {
                 return null;
             }
             return OperationTypeMapper.MapToDTO(updatedOperationType);
@@ -53,6 +55,19 @@ namespace WebServer.Domain.OperationTypes
         public Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
         {
             return _repository.GetOperationTypeIdByOperationTypeNameAsync(operationTypeName);
+        }
+
+        public async Task<List<OperationTypeDTO>> SearchOperationTypes(string? name, bool? active)
+        {
+            if (string.IsNullOrWhiteSpace(name) &&
+                !active.HasValue)
+            {
+                var allOperationRequests = await _repository.GetAllOperationTypes();
+                return allOperationRequests.Select(OperationTypeMapper.MapToDTO).ToList();
+            }
+            
+            var operationTypes = await _repository.SearchOperationTypeAsync(name, active);
+            return operationTypes.Select(OperationTypeMapper.MapToDTO).ToList();
         }
     }
 }

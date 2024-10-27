@@ -89,6 +89,32 @@ namespace WebServer.Controllers
             return NoContent();
         }
 
-        
+                [HttpGet("search")]
+        public async Task<IActionResult> SearchOperationType([FromQuery]  string? name, bool? isActive)
+        {
+            try
+            {
+                           
+                // Now safely call your search operation
+                var operationTypeList = await _service.SearchOperationTypes(
+                    name, isActive
+                );
+
+                if (operationTypeList == null || operationTypeList.Count == 0)
+                {
+                    return NotFound("No operation types were found matching the search criteria.");
+                }
+
+                return Ok(operationTypeList);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
+        }
     }
 }

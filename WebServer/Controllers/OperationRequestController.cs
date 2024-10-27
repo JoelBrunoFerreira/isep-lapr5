@@ -122,19 +122,5 @@ namespace WebServer.Controllers
                 return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }
-
-        private async Task<string?> GetPatientIDByName(string fullName)
-        {
-            if (fullName == null)
-            {
-                return null;
-            }
-            var patientId = await _patientService.GetPatientIdByFullName(fullName);
-            if (patientId == null)
-            {
-                throw new Exception($"Patient with name {fullName} not found");
-            }
-            return patientId;
-        }
     }
 }

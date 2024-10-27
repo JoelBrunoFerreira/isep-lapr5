@@ -21,16 +21,16 @@ public class OperationTypeRepository : IOperationTypeRepository
 
     public async Task<OperationType> GetOperationTypeById(int id)
     {
-    // Start Generation Here
-    var operationType = await _context.OperationTypes
-        .Include(o => o.RequiredStaff)
-            .ThenInclude(rs => rs.StaffRequirements)
-        .FirstOrDefaultAsync(o => o.Id == id);
-    if (operationType == null)
-    {
-        throw new Exception("OperationType not found.");
-    }
-    return operationType;
+        // Start Generation Here
+        var operationType = await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
+                .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(o => o.Id == id);
+        if (operationType == null)
+        {
+            throw new Exception("OperationType not found.");
+        }
+        return operationType;
 
     }
 
@@ -58,10 +58,12 @@ public class OperationTypeRepository : IOperationTypeRepository
     }
 
     //PATCH - deactivate
-    public async Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
+    public async Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto)
+    {
         var operationType = await _context.OperationTypes.FirstOrDefaultAsync(x => x.Id == id);
-        
-        if (operationType == null){
+
+        if (operationType == null)
+        {
             return null;
         }
 
@@ -74,6 +76,26 @@ public class OperationTypeRepository : IOperationTypeRepository
     public async Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
     {
         return await _context.OperationTypes.Where(o => o.Name == operationTypeName).Select(o => o.Id).FirstOrDefaultAsync();
-    
+
+    }
+
+    public async Task<List<OperationType>> SearchOperationTypeAsync(string? name, bool? active)
+    {
+        var query = _context.Set<OperationType>().AsQueryable();
+
+        if (!string.IsNullOrEmpty(name))
+        {
+            query = query.Where(o => o.Name.Contains(name));
+        }
+        if (active.HasValue)
+        {
+            query = query.Where(o => o.IsActive == active);
+        }
+        return await query.Select(o => new OperationType
+        {
+            Id = o.Id,
+            Name = o.Name,
+            IsActive = o.IsActive
+        }).ToListAsync();
     }
 }

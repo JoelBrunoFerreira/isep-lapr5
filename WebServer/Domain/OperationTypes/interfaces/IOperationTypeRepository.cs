@@ -10,5 +10,7 @@ namespace WebServer.Domain.OperationTypes.interfaces
         //PATCH - to deactivate
         Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
         Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName);
+        Task<List<OperationType>> SearchOperationTypeAsync(string? name, bool? active);
+
     }
 }

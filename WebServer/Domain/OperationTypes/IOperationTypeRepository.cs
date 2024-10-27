@@ -9,8 +9,8 @@ namespace WebServer.Domain.OperationTypes;
         Task<OperationType> AddOperationType(OperationType operationType);
         Task<bool> UpdateOperationTypeAsync(int id, PatchOperationTypeDTO patchOperationTypeDTO);
         Task<bool> DeleteOperationType(int id);
-        //PATCH - to deactivate
         Task<OperationType?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
         Task<bool> OperationTypeExistsByNameAsync(string name);
+        Task<OperationType> GetOperationTypeByName(string name);
     }
 

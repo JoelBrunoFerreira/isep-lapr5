@@ -91,5 +91,16 @@ namespace WebServer.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("name/{name}")]
+    public async Task<ActionResult<OperationTypeDTO>> GetByName(string name)
+    {
+        var operationType = await _service.GetOperationTypeByName(name);
+        if (operationType == null)
+        {
+            return NotFound($"Operation Type with name '{name}' not found.");
+        }
+        return Ok(operationType);
+    }
     }
 }

@@ -2,17 +2,18 @@ using System.Collections.Generic;
 using System.Linq;
 using WebServer.Domain.OperationTypes;
 using Microsoft.EntityFrameworkCore;
-using WebServer.Domain.OperationTypes;
 using WebServer.Infrastructure;
 
 
 public class OperationTypeRepository : IOperationTypeRepository
 {
     private readonly ApplicationDbContext _context;
+    private readonly ILogger<OperationTypeRepository> _logger;
 
-    public OperationTypeRepository(ApplicationDbContext context)
+    public OperationTypeRepository(ApplicationDbContext context, ILogger<OperationTypeRepository> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public async Task<List<OperationType>> GetAllOperationTypes()
@@ -41,11 +42,15 @@ public class OperationTypeRepository : IOperationTypeRepository
     {
         if (await OperationTypeExistsByNameAsync(operationType.Name))
         {
+            _logger.LogError($"An OperationType with the name '{operationType.Name}' already exists.");
             throw new InvalidOperationException($"An OperationType with the name '{operationType.Name}' already exists.");
         }
 
         await _context.OperationTypes.AddAsync(operationType);
         await _context.SaveChangesAsync();
+
+        _logger.LogInformation($"OperationType with name '{operationType.Name}' added successfully.");
+
         return operationType;
     }
 
@@ -65,13 +70,26 @@ public class OperationTypeRepository : IOperationTypeRepository
 
     public async Task<bool> DeleteOperationType(int id)
     {
-        var operationType = await _context.OperationTypes.FindAsync(id);
-        if (operationType != null)
-        {
-            _context.OperationTypes.Remove(operationType);
-            return await _context.SaveChangesAsync() > 0;
-        }
+         var operationType = await _context.OperationTypes
+        .Include(ot => ot.RequiredStaff)
+            .ThenInclude(rs => rs.StaffRequirements)
+        .FirstOrDefaultAsync(ot => ot.Id == id);
+
+    if (operationType == null)
+    {
         return false;
+    }
+
+    // Remove associated RequiredStaff and StaffRequirements
+     if (operationType.RequiredStaff != null)
+    {
+        _context.StaffRequirements.RemoveRange(operationType.RequiredStaff.StaffRequirements);
+        _context.RequiredStaff.Remove(operationType.RequiredStaff);
+    }
+
+    _context.OperationTypes.Remove(operationType);
+    await _context.SaveChangesAsync();
+    return true;
     }
 
     //PATCH - deactivate
@@ -86,5 +104,13 @@ public class OperationTypeRepository : IOperationTypeRepository
 
         await _context.SaveChangesAsync();
         return operationType;
+    }
+
+    public async Task<OperationType> GetOperationTypeByName(string name)
+    {
+        return await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
+                .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(o => o.Name.ToLower() == name.ToLower());
     }
 }

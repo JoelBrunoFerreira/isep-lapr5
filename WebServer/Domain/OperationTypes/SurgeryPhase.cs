@@ -1,4 +1,4 @@
-namespace WebServer.Domain.Surgeries;
+namespace WebServer.Domain.OperationTypes.SurgeryPhases;
 
 public enum SurgeryPhase
 {

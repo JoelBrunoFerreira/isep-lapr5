@@ -2,7 +2,7 @@ using System.Linq;
 using System.Collections.Generic;
 using WebServer.Domain.OperationTypes;
 using System.Linq.Expressions;
-using WebServer.Domain.Surgeries;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 
 namespace WebServer.Domain.OperationTypes
 

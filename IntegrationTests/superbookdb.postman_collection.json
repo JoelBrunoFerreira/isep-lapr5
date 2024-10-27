@@ -5019,6 +5019,666 @@
 							"response": []
 						}
 					]
+				},
+				{
+					"name": "5.1.23 Search Operation Types",
+					"item": [
+						{
+							"name": "Get All Operation Type",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 204\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:5212/api/v1/operation/type",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "5212",
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Operation Type",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Successful Create Operation Type\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([201]);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Heart Surgery\",\r\n  \"anaesthesiaPreparationDuration\": 30,\r\n  \"surgeryProcessDuration\": 60,\r\n  \"cleaningDuration\": 30,\r\n  \"isActive\": true,\r\n  \"requiredStaff\": [\r\n    {\r\n      \"role\": \"Cardiologist\",\r\n      \"quantity\": 2,\r\n      \"requiredPhases\": [\r\n        0\r\n      ]\r\n    }\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:5212/api/v1/operation/type",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "5212",
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Search operation type by name",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"\r",
+											" "
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Successful GET Operation Request by Patient Name\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200]);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:5212/api/v1/operation/request/search?PatientFullName=Billy%20Bob",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "5212",
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"search"
+									],
+									"query": [
+										{
+											"key": "PatientFullName",
+											"value": "Billy%20Bob"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Search operation type by status",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"\r",
+											" "
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Successful GET Operation Request by Operation type name\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200]);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:5212/api/v1/operation/request/search?OperationTypeName=Heart%20Surgery",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "5212",
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"search"
+									],
+									"query": [
+										{
+											"key": "OperationTypeName",
+											"value": "Heart%20Surgery"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "OperationTypeTests",
+					"item": [
+						{
+							"name": "empty operation type",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Requests don't exist\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create operation type with same name",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Type is not created is Created\", function () {\r",
+											"    pm.response.to.have.status(409);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Appendectomy\",\r\n  \"anaesthesiaPreparationDuration\": 30,\r\n  \"surgeryProcessDuration\": 60,\r\n  \"cleaningDuration\": 20,\r\n  \"requiredStaff\": [\r\n    {\r\n      \"role\": \"Surgeon\",\r\n      \"quantity\": 1,\r\n      \"requiredPhases\": [1, 2]\r\n    },\r\n    {\r\n      \"role\": \"Anesthesiologist\",\r\n      \"quantity\": 1,\r\n      \"requiredPhases\": [0, 1, 2]\r\n    },\r\n    {\r\n      \"role\": \"Nurse\",\r\n      \"quantity\": 2,\r\n      \"requiredPhases\": [0, 1, 2, 3]\r\n    }\r\n  ],\r\n  \"isActive\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create operation type with a diferent name",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Request is Created\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Save OperationRequest ID\", function () {\r",
+											"    var response = pm.response.json();\r",
+											"    pm.environment.set(\"operationTypeId\", response.id);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Save Operation Type Name\", function () {\r",
+											"    var response = pm.response.json();\r",
+											"    pm.environment.set(\"operationTypeName\", response.name);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Appendectomy2\",\r\n  \"anaesthesiaPreparationDuration\": 30,\r\n  \"surgeryProcessDuration\": 60,\r\n  \"cleaningDuration\": 20,\r\n  \"requiredStaff\": [\r\n    {\r\n      \"role\": \"Surgeon\",\r\n      \"quantity\": 1,\r\n      \"requiredPhases\": [1, 2]\r\n    },\r\n    {\r\n      \"role\": \"Anesthesiologist\",\r\n      \"quantity\": 1,\r\n      \"requiredPhases\": [0, 1, 2]\r\n    },\r\n    {\r\n      \"role\": \"Nurse\",\r\n      \"quantity\": 2,\r\n      \"requiredPhases\": [0, 1, 2, 3]\r\n    }\r\n  ],\r\n  \"isActive\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "confirm operation type creation",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Retrieved OperationRequest has correct ID\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get(\"operationRequestId\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type/{{operationTypeId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type",
+										"{{operationTypeId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "search operation type by name",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Retrieved OperationRequest has correct ID\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.name).to.eql(parseInt(pm.environment.get(\"operationTypeName\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type/name/{{operationTypeName}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type",
+										"name",
+										"{{operationTypeName}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update operation type",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Save expected priority\", function () {\r",
+											"    var expectedPriority = 3;\r",
+											"    pm.environment.set(\"expectedPriority\", expectedPriority);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"deadLineDate\": \"2024-10-26T15:00:19.219Z\",\r\n  \"priority\": 3,\r\n  \"status\": {{expectedPriority}}\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"{{operationRequestId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "confirm operation type updated",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var expectedPriority = parseInt(pm.environment.get(\"expectedPriority\"));\r",
+											"\r",
+											"pm.test(\"Retrieved OperationRequest has correct ID and updated Priority\", function () {\r",
+											"    pm.expect(jsonData.priority).to.eql(expectedPriority);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type",
+										"{{operationRequestId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete operation type",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Successful DELETE operation request\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type/{{operationTypeId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type",
+										"{{operationTypeId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "search for deleted operation type",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Retrieved OperationRequest has correct ID\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.name).to.eql(parseInt(pm.environment.get(\"operationTypeName\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/type/name/{{operationTypeName}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"type",
+										"name",
+										"{{operationTypeName}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				}
 			]
 		},
@@ -5457,6 +6117,409 @@
 											"key": "Status",
 											"value": "0"
 										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "OperationRequestTests",
+					"item": [
+						{
+							"name": "empty operation requests",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Requests don't exist\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create operation request with no staff/doctorid",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Request is not created\", function () {\r",
+											"    pm.response.to.have.status(500);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": 0,\r\n  \"patientId\": 111,\r\n  \"doctorId\": \"222\",\r\n  \"operationTypeId\": 1,\r\n  \"deadLineDate\": \"2024-10-20T15:40:14.928Z\",\r\n  \"priority\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create staff - doctor",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Staff is created\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Save Staff ID\", function () {\r",
+											"    var response = pm.response.json();\r",
+											"    pm.environment.set(\"staffId\", response.staffId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"licenseNumberId\": \"123456\",\r\n  \"firstName\": \"Filipe\",\r\n  \"lastName\": \"C\",\r\n  \"fullName\": \"FC\",\r\n  \"email\": \"ffc@isep.pt\",\r\n  \"phoneNumber\": \"916665577\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/staff",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"staff"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create operation request all required fields",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Operation Request is Created\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": 0,\r\n  \"patientId\": 111,\r\n  \"doctorId\": {{staffId}},\r\n  \"operationTypeId\": 1,\r\n  \"deadLineDate\": \"2024-10-20T15:40:14.928Z\",\r\n  \"priority\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get created operation request by id",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Retrieved OperationRequest has correct ID\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get(\"operationRequestId\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"{{operationRequestId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update operation request",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Save expected priority\", function () {\r",
+											"    var expectedPriority = 3;\r",
+											"    pm.environment.set(\"expectedPriority\", expectedPriority);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"deadLineDate\": \"2024-10-26T15:00:19.219Z\",\r\n  \"priority\": {{expectedPriority}},\r\n  \"status\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"{{operationRequestId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get operation request updated",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.test(\"Check if OperationRequest ID is set\", function () {\r",
+											"    pm.expect(pm.environment.get(\"operationRequestId\")).to.exist;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var expectedPriority = parseInt(pm.environment.get(\"expectedPriority\"));\r",
+											"\r",
+											"pm.test(\"Retrieved OperationRequest has correct ID and updated Priority\", function () {\r",
+											"    pm.expect(jsonData.priority).to.eql(expectedPriority);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"{{operationRequestId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete operation request",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Successful DELETE operation request\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{localhost}}/api/v1/operation/request/{{operationRequestId}}",
+									"host": [
+										"{{localhost}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"operation",
+										"request",
+										"{{operationRequestId}}"
 									]
 								}
 							},

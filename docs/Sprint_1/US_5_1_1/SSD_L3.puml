@@ -1,11 +1,15 @@
-@startuml SSD_5_1_1
+@startuml SSD_L3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
 
 actor "Backoffice User" as User
 
 participant "AccountController" as Controller
 participant "UserManager" as Manager
-participant "User Database" as DB
 participant "UsersService" as Service
+database "User Database" as DB
 
 User -> Controller: POST /register-BackOfficeUser\n(RegisterBackOfficeDto)
 Controller -> Controller: Validate RegisterBackOfficeDto

@@ -1,0 +1,41 @@
+@startuml SSD_L3
+
+actor "Patient" as Patient
+
+participant "AccountController" as Controller
+participant "UserManager" as Manager
+participant "SignInManager" as SignInManager
+participant "UsersService" as Service
+database "User Database" as DB
+
+Patient -> Controller: POST /login-Patient\n(LoginPatientDto)
+Controller -> Controller: Validate LoginPatientDto
+
+alt Invalid ModelState
+    Controller -> Patient: HTTP 400 Bad Request
+else Valid Request
+    Controller -> Manager: Users.FirstOrDefaultAsync(email)
+    Manager -> DB: Fetch User by Email
+
+    alt User Not Found
+        Manager --> Controller: Null User
+        Controller -> Patient: HTTP 401 Unauthorized\nInvalid username
+    else User Found
+        Manager --> Controller: User Object
+        Controller -> SignInManager: CheckPasswordSignInAsync(User, Password)
+        
+        alt Invalid Password
+            SignInManager --> Controller: Login Failed
+            Controller -> Patient: HTTP 401 Unauthorized\nInvalid password
+        else Valid Password
+            SignInManager --> Controller: Login Success
+
+            Controller -> Service: CreateToken(User)
+            Service --> Controller: JWT Token
+            
+            Controller -> Patient: HTTP 200 OK\nLogin success\nPatient details + Token
+        end
+    end
+end
+
+@enduml

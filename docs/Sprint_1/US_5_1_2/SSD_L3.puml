@@ -1,10 +1,10 @@
-@startuml SSD_5_1_2
+@startuml SSD_L3
 
 actor "Backoffice User" as User
 
 participant "AccountController" as Controller
 participant "UserManager" as Manager
-participant "User Database" as DB
+database "User Database" as DB
 
 User -> Controller: PATCH /update-password\n(UpdatePasswordRequestDto)
 Controller -> Controller: Validate UpdatePasswordRequestDto

@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Domain.Tests
-build_property.ProjectDir = C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\
+build_property.ProjectDir = C:\Users\fabio\OneDrive\Documentos\ISEP_LEI\3o_ANO\1º_S\SEM5PI\sem5_pi2425_3na_g76\Domain.Tests\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {}
+    "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {
+    "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
         "projectName": "Domain.Tests",
-        "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
-        "packagesPath": "C:\\Users\\vns30\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\Domain.Tests\\obj\\",
+        "projectPath": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\Domain.Tests\\Domain.Tests.csproj",
+        "packagesPath": "C:\\Users\\fabio\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\Domain.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\vns30\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\fabio\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -26,8 +26,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
-                "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj"
+              "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
+                "projectPath": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj"
               }
             }
           }
@@ -47,6 +47,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Http.Abstractions": {
+              "target": "Package",
+              "version": "[2.2.0, )"
+            },
             "Microsoft.EntityFrameworkCore.InMemory": {
               "target": "Package",
               "version": "[8.0.10, )"
@@ -96,17 +100,17 @@
         }
       }
     },
-    "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
+    "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
+        "projectUniqueName": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
         "projectName": "WebServer",
-        "projectPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
-        "packagesPath": "C:\\Users\\vns30\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vns30\\Documents\\ISEP\\LEI_3\\1o_Semestre\\sem5_pi2425_3na_g76\\WebServer\\obj\\",
+        "projectPath": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\WebServer.csproj",
+        "packagesPath": "C:\\Users\\fabio\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\fabio\\OneDrive\\Documentos\\ISEP_LEI\\3o_ANO\\1º_S\\SEM5PI\\sem5_pi2425_3na_g76\\WebServer\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\vns30\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\fabio\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

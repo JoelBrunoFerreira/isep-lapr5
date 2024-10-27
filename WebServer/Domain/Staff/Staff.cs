@@ -26,11 +26,12 @@ public class Staff
     
     [Required]
     [DataType(DataType.EmailAddress)]
+    [EmailAddress(ErrorMessage = "Invalid Email Address")]
     [MaxLength(50)]
     public string Email { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(9), MinLength(9, ErrorMessage = "Phone number must have 9 digits.")]
+    [RegularExpression(@"^\d{9}$", ErrorMessage = "Phone number must be 9 digits.")]
     public string PhoneNumber { get; set; } = string.Empty;
 
     [Required]

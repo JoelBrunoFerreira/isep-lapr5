@@ -180,7 +180,7 @@ namespace WebServer.Domain.Patients
         }
 
         // Create a copy of the existing patient for logging
-        private Patient CreatePatientCopy(Patient existingPatient)
+        public Patient CreatePatientCopy(Patient existingPatient)
         {
             return new Patient
             {
@@ -197,6 +197,5 @@ namespace WebServer.Domain.Patients
                 Appointments = new List<Appointment.Appointment>(existingPatient.Appointments) // If you want to copy appointments too
             };
         }
-
     }
 }

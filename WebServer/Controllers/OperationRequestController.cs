@@ -6,6 +6,7 @@ namespace WebServer.Controllers
     using System.Threading.Tasks;
     using WebServer.Domain.OperationRequests;
     using WebServer.Domain.OperationRequests.DTO;
+    using WebServer.Exceptions;
     using WebServer.Domain.Patients;
 
     [Route("api/v1/operation/request")]
@@ -54,6 +55,14 @@ namespace WebServer.Controllers
                 return BadRequest();
             }
 
+            try{
+                await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
+                return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
+            }
+            catch (OperationNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
             await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
 
             return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
@@ -65,7 +74,7 @@ namespace WebServer.Controllers
             try
             {
                 await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
-                return NoContent();
+                return Ok();
             }
             catch (Exception)
             {
@@ -76,8 +85,19 @@ namespace WebServer.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOperationRequest(int id)
         {
-            await _operationRequestService.DeleteOperationRequestAsync(id);
-            return NoContent();
+            try
+            {
+                await _operationRequestService.DeleteOperationRequestAsync(id);
+                return Ok();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound($"OperationRequest with ID {id} not found");
+            }
         }
 
         [HttpGet("search")]

@@ -1,4 +1,4 @@
-using WebServer.Domain.OperationTypes.interfaces;
+
 
 namespace WebServer.Domain.OperationTypes
 
@@ -20,21 +20,21 @@ namespace WebServer.Domain.OperationTypes
 
         public async Task<OperationTypeDTO> GetOperationTypeById(int id)
         {
-            var operationType = await _repository.GetOperationTypeById(id);
-            return OperationTypeMapper.MapToDTO(operationType);
+           var operationType = await _repository.GetOperationTypeById(id);
+           return  OperationTypeMapper.MapToDTO(operationType);
         }
 
         public async Task<OperationTypeDTO> AddOperationType(OperationTypeDTO operationTypeDTO)
         {
             var operationType = OperationTypeMapper.MapToOperationType(operationTypeDTO);
-            await _repository.AddOperationType(operationType);
-            return OperationTypeMapper.MapToDTO(operationType);
+            var createdOperationType = await _repository.AddOperationType(operationType);
+            return OperationTypeMapper.MapToDTO(createdOperationType);
         }
 
-        public async Task<bool> UpdateOperationType(OperationTypeDTO operationTypeDTO)
+        public async Task<bool> UpdateOperationType(int id,  PatchOperationTypeDTO patchOperationTypeDTO)
         {
-            var operationType = OperationTypeMapper.MapToOperationType(operationTypeDTO);
-            return await _repository.UpdateOperationTypeAsync(operationType);
+            //var operationType = OperationTypeMapper.MapToOperationType(updateOperationTypeDTO);
+            return await _repository.UpdateOperationTypeAsync(id, patchOperationTypeDTO);
         }
 
         public async Task<bool> DeleteOperationType(int id)

@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using WebServer.Domain.OperationTypes;
 using Microsoft.EntityFrameworkCore;
-using WebServer.Domain.OperationTypes.interfaces;
+using WebServer.Domain.OperationTypes;
 using WebServer.Infrastructure;
+
 
 public class OperationTypeRepository : IOperationTypeRepository
 {
@@ -16,32 +17,48 @@ public class OperationTypeRepository : IOperationTypeRepository
 
     public async Task<List<OperationType>> GetAllOperationTypes()
     {
-        return await _context.OperationTypes.Include(o => o.RequiredStaff).ToListAsync();
+        return await _context.OperationTypes
+        .Include(o => o.RequiredStaff)
+        .ThenInclude(rs => rs.StaffRequirements)
+        .ToListAsync();
     }
 
     public async Task<OperationType> GetOperationTypeById(int id)
     {
-    // Start Generation Here
-    var operationType = await _context.OperationTypes
+   
+    return await _context.OperationTypes
         .Include(o => o.RequiredStaff)
             .ThenInclude(rs => rs.StaffRequirements)
         .FirstOrDefaultAsync(o => o.Id == id);
-    if (operationType == null)
-    {
-        throw new Exception("OperationType not found.");
-    }
-    return operationType;
-
     }
 
-    public async Task<bool> AddOperationType(OperationType operationType)
+    public async Task<bool> OperationTypeExistsByNameAsync(string name)
     {
+        return await _context.OperationTypes.AnyAsync(ot => ot.Name == name);
+    }
+
+    public async Task<OperationType> AddOperationType(OperationType operationType)
+    {
+        if (await OperationTypeExistsByNameAsync(operationType.Name))
+        {
+            throw new InvalidOperationException($"An OperationType with the name '{operationType.Name}' already exists.");
+        }
+
         await _context.OperationTypes.AddAsync(operationType);
-        return await _context.SaveChangesAsync() > 0;
+        await _context.SaveChangesAsync();
+        return operationType;
     }
 
-    public async Task<bool> UpdateOperationTypeAsync(OperationType operationType)
+    public async Task<bool> UpdateOperationTypeAsync(int id, PatchOperationTypeDTO patchOperationTypeDTO)
     {
+        var operationType = await _context.OperationTypes.FindAsync(id);
+        if (operationType == null)
+        {   
+            return false;
+        }
+
+        operationType.Name = patchOperationTypeDTO.Name;
+
         _context.OperationTypes.Update(operationType);
         return await _context.SaveChangesAsync() > 0;
     }

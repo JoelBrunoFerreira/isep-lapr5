@@ -19,11 +19,11 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationType.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationType.SurgeryProcessDuration,
                 CleaningDuration = operationType.CleaningDuration,
-                RequiredStaff = operationType.RequiredStaff.StaffRequirements.Select(sr => new StaffRequirementDTO
+                RequiredStaff = operationType.RequiredStaff.StaffRequirements.Select(staffRequirement => new StaffRequirementDTO
                 {
-                    Role = sr.Role,
-                    Quantity = sr.Quantity,
-                    RequiredPhases = sr.RequiredPhases
+                    Role = staffRequirement.Role,
+                    Quantity = staffRequirement.Quantity,
+                    RequiredPhases = staffRequirement.RequiredPhases
                 }).ToList(),
                 IsActive = operationType.IsActive
             };
@@ -34,17 +34,13 @@ namespace WebServer.Domain.OperationTypes
         public static OperationType MapToOperationType(OperationTypeDTO operationTypeDTO)
         {
             var requiredStaff = new RequiredStaff
-{
-                StaffRequirements = operationTypeDTO.RequiredStaff.Select(staffDto => new StaffRequirement(staffDto.Role, staffDto.Quantity, staffDto.RequiredPhases)).ToList()
+            {
+                StaffRequirements = operationTypeDTO.RequiredStaff.Select(staffRequirementDto => new StaffRequirement(staffRequirementDto.Role, staffRequirementDto.Quantity, staffRequirementDto.RequiredPhases)).ToList()
             };
 
             return new OperationType
             {
-                Id = operationTypeDTO.Id,
                 Name = operationTypeDTO.Name,
-                AnaesthesiaPreparationDuration = operationTypeDTO.AnaesthesiaPreparationDuration,
-                SurgeryProcessDuration = operationTypeDTO.SurgeryProcessDuration,
-                CleaningDuration = operationTypeDTO.CleaningDuration,
                 RequiredStaff = requiredStaff,
                 IsActive = operationTypeDTO.IsActive
             };

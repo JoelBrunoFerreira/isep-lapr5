@@ -1,20 +1,22 @@
 
-using WebServer.Domain.OperationRequests.DTO;
+using WebServer.Exceptions;
 using WebServer.Domain.Patients;
-
+using WebServer.Domain.OperationTypes;
 namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequestService : IOperationRequestService
 {
     private readonly IOperationRequestRepository _operationRequestRepository;
-
+    private readonly IOperationTypeRepository _operationTypeRepository;
     private readonly IPatientRepository _patientRepository;
 
-    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IPatientRepository patientRepository)
+    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IOperationTypeRepository operationTypeRepository, IPatientRepository patientRepository)
     {
         _operationRequestRepository = operationRequestRepository;
+        _operationTypeRepository = operationTypeRepository;
         _patientRepository = patientRepository;
     }
+    
 
     public async Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync()
     {
@@ -32,10 +34,16 @@ public class OperationRequestService : IOperationRequestService
 
     public async Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO)
     {
-        var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
-        await _operationRequestRepository.AddOperationRequestAsync(operationRequest);
+         var operationType = await _operationTypeRepository.GetOperationTypeById(operationRequestDTO.OperationTypeId);
+    if (operationType == null)
+    {
+        throw new OperationNotFoundException($"OperationType with ID {operationRequestDTO.OperationTypeId} does not exist.");
+    }
 
-        operationRequestDTO.Id = operationRequest.Id;
+    var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
+    await _operationRequestRepository.AddOperationRequestAsync(operationRequest);
+    
+    operationRequestDTO.Id = operationRequest.Id;
     }
 
     public async Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDTO)
@@ -45,6 +53,11 @@ public class OperationRequestService : IOperationRequestService
 
     public async Task DeleteOperationRequestAsync(int id)
     {
+        var operationRequest = await _operationRequestRepository.GetOperationRequestByIdAsync(id);
+        if (operationRequest.Status == OperationRequestStatus.Planned)
+        {
+            throw new InvalidOperationException("Cannot delete a planned operation request.");
+    }
         await _operationRequestRepository.DeleteOperationRequestAsync(id);
     }
 

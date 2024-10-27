@@ -16,7 +16,6 @@ using WebServer.Domain.Users;
 using WebServer.Infrastructure.AvailabilitySlot;
 using WebServer.Infrastructure.OperationRequests;
 using WebServer.Domain.OperationTypes;
-using WebServer.Domain.OperationTypes.interfaces;
 using WebServer.Domain.Specialization;
 using WebServer.Domain.Staff;
 using WebServer.Infrastructure.Specialization;

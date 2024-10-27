@@ -1,4 +1,4 @@
-namespace WebServer.Domain.OperationRequests.DTO;
+namespace WebServer.Domain.OperationRequests;
 
 public class PatchOperationRequestDTO
 {

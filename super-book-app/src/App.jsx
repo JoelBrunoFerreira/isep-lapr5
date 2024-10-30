@@ -1,35 +1,11 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import './App.css';
+import Hello from "./components/Hello/Hello.jsx";
 
 function App() {
-  const [message, setMessage] = useState(''); 
-
-  const sayHello = () => {
-    setMessage('Prepare yourself for batlle!');
-  };
-
   return (
-    <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <Hello />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={sayHello}>
-          click me
-        </button>
-        <p>
-          {message || 'This App will be developed by the'} <b>Code Warriors...</b>
-        </p>
-      </div>
-    </>
   );
 }
 

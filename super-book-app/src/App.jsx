@@ -1,10 +1,13 @@
-import './App.css';
-import Hello from "./components/Hello/Hello.jsx";
+import Navbar from './components/layout/Navbar.jsx';
+import Footer from "./components/layout/Footer.jsx";
+import Logo from "./components/layout/Logo.jsx";
 
 function App() {
   return (
       <div>
-        <Hello />
+          <Navbar />
+          <Logo />
+          <Footer />
       </div>
   );
 }

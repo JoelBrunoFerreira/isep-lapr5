@@ -5,7 +5,6 @@ namespace WebServer.Controllers
     using System.Collections.Generic;
     using System.Threading.Tasks;
     using WebServer.Domain.OperationRequests;
-    using WebServer.Domain.OperationRequests.DTO;
     using WebServer.Domain.OperationTypes;
     using WebServer.Exceptions;
     using WebServer.Domain.Patients;
@@ -110,40 +109,35 @@ namespace WebServer.Controllers
             {
                 string? patientId = null;
                 int? operationTypeId = null;
-
+ 
                 if (!string.IsNullOrWhiteSpace(dto.PatientFullName)){
                     patientId = await _patientService.GetPatientIdByFullName(dto.PatientFullName);
-                } 
+                }
                 if (!string.IsNullOrWhiteSpace(dto.OperationTypeName)){
                     operationTypeId = await _operationTypeService.GetOperationTypeIdByOperationTypeNameAsync(dto.OperationTypeName);
                 }
-                
+               
                 // Now safely call your search operation
                 var operationRequestList = await _operationRequestService.SearchOperationRequests(
-                 dto.PatientFullName,
-                dto.OperationTypeName,
-                dto.Priority.ToString(),
-                dto.Status.ToString()
-
+                    patientId,
+                    operationTypeId,
+                    dto.Priority,
+                    dto.Status
                 );
-
-                // If no staff members are found, return 404 Not Found
+ 
                 if (operationRequestList == null || operationRequestList.Count == 0)
                 {
-                    return NotFound("No staff members found matching the search criteria.");
+                    return NotFound("No operation requests found matching the search criteria.");
                 }
-
-                // Return 200 OK with the list of staff members
+ 
                 return Ok(operationRequestList);
             }
             catch (ArgumentException ex)
             {
-                // Return 400 Bad Request if the search criteria are invalid
                 return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {
-                // Return 500 Internal Server Error for any unexpected issues
                 return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }

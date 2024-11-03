@@ -1,7 +1,4 @@
 namespace WebServer.Domain.OperationRequests;
-
-using WebServer.Domain.OperationRequests.DTO;
-
 public interface IOperationRequestService
 {
     Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync();
@@ -11,5 +8,6 @@ public interface IOperationRequestService
     Task DeleteOperationRequestAsync(int id);
 
    // SEARCH by filters
-    Task<List<OperationRequestDTO>> SearchOperationRequests(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status);
+   Task<List<OperationRequestDTO>> SearchOperationRequests(string? patientId, int? operationTypeId,
+       PriorityLevel? priority, OperationRequestStatus? status);
 }

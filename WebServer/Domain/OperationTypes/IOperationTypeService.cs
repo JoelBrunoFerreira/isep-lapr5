@@ -12,4 +12,6 @@ public partial interface IOperationTypeService
     Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto);
     Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName);
     Task<List<OperationTypeDTO>> SearchOperationTypes(string? name, bool? active);
+    Task<OperationTypeDTO> GetOperationTypeByName(string name);
+
 }

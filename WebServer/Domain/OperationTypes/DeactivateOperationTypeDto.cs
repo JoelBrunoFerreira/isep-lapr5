@@ -1,6 +1,6 @@
 namespace WebServer.Domain.OperationTypes;
 
-using WebServer.Domain.Surgeries;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 
 public class DeactivateOperationTypeDto
 {

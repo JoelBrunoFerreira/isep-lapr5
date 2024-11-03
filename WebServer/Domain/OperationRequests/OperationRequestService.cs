@@ -1,17 +1,28 @@
 
+using WebServer.Exceptions;
 using WebServer.Domain.OperationRequests.DTO;
 using WebServer.Domain.Patients;
+using WebServer.Domain.OperationTypes;
+using WebServer.Domain.Staff;
+using Microsoft.Extensions.Logging;
 
 namespace WebServer.Domain.OperationRequests;
 
 public class OperationRequestService : IOperationRequestService
 {
     private readonly IOperationRequestRepository _operationRequestRepository;
+    private readonly IOperationTypeRepository _operationTypeRepository;
+    private readonly IPatientRepository _patientRepository;
+    private readonly IStaffRepository _staffRepository;
+    private readonly ILogger<OperationRequestService> _logger;
 
-
-    public OperationRequestService(IOperationRequestRepository operationRequestRepository)
+    public OperationRequestService(IOperationRequestRepository operationRequestRepository, IOperationTypeRepository operationTypeRepository, IPatientRepository patientRepository, IStaffRepository staffRepository, ILogger<OperationRequestService> logger)
     {
         _operationRequestRepository = operationRequestRepository;
+        _operationTypeRepository = operationTypeRepository;
+        _patientRepository = patientRepository;
+        _staffRepository = staffRepository;
+        _logger = logger;
     }
 
     public async Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync()
@@ -30,32 +41,63 @@ public class OperationRequestService : IOperationRequestService
 
     public async Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO)
     {
-        var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
-        await _operationRequestRepository.AddOperationRequestAsync(operationRequest);
+         var operationType = await _operationTypeRepository.GetOperationTypeById(operationRequestDTO.OperationTypeId);
+    if (operationType == null)
+    {
+        throw new OperationNotFoundException($"OperationType with ID {operationRequestDTO.OperationTypeId} does not exist.");
+    }
 
-        operationRequestDTO.Id = operationRequest.Id;
+    var staffExists = await _staffRepository.GetByIdAsync(operationRequestDTO.DoctorId);
+     if (staffExists == null)
+        {
+            _logger.LogWarning($"Attempted to create operation request with non-existent StaffId: {operationRequestDTO.DoctorId}");
+            throw new NotFoundException($"Staff with ID {operationRequestDTO.DoctorId} does not exist.");
+        }
+    /*
+     var patientExists = await _patientRepository.GetPatientByIdAsync(operationRequestDTO.PatientId);
+        if (patientExists == null)
+        {
+            _logger.LogWarning($"Attempted to create operation request with non-existent PatientId: {operationRequestDTO.PatientId}");
+            throw new NotFoundException($"Patient with ID {operationRequestDTO.PatientId} does not exist.");
+        }
+    */
+
+
+    var operationRequest = OperationRequestMapper.MapToOperationRequest(operationRequestDTO);
+    await _operationRequestRepository.AddOperationRequestAsync(operationRequest);
+    
+    operationRequestDTO.Id = operationRequest.Id;
     }
 
     public async Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDTO)
-    {
+    {   
         await _operationRequestRepository.UpdateOperationRequestAsync(id, operationRequestDTO);
     }
 
     public async Task DeleteOperationRequestAsync(int id)
     {
+        var operationRequest = await _operationRequestRepository.GetOperationRequestByIdAsync(id);
+        if (operationRequest.Status == OperationRequestStatus.Planned)
+        {
+            throw new InvalidOperationException("Cannot delete a planned operation request.");
+    }
         await _operationRequestRepository.DeleteOperationRequestAsync(id);
     }
 
     public async Task<List<OperationRequestDTO>> SearchOperationRequests(string? patientId, int? operationTypeId, PriorityLevel? priority, OperationRequestStatus? status)
     {
-        if (string.IsNullOrWhiteSpace(patientId) &&
-                operationTypeId == null &&
-                priority == null && status == null)
+        var patientId = _patientRepository.GetPatientIdByNameAsync(patientName);
+
+        if (string.IsNullOrWhiteSpace(patientName) &&
+                string.IsNullOrWhiteSpace(operationTypeId) &&
+                string.IsNullOrWhiteSpace(priority) &&
+                string.IsNullOrWhiteSpace(status))
         {
             var allOperationRequests = await _operationRequestRepository.GetAllOperationRequestsAsync();
             return allOperationRequests.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
         }
-        var filteredOperationRequest = await _operationRequestRepository.SearchOperationRequestAsync(patientId, operationTypeId, priority, status);
+        int operationTypeIdInt = string.IsNullOrEmpty(operationTypeId) ? 0 : int.Parse(operationTypeId);
+         var filteredOperationRequest = await _operationRequestRepository.SearchOperationRequestAsync(patientId.ToString(), operationTypeIdInt, PriorityLevel.High, OperationRequestStatus.Requested);
         return filteredOperationRequest.Select(OperationRequestMapper.MapToOperationRequestDTO).ToList();
     }
 }

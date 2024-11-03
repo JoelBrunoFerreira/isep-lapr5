@@ -40,8 +40,15 @@ namespace WebServer.Controllers
                 return BadRequest(ModelState);
             }
 
+            try
+    {
             var createdOperationType = await _service.AddOperationType(operationTypeDTO);
-            return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
+                return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { message = ex.Message });
+            }
         }
 
         [HttpPatch("deactivate/{id}")]
@@ -56,19 +63,15 @@ namespace WebServer.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateAsync(int id, [FromBody] OperationTypeDTO operationTypeDTO)
+        public async Task<IActionResult> UpdateAsync(int id, [FromBody] PatchOperationTypeDTO patchOperationTypeDTO)
         {
-            if (id != operationTypeDTO.Id)
-            {
-                return BadRequest("ID mismatch");
-            }
-
+        
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var updated = await _service.UpdateOperationType(operationTypeDTO);
+            var updated = await _service.UpdateOperationType(id, patchOperationTypeDTO);
             if (!updated)
             {
                 return NotFound();
@@ -116,5 +119,16 @@ namespace WebServer.Controllers
                 return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }
+
+	[HttpGet("name/{name}")]
+    public async Task<ActionResult<OperationTypeDTO>> GetByName(string name)
+    {
+        var operationType = await _service.GetOperationTypeByName(name);
+        if (operationType == null)
+        {
+            return NotFound($"Operation Type with name '{name}' not found.");
+        }
+        return Ok(operationType);
     }
+  }
 }

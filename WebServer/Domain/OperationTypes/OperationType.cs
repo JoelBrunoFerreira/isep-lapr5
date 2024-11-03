@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using WebServer.Domain.Surgeries;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 using System.Collections.Generic;
 
 namespace WebServer.Domain.OperationTypes;

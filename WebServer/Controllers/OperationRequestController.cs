@@ -7,6 +7,7 @@ namespace WebServer.Controllers
     using WebServer.Domain.OperationRequests;
     using WebServer.Domain.OperationRequests.DTO;
     using WebServer.Domain.OperationTypes;
+    using WebServer.Exceptions;
     using WebServer.Domain.Patients;
 
     [Route("api/v1/operation/request")]
@@ -35,7 +36,7 @@ namespace WebServer.Controllers
                 return NoContent(); // This will return a 204 No Content status
             }
 
-            return Ok(operationRequests);
+    return Ok(operationRequests);
         }
 
         [HttpGet("{id}")]
@@ -57,6 +58,14 @@ namespace WebServer.Controllers
                 return BadRequest();
             }
 
+            try{
+                await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
+                return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
+            }
+            catch (OperationNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
             await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
 
             return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
@@ -68,7 +77,7 @@ namespace WebServer.Controllers
             try
             {
                 await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
-                return NoContent();
+                return Ok();
             }
             catch (Exception)
             {
@@ -79,8 +88,19 @@ namespace WebServer.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOperationRequest(int id)
         {
-            await _operationRequestService.DeleteOperationRequestAsync(id);
-            return NoContent();
+            try
+            {
+                await _operationRequestService.DeleteOperationRequestAsync(id);
+                return Ok();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound($"OperationRequest with ID {id} not found");
+            }
         }
 
         [HttpGet("search")]
@@ -100,25 +120,30 @@ namespace WebServer.Controllers
                 
                 // Now safely call your search operation
                 var operationRequestList = await _operationRequestService.SearchOperationRequests(
-                    patientId,
-                    operationTypeId,
-                    dto.Priority,
-                    dto.Status
+                 dto.PatientFullName,
+                dto.OperationTypeName,
+                dto.Priority.ToString(),
+                dto.Status.ToString()
+
                 );
 
+                // If no staff members are found, return 404 Not Found
                 if (operationRequestList == null || operationRequestList.Count == 0)
                 {
-                    return NotFound("No operation requests found matching the search criteria.");
+                    return NotFound("No staff members found matching the search criteria.");
                 }
 
+                // Return 200 OK with the list of staff members
                 return Ok(operationRequestList);
             }
             catch (ArgumentException ex)
             {
+                // Return 400 Bad Request if the search criteria are invalid
                 return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {
+                // Return 500 Internal Server Error for any unexpected issues
                 return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }

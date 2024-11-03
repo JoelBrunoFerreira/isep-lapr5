@@ -21,6 +21,7 @@ using WebServer.Domain.Staff;
 using WebServer.Infrastructure.Specialization;
 using WebServer.Infrastructure.Staffs;
 using WebServer.Domain.PatientsLog;
+using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
 
 var builder = WebApplication.CreateBuilder(args);

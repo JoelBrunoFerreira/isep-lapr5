@@ -50,18 +50,26 @@ namespace WebServer.Domain.OperationTypes
 
         public Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
         {
-            throw new NotImplementedException();
+            return _repository.GetOperationTypeIdByOperationTypeNameAsync(operationTypeName);
         }
 
-        public Task<List<OperationTypeDTO>> SearchOperationTypes(string? name, bool? active)
+        public async Task<List<OperationTypeDTO>> SearchOperationTypes(string? name, bool? active)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(name) &&
+                !active.HasValue)
+            {
+                var allOperationRequests = await _repository.GetAllOperationTypes();
+                return allOperationRequests.Select(OperationTypeMapper.MapToDTO).ToList();
+            }
+           
+            var operationTypes = await _repository.SearchOperationTypeAsync(name, active);
+            return operationTypes.Select(OperationTypeMapper.MapToDTO).ToList();
         }
 
         public async Task<OperationTypeDTO> GetOperationTypeByName(string name)
         {
         var operationType = await _repository.GetOperationTypeByName(name);
-        return operationType != null ? OperationTypeMapper.MapToDTO(operationType) : null;
+        return OperationTypeMapper.MapToDTO(operationType);
         }
     }
 }

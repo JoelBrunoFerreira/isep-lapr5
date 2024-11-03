@@ -4,10 +4,10 @@ namespace WebServer.Controllers
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
-    using WebServer.Domain.OperationRequests;
-    using WebServer.Domain.OperationTypes;
-    using WebServer.Exceptions;
-    using WebServer.Domain.Patients;
+    using Domain.OperationRequests;
+    using Domain.OperationTypes;
+    using Exceptions;
+    using Domain.Patients;
 
     [Route("api/v1/operation/request")]
     [ApiController]
@@ -65,9 +65,6 @@ namespace WebServer.Controllers
             {
                 return NotFound(new { message = ex.Message });
             }
-            await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
-
-            return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
         }
 
         [HttpPut("{id}")]

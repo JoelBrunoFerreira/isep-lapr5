@@ -1,7 +1,7 @@
-using WebServer.Domain.OperationTypes;
 using Microsoft.EntityFrameworkCore;
-using WebServer.Infrastructure;
+using WebServer.Domain.OperationTypes;
 
+namespace WebServer.Infrastructure.OperationTypes;
 
 public class OperationTypeRepository : IOperationTypeRepository
 {
@@ -17,18 +17,18 @@ public class OperationTypeRepository : IOperationTypeRepository
     public async Task<List<OperationType>> GetAllOperationTypes()
     {
         return await _context.OperationTypes
-        .Include(o => o.RequiredStaff)
-        .ThenInclude(rs => rs.StaffRequirements)
-        .ToListAsync();
+            .Include(o => o.RequiredStaff)
+            .ThenInclude(rs => rs.StaffRequirements)
+            .ToListAsync();
     }
 
     public async Task<OperationType> GetOperationTypeById(int id)
     {
    
-    return await _context.OperationTypes
-        .Include(o => o.RequiredStaff)
+        return await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
             .ThenInclude(rs => rs.StaffRequirements)
-        .FirstOrDefaultAsync(o => o.Id == id);
+            .FirstOrDefaultAsync(o => o.Id == id) ?? throw new InvalidOperationException("No operation type found by Id.");
     }
 
     public async Task<bool> OperationTypeExistsByNameAsync(string name)
@@ -68,26 +68,26 @@ public class OperationTypeRepository : IOperationTypeRepository
 
     public async Task<bool> DeleteOperationType(int id)
     {
-         var operationType = await _context.OperationTypes
-        .Include(ot => ot.RequiredStaff)
+        var operationType = await _context.OperationTypes
+            .Include(ot => ot.RequiredStaff)
             .ThenInclude(rs => rs.StaffRequirements)
-        .FirstOrDefaultAsync(ot => ot.Id == id);
+            .FirstOrDefaultAsync(ot => ot.Id == id);
 
-    if (operationType == null)
-    {
-        return false;
-    }
+        if (operationType == null)
+        {
+            return false;
+        }
 
-    // Remove associated RequiredStaff and StaffRequirements
-     if (operationType.RequiredStaff != null)
-    {
-        _context.StaffRequirements.RemoveRange(operationType.RequiredStaff.StaffRequirements);
-        _context.RequiredStaff.Remove(operationType.RequiredStaff);
-    }
+        // Remove associated RequiredStaff and StaffRequirements
+        if (operationType.RequiredStaff != null)
+        {
+            _context.StaffRequirements.RemoveRange(operationType.RequiredStaff.StaffRequirements);
+            _context.RequiredStaff.Remove(operationType.RequiredStaff);
+        }
 
-    _context.OperationTypes.Remove(operationType);
-    await _context.SaveChangesAsync();
-    return true;
+        _context.OperationTypes.Remove(operationType);
+        await _context.SaveChangesAsync();
+        return true;
     }
 
     //PATCH - deactivate
@@ -108,7 +108,33 @@ public class OperationTypeRepository : IOperationTypeRepository
     {
         return await _context.OperationTypes
             .Include(o => o.RequiredStaff)
-                .ThenInclude(rs => rs.StaffRequirements)
-            .FirstOrDefaultAsync(o => o.Name.ToLower() == name.ToLower());
+            .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(o => o.Name.ToLower() == name.ToLower()) ?? throw new InvalidOperationException("No operation type found by name.");
+    }
+
+    public async Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
+    {
+        return await _context.OperationTypes.Where(o => o.Name == operationTypeName).Select(o => o.Id).FirstOrDefaultAsync();
+ 
+    }
+
+    public async Task<List<OperationType>> SearchOperationTypeAsync(string? name, bool? active)
+    {
+        var query = _context.Set<OperationType>().AsQueryable();
+ 
+        if (!string.IsNullOrEmpty(name))
+        {
+            query = query.Where(o => o.Name.Contains(name));
+        }
+        if (active.HasValue)
+        {
+            query = query.Where(o => o.IsActive == active);
+        }
+        return await query.Select(o => new OperationType
+        {
+            Id = o.Id,
+            Name = o.Name,
+            IsActive = o.IsActive
+        }).ToListAsync();
     }
 }

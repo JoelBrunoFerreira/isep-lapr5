@@ -101,7 +101,7 @@ public class StaffRepository : IStaffRepository
         if (!string.IsNullOrEmpty(patchDto.LicenseNumberId)){
             existingStaff.LicenseNumberId = patchDto.LicenseNumberId;
         }
-        
+        existingStaff.IsActive = patchDto.IsActive;
        
 
         await _context.SaveChangesAsync();

@@ -11,7 +11,10 @@ public interface IAvailabilitySlotService
     Task<AvailabilitySlotDto?> GetByIdAsync(int id);
     
     // POST
-    Task<AvailabilitySlotDto> CreateAsync(CreateSlotRequestDto availabilityRequestDto, int id);
+    Task<AvailabilitySlotDto> CreateAsyncForStaffs(CreateSlotRequestDto availabilityRequestDto, int id);
+
+    // POST
+    Task<AvailabilitySlotDto> CreateAsyncForSurgeryRooms(CreateSlotRequestDto availabilityRequestDto, int id);
     
     // DELETE
     Task<bool> DeleteAsync(int id);

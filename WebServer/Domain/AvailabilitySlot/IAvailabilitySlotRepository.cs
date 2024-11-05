@@ -10,7 +10,7 @@ public interface IAvailabilitySlotRepository
     
     // POST
     Task<AvailabilitySlot> CreateAsync(AvailabilitySlot availabilitySlotModel);
-    
+
     // DELETE
     Task<AvailabilitySlot?> DeleteAsync(int id);
 }

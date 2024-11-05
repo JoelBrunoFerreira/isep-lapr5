@@ -1,0 +1,8 @@
+li:hover {
+    background-color: black;
+    color: white;
+}
+
+.sidebar-full-height{
+    min-height: 100vh;
+}

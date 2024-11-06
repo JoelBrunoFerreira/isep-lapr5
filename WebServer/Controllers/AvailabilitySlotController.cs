@@ -54,6 +54,16 @@ public class AvailabilitySlotController : ControllerBase
 
         return Ok(slot);
     }
+
+    // GET by SurgeryRoomId
+    // ---------------------------------------------------------------
+    [HttpGet("surgeryRoom/{surgeryRoomId:int}")]
+    public async Task<IActionResult> GetBySurgeryRoomId([FromRoute] int surgeryRoomId)
+    {
+        var slots = await _availabilitySlotService.GetBySurgeryRoomIdAsync(surgeryRoomId);
+
+        return Ok(slots);
+    }
     
     // POST 
     // --------------------------------------------------------------------

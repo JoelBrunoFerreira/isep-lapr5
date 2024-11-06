@@ -7,6 +7,9 @@ public interface IAvailabilitySlotRepository
     
     // GET by id
     Task<AvailabilitySlot?> GetByIdAsync(int id);
+
+    // GET by SurgeryRoomId
+    Task<List<AvailabilitySlot>> GetBySurgeryRoomIdAsync(int surgeryRoomId);
     
     // POST
     Task<AvailabilitySlot> CreateAsync(AvailabilitySlot availabilitySlotModel);

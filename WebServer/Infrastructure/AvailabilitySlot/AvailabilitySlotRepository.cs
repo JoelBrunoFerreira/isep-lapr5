@@ -30,6 +30,11 @@ public class AvailabilitySlotRepository : IAvailabilitySlotRepository
         return await _context.AvailabilitySlots.FindAsync(id);
     }
 
+    // GET by SurgeryRoomId
+    public async Task<List<Domain.AvailabilitySlot.AvailabilitySlot>> GetBySurgeryRoomIdAsync(int surgeryRoomId){
+        return await _context.AvailabilitySlots.Where(x => x.SurgeryRoomId == surgeryRoomId).ToListAsync();
+    }
+
     // POST
     public async Task<Domain.AvailabilitySlot.AvailabilitySlot> CreateAsync(Domain.AvailabilitySlot.AvailabilitySlot availabilitySlotModel)
     {

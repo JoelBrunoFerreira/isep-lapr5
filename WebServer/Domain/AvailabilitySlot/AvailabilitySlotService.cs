@@ -27,6 +27,14 @@ public class AvailabilitySlotService : IAvailabilitySlotService
         return slot?.ToAvailabilitySlotDto();
     }
 
+    // GET by SurgeryRoomId
+    // ------------------------------------------------------------
+    public async Task<List<AvailabilitySlotDto>> GetBySurgeryRoomIdAsync(int surgeryRoomId)
+    {
+        var slots = await _availabilitySlotRepository.GetBySurgeryRoomIdAsync(surgeryRoomId);
+        return slots.Select(s => s.ToAvailabilitySlotDto()).ToList();
+    }
+
     // POST
     // -------------------------------------------------------------
     public async Task<AvailabilitySlotDto> CreateAsyncForStaffs(CreateSlotRequestDto availabilityRequestDto, int id)

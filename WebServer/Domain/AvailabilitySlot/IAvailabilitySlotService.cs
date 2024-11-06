@@ -9,6 +9,9 @@ public interface IAvailabilitySlotService
     
     // GET by id
     Task<AvailabilitySlotDto?> GetByIdAsync(int id);
+
+    // GET by SurgeryRoomId
+    Task<List<AvailabilitySlotDto>> GetBySurgeryRoomIdAsync(int surgeryRoomId);
     
     // POST
     Task<AvailabilitySlotDto> CreateAsyncForStaffs(CreateSlotRequestDto availabilityRequestDto, int id);

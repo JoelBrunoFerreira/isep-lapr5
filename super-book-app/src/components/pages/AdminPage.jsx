@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
 
-export function AdminPage() {
+function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
 
     const handleOptionClick = (option) => {
@@ -105,3 +105,5 @@ export function AdminPage() {
         </div>
     );
 }
+
+export default AdminPage;

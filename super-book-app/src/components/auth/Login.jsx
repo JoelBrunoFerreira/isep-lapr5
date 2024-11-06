@@ -1,6 +1,24 @@
-function Login(props) {
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthContext';
 
-    const {show, onClose} = props;
+function Login(props) {
+    const { show, onClose } = props;
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogin = async () => {
+        const success = await login(email, password);
+        if (success) {
+            navigate('/admin');
+            onClose();
+        } else {
+            console.error("Login falhou");
+            // Display User error message here
+        }
+    };
 
     if (!show) return null;
 
@@ -21,14 +39,16 @@ function Login(props) {
                         <div className="modal-body">
                             <form>
                                 <div className="mb-3">
-                                    <label htmlFor="username" className="form-label">
-                                        Username
+                                    <label htmlFor="email" className="form-label">
+                                        Email
                                     </label>
                                     <input
-                                        type="text"
+                                        type="email"  // Alterado para tipo email
                                         className="form-control"
-                                        id="username"
-                                        placeholder="Enter your username"
+                                        id="email"
+                                        placeholder="Enter your email"
+                                        value={email}  // Altere para email
+                                        onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </div>
                                 <div className="mb-3">
@@ -40,6 +60,8 @@ function Login(props) {
                                         className="form-control"
                                         id="password"
                                         placeholder="Enter your password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
                                     />
                                 </div>
                             </form>
@@ -48,7 +70,7 @@ function Login(props) {
                             <button type="button" className="btn btn-secondary" onClick={onClose}>
                                 Close
                             </button>
-                            <button type="button" className="btn btn-success">
+                            <button type="button" className="btn btn-success" onClick={handleLogin}>
                                 Login
                             </button>
                         </div>

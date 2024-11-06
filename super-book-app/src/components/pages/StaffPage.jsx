@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
 
-function NursePage() {
+function StaffPage() {
     const [selectedOption, setSelectedOption] = useState('');
 
     const handleOptionClick = (option) => {
@@ -19,7 +19,7 @@ function NursePage() {
                 <div className="row">
                     {/* Sidebar */}
                     <div className="col-md-3 bg-black border-end sidebar-full-height">
-                        <h1 className="text-center text-danger">Nurse Page</h1>
+                        <h1 className="text-center text-danger">Staff Page</h1>
                         <ul className="list-group">
                             <li
                                 className="list-group-item"
@@ -106,4 +106,4 @@ function NursePage() {
     );
 }
 
-export default NursePage;
+export default StaffPage;

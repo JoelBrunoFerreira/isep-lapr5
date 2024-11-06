@@ -226,6 +226,11 @@ public class AccountController : ControllerBase
     [HttpPost("login-BackOfficeUser")]
     public async Task<IActionResult> LoginBackofficeUser([FromBody] LoginBackOfficeUserDto loginBackOfficeUserDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);

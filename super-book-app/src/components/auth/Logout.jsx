@@ -1,13 +1,17 @@
+import { useAuth } from './AuthContext.jsx';
+import { useNavigate } from 'react-router-dom';
+
 function Logout() {
+    const { logout } = useAuth();
+    const navigate = useNavigate();
 
     const handleLogout = () => {
-        // Clear token and redirect User to Home page
-        console.log("Logout");
+        logout();
+        navigate('/');
     };
 
     return (
         <div>
-            {/* Navbar */}
             <nav className="navbar fixed-top bg-black bg-dark d-flex justify-content-between align-items-center">
                 <span className="navbar-brand d-flex align-items-center ms-3">
                     <img src="/react.svg" alt="React" width="30" height="24" />
@@ -23,7 +27,7 @@ function Logout() {
                 </div>
             </nav>
         </div>
-    )
+    );
 }
 
 export default Logout;

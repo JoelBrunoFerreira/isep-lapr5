@@ -7,7 +7,7 @@ function ProtectedRoute({ children, allowedRoles }) {
     if (isAuthenticated && allowedRoles.includes(role)) {
         return children;
     } else if (isAuthenticated) {
-        return <Navigate to="/staff" />;
+        return <Navigate to="/staff"/>;
     } else {
         return <Navigate to="/" />;
     }

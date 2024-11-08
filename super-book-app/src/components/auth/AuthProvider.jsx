@@ -24,7 +24,7 @@ function AuthProvider({ children }) {
                 setToken(data.token);
                 setRole(data.role);
 
-                return true;
+                return data.role;
             } else {
                 const errorData = await response.json();
                 console.error("Login error", errorData);

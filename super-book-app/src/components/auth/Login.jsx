@@ -6,22 +6,24 @@ function Login(props) {
     const { show, onClose } = props;
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const { login, role } = useAuth();
+    const { login } = useAuth();
     const navigate = useNavigate();
 
     const handleLogin = async () => {
-        const success = await login(email, password);
-        if (success) {
+        const userRole = await login(email, password); // `userRole` is now set directly by `login`
+        if (userRole) {
             // Redirection based on roles
-            if (role === 'Admin') {
+            if (userRole === 'Admin') {
                 navigate('/admin');
-            } else if (['Doctor', 'Nurse', 'Technician'].includes(role)) {
+            } else if (['Doctor', 'Nurse', 'Technician'].includes(userRole)) {
                 navigate('/staff');
+            } else if (userRole === 'Patient') {
+                navigate('/patient');
             }
             onClose();
         } else {
             console.error("Login error...");
-            // Display error message
+            // Display error message...
         }
     };
 

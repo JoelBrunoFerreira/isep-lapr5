@@ -1,6 +1,58 @@
-function Register(props) {
+import { useState } from 'react';
 
-    const {show, onClose} = props;
+function Register(props) {
+    const { show, onClose } = props;
+
+    // Form data
+    const [name, setName] = useState('');
+    const [phone, setPhone] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState(null);
+    const [success, setSuccess] = useState(null);
+
+    const handleRegister = async () => {
+        setError(null);
+        setSuccess(null);
+
+        try {
+            const response = await fetch('http://localhost:5212/api/v1/account/register-Patient', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name,
+                    phoneNumber: phone,
+                    email,
+                    password
+                })
+            });
+
+            // Check response status
+            if (response.ok) {
+                try {
+                    const data = await response.json();
+                    setSuccess("Registration successful!");
+                    setName('');
+                    setPhone('');
+                    setEmail('');
+                    setPassword('');
+                    onClose();
+                } catch (jsonError) {
+                    setSuccess("Registration successful, but no JSON response.");
+                }
+            } else {
+                try {
+                    const errorData = await response.json();
+                    setError(errorData.message || "Registration failed");
+                } catch {
+                    setError("Error occurred. Response not in JSON format.");
+                }
+            }
+        } catch (error) {
+            console.error("Network error", error);
+            setError("Network error or server issue.");
+        }
+    };
 
     if (!show) return null;
 
@@ -19,49 +71,53 @@ function Register(props) {
                             ></button>
                         </div>
                         <div className="modal-body">
+                            {/* Display error or success messages */}
+                            {error && <div className="alert alert-danger">{error}</div>}
+                            {success && <div className="alert alert-success">{success}</div>}
+
                             <form>
                                 <div className="mb-3">
-                                    <label htmlFor="name" className="form-label">
-                                        Name
-                                    </label>
+                                    <label htmlFor="name" className="form-label">Name</label>
                                     <input
                                         type="text"
                                         className="form-control"
                                         id="name"
                                         placeholder="Enter your name"
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
                                     />
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="phone" className="form-label">
-                                        Phone Number
-                                    </label>
+                                    <label htmlFor="phone" className="form-label">Phone Number</label>
                                     <input
                                         type="tel"
                                         className="form-control"
                                         id="phone"
                                         placeholder="Enter your phone number"
+                                        value={phone}
+                                        onChange={(e) => setPhone(e.target.value)}
                                     />
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="email" className="form-label">
-                                        Email
-                                    </label>
+                                    <label htmlFor="email" className="form-label">Email</label>
                                     <input
                                         type="email"
                                         className="form-control"
                                         id="email"
                                         placeholder="Enter your email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="password" className="form-label">
-                                        Password
-                                    </label>
+                                    <label htmlFor="password" className="form-label">Password</label>
                                     <input
                                         type="password"
                                         className="form-control"
                                         id="password"
                                         placeholder="Enter your password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
                                     />
                                 </div>
                             </form>
@@ -70,7 +126,7 @@ function Register(props) {
                             <button type="button" className="btn btn-secondary" onClick={onClose}>
                                 Close
                             </button>
-                            <button type="button" className="btn btn-info">
+                            <button type="button" className="btn btn-info" onClick={handleRegister}>
                                 Register
                             </button>
                         </div>

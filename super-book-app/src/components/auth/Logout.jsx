@@ -1,4 +1,4 @@
-import { useAuth } from './AuthContext.jsx';
+import { useAuth } from './AuthProvider.jsx';
 import { useNavigate } from 'react-router-dom';
 
 function Logout() {

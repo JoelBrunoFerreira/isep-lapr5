@@ -1,22 +1,27 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+import { useAuth } from './AuthProvider.jsx';
 
 function Login(props) {
     const { show, onClose } = props;
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const { login } = useAuth();
+    const { login, role } = useAuth();
     const navigate = useNavigate();
 
     const handleLogin = async () => {
         const success = await login(email, password);
         if (success) {
-            navigate('/admin');
+            // Redirection based on roles
+            if (role === 'Admin') {
+                navigate('/admin');
+            } else if (['Doctor', 'Nurse', 'Technician'].includes(role)) {
+                navigate('/staff');
+            }
             onClose();
         } else {
-            console.error("Login falhou");
-            // Display User error message here
+            console.error("Login error...");
+            // Display error message
         }
     };
 
@@ -43,11 +48,11 @@ function Login(props) {
                                         Email
                                     </label>
                                     <input
-                                        type="email"  // Alterado para tipo email
+                                        type="email"
                                         className="form-control"
                                         id="email"
                                         placeholder="Enter your email"
-                                        value={email}  // Altere para email
+                                        value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </div>

@@ -2,10 +2,10 @@ import { createContext, useState, useContext } from 'react';
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
+function AuthProvider({ children }) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-
     const [token, setToken] = useState(null);
+    const [role, setRole] = useState(null);
 
     const login = async (email, password) => {
         try {
@@ -21,7 +21,9 @@ export function AuthProvider({ children }) {
                 console.log("Login was successful", data);
 
                 setIsAuthenticated(true);
-                setToken(token);
+                setToken(data.token);
+                setRole(data.role);
+
                 return true;
             } else {
                 const errorData = await response.json();
@@ -37,14 +39,17 @@ export function AuthProvider({ children }) {
     const logout = () => {
         setIsAuthenticated(false);
         setToken(null);
+        setRole(null);
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, login, logout, token }}>
+        <AuthContext.Provider value={{ isAuthenticated, login, logout, token, role }}>
             {children}
         </AuthContext.Provider>
     );
 }
+
+export default AuthProvider;
 
 export function useAuth() {
     return useContext(AuthContext);

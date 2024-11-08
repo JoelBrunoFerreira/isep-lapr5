@@ -1,36 +1,35 @@
 import './Grid.css';
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import Navbar from '../src/components/layout/Navbar.jsx';
+import AuthProvider from '../src/components/auth/AuthProvider.jsx';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from '../src/components/routes/ProtectedRoute.jsx';
 import AdminPage from '../src/components/pages/AdminPage.jsx';
-import { AuthProvider, useAuth } from './components/auth/AuthContext.jsx';
-import Footer from "./components/layout/Footer.jsx";
-import Logo from "./components/layout/Logo.jsx";
-
-function ProtectedRoute({ children }) {
-    const { isAuthenticated } = useAuth();
-    return isAuthenticated ? children : <Navigate to="/" />;
-}
+import StaffPage from '../src/components/pages/StaffPage.jsx';
+import Home from '../src/components/pages/Home.jsx';
 
 function App() {
     return (
         <AuthProvider>
             <Router>
-                <div>
-                    <Navbar />
-                    <Routes>
-                        <Route
-                            path="/admin"
-                            element={
-                                <ProtectedRoute>
-                                    <AdminPage />
-                                </ProtectedRoute>
-                            }
-                        />
-                    </Routes>
-                </div>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route
+                        path="/admin"
+                        element={
+                            <ProtectedRoute allowedRoles={['Admin']}>
+                                <AdminPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/staff"
+                        element={
+                            <ProtectedRoute allowedRoles={['Doctor', 'Nurse', 'Technician']}>
+                                <StaffPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                </Routes>
             </Router>
-            <Logo />
-            <Footer />
         </AuthProvider>
     );
 }

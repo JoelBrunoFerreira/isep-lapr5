@@ -5,6 +5,7 @@ import ProtectedRoute from '../src/components/routes/ProtectedRoute.jsx';
 import AdminPage from '../src/components/pages/AdminPage.jsx';
 import StaffPage from '../src/components/pages/StaffPage.jsx';
 import Home from '../src/components/pages/Home.jsx';
+import PageNotFound from "./components/pages/PageNotFound.jsx";
 
 function App() {
     return (
@@ -28,6 +29,8 @@ function App() {
                             </ProtectedRoute>
                         }
                     />
+                    {/* 404 -> Page Not Found */}
+                    <Route path="*" element={<PageNotFound />} />
                 </Routes>
             </Router>
         </AuthProvider>

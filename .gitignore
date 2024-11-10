@@ -56,3 +56,28 @@ Domain.Tests/bin
 Domain.Tests/obj
 
 
+# PlanningModule
+# -------------
+# JetBrains Rider
+PlanningModule/.idea/
+PlanningModule/.idea/.idea.WebServer.*/
+PlanningModule/ *.sln.iml
+
+# VSCode
+PlanningModule/.vscode/
+
+# Visual Studio
+PlanningModule/.vs/
+
+# Exclude appsettings files
+PlanningModule/**/appsettings*.json
+
+# Exclude launchSettings files
+# WebServer/**/launchSettings*.json
+
+
+# .NET Core build folders
+PlanningModule/bin/
+PlanningModule/obj/
+
+

@@ -5,8 +5,8 @@ import ProtectedRoute from '../src/components/routes/ProtectedRoute.jsx';
 import AdminPage from '../src/components/pages/AdminPage.jsx';
 import StaffPage from '../src/components/pages/StaffPage.jsx';
 import Home from '../src/components/pages/Home.jsx';
-import PatientPage from "./components/pages/PatientPage.jsx";
-import PageNotFound from "./components/pages/PageNotFound.jsx";
+import PatientPage from "../src/components/pages/PatientPage.jsx";
+import PageNotFound from "../src/components/pages/PageNotFound.jsx";
 
 function App() {
     return (

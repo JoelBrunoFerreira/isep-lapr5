@@ -1,6 +1,6 @@
-import Navbar from "../layout/Navbar.jsx";
-import Logo from "../layout/Logo.jsx";
-import Footer from "../layout/Footer.jsx";
+import Navbar from "../../components/layout/Navbar.jsx";
+import Logo from "../../components/layout/Logo.jsx";
+import Footer from "../../components/layout/Footer.jsx";
 
 function Home() {
     return (

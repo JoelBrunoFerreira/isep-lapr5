@@ -27,11 +27,19 @@ public class AvailabilitySlotService : IAvailabilitySlotService
         return slot?.ToAvailabilitySlotDto();
     }
 
+    // GET for all staffs by date
+    // ------------------------------------------------------------
+    public async Task<List<AvailabilitySlotDto>> GetForStaffsByDateAsync(string date)
+    {
+        var slots = await _availabilitySlotRepository.GetForStaffsByDateAsync(date);
+        return slots.Select(s => s.ToAvailabilitySlotDto()).ToList();
+    }
+
     // GET by SurgeryRoomId
     // ------------------------------------------------------------
-    public async Task<List<AvailabilitySlotDto>> GetBySurgeryRoomIdAsync(int surgeryRoomId)
+    public async Task<List<AvailabilitySlotDto>> GetBySurgeryRoomAndDateIdAsync(int surgeryRoomId, string date)
     {
-        var slots = await _availabilitySlotRepository.GetBySurgeryRoomIdAsync(surgeryRoomId);
+        var slots = await _availabilitySlotRepository.GetBySurgeryRoomAndDateIdAsync(surgeryRoomId, date);
         return slots.Select(s => s.ToAvailabilitySlotDto()).ToList();
     }
 

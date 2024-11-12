@@ -55,12 +55,22 @@ public class AvailabilitySlotController : ControllerBase
         return Ok(slot);
     }
 
-    // GET by SurgeryRoomId
+    // GET for staffs by Date
     // ---------------------------------------------------------------
-    [HttpGet("surgeryRoom/{surgeryRoomId:int}")]
-    public async Task<IActionResult> GetBySurgeryRoomId([FromRoute] int surgeryRoomId)
+    [HttpGet("staff/{date}")]
+    public async Task<IActionResult> GetForStaffsByDateAsync(string date)
     {
-        var slots = await _availabilitySlotService.GetBySurgeryRoomIdAsync(surgeryRoomId);
+        var slots = await _availabilitySlotService.GetForStaffsByDateAsync(date);
+
+        return Ok(slots);
+    }
+
+    // GET by SurgeryRoomId and Date
+    // ---------------------------------------------------------------
+    [HttpGet("surgeryRoom/{surgeryRoomId:int}/{date}")]
+    public async Task<IActionResult> SearchAvailabilitySlotForSurgeryRoom([FromRoute] int surgeryRoomId, string date)
+    {
+        var slots = await _availabilitySlotService.GetBySurgeryRoomAndDateIdAsync(surgeryRoomId, date);
 
         return Ok(slots);
     }

@@ -18,9 +18,9 @@ function AdminPage() {
             case 'Option 1':
                 return <ManageAccounts />;
             case 'Option 2':
-                return <ManagePatients />;
-            case 'Option 3':
                 return <ManageStaff />;
+            case 'Option 3':
+                return <ManagePatients />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }
@@ -40,19 +40,19 @@ function AdminPage() {
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 1')}
                             >
-                                Manage Accounts
+                                Manage Backoffice Users
                             </li>
                             <li
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 2')}
                             >
-                                Manage Patients
+                                Manage Staff
                             </li>
                             <li
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 3')}
                             >
-                                Manage Staff
+                                Manage Patients
                             </li>
                             <li
                                 className="list-group-item"
@@ -60,43 +60,6 @@ function AdminPage() {
                             >
                                 Manage Operations
                             </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 5')}
-                            >
-                                Option 5
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 6')}
-                            >
-                                Option 6
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 7')}
-                            >
-                                Option 7
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 8')}
-                            >
-                                Option 8
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 9')}
-                            >
-                                Option 9
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 10')}
-                            >
-                                Option 10
-                            </li>
-
                         </ul>
                     </div>
 

@@ -81,7 +81,7 @@ function ManageAccounts() {
 
     return (
         <div className="container">
-            <h1>Manage Accounts</h1>
+            <h1>Manage Backoffice Users Accounts</h1>
 
             <div className="row">
                 <div>
@@ -151,12 +151,16 @@ function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
                         <td>{user.role}</td>
                         <td>{user.isActive ? 'Active' : 'Inactive'}</td>
                         <td>
-                            Handler
-                            {/* Implement status change logic here */}
+                            <div className="form-check form-switch status-switch">
+                                <input className="form-check-input" type="checkbox" role="switch"
+                                       id="flexSwitchCheckChecked" checked/>
+                                <label className="form-check-label" htmlFor="flexSwitchCheckChecked"></label>
+                            </div>
+
                         </td>
                         <td>
                             <i className="bi bi-key password-icon"
-                               onClick={() => onPasswordUpdate(user)}>
+                               onClick={() => onPasswordUpdate (user)}>
                             </i>
                         </td>
                         <td>

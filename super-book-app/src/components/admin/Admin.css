@@ -2,33 +2,46 @@
     color:red;
     cursor: pointer;
     font-size: 20px;
-    margin-left: 25px;
+    padding: 10px;
+    margin-left: 15px;
 }
 .delete-icon:hover{
     background-color: red;
     color: white;
+    padding: 10px;
+    border-radius: 8px;
 }
 
 .edit-icon{
     color:orange;
     cursor: pointer;
     font-size: 20px;
+    padding: 10px;
     margin-left: 10px;
 }
 
 .edit-icon:hover{
     background-color: orange;
     color: white;
+    padding: 10px;
+    border-radius: 8px;
 }
 
 .password-icon{
     color: darkgreen;
     cursor: pointer;
     font-size: 20px;
+    padding: 10px;
     margin-left: 50px;
 }
 
 .password-icon:hover{
     background-color: darkgreen;
     color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.status-switch{
+    margin-left: 50px;
 }

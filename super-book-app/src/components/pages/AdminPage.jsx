@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Logout from "../auth/Logout.jsx";
 import ManageStaff from "../admin/ManageStaff.jsx";
 import ManagePatients from "../admin/ManagePatients.jsx";
+import ManageAccounts from "../admin/ManageAccounts.jsx";
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
@@ -15,8 +16,10 @@ function AdminPage() {
     const renderContent = () => {
         switch (selectedOption) {
             case 'Option 1':
-                return <ManagePatients />;
+                return <ManageAccounts />;
             case 'Option 2':
+                return <ManagePatients />;
+            case 'Option 3':
                 return <ManageStaff />;
             default:
                 return <h4>Select an option to see its content.</h4>;
@@ -37,25 +40,25 @@ function AdminPage() {
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 1')}
                             >
-                                Manage Patients
+                                Manage Accounts
                             </li>
                             <li
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 2')}
                             >
-                                Manage Staff
+                                Manage Patients
                             </li>
                             <li
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 3')}
                             >
-                                Option 3
+                                Manage Staff
                             </li>
                             <li
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 4')}
                             >
-                                Option 4
+                                Manage Operations
                             </li>
                             <li
                                 className="list-group-item"

@@ -38,17 +38,25 @@ public class AccountController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var users = await _userManager.Users.ToListAsync();
+    
+        var userDtos = new List<object>();
 
-        var userDtos = users.Select(user => new
+        foreach (var user in users)
         {
-            user.UserName,
-            user.Email,
-            user.PhoneNumber,
-            user.IsActive
-        }).ToList();
+            var roles = await _userManager.GetRolesAsync(user);
+
+            userDtos.Add(new
+            {
+                user.UserName,
+                user.Email,
+                Role = roles.FirstOrDefault(),
+                user.IsActive
+            });
+        }
 
         return Ok(userDtos);
     }
+
 
     [HttpDelete("{userId}")]
     public async Task<IActionResult> DeleteUser([FromRoute] string userId)

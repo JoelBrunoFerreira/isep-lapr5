@@ -100,7 +100,7 @@ function ManagePatients() {
     // PATCH changes to WebServer --> Persist data
     const handleEditPatientSubmit = async (event) => {
         event.preventDefault();
-        
+
         const [firstName, ...lastNameParts] = editPatient.fullName.split(' ');
         const lastName = lastNameParts.join(' ');
 

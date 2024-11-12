@@ -1,8 +1,21 @@
-.delete{
+.delete-icon{
     color:red;
     cursor: pointer;
+    font-size: 20px;
 }
-.delete:hover{
+.delete-icon:hover{
     background-color: red;
+    color: white;
+}
+
+.edit-icon{
+    color:orange;
+    cursor: pointer;
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+.edit-icon:hover{
+    background-color: orange;
     color: white;
 }

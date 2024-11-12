@@ -13,6 +13,8 @@ function ManagePatients() {
         emergencyContact: '',
         medicalRecord: ''
     });
+    const [editPatient, setEditPatient] = useState(null);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
     // Load patients on mounting the component
     useEffect(() => {
@@ -65,6 +67,69 @@ function ManagePatients() {
         }
     };
 
+    // Open Edit Patient modal
+    const handleEditClick = (patient) => {
+        const combinedFullName = `${patient.firstName} ${patient.lastName}`;
+        setEditPatient({ ...patient, fullName: combinedFullName });
+        setIsEditModalOpen(true);
+    };
+
+    // Close Edit Patient modal
+    const handleCloseEditModal = () => {
+        setEditPatient(null);
+        setIsEditModalOpen(false);
+    };
+
+    // Update patient state on edit mode
+    const handleEditInputChange = (e) => {
+        const { name, value } = e.target;
+        setEditPatient({ ...editPatient, [name]: value });
+    };
+
+    // Prepare data before PATCH --> Compare old state = original data with new state = new data
+    const preparePatchData = (originalData, updatedData) => {
+        const patchData = {};
+        for (const key in updatedData) {
+            if (originalData[key] !== updatedData[key]) {
+                patchData[key] = updatedData[key];
+            }
+        }
+        return patchData;
+    };
+
+    // PATCH changes to WebServer --> Persist data
+    const handleEditPatientSubmit = async (event) => {
+        event.preventDefault();
+        
+        const [firstName, ...lastNameParts] = editPatient.fullName.split(' ');
+        const lastName = lastNameParts.join(' ');
+
+        const updatedPatientData = {
+            ...editPatient,
+            firstName: firstName,
+            lastName: lastName
+        };
+
+        const patchData = preparePatchData(
+            patients.find(p => p.medicalRecordNumber === editPatient.medicalRecordNumber),
+            updatedPatientData
+        );
+
+        if (Object.keys(patchData).length === 0) {
+            alert("No changes detected");
+            handleCloseEditModal();
+            return;
+        }
+
+        try {
+            await axios.patch(`http://localhost:5212/api/v1/patient/${editPatient.medicalRecordNumber}`, patchData);
+            await fetchPatients();
+            handleCloseEditModal();
+        } catch (error) {
+            console.error('Error updating patient:', error);
+        }
+    };
+
     return (
         <div className="container">
             <h1>Manage Patients Profile</h1>
@@ -82,6 +147,7 @@ function ManagePatients() {
                     <th>Email</th>
                     <th>Emergency Contact</th>
                     <th>Medical Record</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -96,7 +162,12 @@ function ManagePatients() {
                         <td>{patient.emergencyContact}</td>
                         <td>{patient.medicalRecord}</td>
                         <td>
-                            <i className="bi bi-trash delete"
+                            <i className="bi bi-pencil edit-icon"
+                                onClick={() => handleEditClick(patient)}>
+                            </i>
+                        </td>
+                        <td>
+                        <i className="bi bi-trash delete-icon"
                                 onClick={() => handleDeletePatient (patient.medicalRecordNumber)}>
                             </i>
                         </td>
@@ -192,6 +263,93 @@ function ManagePatients() {
                 </div>
                 <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
             </form>
+
+            {/* Modal to Edit patient */}
+            {isEditModalOpen && editPatient && (
+                <div className="modal show" style={{ display: 'block' }}>
+                    <div className="modal-dialog">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Edit Patient</h5>
+                                <button type="button" className="btn-close" onClick={handleCloseEditModal}></button>
+                            </div>
+                            <form onSubmit={handleEditPatientSubmit}>
+                                <div className="modal-body">
+                                    <label>Full Name</label>
+                                    <input
+                                        type="text"
+                                        name="fullName"
+                                        className="form-control"
+                                        value={editPatient.fullName}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    />
+                                    <label>Date of Birth</label>
+                                    <input
+                                        type="date"
+                                        name="dateOfBirth"
+                                        className="form-control"
+                                        value={editPatient.dateOfBirth}
+                                        onChange={handleEditInputChange}
+                                    />
+                                    <label>Gender</label>
+                                    <select
+                                        name="gender"
+                                        className="form-control"
+                                        value={editPatient.gender}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    >
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                    <label>Phone Number</label>
+                                    <input
+                                        type="text"
+                                        name="phoneNumber"
+                                        className="form-control"
+                                        value={editPatient.phoneNumber}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    />
+                                    <label>Email</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        className="form-control"
+                                        value={editPatient.email}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    />
+                                    <label>Emergency Contact</label>
+                                    <input
+                                        type="text"
+                                        name="emergencyContact"
+                                        className="form-control"
+                                        value={editPatient.emergencyContact}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    />
+                                    <label>Medical Record</label>
+                                    <input
+                                        type="text"
+                                        name="medicalRecord"
+                                        className="form-control"
+                                        value={editPatient.medicalRecord}
+                                        onChange={handleEditInputChange}
+                                        required
+                                    />
+                                </div>
+                                <div className="modal-footer">
+                                    <button type="button" className="btn btn-secondary" onClick={handleCloseEditModal}>Close</button>
+                                    <button type="submit" className="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

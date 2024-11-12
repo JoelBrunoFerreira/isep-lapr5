@@ -1,6 +1,8 @@
+import './Admin.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { Modal, Button } from 'react-bootstrap';
 
 function ManageAccounts() {
     const [users, setUsers] = useState([]);
@@ -10,6 +12,9 @@ function ManageAccounts() {
         password: '',
         isActive: true,
     });
+    const [showPasswordModal, setShowPasswordModal] = useState(false);
+    const [selectedUser, setSelectedUser] = useState(null);
+    const [newPassword, setNewPassword] = useState('');
 
     useEffect(() => {
         fetchUsers();
@@ -43,15 +48,50 @@ function ManageAccounts() {
         }
     };
 
+    const handleDeleteUser = async (email) => {
+        try {
+            await axios.delete(`http://localhost:5212/api/v1/account/${email}`);
+            fetchUsers();
+        } catch (error) {
+            console.error("Error deleting user:", error);
+        }
+    };
+
+    const openPasswordModal = (user) => {
+        setSelectedUser(user);
+        setNewPassword('');
+        setShowPasswordModal(true);
+    };
+
+    const handlePasswordUpdate = async () => {
+        if (!selectedUser || !newPassword) return;
+
+        try {
+            await axios.patch('http://localhost:5212/api/v1/account/update-password', {
+                email: selectedUser.email,
+                newPassword,
+            });
+            //alert(`Password updated for ${selectedUser.email}`);
+            setShowPasswordModal(false);
+            setSelectedUser(null);
+        } catch (error) {
+            console.error("Error updating password:", error);
+        }
+    };
+
     return (
         <div className="container">
             <h1>Manage Accounts</h1>
 
             <div className="row">
-                <div className="col-md-8">
-                    <BackOfficeUserList users={users} />
+                <div>
+                    <BackOfficeUserList
+                        users={users}
+                        onDeleteUser={handleDeleteUser}
+                        onPasswordUpdate={openPasswordModal}
+                    />
                 </div>
-                <div className="col-md-4">
+                <div className="col-md-6">
                     <AddBackOfficeUserForm
                         newUser={newUser}
                         onChange={handleInputChange}
@@ -59,11 +99,37 @@ function ManageAccounts() {
                     />
                 </div>
             </div>
+
+            {/* Update password modal */}
+            <Modal show={showPasswordModal} onHide={() => setShowPasswordModal(false)}>
+                <Modal.Header closeButton>
+                    <Modal.Title>Update Password</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <p>Enter a new password for {selectedUser?.email}</p>
+                    <input
+                        type="password"
+                        className="form-control"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="New Password"
+                        required
+                    />
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={() => setShowPasswordModal(false)}>
+                        Cancel
+                    </Button>
+                    <Button variant="primary" onClick={handlePasswordUpdate}>
+                        Update Password
+                    </Button>
+                </Modal.Footer>
+            </Modal>
         </div>
     );
 }
 
-function BackOfficeUserList({ users }) {
+function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
     return (
         <div>
             <h2 className="mt-4">Backoffice Users</h2>
@@ -73,6 +139,9 @@ function BackOfficeUserList({ users }) {
                     <th>Email</th>
                     <th>Role</th>
                     <th>Status</th>
+                    <th>Change Status</th>
+                    <th>Reset Password</th>
+                    <th>Delete Account</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -81,6 +150,20 @@ function BackOfficeUserList({ users }) {
                         <td>{user.email}</td>
                         <td>{user.role}</td>
                         <td>{user.isActive ? 'Active' : 'Inactive'}</td>
+                        <td>
+                            Handler
+                            {/* Implement status change logic here */}
+                        </td>
+                        <td>
+                            <i className="bi bi-key password-icon"
+                               onClick={() => onPasswordUpdate(user)}>
+                            </i>
+                        </td>
+                        <td>
+                            <i className="bi bi-trash delete-icon"
+                               onClick={() => onDeleteUser(user.email)}>
+                            </i>
+                        </td>
                     </tr>
                 ))}
                 </tbody>
@@ -92,7 +175,7 @@ function BackOfficeUserList({ users }) {
 function AddBackOfficeUserForm({ newUser, onChange, onSubmit }) {
     return (
         <div>
-            <h2>Add New Backoffice User</h2>
+            <h2 className="mt-4">Add New Backoffice User</h2>
             <form onSubmit={onSubmit}>
                 <div className="mb-3">
                     <label className="form-label">Email</label>

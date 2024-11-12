@@ -147,7 +147,8 @@ function ManagePatients() {
                     <th>Email</th>
                     <th>Emergency Contact</th>
                     <th>Medical Record</th>
-                    <th>Actions</th>
+                    <th>Edit Profile</th>
+                    <th>Delete Patient</th>
                 </tr>
                 </thead>
                 <tbody>

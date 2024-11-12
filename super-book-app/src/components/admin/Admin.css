@@ -2,6 +2,7 @@
     color:red;
     cursor: pointer;
     font-size: 20px;
+    margin-left: 25px;
 }
 .delete-icon:hover{
     background-color: red;
@@ -17,5 +18,17 @@
 
 .edit-icon:hover{
     background-color: orange;
+    color: white;
+}
+
+.password-icon{
+    color: darkgreen;
+    cursor: pointer;
+    font-size: 20px;
+    margin-left: 50px;
+}
+
+.password-icon:hover{
+    background-color: darkgreen;
     color: white;
 }

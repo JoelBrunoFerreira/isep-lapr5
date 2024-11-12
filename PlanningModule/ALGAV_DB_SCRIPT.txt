@@ -1,7 +1,17 @@
+-- Antes de utilizar:
+-- 1. Apagar as migrações e a DB;
+-- 2. Voltar a criar a DB;
+-- 3. Fazer as migrações;
+-- 4. Correr o script no SQL Server (basta copiar o conteúdo completo deste ficheiro).
+-- Estas ações são necessárias devido aos IDs que estão a ser passados nos inserts. 
+
+
 delete from SurgeryRooms
 delete from Staffs
 delete from AvailabilitySlots
-
+delete from OperationTypes
+delete from Patients
+delete from OperationRequests
 
 
 
@@ -56,6 +66,26 @@ VALUES
 	('2024-11-30 13:00:00', '2024-11-20 15:00:00', NULL, 3)
 
 
+-- ***********************OperationTypes Inserts****************************
+INSERT INTO OperationTypes(Name, AnaesthesiaPreparationDuration, SurgeryProcessDuration, CleaningDuration, IsActive)
+VALUES 
+    ('Cardiology Operation', 30, 120, 30, 1),
+    ('Knee Operation', 20, 60, 20, 1),
+    ('Elbow Operation', 15, 60, 20, 1),
+	('Eye Operation', 10, 20, 15, 1)
+
+-- ***********************Patients Inserts****************************
+INSERT INTO Patients(MedicalRecordNumber, FirstName, LastName, FullName, DateOfBirth, Gender, PhoneNumber, Email, EmergencyContact, MedicalRecord)
+VALUES 
+    ('MR12345', 'Joaquim', 'Horácio', 'Joaquim Horácio', '1970-10-05', 0, '918888888', 'horacio@telecel.pt','919998877', 'unha do pé encravada de 2 em 2 meses')
+    ('MR12346', 'Ana', 'Silva', 'Ana Silva', '1985-04-12', 1, '912345678', 'ana.silva@mail.pt', '913333444', 'Diabetes tipo 1'),
+    ('MR12347', 'Carlos', 'Pereira', 'Carlos Pereira', '1992-07-21', 0, '915555555', 'carlos.pereira@mail.pt', '917777888', 'Asma crónica'),
+    ('MR12348', 'Sofia', 'Martins', 'Sofia Martins', '1978-11-30', 1, '919876543', 'sofia.martins@mail.pt', '916666777', 'Hipertensão arterial'),
+    ('MR12349', 'Miguel', 'Costa', 'Miguel Costa', '1982-09-15', 0, '914444333', 'miguel.costa@mail.pt', '912222333', 'Alergia a amendoins'),
+
+-- ***********************OperationRequests Inserts****************************
+-- Corrigir a Foreign Key
+
 
 
 
@@ -64,3 +94,6 @@ VALUES
 select * from SurgeryRooms
 select * from Staffs
 select * from AvailabilitySlots
+select * from OperationTypes
+select * from Patients
+select * from OperationRequests

@@ -53,4 +53,10 @@ public class SurgeryRoomRepository : ISurgeryRoomRepository{
         await _context.SaveChangesAsync();
         return surgeryRoomModel;
     }
+
+    // Check if staff exists
+    public Task<bool> SurgeryRoomExists(int id)
+    {
+        return _context.SurgeryRooms.AnyAsync(i => i.RoomNumberId == id);
+    }
 }

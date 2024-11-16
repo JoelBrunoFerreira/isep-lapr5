@@ -13,4 +13,6 @@ public interface ISurgeryRoomRepository
     
     // DELETE
     Task<SurgeryRoom?> DeleteAsync(int id);
+    // Check if id exists
+    Task<bool> SurgeryRoomExists(int id);
 }

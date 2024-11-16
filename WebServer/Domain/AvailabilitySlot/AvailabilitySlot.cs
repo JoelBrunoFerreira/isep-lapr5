@@ -16,5 +16,7 @@ public class AvailabilitySlot
     // Navigation Keys --> aka foreign keys
     public int? StaffId { get; set; }
 
+    public int? SurgeryRoomId { get; set; }
+
     public Staff.Staff? Staff { get; set; }
 }

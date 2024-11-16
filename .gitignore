@@ -13,6 +13,15 @@ super-book-app/coverage/
 # Production
 super-book-app/build/
 
+# Editor specific directories
+# Webstorm
+super-book-app/.idea/
+super-book-app/.idea/.idea.super-book-app.*/
+# VScode
+super-book-app/.vscode/
+# Visual Studio
+super-book-app/.vs/
+
 
 # WebServer
 # -------------
@@ -27,6 +36,7 @@ WebServer/.vscode/
 # Visual Studio
 WebServer/.vs/
 .vs
+.vscode
 
 # Exclude appsettings files
 WebServer/**/appsettings*.json

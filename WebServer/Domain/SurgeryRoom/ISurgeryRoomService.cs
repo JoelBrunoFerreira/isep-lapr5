@@ -13,4 +13,8 @@ public interface ISurgeryRoomService
     
     // DELETE
     Task<bool> DeleteAsync(int id);
+
+    //Get room count
+    Task<int> GetRoomCount();
+    Task<int> ActiveRoomCount();
 }

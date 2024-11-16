@@ -8,6 +8,7 @@ namespace WebServer.Controllers;
 public class StaffController : Controller
 {
   private readonly IStaffService _staffService;
+  private readonly IThreeDService _threeDService;
 
   public StaffController(IStaffService staffService)
   {
@@ -24,7 +25,15 @@ public class StaffController : Controller
     var staff = await _staffService.GetAllAsync();
     return Ok(staff); //Retorna tudo o que for Staff
   }
-
+ 
+ //TODO
+ /*[HttpGet] //3D_module
+ public async Task<IActionResult> ThreeDModule()
+  {
+   //String map = _threeDService.SurgeryRoomLayout(); 
+   POST -> 3D_Module
+    return Ok();
+  }*/
 
   [HttpGet("{id:int}")] //GET by id
 

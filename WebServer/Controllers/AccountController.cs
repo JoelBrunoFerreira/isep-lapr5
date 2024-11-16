@@ -38,22 +38,30 @@ public class AccountController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var users = await _userManager.Users.ToListAsync();
+    
+        var userDtos = new List<object>();
 
-        var userDtos = users.Select(user => new
+        foreach (var user in users)
         {
-            user.UserName,
-            user.Email,
-            user.PhoneNumber,
-            user.IsActive
-        }).ToList();
+            var roles = await _userManager.GetRolesAsync(user);
+
+            userDtos.Add(new
+            {
+                user.UserName,
+                user.Email,
+                Role = roles.FirstOrDefault(),
+                user.IsActive
+            });
+        }
 
         return Ok(userDtos);
     }
 
-    [HttpDelete("{email}")]
-    public async Task<IActionResult> DeleteUser([FromRoute] string email)
+
+    [HttpDelete("{userName}")]
+    public async Task<IActionResult> DeleteUser([FromRoute] string userName)
     {
-        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == email);
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.UserName == userName);
 
         if (user == null)
         {
@@ -74,6 +82,11 @@ public class AccountController : ControllerBase
     [HttpPost("register-Patient")]
     public async Task<IActionResult> Register([FromBody] RegisterPatientDto registerPatientDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         try
         {
             if (!ModelState.IsValid)
@@ -135,6 +148,11 @@ public class AccountController : ControllerBase
     [HttpPost("login-Patient")]
     public async Task<IActionResult> Login([FromBody] LoginPatientDto loginPatientDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
@@ -172,6 +190,11 @@ public class AccountController : ControllerBase
     [HttpPost("register-BackOfficeUser")]
     public async Task<IActionResult> RegisterBackOfficeUser([FromBody] RegisterBackOfficeDto registerBackOfficeDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         try
         {
             if (!ModelState.IsValid)
@@ -226,6 +249,11 @@ public class AccountController : ControllerBase
     [HttpPost("login-BackOfficeUser")]
     public async Task<IActionResult> LoginBackofficeUser([FromBody] LoginBackOfficeUserDto loginBackOfficeUserDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);

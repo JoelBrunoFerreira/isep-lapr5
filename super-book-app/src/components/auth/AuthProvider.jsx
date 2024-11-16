@@ -6,6 +6,7 @@ function AuthProvider({ children }) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [token, setToken] = useState(null);
     const [role, setRole] = useState(null);
+    const [userName, setUserName] = useState(null);
 
     const login = async (email, password) => {
         try {
@@ -23,6 +24,7 @@ function AuthProvider({ children }) {
                 setIsAuthenticated(true);
                 setToken(data.token);
                 setRole(data.role);
+                setUserName(data.email);
 
                 return data.role;
             } else {
@@ -43,7 +45,7 @@ function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, login, logout, token, role }}>
+        <AuthContext.Provider value={{ isAuthenticated, login, logout, token, role, userName }}>
             {children}
         </AuthContext.Provider>
     );

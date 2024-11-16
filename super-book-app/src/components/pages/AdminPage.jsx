@@ -40,7 +40,7 @@ function AdminPage() {
                                 className="list-group-item"
                                 onClick={() => handleOptionClick ('Option 1')}
                             >
-                                Manage Backoffice Users
+                                Manage Users
                             </li>
                             <li
                                 className="list-group-item"

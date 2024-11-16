@@ -178,7 +178,7 @@ function ManagePatients() {
             </table>
 
             {/* Add New Patient Form */}
-            <h2 className="mt-4">Add New Patient</h2>
+            <h2 className="mt-4">Add New Patient Profile</h2>
             <form onSubmit={handleAddPatient} className="mt-3">
                 <div className="row">
                     <div className="col-md-6 mb-3">

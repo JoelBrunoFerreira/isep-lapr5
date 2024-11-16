@@ -81,7 +81,7 @@ function ManageAccounts() {
 
     return (
         <div className="container">
-            <h1>Manage Backoffice Users Accounts</h1>
+            <h1>Manage Users Accounts</h1>
 
             <div className="row">
                 <div>
@@ -132,7 +132,6 @@ function ManageAccounts() {
 function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
     return (
         <div>
-            <h2 className="mt-4">Backoffice Users</h2>
             <table className="table table-striped mt-3">
                 <thead>
                 <tr>

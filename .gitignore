@@ -80,4 +80,5 @@ PlanningModule/**/appsettings*.json
 PlanningModule/bin/
 PlanningModule/obj/
 
-
+#3D_Model
+3D

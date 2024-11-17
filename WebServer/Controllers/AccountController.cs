@@ -320,4 +320,38 @@ public class AccountController : ControllerBase
         return Ok("Password updated successfully.");
     }
 
+    [HttpPut("update-state")]
+    public async Task<IActionResult> UpdateUserState([FromBody] UpdateUserStateRequestDto updateUserStateDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        
+        var user = await _userManager.FindByEmailAsync(updateUserStateDto.Email ?? 
+                                                       throw new InvalidOperationException("No user found."));
+
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+
+        // Convert IsActive from string to bool
+        if (!bool.TryParse(updateUserStateDto.IsActive, out var isActive))
+        {
+            return BadRequest("Invalid state value.");
+        }
+        
+        user.IsActive = isActive;
+        
+        var result = await _userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors);
+        }
+
+        return Ok("User state updated successfully.");
+    }
+    
 }

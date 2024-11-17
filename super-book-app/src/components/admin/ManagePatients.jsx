@@ -15,6 +15,8 @@ function ManagePatients() {
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [selectedPatient, setSelectedPatient] = useState(null);
 
     // Load patients on mounting the component
     useEffect(() => {
@@ -55,13 +57,22 @@ function ManagePatients() {
         setNewPatient({ ...newPatient, [name]: value });
     };
 
-    // Delete patient by medical record number
-    const handleDeletePatient = async (medicalRecordNumber) => {
-        if (!window.confirm("Are you sure you want to delete this Patient profile?")) return;
+    const openDeleteModal = (medicalRecordNumber) => {
+        setSelectedPatient(medicalRecordNumber);
+        setShowDeleteModal(true);
+    };
 
+    const closeDeleteModal = () => {
+        setShowDeleteModal(false);
+        setSelectedPatient(null);
+    };
+
+    // Delete patient by medical record number
+    const handleDeletePatient = async () => {
         try {
-            await axios.delete(`http://localhost:5212/api/v1/patient/${medicalRecordNumber}`);
-            await fetchPatients (); // --> Update patient list after deleting a existing patient
+            await axios.delete(`http://localhost:5212/api/v1/patient/${selectedPatient}`);
+            await fetchPatients();
+            closeDeleteModal();
         } catch (error) {
             console.error('Error when trying to delete patient:', error);
         }
@@ -169,7 +180,7 @@ function ManagePatients() {
                         </td>
                         <td>
                         <i className="bi bi-trash delete-icon"
-                                onClick={() => handleDeletePatient (patient.medicalRecordNumber)}>
+                           onClick={() => openDeleteModal(patient.medicalRecordNumber)}>
                             </i>
                         </td>
                     </tr>
@@ -264,6 +275,31 @@ function ManagePatients() {
                 </div>
                 <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
             </form>
+
+            {/* Modal to Confirm Deletion */}
+            {showDeleteModal && (
+                <div className="modal show" style={{ display: 'block' }}>
+                    <div className="modal-dialog">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Confirm Delete</h5>
+                                <button type="button" className="btn-close" onClick={closeDeleteModal}></button>
+                            </div>
+                            <div className="modal-body">
+                                <p>Are you sure you want to delete this Patient profile?</p>
+                            </div>
+                            <div className="modal-footer">
+                                <button type="button" className="btn btn-secondary" onClick={closeDeleteModal}>
+                                    Cancel
+                                </button>
+                                <button type="button" className="btn btn-danger" onClick={handleDeletePatient}>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Modal to Edit patient */}
             {isEditModalOpen && editPatient && (

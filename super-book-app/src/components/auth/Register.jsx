@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Login from './Login';
 
 function Register(props) {
     const { show, onClose } = props;
@@ -10,6 +11,7 @@ function Register(props) {
     const [password, setPassword] = useState('');
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
+    const [showLoginModal, setShowLoginModal] = useState(false);
 
     const handleRegister = async () => {
         setError(null);
@@ -27,26 +29,17 @@ function Register(props) {
                 })
             });
 
-            // Check response status
             if (response.ok) {
-                try {
-                    const data = await response.json();
-                    setSuccess("Registration successful!");
-                    setName('');
-                    setPhone('');
-                    setEmail('');
-                    setPassword('');
-                    onClose();
-                } catch (jsonError) {
-                    setSuccess("Registration successful, but no JSON response.");
-                }
+                setSuccess("Registration successful! You can now log in.");
+                setName('');
+                setPhone('');
+                setEmail('');
+                setPassword('');
+
+                setShowLoginModal(true);
             } else {
-                try {
-                    const errorData = await response.json();
-                    setError(errorData.message || "Registration failed");
-                } catch {
-                    setError("Error occurred. Response not in JSON format.");
-                }
+                const errorData = await response.json();
+                setError(errorData.message || "Registration failed");
             }
         } catch (error) {
             console.error("Network error", error);
@@ -54,86 +47,100 @@ function Register(props) {
         }
     };
 
-    if (!show) return null;
-
     return (
-        <div>
-            <div className="modal-backdrop fade show"></div>
-            <div className="modal d-block" tabIndex="-1" style={{ display: 'block' }}>
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                            <h4 className="modal-title text-info">Register</h4>
-                            <button
-                                type="button"
-                                className="btn-close"
-                                onClick={onClose}
-                            ></button>
-                        </div>
-                        <div className="modal-body">
-                            {/* Display error or success messages */}
-                            {error && <div className="alert alert-danger">{error}</div>}
-                            {success && <div className="alert alert-success">{success}</div>}
+        <>
+            {show && !showLoginModal && (
+                <div>
+                    <div className="modal-backdrop fade show"></div>
+                    <div className="modal d-block" tabIndex="-1" style={{ display: 'block' }}>
+                        <div className="modal-dialog modal-dialog-centered">
+                            <div className="modal-content">
+                                <div className="modal-header">
+                                    <h4 className="modal-title text-info">Register</h4>
+                                    <button
+                                        type="button"
+                                        className="btn-close"
+                                        onClick={onClose}
+                                    ></button>
+                                </div>
+                                <div className="modal-body">
+                                    {/* Display error or success messages */}
+                                    {error && <div className="alert alert-danger">{error}</div>}
+                                    {success && <div className="alert alert-success">{success}</div>}
 
-                            <form>
-                                <div className="mb-3">
-                                    <label htmlFor="name" className="form-label">Name</label>
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        id="name"
-                                        placeholder="Enter your name"
-                                        value={name}
-                                        onChange={(e) => setName(e.target.value)}
-                                    />
+                                    <form>
+                                        <div className="mb-3">
+                                            <label htmlFor="name" className="form-label">Name</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                id="name"
+                                                placeholder="Enter your name"
+                                                value={name}
+                                                onChange={(e) => setName(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                        <div className="mb-3">
+                                            <label htmlFor="phone" className="form-label">Phone Number</label>
+                                            <input
+                                                type="tel"
+                                                className="form-control"
+                                                id="phone"
+                                                placeholder="Enter your phone number"
+                                                value={phone}
+                                                onChange={(e) => setPhone(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                        <div className="mb-3">
+                                            <label htmlFor="email" className="form-label">Email</label>
+                                            <input
+                                                type="email"
+                                                className="form-control"
+                                                id="email"
+                                                placeholder="Enter your email"
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                        <div className="mb-3">
+                                            <label htmlFor="password" className="form-label">Password</label>
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                id="password"
+                                                placeholder="Enter your password"
+                                                value={password}
+                                                onChange={(e) => setPassword(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                    </form>
                                 </div>
-                                <div className="mb-3">
-                                    <label htmlFor="phone" className="form-label">Phone Number</label>
-                                    <input
-                                        type="tel"
-                                        className="form-control"
-                                        id="phone"
-                                        placeholder="Enter your phone number"
-                                        value={phone}
-                                        onChange={(e) => setPhone(e.target.value)}
-                                    />
+                                <div className="modal-footer">
+                                    <button type="button" className="btn btn-secondary" onClick={onClose}>
+                                        Close
+                                    </button>
+                                    <button type="button" className="btn btn-info" onClick={handleRegister}>
+                                        Register
+                                    </button>
                                 </div>
-                                <div className="mb-3">
-                                    <label htmlFor="email" className="form-label">Email</label>
-                                    <input
-                                        type="email"
-                                        className="form-control"
-                                        id="email"
-                                        placeholder="Enter your email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                    />
-                                </div>
-                                <div className="mb-3">
-                                    <label htmlFor="password" className="form-label">Password</label>
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        id="password"
-                                        placeholder="Enter your password"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                    />
-                                </div>
-                            </form>
-                        </div>
-                        <div className="modal-footer">
-                            <button type="button" className="btn btn-secondary" onClick={onClose}>
-                                Close
-                            </button>
-                            <button type="button" className="btn btn-info" onClick={handleRegister}>
-                                Register
-                            </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            )}
+
+            {/* Modal de Login */}
+            {showLoginModal && (
+                <Login
+                    show={showLoginModal}
+                    onClose={() => setShowLoginModal(false)}
+                />
+            )}
+        </>
     );
 }
 

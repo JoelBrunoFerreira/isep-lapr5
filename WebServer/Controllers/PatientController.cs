@@ -112,10 +112,10 @@ namespace WebServer.Controllers
 
         // PATCH - Update specific field
         // ----------------------------------------------------------------------------------
-        [HttpPatch("{id}")]
-        public async Task<IActionResult> Patch([FromRoute] string id, [FromBody] PatchPatientDTO patchDTO)
+        [HttpPatch("{medicalRecordNumber}")]
+        public async Task<IActionResult> Patch([FromRoute] string medicalRecordNumber, [FromBody] PatchPatientDTO patchDTO)
         {
-            var updatedPatient = await _patientService.PatchAsync(id, patchDTO);
+            var updatedPatient = await _patientService.PatchAsync(medicalRecordNumber, patchDTO);
 
             if (updatedPatient == null)
             {

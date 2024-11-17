@@ -1,75 +1,193 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "../auth/AuthProvider.jsx";
 
-function EditMyProfile() {
-    const { userName } = useAuth();
-    const [userData, setUserData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+function EditMyProfile({ userData, setUserData }) {
+    const [formData, setFormData] = useState({
+        fullName: `${userData.firstName} ${userData.lastName}`,
+        dateOfBirth: userData.dateOfBirth,
+        phoneNumber: userData.phoneNumber,
+        email: userData.email,
+        gender: userData.gender,
+        emergencyContact: userData.emergencyContact,
+        medicalRecord: userData.medicalRecordNumber,
+    });
+    const [message, setMessage] = useState(null);
+    const [messageType, setMessageType] = useState("");
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch("http://localhost:5212/api/v1/patient");
-                if (!response.ok) {
-                    console.log("Error fetching user!");
-                }
-                const data = await response.json();
-                const user = data.find((patient) => patient.email === userName);
-                setUserData(user || null);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
+        const modalElement = document.getElementById("editProfileModal");
+        const handleModalShow = () => {
+            setMessage(null);
+            setMessageType("");
         };
 
-        fetchData();
-    }, [userName]);
+        modalElement.addEventListener("show.bs.modal", handleModalShow);
 
-    if (loading) {
-        return <div className="text-center mt-5">Loading...</div>;
-    }
+        return () => {
+            modalElement.removeEventListener("show.bs.modal", handleModalShow);
+        };
+    }, []);
 
-    if (error) {
-        return <div className="alert alert-danger mt-5">{error}</div>;
-    }
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prevState) => ({
+            ...prevState,
+            [name]: value,
+        }));
+    };
 
-    if (!userData) {
-        return (
-            <div className="alert alert-warning mt-5">
-                No information was found for the user {userName}.
-            </div>
-        );
-    }
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setMessage(null);
+        try {
+            const response = await fetch(
+                `http://localhost:5212/api/v1/patient/${formData.medicalRecord}`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData),
+                }
+            );
+
+            if (!response.ok) {
+                setMessage("Failed to update profile. Please try again.");
+                setMessageType("error");
+                return;
+            }
+
+            const updatedData = await response.json();
+
+            setUserData((prevData) => ({
+                ...prevData,
+                ...updatedData,
+            }));
+
+            setMessage("Profile updated successfully!");
+            setMessageType("success");
+
+            // eslint-disable-next-line no-undef
+            const modalInstance = bootstrap.Modal.getInstance(
+                document.getElementById("editProfileModal")
+            );
+            modalInstance.hide();
+        } catch (error) {
+            setMessage(`Error: ${error.message}`);
+            setMessageType("error");
+        }
+    };
 
     return (
-        <div className="container mt-5">
-            <h2 className="mb-4">Your Profile</h2>
-            <div className="card">
-                <div className="card-body">
-                    <h4 className="card-title text-primary">
-                        {userData.firstName} {userData.lastName}
-                    </h4>
-                    <p className="card-text">
-                        <strong>Email:</strong> {userData.email}
-                    </p>
-                    <p className="card-text">
-                        <strong>Phone Number:</strong> {userData.phoneNumber}
-                    </p>
-                    <p className="card-text">
-                        <strong>Birth date:</strong>{" "}
-                        {new Date (userData.dateOfBirth).toLocaleDateString ()}
-                    </p>
-                    <p className="card-text">
-                        <strong>Gender:</strong> {userData.gender}
-                    </p>
-                    <p className="card-text">
-                        <strong>Emergency contact:</strong> {userData.emergencyContact}
-                    </p>
+        <div
+            className="modal fade"
+            id="editProfileModal"
+            tabIndex="-1"
+            aria-labelledby="editProfileModalLabel"
+            aria-hidden="true"
+        >
+            <div className="modal-dialog">
+                <div className="modal-content">
+                    <div className="modal-header">
+                        <h5 className="modal-title" id="editProfileModalLabel">
+                            Edit Profile
+                        </h5>
+                        <button
+                            type="button"
+                            className="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div className="modal-body">
+                        {/* Feedback message */}
+                        {message && (
+                            <div
+                                className={`alert ${
+                                    messageType === "success"
+                                        ? "alert-success"
+                                        : "alert-danger"
+                                }`}
+                                role="alert"
+                            >
+                                {message}
+                            </div>
+                        )}
+                        <form onSubmit={handleSubmit}>
+                            <div className="mb-3">
+                                <label className="form-label">Full Name</label>
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    name="fullName"
+                                    value={formData.fullName}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Date of Birth</label>
+                                <input
+                                    type="date"
+                                    className="form-control"
+                                    name="dateOfBirth"
+                                    value={formData.dateOfBirth}
+                                    onChange={handleChange}
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    className="form-control"
+                                    name="phoneNumber"
+                                    value={formData.phoneNumber}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Email</label>
+                                <input
+                                    type="email"
+                                    className="form-control"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Gender</label>
+                                <select
+                                    className="form-select"
+                                    name="gender"
+                                    value={formData.gender}
+                                    onChange={handleChange}
+                                    required
+                                >
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div className="mb-3">
+                                <label className="form-label">Emergency Contact</label>
+                                <input
+                                    type="tel"
+                                    className="form-control"
+                                    name="emergencyContact"
+                                    value={formData.emergencyContact}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <button type="submit" className="btn btn-primary">
+                                Save Changes
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
-            <button className="btn btn-warning mt-3">Edit profile</button>
         </div>
     );
 }

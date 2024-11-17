@@ -34,15 +34,27 @@ function DeleteMyAccount() {
     }, [userName]);
 
     const handleDelete = async () => {
-        if (!medicalRecordNumber) return;
+        if (!medicalRecordNumber || !userName) return;
+
         try {
-            const response = await fetch(
+            const response1 = await fetch(
                 `http://localhost:5212/api/v1/patient/${medicalRecordNumber}`,
                 { method: "DELETE" }
             );
-            if (!response.ok) {
+
+            if (!response1.ok) {
+                console.log("Error deleting patient record.");
+            }
+
+            const response2 = await fetch(
+                `http://localhost:5212/api/v1/account/${userName}`,
+                { method: "DELETE" }
+            );
+
+            if (!response2.ok) {
                 console.log("Error deleting account.");
             }
+
             setSuccess(true);
         } catch (err) {
             setError(err.message);

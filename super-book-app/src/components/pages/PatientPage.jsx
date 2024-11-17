@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
-import EditMyProfile from "../patient/EditMyProfile.jsx";
 import DeleteMyAccount from "../patient/DeleteMyAccount.jsx";
+import MyProfile from "../patient/MyProfile.jsx";
 
 function PatientPage() {
     const [selectedOption, setSelectedOption] = useState('');
@@ -18,8 +18,8 @@ function PatientPage() {
 
     const renderContent = () => {
         switch (selectedOption) {
-            case 'Edit my profile':
-                return <EditMyProfile />;
+            case 'My profile':
+                return <MyProfile />;
             case 'Delete my account':
                 return <DeleteMyAccount />
             default:
@@ -40,16 +40,16 @@ function PatientPage() {
                             {/* Edit Profile */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick("Edit my profile")}
+                                onClick={() => handleOptionClick("My profile")}
                             >
-                                <navlink href="#" className="nav-link text-white">
-                                    Edit my profile
-                                </navlink>
+                                <a href="#" className="nav-link text-white">
+                                    My profile
+                                </a>
                             </li>
 
                             {/* Appointments */}
                             <li className="nav-item py-2">
-                                <navlink
+                                <a
                                     href="#"
                                     className="nav-link text-white"
                                     data-bs-toggle="collapse"
@@ -59,7 +59,7 @@ function PatientPage() {
                                     onClick={() => setOpenAppointments (!openAppointments)}
                                 >
                                     Appointments <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
-                                </navlink>
+                                </a>
                                 <div
                                     className={`collapse ${openAppointments ? "show" : ""}`}
                                     id="appointments-submenu"
@@ -69,17 +69,17 @@ function PatientPage() {
                                             className="nav-item py-1"
                                             onClick={() => handleOptionClick("Check my appointments")}
                                         >
-                                            <navlink href="#" className="nav-link text-white inside-option">
+                                            <a href="#" className="nav-link text-white inside-option">
                                                 Check my appointments
-                                            </navlink>
+                                            </a>
                                         </li>
                                         <li
                                             className="nav-item py-1"
                                             onClick={() => handleOptionClick("Schedule an appointment")}
                                         >
-                                            <navlink href="#" className="nav-link text-white inside-option">
+                                            <a href="#" className="nav-link text-white inside-option">
                                                 Schedule an appointment
-                                            </navlink>
+                                            </a>
                                         </li>
                                     </ul>
                                 </div>
@@ -90,9 +90,9 @@ function PatientPage() {
                                 className="nav-item py-2"
                                 onClick={() => handleOptionClick("Surgeries")}
                             >
-                                <navlink href="#" className="nav-link text-white">
+                                <a href="#" className="nav-link text-white">
                                     Surgeries
-                                </navlink>
+                                </a>
                             </li>
 
                             {/* Delete Account */}
@@ -100,9 +100,9 @@ function PatientPage() {
                                 className="nav-item py-2"
                                 onClick={() => handleOptionClick("Delete my account")}
                             >
-                                <navlink href="#" className="nav-link text-white">
+                                <a href="#" className="nav-link text-white">
                                     Delete my account <i className="bi bi-trash delete-account"></i>
-                                </navlink>
+                                </a>
                             </li>
                         </ul>
                     </div>

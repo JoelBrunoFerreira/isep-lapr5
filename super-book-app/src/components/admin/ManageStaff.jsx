@@ -1,7 +1,6 @@
 import './Admin.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 function ManageStaff() {
     const [staffList, setStaffList] = useState([]);
@@ -76,11 +75,21 @@ function ManageStaff() {
         }
     };
 
+    const handleDeleteStaff = async (email) => {
+        try {
+            await axios.delete(`http://localhost:5212/api/staff/${email}`);
+            fetchStaffList();
+        } catch (error) {
+            console.error("Error deleting staff profile:", error);
+            setErrorMessage("Failed to delete staff profile.");
+        }
+    };
+
     return (
         <div className="container">
             <h1>Manage Staff Profile</h1>
 
-            {/* List all staff profiles in the hospital roaster */}
+            {/* List all staff profiles in the hospital roster */}
             <h2 className="mt-4">Staff Profiles</h2>
             <table className="table table-striped mt-3">
                 <thead>
@@ -94,21 +103,20 @@ function ManageStaff() {
                 </tr>
                 </thead>
                 <tbody>
-                {staffList.map ((staff) => (
+                {staffList.map((staff) => (
                     <tr key={staff.staffId}>
                         <td>{staff.licenseNumberId}</td>
                         <td>{staff.fullName}</td>
                         <td>{staff.email}</td>
                         <td>{staff.phoneNumber}</td>
                         <td>
-                            <i className="bi bi-pencil edit-icon">
-
-                            </i>
+                            <i className="bi bi-pencil edit-icon"></i>
                         </td>
                         <td>
-                            <i className="bi bi-trash delete-icon">
-                                
-                            </i>
+                            <i
+                                className="bi bi-trash delete-icon"
+                                onClick={() => handleDeleteStaff(staff.email)}
+                            ></i>
                         </td>
                     </tr>
                 ))}
@@ -195,7 +203,6 @@ function ManageStaff() {
                 <button type="submit" className="btn btn-primary" disabled={userExists === false}>
                     Add Staff
                 </button>
-                {errorMessage && <div className="alert alert-danger mt-3">{errorMessage}</div>}
             </form>
         </div>
     );

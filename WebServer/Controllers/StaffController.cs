@@ -80,11 +80,11 @@ public class StaffController : Controller
     return Ok(updatedStaff);
   }
 
-  [HttpDelete("{id:int}")] //DELETE
+  [HttpDelete("{email}")] //DELETE
 
-  public async Task<IActionResult> Delete([FromRoute] int id)
+  public async Task<IActionResult> Delete([FromRoute] string email)
   {
-    var deletedStaff = await _staffService.DeleteAsync(id);
+    var deletedStaff = await _staffService.DeleteAsync(email);
     if (!deletedStaff)
     {
       return NotFound();

@@ -109,9 +109,9 @@ public class StaffRepository : IStaffRepository
     }
 
     // DELETE
-    public async Task<Staff?> DeleteAsync(int id)
+    public async Task<Staff?> DeleteAsync(string email)
     {
-        var staffModel = await _context.Staffs.FirstOrDefaultAsync(x => x.StaffId == id);
+        var staffModel = await _context.Staffs.FirstOrDefaultAsync(x => x.Email == email);
 
         if (staffModel == null)
         {

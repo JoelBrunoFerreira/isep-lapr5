@@ -17,7 +17,7 @@ public interface IStaffRepository
     Task<Staff?> PatchAsync(int id, PatchStaffRequestDto staffDto);
     
     // Delete
-    Task<Staff?> DeleteAsync(int id);
+    Task<Staff?> DeleteAsync(string email);
     
     // Check if id exists
     Task<bool> StaffExists(int id);

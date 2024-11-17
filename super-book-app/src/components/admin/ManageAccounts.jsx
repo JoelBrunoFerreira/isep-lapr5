@@ -79,6 +79,18 @@ function ManageAccounts() {
         }
     };
 
+    const handleToggleStatus = async (email, isActive) => {
+        try {
+            await axios.put('http://localhost:5212/api/v1/account/update-state', {
+                email,
+                isActive,
+            });
+            fetchUsers();
+        } catch (error) {
+            console.error("Error updating user status:", error);
+        }
+    };
+
     return (
         <div className="container">
             <h1>Manage Users Accounts</h1>
@@ -89,6 +101,7 @@ function ManageAccounts() {
                         users={users}
                         onDeleteUser={handleDeleteUser}
                         onPasswordUpdate={openPasswordModal}
+                        onToggleStatus={handleToggleStatus}
                     />
                 </div>
                 <div className="col-md-6">
@@ -129,7 +142,7 @@ function ManageAccounts() {
     );
 }
 
-function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
+function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate, onToggleStatus }) {
     return (
         <div>
             <table className="table table-striped mt-3">
@@ -151,21 +164,31 @@ function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
                         <td>{user.isActive ? 'Active' : 'Inactive'}</td>
                         <td>
                             <div className="form-check form-switch status-switch">
-                                <input className="form-check-input" type="checkbox" role="switch"
-                                       id="flexSwitchCheckChecked" checked/>
-                                <label className="form-check-label" htmlFor="flexSwitchCheckChecked"></label>
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    id={`flexSwitchCheck${index}`}
+                                    checked={user.isActive}
+                                    onChange={() => onToggleStatus(user.email, !user.isActive)}
+                                />
+                                <label
+                                    className="form-check-label"
+                                    htmlFor={`flexSwitchCheck${index}`}
+                                ></label>
                             </div>
-
                         </td>
                         <td>
-                            <i className="bi bi-key password-icon"
-                               onClick={() => onPasswordUpdate (user)}>
-                            </i>
+                            <i
+                                className="bi bi-key password-icon"
+                                onClick={() => onPasswordUpdate(user)}
+                            ></i>
                         </td>
                         <td>
-                            <i className="bi bi-trash delete-icon"
-                               onClick={() => onDeleteUser(user.email)}>
-                            </i>
+                            <i
+                                className="bi bi-trash delete-icon"
+                                onClick={() => onDeleteUser(user.email)}
+                            ></i>
                         </td>
                     </tr>
                 ))}
@@ -174,6 +197,7 @@ function BackOfficeUserList({ users, onDeleteUser, onPasswordUpdate }) {
         </div>
     );
 }
+
 
 function AddBackOfficeUserForm({ newUser, onChange, onSubmit }) {
     return (

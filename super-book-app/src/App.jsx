@@ -2,11 +2,11 @@ import './Grid.css';
 import AuthProvider from '../src/components/auth/AuthProvider.jsx';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from '../src/components/routes/ProtectedRoute.jsx';
-import AdminPage from '../src/components/pages/AdminPage.jsx';
-import StaffPage from '../src/components/pages/StaffPage.jsx';
-import Home from '../src/components/pages/Home.jsx';
-import PatientPage from "../src/components/pages/PatientPage.jsx";
-import PageNotFound from "../src/components/pages/PageNotFound.jsx";
+import AdminPage from './components/views/AdminPage.jsx';
+import StaffPage from './components/views/StaffPage.jsx';
+import Home from './components/views/Home.jsx';
+import PatientPage from "./components/views/PatientPage.jsx";
+import PageNotFound from "./components/views/PageNotFound.jsx";
 
 function App() {
     return (

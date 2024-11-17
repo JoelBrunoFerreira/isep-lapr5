@@ -42,6 +42,7 @@ function AuthProvider({ children }) {
         setIsAuthenticated(false);
         setToken(null);
         setRole(null);
+        setUserName(null)
     };
 
     return (

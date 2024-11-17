@@ -53,9 +53,9 @@ public class StaffService : IStaffService
     }
 
     // DELETE
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(string email)
     {
-        var deletedStaff = await _staffRepository.DeleteAsync(id);
+        var deletedStaff = await _staffRepository.DeleteAsync(email);
         return deletedStaff != null;
     }
 

@@ -1,5 +1,5 @@
 import '../../Grid.css';
-import './Pages.css';
+import './Views.css';
 import { useState } from 'react';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import Logout from "../auth/Logout.jsx";

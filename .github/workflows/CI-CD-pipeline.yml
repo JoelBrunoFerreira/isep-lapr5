@@ -37,3 +37,41 @@ jobs:
 
       - name: Run Tests
         run: dotnet test --no-build --verbosity normal Domain.Tests
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish API
+        run: dotnet publish -c Release -o ./publish WebServer
+
+      - name: Configure SSH Access
+        uses: webfactory/ssh-agent@v0.8.1
+        with:
+          ssh-private-key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+
+      - name: Copy Files to EC2
+        run: |
+          scp -r -o StrictHostKeyChecking=no ./publish ec2-user@13.51.121.248:/home/ec2-user/api
+
+      - name: Deploy API on EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@13.51.121.248 << 'EOF'
+          # Navigate to the API directory
+          cd /home/ec2-user/api
+          
+          # Stop the current process (if any)
+          pkill -f "dotnet WebServer.dll" || true
+          
+          # Launch application
+          nohup dotnet WebServer.dll > app.log 2>&1 &
+          EOF
+      

@@ -1,7 +1,6 @@
 using Moq;
 using Xunit;
 using WebServer.Domain.OperationTypes;
-using WebServer.Domain.OperationTypes.interfaces;
 
 namespace Domain.Tests.OperationType
 {

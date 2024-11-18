@@ -1,13 +1,13 @@
-using Xunit;
-using Moq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using WebServer.Controllers;
-using WebServer.Domain.Users;
-using WebServer.Domain.Patients;
 using Microsoft.Extensions.Logging;
-using IdentitySignInResult = Microsoft.AspNetCore.Identity.SignInResult;
+using Moq;
+using WebServer.Controllers;
+using WebServer.Domain.Patients;
+using WebServer.Domain.Users;
+using Xunit;
+
+namespace Domain.Tests.Account;
 
 public class LoginTests
 {
@@ -52,4 +52,3 @@ public class LoginTests
     }
 
 }
-

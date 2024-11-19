@@ -1,4 +1,4 @@
-import './Admin.css';
+import './Users.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -36,7 +36,7 @@ function ManagePatients() {
         event.preventDefault();
         try {
             await axios.post('http://localhost:5212/api/v1/patient', newPatient);
-            await fetchPatients (); // --> Update patient list after adding a new one
+            await fetchPatients (); // --> Update patients list after adding a new one
             setNewPatient({
                 fullName: '',
                 dateOfBirth: '',
@@ -47,11 +47,11 @@ function ManagePatients() {
                 medicalRecord: ''
             });
         } catch (error) {
-            console.error('Error on adding new patient:', error);
+            console.error('Error on adding new patients:', error);
         }
     };
 
-    // Update the state of the new patient
+    // Update the state of the new patients
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setNewPatient({ ...newPatient, [name]: value });
@@ -67,14 +67,14 @@ function ManagePatients() {
         setSelectedPatient(null);
     };
 
-    // Delete patient by medical record number
+    // Delete patients by medical record number
     const handleDeletePatient = async () => {
         try {
             await axios.delete(`http://localhost:5212/api/v1/patient/${selectedPatient}`);
             await fetchPatients();
             closeDeleteModal();
         } catch (error) {
-            console.error('Error when trying to delete patient:', error);
+            console.error('Error when trying to delete patients:', error);
         }
     };
 
@@ -91,7 +91,7 @@ function ManagePatients() {
         setIsEditModalOpen(false);
     };
 
-    // Update patient state on edit mode
+    // Update patients state on edit mode
     const handleEditInputChange = (e) => {
         const { name, value } = e.target;
         setEditPatient({ ...editPatient, [name]: value });
@@ -137,7 +137,7 @@ function ManagePatients() {
             await fetchPatients();
             handleCloseEditModal();
         } catch (error) {
-            console.error('Error updating patient:', error);
+            console.error('Error updating patients:', error);
         }
     };
 
@@ -301,7 +301,7 @@ function ManagePatients() {
                 </div>
             )}
 
-            {/* Modal to Edit patient */}
+            {/* Modal to Edit patients */}
             {isEditModalOpen && editPatient && (
                 <div className="modal show" style={{ display: 'block' }}>
                     <div className="modal-dialog">

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
-import DeleteMyAccount from "../patient/DeleteMyAccount.jsx";
-import MyProfile from "../patient/MyProfile.jsx";
+import DeleteMyAccount from "../patients/DeleteMyAccount.jsx";
+import MyProfile from "../patients/MyProfile.jsx";
 
 function PatientPage() {
     const [selectedOption, setSelectedOption] = useState('');

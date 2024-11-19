@@ -43,7 +43,7 @@ function DeleteMyAccount() {
             );
 
             if (!response1.ok) {
-                console.log("Error deleting patient record.");
+                console.log("Error deleting patients record.");
             }
 
             const response2 = await fetch(

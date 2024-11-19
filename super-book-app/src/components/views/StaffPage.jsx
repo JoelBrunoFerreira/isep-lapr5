@@ -5,7 +5,7 @@ import { useAuth } from "../auth/AuthProvider.jsx";
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
 import RequestOperation from "../staff/RequestOperation.jsx";
-import ManageOperations from "../staff/ManageOperations.jsx";
+import ManageOperationRequisition from "../staff/ManageOperationRequisition.jsx";
 import StaffProfile from "../staff/StaffProfile.jsx";
 
 
@@ -24,7 +24,7 @@ function StaffPage() {
             case 'RequestOperation':
                 return <RequestOperation />;
             case 'ManageOperations':
-                return <ManageOperations />;
+                return <ManageOperationRequisition />;
             case 'Surgeries':
                 return "Not implemented yet";
             case 'Delete my account':

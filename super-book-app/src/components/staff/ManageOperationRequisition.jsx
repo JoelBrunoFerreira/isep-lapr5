@@ -1,4 +1,4 @@
-function ManageOperations() {
+function ManageOperationRequisition() {
     return (
         <div>
             <h1>Manage Operations</h1>
@@ -7,4 +7,4 @@ function ManageOperations() {
     )
 }
 
-export default ManageOperations;
+export default ManageOperationRequisition;

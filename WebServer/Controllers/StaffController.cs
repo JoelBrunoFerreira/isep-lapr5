@@ -10,9 +10,10 @@ public class StaffController : Controller
   private readonly IStaffService _staffService;
   private readonly IThreeDService _threeDService;
 
-  public StaffController(IStaffService staffService)
+  public StaffController(IStaffService staffService, IThreeDService threeDService)
   {
     _staffService = staffService;
+    _threeDService = threeDService;
   }
 
   //GET Requests - Read from DB

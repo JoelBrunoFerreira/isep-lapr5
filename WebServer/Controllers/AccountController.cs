@@ -102,7 +102,7 @@ public class AccountController : ControllerBase
             // Will create a new User with email has Username and assign the role as Patient
             var user = new User
             {
-                UserName = registerPatientDto.Name,
+                UserName = registerPatientDto.Email,
                 PhoneNumber = registerPatientDto.PhoneNumber,
                 Email = registerPatientDto.Email,
 

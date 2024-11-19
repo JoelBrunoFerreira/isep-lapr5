@@ -23,6 +23,7 @@ using WebServer.Infrastructure.Staffs;
 using WebServer.Domain.PatientsLog;
 using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
+using WebServer.Domain.ThreeDModule;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -152,6 +153,9 @@ builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 // Specialization
 builder.Services.AddScoped<ISpecializationService, SpecializationService>();
 builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
+
+//3D
+builder.Services.AddScoped<IThreeDService, ThreeDService>();
 
 
 var app = builder.Build();

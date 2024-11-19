@@ -67,13 +67,17 @@ public class AccountController : ControllerBase
         {
             return NotFound("User not found.");
         }
-        var isPatient = await _patientService.VerifyPatientProfileExistsAsync(user.Email, user.PhoneNumber);
-        if (!(isPatient == null))
+        var email = user.Email;
+        var phoneNumber = user.PhoneNumber;
+        if (email != null && phoneNumber != null)
         {
-            await _patientService.DeletePatientAsync(isPatient.MedicalRecordNumber);
+            var isPatient = await _patientService.VerifyPatientProfileExistsAsync(email, phoneNumber);
+            if (!(isPatient == null))
+            {
+                await _patientService.DeletePatientAsync(isPatient.MedicalRecordNumber);
+            }
         }
         var result = await _userManager.DeleteAsync(user);
-
         if (!result.Succeeded)
         {
             return BadRequest(result.Errors);

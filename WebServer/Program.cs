@@ -156,7 +156,7 @@ builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>(
 
 //3D
 builder.Services.AddScoped<IThreeDService, ThreeDService>();
-
+builder.Services.AddHttpClient<IThreeDService, ThreeDService>();
 
 var app = builder.Build();
 

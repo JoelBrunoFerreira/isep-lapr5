@@ -1,15 +1,48 @@
 import '../../Grid.css';
 import './Views.css';
 import { useState } from 'react';
+import { useAuth } from "../auth/AuthProvider.jsx";
 import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
+import RequestOperation from "../staff/RequestOperation.jsx";
+import ManageOperations from "../staff/ManageOperations.jsx";
+import StaffProfile from "../staff/StaffProfile.jsx";
+
 
 function StaffPage() {
     const [selectedOption, setSelectedOption] = useState('');
+    const { userName } = useAuth();
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
     };
+
+    const renderContent = () => {
+        switch (selectedOption) {
+            case 'StaffProfile':
+                return <StaffProfile />;
+            case 'RequestOperation':
+                return <RequestOperation />;
+            case 'ManageOperations':
+                return <ManageOperations />;
+            case 'Surgeries':
+                return "Not implemented yet";
+            case 'Delete my account':
+                return "Not implemented yet";
+            default:
+                return <h4>Select an option to see its content.</h4>;
+        }
+    };
+
+    const greetStaff = () => {
+        if (userName.charAt(0) === 'D') {
+            return "Doctor"
+        } else if (userName.charAt(0) === 'N') {
+            return "Nurse"
+        } else if (userName.charAt(0) === 'T') {
+            return "Technician"
+        }
+    }
 
     return (
         <div>
@@ -18,84 +51,65 @@ function StaffPage() {
             <div className="container-fluid mt-5">
                 <div className="row">
                     {/* Sidebar */}
-                    <div className="col-md-3 bg-black border-end sidebar-full-height">
-                        <h1 className="text-center text-danger">Staff Page</h1>
-                        <ul className="list-group">
+                    <div className="col-md-3 bg-dark text-white vh-100">
+                        <h1 className="text-center text-danger py-3">Super Book Staff</h1>
+                        <ul className="nav flex-column px-3">
+                            {/* Edit StaffProfile */}
                             <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 1')}
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick("StaffProfile")}
                             >
-                                Option 1
+                                <a href="#" className="nav-link text-white">
+                                    {greetStaff ()} Profile <i className="bi bi-person-circle staff-Profile"></i>
+                                </a>
                             </li>
+                            {/* Request Operation */}
                             <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 2')}
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick ("RequestOperation")}
                             >
-                                Option 2
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 3')}
-                            >
-                                Option 3
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 4')}
-                            >
-                                Option 4
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 5')}
-                            >
-                                Option 5
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 6')}
-                            >
-                                Option 6
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 7')}
-                            >
-                                Option 7
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 8')}
-                            >
-                                Option 8
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 9')}
-                            >
-                                Option 9
-                            </li>
-                            <li
-                                className="list-group-item"
-                                onClick={() => handleOptionClick ('Option 10')}
-                            >
-                                Option 10
+                                <a href="#" className="nav-link text-white">
+                                    Request an Operation <i className="bi bi-journal-check book-operation"></i>
+                                </a>
                             </li>
 
+                            {/* Manage Operations */}
+                            <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick ("ManageOperations")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Manage Operations <i className="bi bi-gear manage-operations"></i>
+                                </a>
+                            </li>
+
+                            {/* Surgeries */}
+                            <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick ("Surgeries")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Surgeries <i className="bi bi-bandaid manage-surgeries"></i>
+                                </a>
+                            </li>
+
+                            {/* Delete Account */}
+                            <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick ("Delete my account")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Delete my account <i className="bi bi-trash delete-account"></i>
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
                     {/* Display content */}
                     <div className="col-md-9">
                         <div className="p-3">
-                            {selectedOption ? (
-                                <div>
-                                    <h4>Content from option: {selectedOption}</h4>
-                                    <p>Display content....</p>
-                                </div>
-                            ) : (
-                                <h4>Select an option to see its content.</h4>
-                            )}
+                            <h1 className="text-center main-title">Welcome, {greetStaff () || 'Guest'}!</h1>
+                            {renderContent ()}
                         </div>
                     </div>
                 </div>

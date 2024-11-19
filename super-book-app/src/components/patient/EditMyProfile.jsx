@@ -63,7 +63,7 @@ function EditMyProfile({ userData, setUserData }) {
                 ...updatedData,
             }));
 
-            setMessage("Profile updated successfully!");
+            setMessage("StaffProfile updated successfully!");
             setMessageType("success");
 
             // eslint-disable-next-line no-undef

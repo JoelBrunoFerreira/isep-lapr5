@@ -37,13 +37,13 @@ function PatientPage() {
                     <div className="col-md-3 bg-dark text-white vh-100">
                         <h1 className="text-center text-danger py-3">Super Book App</h1>
                         <ul className="nav flex-column px-3">
-                            {/* Edit Profile */}
+                            {/* Edit StaffProfile */}
                             <li
                                 className="nav-item py-2"
                                 onClick={() => handleOptionClick("My profile")}
                             >
                                 <a href="#" className="nav-link text-white">
-                                    My profile
+                                    My profile <i className="bi bi-person-circle staff-Profile"></i>
                                 </a>
                             </li>
 
@@ -91,7 +91,7 @@ function PatientPage() {
                                 onClick={() => handleOptionClick("Surgeries")}
                             >
                                 <a href="#" className="nav-link text-white">
-                                    Surgeries
+                                    Surgeries <i className="bi bi-bandaid manage-surgeries"></i>
                                 </a>
                             </li>
 

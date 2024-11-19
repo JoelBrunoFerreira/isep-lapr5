@@ -42,7 +42,10 @@ namespace WebServer.Domain.OperationTypes
             {
                 Name = operationTypeDTO.Name,
                 RequiredStaff = requiredStaff,
-                IsActive = operationTypeDTO.IsActive
+                IsActive = operationTypeDTO.IsActive,
+                AnaesthesiaPreparationDuration = operationTypeDTO.AnaesthesiaPreparationDuration,
+                SurgeryProcessDuration = operationTypeDTO.SurgeryProcessDuration,
+                CleaningDuration = operationTypeDTO.CleaningDuration
             };
         }
     }

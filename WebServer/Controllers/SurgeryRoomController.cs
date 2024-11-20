@@ -70,7 +70,7 @@ public class SurgeryRoomController : ControllerBase
         return NoContent();
     }
 
-    // GET: Redirect to external website 3D Module
+    /*/ GET: Redirect to external website 3D Module
     // --------------------------------------------------------------------
     [HttpGet("3DFloor")]
     public async Task<IActionResult> RedirectToExternalWebsiteAsync()
@@ -89,5 +89,42 @@ public class SurgeryRoomController : ControllerBase
         }
         string externalUrl = $"{protocol}://{host}:{port}/api/v1/server-page-url"; // Replace with your target URL
         return Redirect(externalUrl);
+    }*/
+[HttpGet("3DFloor")]
+public async Task<IActionResult> Open3DFloorBrowserAsync()
+{
+    var roomCount = await _surgeryRoomService.GetRoomCount();
+    var activeRooms = await _surgeryRoomService.ActiveRoomCount();
+
+    var protocol = "http";
+    var host = "vsgate-http.dei.isep.ipp.pt";
+    var port = "10342";
+
+    // Send room data to the server
+    bool result = await _threeDService.SendRoomDataToServerAsync(roomCount, activeRooms, protocol, host, port);
+    if (!result)
+    {
+        return StatusCode(500, "Error while sending room data.");
     }
+
+    // URL of the Node.js page to open
+    string externalUrl = $"{protocol}://{host}:{port}/surgery_floor.html";
+
+    try
+    {
+        // Use Process.Start to open the browser on the server
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+        {
+            FileName = externalUrl,
+            UseShellExecute = true // Ensures it opens in the default browser
+        });
+
+        // Return a success response to the client
+        return Ok($"Browser opened with 3D floor page: {externalUrl}");
+    }
+    catch (Exception ex)
+    {
+        return StatusCode(500, $"Error opening browser: {ex.Message}");
+    }
+}
 }

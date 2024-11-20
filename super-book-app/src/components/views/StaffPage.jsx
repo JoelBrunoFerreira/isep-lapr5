@@ -3,7 +3,6 @@ import './Views.css';
 import { useState } from 'react';
 import { useAuth } from "../auth/AuthProvider.jsx";
 import Logout from "../auth/Logout.jsx";
-import Footer from "../layout/Footer.jsx";
 import RequestOperation from "../staff/RequestOperation.jsx";
 import ManageOperationRequisition from "../staff/ManageOperationRequisition.jsx";
 import StaffProfile from "../staff/StaffProfile.jsx";
@@ -79,7 +78,7 @@ function StaffPage() {
                                 onClick={() => handleOptionClick ("ManageOperations")}
                             >
                                 <a href="#" className="nav-link text-white">
-                                    Manage Operations <i className="bi bi-gear manage-operations"></i>
+                                    Manage Operation Requisition <i className="bi bi-gear manage-operations"></i>
                                 </a>
                             </li>
 
@@ -115,7 +114,6 @@ function StaffPage() {
                 </div>
             </div>
 
-            <Footer />
         </div>
     );
 }

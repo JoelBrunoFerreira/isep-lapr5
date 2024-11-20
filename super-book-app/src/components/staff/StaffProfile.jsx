@@ -8,19 +8,23 @@ function StaffProfile() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchStaffData = async () => {
+        const fetchStaffList = async () => {
             try {
-                const response = await fetch(`http://localhost:5212/api/staff/2`);
+                const response = await fetch("http://localhost:5212/api/staff");
                 if (!response.ok) {
-                    console.log("Error fetching data from staff");
+                    console.log("Failed to fetch staff list");
                 }
-                const data = await response.json();
+                const staffList = await response.json();
 
-                if (data.email === userName) {
-                    setStaffData(data);
-                } else {
-                    setError("Staff not found.");
+                const matchedStaff = staffList.find(
+                    (staff) => staff.email === userName
+                );
+
+                if (!matchedStaff) {
+                    console.log("No staff found for the logged-in user");
                 }
+
+                setStaffData(matchedStaff);
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -28,7 +32,7 @@ function StaffProfile() {
             }
         };
 
-        fetchStaffData();
+        fetchStaffList();
     }, [userName]);
 
     if (loading) {
@@ -52,11 +56,14 @@ function StaffProfile() {
                     </h4>
                 </div>
                 <div className="card-body">
-                    <p><strong>Email:</strong> {staffData.email}</p>
-                    <p><strong>Phone Number:</strong> {staffData.phoneNumber}</p>
-                    <p><strong>License Number ID:</strong> {staffData.licenseNumberId}</p>
+                    <p><strong>Email: </strong> {staffData.email}</p>
+                    <p><strong>Phone Number: </strong> {staffData.phoneNumber}</p>
+                    <p><strong>License Number ID: </strong> {staffData.licenseNumberId}</p>
                     <p>
-                        <strong>Specialization:</strong> {staffData.specializations.length > 0 ? staffData.specializations.join (", ") : "None"}
+                        <strong>Specialization: </strong>
+                        {staffData.specializations.length > 0
+                            ? staffData.specializations.map(s => s.specializationTypes).join(", ")
+                            : "None"}
                     </p>
                 </div>
             </div>

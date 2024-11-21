@@ -34,7 +34,7 @@ function PatientPage() {
             <div className="container-fluid mt-5">
                 <div className="row">
                     {/* Sidebar */}
-                    <div className="col-md-3 bg-dark text-white vh-100">
+                    <div className="col-md-3 bg-dark text-white sidebar-full-height">
                         <h1 className="text-center text-danger py-3">Super Book App</h1>
                         <ul className="nav flex-column px-3">
                             {/* Edit StaffProfile */}

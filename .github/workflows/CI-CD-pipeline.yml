@@ -54,7 +54,7 @@ jobs:
         run: dotnet publish -c Release -o ./publish WebServer
 
       - name: Configure SSH Access
-        uses: webfactory/ssh-agent@v0.8.1
+        uses: webfactory/ssh-agent@v0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
 

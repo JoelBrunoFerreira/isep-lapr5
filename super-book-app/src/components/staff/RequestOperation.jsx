@@ -62,7 +62,7 @@ function RequestOperation() {
 
     return (
         <div className="container mt-5">
-            <h1 className="text-center">Request an Operation</h1>
+            <h1 className="text-center text-secondary">Request an Operation</h1>
             <form onSubmit={handleSubmit} className="mt-4">
                 <div className="mb-3">
                     <label htmlFor="patientId" className="form-label">Patient ID</label>
@@ -78,7 +78,7 @@ function RequestOperation() {
                 <div className="mb-3">
                     <label htmlFor="doctorId" className="form-label">Doctor ID</label>
                     <input
-                        type="number"
+                        type="text"
                         id="doctorId"
                         className="form-control"
                         value={doctorId}

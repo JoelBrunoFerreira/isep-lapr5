@@ -60,11 +60,11 @@ jobs:
 
       - name: Copy Files to EC2
         run: |
-          scp -r -o StrictHostKeyChecking=no ./publish ubuntu@16.170.220.57:/home/ubuntu/WebServer
+          scp -r -o StrictHostKeyChecking=no ./publish ubuntu@51.20.91.28:/home/ubuntu/WebServer
 
       - name: Deploy WebServer on EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@16.170.220.57 << 'EOF'
+          ssh -o StrictHostKeyChecking=no ubuntu@51.20.91.28 << 'EOF'
           # Navigate to the WebServer directory
           cd /home/ubuntu/WebServer
           

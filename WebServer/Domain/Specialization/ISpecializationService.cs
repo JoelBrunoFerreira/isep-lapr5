@@ -11,6 +11,9 @@ public interface ISpecializationService
     // POST
     Task<SpecializationDto> CreateAsync(CreateSpecializationRequestDto specializationRequestDt, int id);
     
+    // PUT
+    Task<SpecializationDto?> UpdateAsync(int staffId, UpdateSpecializationRequestDto specializationRequestDto);
+    
     // DELETE
     Task<bool> DeleteAsync(int id);
 }

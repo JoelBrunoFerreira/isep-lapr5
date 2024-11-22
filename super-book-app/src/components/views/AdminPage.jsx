@@ -2,9 +2,9 @@ import '../../Grid.css';
 import './Views.css';
 import { useState } from 'react';
 import Logout from "../auth/Logout.jsx";
-import ManageStaff from "../users/ManageStaff.jsx";
-import ManagePatients from "../users/ManagePatients.jsx";
-import ManageAccounts from "../users/ManageAccounts.jsx";
+import ManageStaff from "../backOfficeUsers/ManageStaff.jsx";
+import ManagePatients from "../backOfficeUsers/ManagePatients.jsx";
+import ManageAccounts from "../backOfficeUsers/ManageAccounts.jsx";
 import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 

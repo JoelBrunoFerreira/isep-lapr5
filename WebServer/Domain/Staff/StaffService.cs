@@ -46,9 +46,9 @@ public class StaffService : IStaffService
 
     // PATCH
     // ---------------------------------------------------------------
-    public async Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto patchDto)
+    public async Task<StaffDto?> PatchAsync(string email, PatchStaffRequestDto patchDto)
     {
-        var updatedStaff = await _staffRepository.PatchAsync(id, patchDto);
+        var updatedStaff = await _staffRepository.PatchAsync(email, patchDto);
         return updatedStaff?.ToStaffDto();
     }
 

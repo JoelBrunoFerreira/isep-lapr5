@@ -15,7 +15,7 @@ public interface IStaffService
     Task<StaffDto?> UpdateAsync(int id, UpdateStaffRequestDto staffDto);
 
     // PATCH
-    Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto staffDto);
+    Task<StaffDto?> PatchAsync(string email, PatchStaffRequestDto staffDto);
     // DELETE
     Task<bool> DeleteAsync(string email);
     // SEARCH by filters

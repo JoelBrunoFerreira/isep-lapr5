@@ -36,6 +36,22 @@ public class SpecializationRepository : ISpecializationRepository
         return specializationModel;
     }
 
+    // PUT
+    public async Task<Domain.Specialization.Specialization?> UpdateAsync(int staffId, UpdateSpecializationRequestDto specializationModel)
+    {
+        var existingSpecialization = await _context.Specializations.FirstOrDefaultAsync(x => x.Id == staffId);
+        
+        if (existingSpecialization == null)
+        {
+            return null;
+        }
+        
+        existingSpecialization.SpecializationTypes = specializationModel.SpecializationTypes;
+        
+        await _context.SaveChangesAsync();
+        return existingSpecialization;
+    }
+
     // DELETE
     public async Task<Domain.Specialization.Specialization?> DeleteAsync(int id)
     {

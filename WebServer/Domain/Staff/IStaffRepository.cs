@@ -14,7 +14,7 @@ public interface IStaffRepository
     Task<Staff?> UpdateAsync(int id, UpdateStaffRequestDto staffDto);
     
     // PATCH
-    Task<Staff?> PatchAsync(int id, PatchStaffRequestDto staffDto);
+    Task<Staff?> PatchAsync(string email, PatchStaffRequestDto staffDto);
     
     // Delete
     Task<Staff?> DeleteAsync(string email);

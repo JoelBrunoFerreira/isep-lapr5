@@ -21,7 +21,13 @@ function PatientPage() {
             case 'My profile':
                 return <MyProfile />;
             case 'Delete my account':
-                return <DeleteMyAccount />
+                return <DeleteMyAccount />;
+            case 'Check my appointments':
+                return 'Not implemented yet';
+            case 'Schedule an appointment':
+                return 'Not implemented yet';
+            case 'Surgeries':
+                return 'Not implemented yet';
             default:
                 return <h4>Select an option to see its content.</h4>;
         }

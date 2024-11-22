@@ -52,7 +52,7 @@ function ManageOperationRequisition() {
         };
 
         fetchData();
-    }, []);
+    });
 
     const handleEdit = (operation) => {
         setCurrentOperation(operation);

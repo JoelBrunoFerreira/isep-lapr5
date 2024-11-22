@@ -1,4 +1,4 @@
-import './Users.css';
+import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -16,6 +16,8 @@ function ManageStaff() {
     });
     const [userExists, setUserExists] = useState(null);
     const [errorMessage, setErrorMessage] = useState('');
+    const [showEditModal, setShowEditModal] = useState(false);
+    const [editStaff, setEditStaff] = useState(null);
 
     useEffect(() => {
         fetchStaffList();
@@ -67,7 +69,7 @@ function ManageStaff() {
                 lastName: '',
                 fullName: '',
                 email: '',
-                phoneNumber: '',
+                phoneNumber: ''
             });
             setUserExists(null);
             setErrorMessage('');
@@ -87,6 +89,31 @@ function ManageStaff() {
         }
     };
 
+    const handleEditStaffProfile = (staff) => {
+        setEditStaff(staff);
+        setShowEditModal(true);
+    };
+
+    const handleUpdateStaff = async () => {
+        try {
+            await axios.patch(`${apiBaseUrl}/staff/${editStaff.email}`, editStaff);
+            fetchStaffList();
+            setShowEditModal(false);
+            setEditStaff(null);
+        } catch (error) {
+            console.error("Error updating staff profile:", error);
+            setErrorMessage("Failed to update staff profile.");
+        }
+    };
+
+    const handleEditInputChange = (e) => {
+        const { name, value } = e.target;
+        setEditStaff((prevStaff) => ({
+            ...prevStaff,
+            [name]: value,
+        }));
+    };
+
     return (
         <div className="container">
             <h1>Manage Staff Profile</h1>
@@ -98,6 +125,7 @@ function ManageStaff() {
                 <tr>
                     <th>License Number</th>
                     <th>Full Name</th>
+                    <th>Specialization</th>
                     <th>Email</th>
                     <th>Phone Number</th>
                     <th>Edit Profile</th>
@@ -109,10 +137,17 @@ function ManageStaff() {
                     <tr key={staff.staffId}>
                         <td>{staff.licenseNumberId}</td>
                         <td>{staff.fullName}</td>
+                        <td>
+                            {staff.specializations && staff.specializations.length > 0
+                                ? staff.specializations.map(spec => spec.specializationTypes).join(', ')
+                                : '--'}
+                        </td>
                         <td>{staff.email}</td>
                         <td>{staff.phoneNumber}</td>
                         <td>
-                            <i className="bi bi-pencil edit-icon"></i>
+                            <i className="bi bi-pencil edit-icon"
+                               onClick={() => handleEditStaffProfile(staff)}
+                            ></i>
                         </td>
                         <td>
                             <i
@@ -206,6 +241,83 @@ function ManageStaff() {
                     Add Staff
                 </button>
             </form>
+
+            {/* Edit Modal */}
+            {showEditModal && (
+                <div className="modal show d-block" tabIndex="-1" role="dialog">
+                    <div className="modal-dialog" role="document">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Edit Staff Profile</h5>
+                                <button type="button" className="btn-close" onClick={() => setShowEditModal(false)}></button>
+                            </div>
+                            <div className="modal-body">
+                                <form>
+                                    <div className="mb-3">
+                                        <label className="form-label">First Name</label>
+                                        <input
+                                            type="text"
+                                            name="firstName"
+                                            value={editStaff.firstName}
+                                            onChange={handleEditInputChange}
+                                            className="form-control"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">Last Name</label>
+                                        <input
+                                            type="text"
+                                            name="lastName"
+                                            value={editStaff.lastName}
+                                            onChange={handleEditInputChange}
+                                            className="form-control"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">Full Name</label>
+                                        <input
+                                            type="text"
+                                            name="fullName"
+                                            value={editStaff.fullName}
+                                            onChange={handleEditInputChange}
+                                            className="form-control"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">License Number</label>
+                                        <input
+                                            type="text"
+                                            name="licenseNumberId"
+                                            value={editStaff.licenseNumberId}
+                                            onChange={handleEditInputChange}
+                                            className="form-control"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">Phone Number</label>
+                                        <input
+                                            type="tel"
+                                            name="phoneNumber"
+                                            value={editStaff.phoneNumber}
+                                            onChange={handleEditInputChange}
+                                            className="form-control"
+                                            required
+                                        />
+                                    </div>
+                                </form>
+                            </div>
+                            <div className="modal-footer">
+                                <button type="button" className="btn btn-secondary" onClick={() => setShowEditModal(false)}>Close</button>
+                                <button type="button" className="btn btn-primary" onClick={handleUpdateStaff}>Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

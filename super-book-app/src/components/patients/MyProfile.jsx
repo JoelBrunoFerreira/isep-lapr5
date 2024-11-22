@@ -28,7 +28,7 @@ function MyProfile() {
         };
 
         fetchData();
-    }, [userName]);
+    }, [apiBaseUrl, userName]);
 
     if (loading) {
         return <div className="text-center mt-5">Loading...</div>;

@@ -33,7 +33,7 @@ function DeleteMyAccount() {
         };
 
         fetchData();
-    }, [userName]);
+    }, [apiBaseUrl, userName]);
 
     const handleDelete = async () => {
         if (!medicalRecordNumber || !userName) return;

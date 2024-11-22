@@ -32,6 +32,13 @@ public class SpecializationService : ISpecializationService
         var createdSpecialization = await _specializationRepository.CreateAsync(specializationModel);
         return createdSpecialization.ToSpecializationDto();
     }
+    
+    // PUT
+    public async Task<SpecializationDto?> UpdateAsync(int staffId, UpdateSpecializationRequestDto specializationRequestDto)
+    {
+        var updatedSpecialization = await _specializationRepository.UpdateAsync(staffId, specializationRequestDto);
+        return updatedSpecialization?.ToSpecializationDto();
+    }
 
     public async Task<bool> DeleteAsync(int id)
     {

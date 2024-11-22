@@ -12,7 +12,7 @@ function ManageOperationTypes() {
             .then(response => response.json())
             .then(data => setOperationTypes(data))
             .catch(error => console.error("Error when fetching data...", error));
-    }, []);
+    });
 
     const openModal = (id) => {
         setSelectedId(id);

@@ -1,4 +1,4 @@
-import './Users.css';
+import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Modal, Button } from 'react-bootstrap';
@@ -19,7 +19,7 @@ function ManageAccounts() {
 
     useEffect(() => {
         fetchUsers();
-    }, []);
+    });
 
     const fetchUsers = async () => {
         try {

@@ -68,11 +68,11 @@ public class StaffController : Controller
   }
 
 
-  [HttpPatch("{id:int}")] //PATCH 5.1.13
+  [HttpPatch("{email}")] //PATCH 5.1.13
 
-  public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] PatchStaffRequestDto staffDto)
+  public async Task<IActionResult> Patch([FromRoute] string email, [FromBody] PatchStaffRequestDto staffDto)
   {
-    var updatedStaff = await _staffService.PatchAsync(id, staffDto);
+    var updatedStaff = await _staffService.PatchAsync(email, staffDto);
     if (updatedStaff == null)
     {
       return NotFound();

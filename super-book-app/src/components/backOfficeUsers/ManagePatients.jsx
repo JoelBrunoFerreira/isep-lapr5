@@ -1,4 +1,4 @@
-import './Users.css';
+import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -23,7 +23,7 @@ function ManagePatients() {
     // Load patients on mounting the component
     useEffect(() => {
         fetchPatients();
-    }, []);
+    });
 
     const fetchPatients = async () => {
         try {

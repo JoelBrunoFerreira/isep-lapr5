@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 function AddOperationType() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [formData, setFormData] = useState({
         name: "",
         anaesthesiaPreparationDuration: "",
@@ -70,7 +72,7 @@ function AddOperationType() {
             })),
         };
 
-        fetch("http://localhost:5212/api/v1/operation/type", {
+        fetch(`${apiBaseUrl}/operation/type`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(transformedData),

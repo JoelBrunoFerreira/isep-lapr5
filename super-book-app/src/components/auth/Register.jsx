@@ -3,6 +3,7 @@ import Login from './Login';
 
 function Register(props) {
     const { show, onClose } = props;
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     // Form data
     const [name, setName] = useState('');
@@ -18,7 +19,7 @@ function Register(props) {
         setSuccess(null);
 
         try {
-            const response = await fetch('http://localhost:5212/api/v1/account/register-Patient', {
+            const response = await fetch(`${apiBaseUrl}/account/register-Patient`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

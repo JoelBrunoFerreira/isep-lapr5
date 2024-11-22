@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 
 function EditMyProfile({ userData, setUserData }) {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [formData, setFormData] = useState({
         fullName: `${userData.firstName} ${userData.lastName}`,
         dateOfBirth: userData.dateOfBirth,
@@ -40,7 +42,7 @@ function EditMyProfile({ userData, setUserData }) {
         setMessage(null);
         try {
             const response = await fetch(
-                `http://localhost:5212/api/v1/patient/${formData.medicalRecord}`,
+                `${apiBaseUrl}/patient/${formData.medicalRecord}`,
                 {
                     method: "PATCH",
                     headers: {

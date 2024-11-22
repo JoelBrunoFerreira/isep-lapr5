@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function ManagePatients() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [patients, setPatients] = useState([]);
     const [newPatient, setNewPatient] = useState({
         fullName: '',
@@ -25,7 +27,7 @@ function ManagePatients() {
 
     const fetchPatients = async () => {
         try {
-            const response = await axios.get('http://localhost:5212/api/v1/patient');
+            const response = await axios.get(`${apiBaseUrl}/patient`);
             setPatients(response.data);
         } catch (error) {
             console.error('Error on get patients:', error);
@@ -35,8 +37,8 @@ function ManagePatients() {
     const handleAddPatient = async (event) => {
         event.preventDefault();
         try {
-            await axios.post('http://localhost:5212/api/v1/patient', newPatient);
-            await fetchPatients (); // --> Update patients list after adding a new one
+            await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            await fetchPatients ();
             setNewPatient({
                 fullName: '',
                 dateOfBirth: '',
@@ -70,7 +72,7 @@ function ManagePatients() {
     // Delete patients by medical record number
     const handleDeletePatient = async () => {
         try {
-            await axios.delete(`http://localhost:5212/api/v1/patient/${selectedPatient}`);
+            await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
             await fetchPatients();
             closeDeleteModal();
         } catch (error) {
@@ -133,7 +135,7 @@ function ManagePatients() {
         }
 
         try {
-            await axios.patch(`http://localhost:5212/api/v1/patient/${editPatient.medicalRecordNumber}`, patchData);
+            await axios.patch(`${apiBaseUrl}/patient/${editPatient.medicalRecordNumber}`, patchData);
             await fetchPatients();
             handleCloseEditModal();
         } catch (error) {

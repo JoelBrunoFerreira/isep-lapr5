@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 
 function StaffProfile() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const { userName } = useAuth();
     const [staffData, setStaffData] = useState(null);
     const [error, setError] = useState(null);
@@ -10,7 +12,7 @@ function StaffProfile() {
     useEffect(() => {
         const fetchStaffList = async () => {
             try {
-                const response = await fetch("http://localhost:5212/api/staff");
+                const response = await fetch(`${apiBaseUrl}/staff`);
                 if (!response.ok) {
                     console.log("Failed to fetch staff list");
                 }

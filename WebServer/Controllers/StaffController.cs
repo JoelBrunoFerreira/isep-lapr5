@@ -3,7 +3,7 @@ using WebServer.Domain.Staff;
 
 namespace WebServer.Controllers;
 
-[Route("api/staff")]
+[Route("api/v1/staff")]
 [ApiController]
 public class StaffController : Controller
 {

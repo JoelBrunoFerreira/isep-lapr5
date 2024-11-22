@@ -1,10 +1,11 @@
 import './Users.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { Modal, Button } from 'react-bootstrap';
 
 function ManageAccounts() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [users, setUsers] = useState([]);
     const [newUser, setNewUser] = useState({
         email: '',
@@ -22,7 +23,7 @@ function ManageAccounts() {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get('http://localhost:5212/api/v1/account');
+            const response = await axios.get(`${apiBaseUrl}/account`);
             setUsers(response.data);
         } catch (error) {
             console.error("Error getting User:", error);
@@ -40,7 +41,7 @@ function ManageAccounts() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5212/api/v1/account/register-BackOfficeUser', newUser);
+            await axios.post(`${apiBaseUrl}/account/register-BackOfficeUser`, newUser);
             fetchUsers();
             setNewUser({ email: '', role: '', password: '', isActive: true });
         } catch (error) {
@@ -50,7 +51,7 @@ function ManageAccounts() {
 
     const handleDeleteUser = async (email) => {
         try {
-            await axios.delete(`http://localhost:5212/api/v1/account/${email}`);
+            await axios.delete(`${apiBaseUrl}/account/${email}`);
             fetchUsers();
         } catch (error) {
             console.error("Error deleting user:", error);
@@ -67,11 +68,10 @@ function ManageAccounts() {
         if (!selectedUser || !newPassword) return;
 
         try {
-            await axios.patch('http://localhost:5212/api/v1/account/update-password', {
+            await axios.patch(`${apiBaseUrl}/account/update-password`, {
                 email: selectedUser.email,
                 newPassword,
             });
-            //alert(`Password updated for ${selectedUser.email}`);
             setShowPasswordModal(false);
             setSelectedUser(null);
         } catch (error) {
@@ -81,7 +81,7 @@ function ManageAccounts() {
 
     const handleToggleStatus = async (email, isActive) => {
         try {
-            await axios.put('http://localhost:5212/api/v1/account/update-state', {
+            await axios.put(`${apiBaseUrl}/account/update-state`, {
                 email,
                 isActive,
             });

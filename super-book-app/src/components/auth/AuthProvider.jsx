@@ -3,6 +3,8 @@ import { createContext, useState, useContext } from 'react';
 const AuthContext = createContext();
 
 function AuthProvider({ children }) {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [token, setToken] = useState(null);
     const [role, setRole] = useState(null);
@@ -10,7 +12,7 @@ function AuthProvider({ children }) {
 
     const login = async (email, password) => {
         try {
-            const response = await fetch('http://localhost:5212/api/v1/account/login-BackOfficeUser', {
+            const response = await fetch(`${apiBaseUrl}/account/login-BackOfficeUser`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',

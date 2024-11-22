@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 
 function ManageOperationTypes() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [operationTypes, setOperationTypes] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
     
     useEffect(() => {
-        fetch("http://localhost:5212/api/v1/operation/type")
+        fetch(`${apiBaseUrl}/operation/type`)
             .then(response => response.json())
             .then(data => setOperationTypes(data))
             .catch(error => console.error("Error when fetching data...", error));
@@ -25,7 +27,7 @@ function ManageOperationTypes() {
     const confirmDelete = () => {
         if (!selectedId) return;
 
-        fetch(`http://localhost:5212/api/v1/operation/type/${selectedId}`, {
+        fetch(`${apiBaseUrl}/operation/type/${selectedId}`, {
             method: "DELETE",
         })
             .then(response => {

@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function ManageStaff() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [staffList, setStaffList] = useState([]);
     const [newStaff, setNewStaff] = useState({
         licenseNumberId: '',
@@ -21,7 +23,7 @@ function ManageStaff() {
 
     const fetchStaffList = async () => {
         try {
-            const response = await axios.get('http://localhost:5212/api/staff');
+            const response = await axios.get(`${apiBaseUrl}/staff`);
             setStaffList(response.data);
         } catch (error) {
             console.error("Error fetching staff list:", error);
@@ -38,7 +40,7 @@ function ManageStaff() {
 
     const checkUserExists = async () => {
         try {
-            const response = await axios.get('http://localhost:5212/api/v1/account');
+            const response = await axios.get(`${apiBaseUrl}/account`);
             const userEmails = response.data.map(user => user.email);
             const exists = userEmails.includes(newStaff.email);
             setUserExists(exists);
@@ -57,7 +59,7 @@ function ManageStaff() {
         }
 
         try {
-            await axios.post('http://localhost:5212/api/staff', newStaff);
+            await axios.post(`${apiBaseUrl}/staff`, newStaff);
             fetchStaffList();
             setNewStaff({
                 licenseNumberId: '',
@@ -77,7 +79,7 @@ function ManageStaff() {
 
     const handleDeleteStaff = async (email) => {
         try {
-            await axios.delete(`http://localhost:5212/api/staff/${email}`);
+            await axios.delete(`${apiBaseUrl}/staff/${email}`);
             fetchStaffList();
         } catch (error) {
             console.error("Error deleting staff profile:", error);

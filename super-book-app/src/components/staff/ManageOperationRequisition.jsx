@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 
 function ManageOperationRequisition() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [operations, setOperations] = useState([]);
     const [operationTypes, setOperationTypes] = useState({});
     const [loading, setLoading] = useState(true);
@@ -18,7 +20,7 @@ function ManageOperationRequisition() {
             try {
                 // Fetch operations
                 const operationsResponse = await fetch(
-                    "http://localhost:5212/api/v1/operation/request"
+                    `${apiBaseUrl}/operation/request`
                 );
                 if (!operationsResponse.ok) {
                     console.log("Failed to fetch operation requests");
@@ -27,7 +29,7 @@ function ManageOperationRequisition() {
 
                 // Fetch operation types
                 const typesResponse = await fetch(
-                    "http://localhost:5212/api/v1/operation/type"
+                    `${apiBaseUrl}/operation/type`
                 );
                 if (!typesResponse.ok) {
                     console.log("Failed to fetch operation types");
@@ -71,7 +73,7 @@ function ManageOperationRequisition() {
 
         try {
             const response = await fetch(
-                `http://localhost:5212/api/v1/operation/request/${currentOperation.id}`,
+                `${apiBaseUrl}/operation/request/${currentOperation.id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -84,7 +86,7 @@ function ManageOperationRequisition() {
             if (response.ok) {
                 setShowEditModal(false);
                 const updatedOperations = await fetch(
-                    "http://localhost:5212/api/v1/operation/request"
+                    `${apiBaseUrl}/operation/request`
                 ).then((res) => res.json());
                 setOperations(updatedOperations);
             } else {
@@ -102,13 +104,13 @@ function ManageOperationRequisition() {
         }
 
         try {
-            const response = await fetch(`http://localhost:5212/api/v1/operation/request/${id}`, {
+            const response = await fetch(`${apiBaseUrl}/operation/request/${id}`, {
                 method: "DELETE",
             });
 
             if (response.ok) {
                 const updatedOperations = await fetch(
-                    "http://localhost:5212/api/v1/operation/request"
+                    `${apiBaseUrl}/operation/request`
                 ).then((res) => res.json());
                 setOperations(updatedOperations);
             } else {

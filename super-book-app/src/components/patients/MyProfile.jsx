@@ -3,6 +3,8 @@ import { useAuth } from "../auth/AuthProvider.jsx";
 import EditMyProfile from "./EditMyProfile.jsx";
 
 function MyProfile() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const { userName } = useAuth();
     const [userData, setUserData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -11,7 +13,7 @@ function MyProfile() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch("http://localhost:5212/api/v1/patient");
+                const response = await fetch(`${apiBaseUrl}/patient`);
                 if (!response.ok) {
                     console.log("Error fetching user!");
                 }

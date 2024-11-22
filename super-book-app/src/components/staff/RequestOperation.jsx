@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 
 function RequestOperation() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [patientId, setPatientId] = useState("");
     const [doctorId, setDoctorId] = useState(0);
     const [operationTypeId, setOperationTypeId] = useState(0);
@@ -14,9 +16,9 @@ function RequestOperation() {
     useEffect(() => {
         const fetchOperationTypes = async () => {
             try {
-                const response = await fetch("http://localhost:5212/api/v1/operation/type");
+                const response = await fetch(`${apiBaseUrl}/operation/type`);
                 if (!response.ok) {
-                    throw new Error("Failed to fetch operation types");
+                    console.log("Failed to fetch operation types");
                 }
                 const data = await response.json();
                 setOperationTypes(data);
@@ -42,7 +44,7 @@ function RequestOperation() {
         };
 
         try {
-            const response = await fetch("http://localhost:5212/api/v1/operation/request", {
+            const response = await fetch(`${apiBaseUrl}/operation/request`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

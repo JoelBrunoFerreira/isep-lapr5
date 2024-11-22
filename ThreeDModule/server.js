@@ -78,7 +78,7 @@ app.post('/api/v1/rooms/schedule', (req, res) => {
     }
 });
 
-// GET endpoint to return the server's running webpage URL and open it
+/*/ GET LOCALHOST test on postman 
 app.get('/api/v1/server-page-url', async (req, res) => {
     const protocol = req.protocol; // 'http' or 'https'
     const host = req.get('host');  // e.g., 'localhost:3000'
@@ -95,7 +95,7 @@ app.get('/api/v1/server-page-url', async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: 'Failed to open the page automatically' });
     }
-});
+});*/
 
 // Start server
 const IP_ADDRESS = process.env.IP_ADDRESS || 'localhost';

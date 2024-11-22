@@ -23,9 +23,13 @@ $ dotnet tool update --global dotnet-ef
 
 3) Start Migrations and update DB
 ------------------------------------
-$ dotnet ef database drop
-$ dotnet ef migrations add Init
-$ dotnet ef database update
+3.1) For SqlServer: appsettings.json: UseSqlServer true !!!
+$ dotnet ef migrations add InitialSqlServerMigration --context ApplicationDbContext --output-dir Migrations/SqlServer
+$ dotnet ef database update --context ApplicationDbContext      
+$ dotnet ef database drop --context ApplicationDbContext --force
+ 
+
+rm -r Migrations
 
 
 4) Install Newton Soft JSON

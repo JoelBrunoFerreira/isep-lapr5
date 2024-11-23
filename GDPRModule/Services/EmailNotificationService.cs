@@ -10,6 +10,8 @@ public class EmailNotificationService : INotificationService
     private readonly SmtpClient _smtpClient;
     private const string GDPR_AUTHORITY_EMAIL = "gdpr-authority@superbook.pt";
 
+    private const string APP_EMAIL = "superbook@superbook.pt";
+
     public EmailNotificationService(ILogger<EmailNotificationService> logger, IConfiguration configuration)
     {
         _logger = logger;
@@ -25,7 +27,7 @@ public class EmailNotificationService : INotificationService
     {
         var mailMessage = new MailMessage
         {
-            From = new MailAddress("superbook-security@isep.ipp.pt"),
+            From = new MailAddress(APP_EMAIL),
             Subject = "Security Alert - Multiple failed login attempts with username: " + email,
             Body = message,
         };
@@ -51,10 +53,14 @@ public class EmailNotificationService : INotificationService
 
     public async Task SendDetailedBreachNotificationAsync(BreachNotification breach)
     {
+        var subject = breach.Description.Contains("failed login attempts")
+            ? "Security Alert - Multiple Failed Login Attempts Detected"
+            : "Security Alert - Suspicious Login Location Detected";
+
         var userMessage = new MailMessage
         {
             From = new MailAddress("superbook-security@isep.ipp.pt"),
-            Subject = "Important: Security Breach Notification",
+            Subject = subject,
             Body = $@"Dear User,
 
 We have detected a potential security breach affecting your account.

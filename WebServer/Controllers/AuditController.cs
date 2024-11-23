@@ -46,4 +46,19 @@ public class AuditController : ControllerBase
         var attempts = await _repository.GetFailedAttemptsAsync(email);
         return Ok(attempts);
     }
+
+    [HttpGet("recent-attempts/{email}/{count}")]
+    public async Task<IActionResult> GetRecentAttempts(string email, int count)
+    {
+        try
+        {
+            var attempts = await _repository.GetRecentAttemptsAsync(email, count);
+            return Ok(attempts);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to get recent attempts for {Email}", email);
+            return StatusCode(500, "Internal server error");
+        }
+    }
 }

@@ -23,6 +23,7 @@ using WebServer.Infrastructure.Staffs;
 using WebServer.Domain.PatientsLog;
 using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
+using WebServer.Domain.GDPR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -153,6 +154,11 @@ builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 builder.Services.AddScoped<ISpecializationService, SpecializationService>();
 builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
 
+builder.Services.AddHttpClient("GDPRModule", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5293/");
+});
+builder.Services.AddScoped<IGdprService, GdprService>();
 
 var app = builder.Build();
 

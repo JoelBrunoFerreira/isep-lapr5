@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Patients;
 using WebServer.Domain.Users;
+using WebServer.Domain.GDPR;
 
 namespace WebServer.Controllers;
 
@@ -16,15 +17,17 @@ public class AccountController : ControllerBase
     private readonly IUsersService _usersService;
     private readonly SignInManager<User> _signInManager;
     private readonly IPatientService _patientService;
+    private readonly IGdprService _gdprService;
 
     // Constructor
     // -----------------------------------------
-    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService)
+    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService, IGdprService gdprService)
     {
         _userManager = userManager;
         _usersService = usersService;
         _signInManager = signInManager;
         _patientService = patientService;
+        _gdprService = gdprService;
     }
 
 
@@ -158,10 +161,13 @@ public class AccountController : ControllerBase
             return BadRequest(ModelState);
         }
 
+        var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginPatientDto.Email.ToLower());
 
         if (user == null)
         {
+            await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, false);
             return Unauthorized("Invalid username.");
         }
 
@@ -169,8 +175,11 @@ public class AccountController : ControllerBase
 
         if (!result.Succeeded)
         {
+            await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, false);
             return Unauthorized("Username not found or password is incorrect :(");
         }
+
+        await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, true);
 
         return Ok(
             new NewPatientDto
@@ -259,10 +268,13 @@ public class AccountController : ControllerBase
             return BadRequest(ModelState);
         }
 
+        var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginBackOfficeUserDto.Email);
 
         if (user == null)
         {
+            await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, false);
             return Unauthorized("Invalid username.");
         }
 
@@ -270,9 +282,11 @@ public class AccountController : ControllerBase
 
         if (!result.Succeeded)
         {
+            await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, false);
             return Unauthorized("Username not found or password is incorrect :(");
         }
 
+        await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, true);
         var roles = await _userManager.GetRolesAsync(user);
 
         var role = roles.FirstOrDefault();

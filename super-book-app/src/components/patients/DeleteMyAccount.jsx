@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 
 function DeleteMyAccount() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const { userName } = useAuth();
     const [medicalRecordNumber, setMedicalRecordNumber] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -12,7 +14,7 @@ function DeleteMyAccount() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch("http://localhost:5212/api/v1/patient");
+                const response = await fetch(`${apiBaseUrl}/patient`);
                 if (!response.ok) {
                     console.log("Error fetching user!");
                 }
@@ -31,18 +33,30 @@ function DeleteMyAccount() {
         };
 
         fetchData();
-    }, [userName]);
+    }, [apiBaseUrl, userName]);
 
     const handleDelete = async () => {
-        if (!medicalRecordNumber) return;
+        if (!medicalRecordNumber || !userName) return;
+
         try {
-            const response = await fetch(
-                `http://localhost:5212/api/v1/patient/${medicalRecordNumber}`,
+            const response1 = await fetch(
+                `${apiBaseUrl}/patient/${medicalRecordNumber}`,
                 { method: "DELETE" }
             );
-            if (!response.ok) {
+
+            if (!response1.ok) {
+                console.log("Error deleting patients record.");
+            }
+
+            const response2 = await fetch(
+                `${apiBaseUrl}/account/${userName}`,
+                { method: "DELETE" }
+            );
+
+            if (!response2.ok) {
                 console.log("Error deleting account.");
             }
+
             setSuccess(true);
         } catch (err) {
             setError(err.message);

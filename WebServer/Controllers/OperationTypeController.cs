@@ -62,7 +62,7 @@ namespace WebServer.Controllers
             return Ok(updated);
         }
 
-        [HttpPut("{id}")]
+        [HttpPatch("{id}")]
         public async Task<IActionResult> UpdateAsync(int id, [FromBody] PatchOperationTypeDTO patchOperationTypeDTO)
         {
         
@@ -74,10 +74,10 @@ namespace WebServer.Controllers
             var updated = await _service.UpdateOperationType(id, patchOperationTypeDTO);
             if (!updated)
             {
-                return NotFound();
+                return NoContent();
             }
 
-            return NoContent();
+            return Ok();
         }
 
         [HttpDelete("{id}")]

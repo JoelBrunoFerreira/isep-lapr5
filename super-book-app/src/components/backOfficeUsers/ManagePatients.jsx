@@ -1,8 +1,10 @@
-import './Admin.css';
+import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function ManagePatients() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const [patients, setPatients] = useState([]);
     const [newPatient, setNewPatient] = useState({
         fullName: '',
@@ -15,15 +17,17 @@ function ManagePatients() {
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [selectedPatient, setSelectedPatient] = useState(null);
 
     // Load patients on mounting the component
     useEffect(() => {
         fetchPatients();
-    }, []);
+    });
 
     const fetchPatients = async () => {
         try {
-            const response = await axios.get('http://localhost:5212/api/v1/patient');
+            const response = await axios.get(`${apiBaseUrl}/patient`);
             setPatients(response.data);
         } catch (error) {
             console.error('Error on get patients:', error);
@@ -33,8 +37,8 @@ function ManagePatients() {
     const handleAddPatient = async (event) => {
         event.preventDefault();
         try {
-            await axios.post('http://localhost:5212/api/v1/patient', newPatient);
-            await fetchPatients (); // --> Update patient list after adding a new one
+            await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            await fetchPatients ();
             setNewPatient({
                 fullName: '',
                 dateOfBirth: '',
@@ -45,25 +49,34 @@ function ManagePatients() {
                 medicalRecord: ''
             });
         } catch (error) {
-            console.error('Error on adding new patient:', error);
+            console.error('Error on adding new patients:', error);
         }
     };
 
-    // Update the state of the new patient
+    // Update the state of the new patients
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setNewPatient({ ...newPatient, [name]: value });
     };
 
-    // Delete patient by medical record number
-    const handleDeletePatient = async (medicalRecordNumber) => {
-        if (!window.confirm("Are you sure you want to delete this Patient profile?")) return;
+    const openDeleteModal = (medicalRecordNumber) => {
+        setSelectedPatient(medicalRecordNumber);
+        setShowDeleteModal(true);
+    };
 
+    const closeDeleteModal = () => {
+        setShowDeleteModal(false);
+        setSelectedPatient(null);
+    };
+
+    // Delete patients by medical record number
+    const handleDeletePatient = async () => {
         try {
-            await axios.delete(`http://localhost:5212/api/v1/patient/${medicalRecordNumber}`);
-            await fetchPatients (); // --> Update patient list after deleting a existing patient
+            await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
+            await fetchPatients();
+            closeDeleteModal();
         } catch (error) {
-            console.error('Error when trying to delete patient:', error);
+            console.error('Error when trying to delete patients:', error);
         }
     };
 
@@ -80,7 +93,7 @@ function ManagePatients() {
         setIsEditModalOpen(false);
     };
 
-    // Update patient state on edit mode
+    // Update patients state on edit mode
     const handleEditInputChange = (e) => {
         const { name, value } = e.target;
         setEditPatient({ ...editPatient, [name]: value });
@@ -122,11 +135,11 @@ function ManagePatients() {
         }
 
         try {
-            await axios.patch(`http://localhost:5212/api/v1/patient/${editPatient.medicalRecordNumber}`, patchData);
+            await axios.patch(`${apiBaseUrl}/patient/${editPatient.medicalRecordNumber}`, patchData);
             await fetchPatients();
             handleCloseEditModal();
         } catch (error) {
-            console.error('Error updating patient:', error);
+            console.error('Error updating patients:', error);
         }
     };
 
@@ -169,7 +182,7 @@ function ManagePatients() {
                         </td>
                         <td>
                         <i className="bi bi-trash delete-icon"
-                                onClick={() => handleDeletePatient (patient.medicalRecordNumber)}>
+                           onClick={() => openDeleteModal(patient.medicalRecordNumber)}>
                             </i>
                         </td>
                     </tr>
@@ -265,7 +278,32 @@ function ManagePatients() {
                 <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
             </form>
 
-            {/* Modal to Edit patient */}
+            {/* Modal to Confirm Deletion */}
+            {showDeleteModal && (
+                <div className="modal show" style={{ display: 'block' }}>
+                    <div className="modal-dialog">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Confirm Delete</h5>
+                                <button type="button" className="btn-close" onClick={closeDeleteModal}></button>
+                            </div>
+                            <div className="modal-body">
+                                <p>Are you sure you want to delete this Patient profile?</p>
+                            </div>
+                            <div className="modal-footer">
+                                <button type="button" className="btn btn-secondary" onClick={closeDeleteModal}>
+                                    Cancel
+                                </button>
+                                <button type="button" className="btn btn-danger" onClick={handleDeletePatient}>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal to Edit patients */}
             {isEditModalOpen && editPatient && (
                 <div className="modal show" style={{ display: 'block' }}>
                     <div className="modal-dialog">

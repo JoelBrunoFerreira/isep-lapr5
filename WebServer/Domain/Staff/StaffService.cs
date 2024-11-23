@@ -46,16 +46,16 @@ public class StaffService : IStaffService
 
     // PATCH
     // ---------------------------------------------------------------
-    public async Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto patchDto)
+    public async Task<StaffDto?> PatchAsync(string email, PatchStaffRequestDto patchDto)
     {
-        var updatedStaff = await _staffRepository.PatchAsync(id, patchDto);
+        var updatedStaff = await _staffRepository.PatchAsync(email, patchDto);
         return updatedStaff?.ToStaffDto();
     }
 
     // DELETE
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(string email)
     {
-        var deletedStaff = await _staffRepository.DeleteAsync(id);
+        var deletedStaff = await _staffRepository.DeleteAsync(email);
         return deletedStaff != null;
     }
 

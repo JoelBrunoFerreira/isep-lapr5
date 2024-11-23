@@ -1,0 +1,13 @@
+.add-specialization {
+    color: darkgreen;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 10px;
+}
+
+.add-specialization:hover {
+    background-color: darkgreen;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}

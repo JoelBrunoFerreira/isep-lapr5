@@ -137,8 +137,9 @@ builder.Services.AddAuthentication(options =>
 // Cross-Origin Resource Sharing - CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowLocalhost5173",
-        policy => policy.WithOrigins("http://localhost:5173")
+    options.AddPolicy("AllowSpecificOrigins",
+        policy => policy
+            .WithOrigins("http://localhost:5173", "http://localhost:4173", "http://EC2-public-IP")
             .AllowAnyMethod()
             .AllowAnyHeader()
             .AllowCredentials());
@@ -188,7 +189,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("AllowLocalhost5173");
+app.UseCors("AllowSpecificOrigins");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

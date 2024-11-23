@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider.jsx";
+import EditMyProfile from "./EditMyProfile.jsx";
 
-function EditMyProfile() {
+function MyProfile() {
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
     const { userName } = useAuth();
     const [userData, setUserData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -10,7 +13,7 @@ function EditMyProfile() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch("http://localhost:5212/api/v1/patient");
+                const response = await fetch(`${apiBaseUrl}/patient`);
                 if (!response.ok) {
                     console.log("Error fetching user!");
                 }
@@ -25,7 +28,7 @@ function EditMyProfile() {
         };
 
         fetchData();
-    }, [userName]);
+    }, [apiBaseUrl, userName]);
 
     if (loading) {
         return <div className="text-center mt-5">Loading...</div>;
@@ -59,7 +62,7 @@ function EditMyProfile() {
                     </p>
                     <p className="card-text">
                         <strong>Birth date:</strong>{" "}
-                        {new Date (userData.dateOfBirth).toLocaleDateString ()}
+                        {new Date(userData.dateOfBirth).toLocaleDateString()}
                     </p>
                     <p className="card-text">
                         <strong>Gender:</strong> {userData.gender}
@@ -69,9 +72,17 @@ function EditMyProfile() {
                     </p>
                 </div>
             </div>
-            <button className="btn btn-warning mt-3">Edit profile</button>
+            <button
+                className="btn btn-warning mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#editProfileModal"
+            >
+                Edit profile
+            </button>
+
+            <EditMyProfile userData={userData} setUserData={setUserData} />
         </div>
     );
 }
 
-export default EditMyProfile;
+export default MyProfile;

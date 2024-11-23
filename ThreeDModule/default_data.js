@@ -6,8 +6,7 @@ export const generalData = {
 }
 
 export const layoutData = {
-    url: "./rooms/rooms.json",
-    credits: "Floor_layout designed by Cecília Fernandes and Nikita."
+    url: "./rooms/rooms.json"
 }
 
 export const playerData = {

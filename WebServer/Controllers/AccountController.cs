@@ -67,7 +67,6 @@ public class AccountController : ControllerBase
         {
             return NotFound("User not found.");
         }
-        var email = user.Email;
         var phoneNumber = user.PhoneNumber;
         if (email != null && phoneNumber != null)
         {

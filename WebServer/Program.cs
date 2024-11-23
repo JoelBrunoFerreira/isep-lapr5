@@ -24,6 +24,7 @@ using WebServer.Domain.PatientsLog;
 using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
 using WebServer.Domain.GDPR;
+using WebServer.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -159,6 +160,8 @@ builder.Services.AddHttpClient("GDPRModule", client =>
     client.BaseAddress = new Uri("http://localhost:5293/");
 });
 builder.Services.AddScoped<IGdprService, GdprService>();
+
+builder.Services.AddScoped<ILoginAttemptRepository, LoginAttemptRepository>();
 
 var app = builder.Build();
 

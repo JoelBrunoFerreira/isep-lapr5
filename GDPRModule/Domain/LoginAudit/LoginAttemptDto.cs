@@ -1,5 +1,3 @@
-using System;
-
 namespace GDPRModule.Domain.LoginAudit;
 
 public class LoginAttemptDto

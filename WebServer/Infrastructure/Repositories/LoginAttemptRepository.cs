@@ -1,8 +1,8 @@
-using GDPRModule.Domain.LoginAudit;
-using GDPRModule.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using WebServer.Domain.GDPR;
+using WebServer.Infrastructure;
 
-namespace GDPRModule.Infrastructure;
+namespace WebServer.Infrastructure.Repositories;
 
 public class LoginAttemptRepository : ILoginAttemptRepository
 {
@@ -26,5 +26,14 @@ public class LoginAttemptRepository : ILoginAttemptRepository
             .CountAsync(l => l.Email == email 
                 && !l.IsSuccessful 
                 && l.Timestamp >= cutoffTime);
+    }
+
+    public async Task<IEnumerable<LoginAttempt>> GetRecentAttemptsAsync(string email, int count)
+    {
+        return await _context.LoginAttempts
+            .Where(l => l.Email == email)
+            .OrderByDescending(l => l.Timestamp)
+            .Take(count)
+            .ToListAsync();
     }
 }

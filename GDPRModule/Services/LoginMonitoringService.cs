@@ -7,12 +7,17 @@ namespace GDPRModule.Services;
 public class LoginMonitoringService : ILoginMonitoringService
 {
     private readonly HttpClient _httpClient;
+    private readonly INotificationService _notificationService;
     private readonly ILogger<LoginMonitoringService> _logger;
     private const int MAX_FAILED_ATTEMPTS = 3;
 
-    public LoginMonitoringService(IHttpClientFactory httpClientFactory, ILogger<LoginMonitoringService> logger)
+    public LoginMonitoringService(
+        IHttpClientFactory httpClientFactory,
+        INotificationService notificationService,
+        ILogger<LoginMonitoringService> logger)
     {
         _httpClient = httpClientFactory.CreateClient("WebServer");
+        _notificationService = notificationService;
         _logger = logger;
     }
 
@@ -47,11 +52,8 @@ public class LoginMonitoringService : ILoginMonitoringService
     {
         try
         {
-            await _httpClient.PostAsJsonAsync("api/v1/notifications/security", new
-            {
-                Email = loginAttempt.Email,
-                Message = $"Multiple failed login attempts detected from IP {loginAttempt.IpAddress}"
-            });
+            var message = $"Multiple failed login attempts detected from IP {loginAttempt.IpAddress}";
+            await _notificationService.SendSecurityAlertAsync(loginAttempt.Email, message);
         }
         catch (Exception ex)
         {

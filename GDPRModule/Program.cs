@@ -18,6 +18,7 @@ builder.Services.AddHttpClient("WebServer", client =>
 
 builder.Services.AddScoped<ILoginAuditService, LoginAuditService>();
 builder.Services.AddScoped<ILoginMonitoringService, LoginMonitoringService>();
+builder.Services.AddSingleton<INotificationService, EmailNotificationService>();
 
 var app = builder.Build();
 

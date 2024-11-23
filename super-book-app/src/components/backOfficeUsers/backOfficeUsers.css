@@ -45,18 +45,3 @@
 .status-switch{
     margin-left: 50px;
 }
-
-.add-specialization {
-    color: #0275d8;
-    cursor: pointer;
-    font-size: 20px;
-    padding: 10px;
-    margin-left: 50px;
-}
-
-.add-specialization:hover {
-    background-color: #0275d8;
-    color: white;
-    padding: 10px;
-    border-radius: 8px;
-}

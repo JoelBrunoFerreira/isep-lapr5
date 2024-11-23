@@ -39,7 +39,7 @@ public class SpecializationRepository : ISpecializationRepository
     // PUT
     public async Task<Domain.Specialization.Specialization?> UpdateAsync(int staffId, UpdateSpecializationRequestDto specializationModel)
     {
-        var existingSpecialization = await _context.Specializations.FirstOrDefaultAsync(x => x.Id == staffId);
+        var existingSpecialization = await _context.Specializations.FirstOrDefaultAsync(x => x.StaffId == staffId);
         
         if (existingSpecialization == null)
         {

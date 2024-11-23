@@ -76,9 +76,18 @@ public class SpecializationController : ControllerBase
     
     // PUT Request
     [HttpPut("{staffId:int}")]
-    public async Task<IActionResult> Update([FromRoute] int staffId,
-        [FromBody] UpdateSpecializationRequestDto updateSpecializationRequestDto)
+    public async Task<IActionResult> Update([FromRoute] int staffId, UpdateSpecializationRequestDto updateSpecializationRequestDto)
     {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        if (!await _staffRepository.StaffExists(staffId))
+        {
+            return BadRequest("Staff Id not found");
+        }
+        
         var updatedSpecialization = await _specializationService.UpdateAsync(staffId, updateSpecializationRequestDto);
 
         if (updatedSpecialization == null)

@@ -1,23 +1,20 @@
 using Microsoft.Extensions.Logging;
 using GDPRModule.Domain.LoginAudit;
 using System.Net.Http.Json;
+using GDPRModule.Constants;
 
 namespace GDPRModule.Services;
 
 public class LoginMonitoringService : ILoginMonitoringService
 {
-    private readonly HttpClient _httpClient;
-    private readonly INotificationService _notificationService;
+    private readonly ILoginAuditService _loginAuditService;
     private readonly ILogger<LoginMonitoringService> _logger;
-    private const int MAX_FAILED_ATTEMPTS = 3;
 
     public LoginMonitoringService(
-        IHttpClientFactory httpClientFactory,
-        INotificationService notificationService,
+        ILoginAuditService loginAuditService,
         ILogger<LoginMonitoringService> logger)
     {
-        _httpClient = httpClientFactory.CreateClient("WebServer");
-        _notificationService = notificationService;
+        _loginAuditService = loginAuditService;
         _logger = logger;
     }
 
@@ -25,12 +22,7 @@ public class LoginMonitoringService : ILoginMonitoringService
     {
         try
         {
-            await _httpClient.PostAsJsonAsync("api/v1/audit/login", loginAttempt);
-
-            if (!loginAttempt.IsSuccessful && await ShouldNotifyUserAsync(loginAttempt.Email))
-            {
-                await NotifyUserOfSuspiciousActivityAsync(loginAttempt);
-            }
+            await _loginAuditService.ProcessLoginAttemptAsync(loginAttempt);
         }
         catch (Exception ex)
         {
@@ -41,23 +33,7 @@ public class LoginMonitoringService : ILoginMonitoringService
 
     public async Task<bool> ShouldNotifyUserAsync(string email)
     {
-        var response = await _httpClient.GetAsync($"api/v1/audit/login/failed-count/{email}");
-        if (!response.IsSuccessStatusCode) return false;
-        
-        var failedCount = await response.Content.ReadFromJsonAsync<int>();
-        return failedCount >= MAX_FAILED_ATTEMPTS;
-    }
-
-    private async Task NotifyUserOfSuspiciousActivityAsync(LoginAttemptDto loginAttempt)
-    {
-        try
-        {
-            var message = $"Multiple failed login attempts detected from IP {loginAttempt.IpAddress}";
-            await _notificationService.SendSecurityAlertAsync(loginAttempt.Email, message);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Failed to send security notification for {Email}", loginAttempt.Email);
-        }
+        var failedCount = await _loginAuditService.GetRecentFailedAttemptsAsync(email);
+        return failedCount >= SecurityConstants.MAX_FAILED_ATTEMPTS;
     }
 }

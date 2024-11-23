@@ -19,13 +19,12 @@ public class LoginAttemptRepository : ILoginAttemptRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<int> GetFailedAttemptsCountAsync(string email, TimeSpan window)
+    public async Task<IEnumerable<LoginAttempt>> GetFailedAttemptsAsync(string email)
     {
-        var cutoffTime = DateTime.UtcNow.Subtract(window);
         return await _context.LoginAttempts
-            .CountAsync(l => l.Email == email 
-                && !l.IsSuccessful 
-                && l.Timestamp >= cutoffTime);
+            .Where(l => l.Email == email && !l.IsSuccessful)
+            .OrderByDescending(l => l.Timestamp)
+            .ToListAsync();
     }
 
     public async Task<IEnumerable<LoginAttempt>> GetRecentAttemptsAsync(string email, int count)

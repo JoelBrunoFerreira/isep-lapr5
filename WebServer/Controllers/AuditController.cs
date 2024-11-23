@@ -10,7 +10,6 @@ public class AuditController : ControllerBase
 {
     private readonly ILoginAttemptRepository _repository;
     private readonly ILogger<AuditController> _logger;
-    private const int FAILED_ATTEMPT_WINDOW_MINUTES = 30;
 
     public AuditController(ILoginAttemptRepository repository, ILogger<AuditController> logger)
     {
@@ -18,7 +17,7 @@ public class AuditController : ControllerBase
         _logger = logger;
     }
 
-    [HttpPost("login")]
+    [HttpPost("login-attempts")]
     public async Task<IActionResult> LogLogin([FromBody] LoginAttemptDto attempt)
     {
         try
@@ -41,12 +40,10 @@ public class AuditController : ControllerBase
         }
     }
 
-    [HttpGet("login/failed-count/{email}")]
-    public async Task<IActionResult> GetFailedLoginCount(string email)
+    [HttpGet("failed-attempts/{email}")]
+    public async Task<IActionResult> GetFailedAttempts(string email)
     {
-        var count = await _repository.GetFailedAttemptsCountAsync(
-            email, 
-            TimeSpan.FromMinutes(FAILED_ATTEMPT_WINDOW_MINUTES));
-        return Ok(count);
+        var attempts = await _repository.GetFailedAttemptsAsync(email);
+        return Ok(attempts);
     }
 }

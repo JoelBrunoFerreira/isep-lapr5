@@ -5,14 +5,22 @@ function ManageOperationTypes() {
 
     const [operationTypes, setOperationTypes] = useState([]);
     const [showModal, setShowModal] = useState(false);
+    const [showEditModal, setShowEditModal] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
-    
+    const [editData, setEditData] = useState({
+        name: "",
+        anaesthesiaPreparationDuration: 0,
+        surgeryProcessDuration: 0,
+        cleaningDuration: 0,
+        requiredStaff: [],
+    });
+
     useEffect(() => {
         fetch(`${apiBaseUrl}/operation/type`)
             .then(response => response.json())
             .then(data => setOperationTypes(data))
             .catch(error => console.error("Error when fetching data...", error));
-    });
+    }, [apiBaseUrl]);
 
     const openModal = (id) => {
         setSelectedId(id);
@@ -40,6 +48,59 @@ function ManageOperationTypes() {
             .finally(() => {
                 closeModal();
             });
+    };
+
+    const openEditModal = (id) => {
+        const operationToEdit = operationTypes.find(op => op.id === id);
+        if (operationToEdit) {
+            setEditData({ ...operationToEdit });
+            setSelectedId(id);
+            setShowEditModal(true);
+        }
+    };
+
+    const closeEditModal = () => {
+        setShowEditModal(false);
+        setEditData({
+            name: "",
+            anaesthesiaPreparationDuration: 0,
+            surgeryProcessDuration: 0,
+            cleaningDuration: 0,
+            requiredStaff: [],
+        });
+        setSelectedId(null);
+    };
+
+    const handleEditChange = (field, value) => {
+        setEditData(prev => ({
+            ...prev,
+            [field]: value,
+        }));
+    };
+
+    const saveEdit = () => {
+        fetch(`${apiBaseUrl}/operation/type/${selectedId}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(editData),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Failed to update operation type with ID: ${selectedId}`);
+                }
+                return response.headers.get("content-type")?.includes("application/json")
+                    ? response.json()
+                    : null;
+            })
+            .then(() => {
+                setOperationTypes(prev =>
+                    prev.map(op => (op.id === selectedId ? { ...op, ...editData } : op))
+                );
+                closeEditModal(); // Fecha o modal
+            })
+            .catch(error => console.error("Error updating operation type:", error));
     };
 
     return (
@@ -71,7 +132,7 @@ function ManageOperationTypes() {
                                 <div className="d-flex justify-content-end">
                                     <button
                                         className="btn btn-warning me-2"
-                                        onClick={() => console.log("Edit clicked for ID:", operation.id)}
+                                        onClick={() => openEditModal(operation.id)}
                                     >
                                         Edit
                                     </button>
@@ -88,7 +149,7 @@ function ManageOperationTypes() {
                 ))}
             </div>
 
-            {/* Modal */}
+            {/* Delete Modal */}
             {showModal && (
                 <div
                     className="modal fade show d-block"
@@ -125,6 +186,92 @@ function ManageOperationTypes() {
                                     onClick={confirmDelete}
                                 >
                                     Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Edit Modal */}
+            {showEditModal && (
+                <div
+                    className="modal fade show d-block"
+                    tabIndex="-1"
+                    role="dialog"
+                    style={{ display: "block", backgroundColor: "rgba(0, 0, 0, 0.5)" }}
+                    aria-hidden={!showEditModal}
+                >
+                    <div className="modal-dialog" role="document">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title">Edit Operation Type</h5>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    aria-label="Close"
+                                    onClick={closeEditModal}
+                                ></button>
+                            </div>
+                            <div className="modal-body">
+                                <div className="mb-3">
+                                    <label className="form-label">Name</label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        value={editData.name}
+                                        onChange={(e) => handleEditChange("name", e.target.value)}
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Anesthesia Preparation Duration</label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        value={editData.anaesthesiaPreparationDuration}
+                                        onChange={(e) =>
+                                            handleEditChange("anaesthesiaPreparationDuration", Number(e.target.value))
+                                        }
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Surgery Process Duration</label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        value={editData.surgeryProcessDuration}
+                                        onChange={(e) =>
+                                            handleEditChange("surgeryProcessDuration", Number(e.target.value))
+                                        }
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Cleaning Duration</label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        value={editData.cleaningDuration}
+                                        onChange={(e) =>
+                                            handleEditChange("cleaningDuration", Number(e.target.value))
+                                        }
+                                    />
+                                </div>
+                                {/* Add similar inputs for `requiredStaff` if needed */}
+                            </div>
+                            <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={closeEditModal}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn btn-primary"
+                                    onClick={saveEdit}
+                                >
+                                    Save Changes
                                 </button>
                             </div>
                         </div>

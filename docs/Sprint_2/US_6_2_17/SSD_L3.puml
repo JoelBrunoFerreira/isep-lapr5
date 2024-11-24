@@ -1,0 +1,61 @@
+@startuml
+actor Doctor
+participant "Presentation UI" as Browser
+participant "<ManageOperationRequisition View>" as Frontend
+participant "<ManageOperationRequisition Component>" as Component
+entity "Backend API" as Backend
+
+Doctor -> Browser : Opens Manage Operation Requisitions
+activate Browser
+    Browser -> Frontend: Request to view operation requisitions
+    activate Frontend
+        Frontend -> Component: fetchOperationRequisitions(filters)
+        activate Component
+            Component -> Backend: fetchOperationRequisitionsFromDB(filters)
+            activate Backend
+                Backend -> Backend: Retrieve operation requisitions
+                Backend --> Component: Operation requisitions data
+            deactivate Backend
+            Component --> Frontend: List of operation requisitions
+        deactivate Component
+        Frontend -> Browser: Display operation requisitions
+        Browser -> Doctor: Show operation requisition list
+
+        Doctor -> Browser: Select operation to edit
+        Browser -> Frontend: Open edit operation requisition form
+        Frontend -> Browser: Display edit form
+        Browser -> Doctor: Show edit form
+
+        Doctor -> Browser: Provide updates
+        Browser -> Frontend: Submit updates
+        Frontend -> Component: updateOperationDetails(operationID, updatedData)
+        activate Component
+            Component -> Backend: validateAndUpdateOperation(operationID, updatedData)
+            activate Backend
+                Backend -> Backend: Validate and update requisition
+                Backend --> Component: Success response
+            deactivate Backend
+            Component --> Frontend: Update success response
+        deactivate Component
+        Frontend -> Browser: Show success message
+        Browser -> Doctor: Updated operation requisition
+
+        Doctor -> Browser: Select operation to remove
+        Browser -> Frontend: Open confirmation for removal
+        Frontend -> Browser: Display confirmation dialog
+        Browser -> Doctor: Confirm removal
+        Doctor -> Browser: Confirm removal
+        Browser -> Frontend: Submit remove request
+        Frontend -> Component: removeOperationRequisition(operationID)
+        activate Component
+            Component -> Backend: validateAndRemoveOperation(operationID)
+            activate Backend
+                Backend -> Backend: Remove operation requisition
+                Backend --> Component: Removal success response
+            deactivate Backend
+            Component --> Frontend: Removal success response
+        deactivate Component
+        Frontend -> Browser: Show success message
+    deactivate Frontend
+deactivate Browser
+@enduml

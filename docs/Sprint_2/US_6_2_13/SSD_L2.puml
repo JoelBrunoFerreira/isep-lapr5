@@ -1,0 +1,25 @@
+@startuml
+actor Admin
+participant "Frontend UI" as Browser
+participant "<StaffProfilesPage View>" as Frontend
+participant "<StaffManagement Component>" as Component
+
+Admin -> Browser : Request to List/Search Staff Profiles
+activate Browser
+    Browser -> Frontend: Open Staff Profiles Page
+    activate Frontend
+        Frontend -> Browser : Display Search Criteria Form
+        Browser -> Admin : Show Search Criteria Form
+
+        Admin -> Browser : Provide Search Criteria
+        Browser -> Frontend : Submit Search Criteria
+        Frontend -> Component : searchStaffProfiles(criteria)
+
+        activate Component
+            Component --> Frontend : Display Staff Profiles
+        deactivate Component
+        Frontend -> Browser : Show List of Staff Profiles
+    deactivate Frontend
+    Browser -> Admin : Display Staff Profiles
+deactivate Browser
+@enduml

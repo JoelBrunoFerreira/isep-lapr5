@@ -1,0 +1,79 @@
+li:hover {
+    background-color: black;
+    color: white;
+}
+
+.sidebar-full-height{
+    min-height: 100vh;
+}
+
+.nav-link {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #000;
+    color: #ddd;
+}
+
+.nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.collapse .nav-link {
+    font-size: 0.9rem;
+    padding-left: 2rem;
+}
+
+.inside-option:hover {
+    background-color: #333;
+}
+
+.main-title {
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #d9534f;
+}
+
+.delete-account, .manage-users {
+    color: #d9534f;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.down-arrow, .manage-surgeries {
+    color: #f0ad4e;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.book-operation, .manage-patients{
+    color: #28a745;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.manage-operations {
+    color: lightgray;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.staff-Profile, .manage-staff {
+    color: #0275d8;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.sub-item-1 {
+    color: #5bc0de;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.sub-item-2 {
+    color: lightgray;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}

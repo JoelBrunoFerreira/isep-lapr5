@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Patients;
 using WebServer.Domain.Users;
+using WebServer.Domain.GDPR;
 
 namespace WebServer.Controllers;
 
@@ -16,15 +17,17 @@ public class AccountController : ControllerBase
     private readonly IUsersService _usersService;
     private readonly SignInManager<User> _signInManager;
     private readonly IPatientService _patientService;
+    private readonly IGdprService _gdprService;
 
     // Constructor
     // -----------------------------------------
-    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService)
+    public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService, IGdprService gdprService)
     {
         _userManager = userManager;
         _usersService = usersService;
         _signInManager = signInManager;
         _patientService = patientService;
+        _gdprService = gdprService;
     }
 
 
@@ -38,7 +41,7 @@ public class AccountController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var users = await _userManager.Users.ToListAsync();
-    
+
         var userDtos = new List<object>();
 
         foreach (var user in users)
@@ -58,18 +61,25 @@ public class AccountController : ControllerBase
     }
 
 
-    [HttpDelete("{userName}")]
-    public async Task<IActionResult> DeleteUser([FromRoute] string userName)
+    [HttpDelete("{email}")]
+    public async Task<IActionResult> DeleteUser([FromRoute] string email)
     {
-        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.UserName == userName);
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == email);
 
         if (user == null)
         {
             return NotFound("User not found.");
         }
-
+        var phoneNumber = user.PhoneNumber;
+        if (email != null && phoneNumber != null)
+        {
+            var isPatient = await _patientService.VerifyPatientProfileExistsAsync(email, phoneNumber);
+            if (!(isPatient == null))
+            {
+                await _patientService.DeletePatientAsync(isPatient.MedicalRecordNumber);
+            }
+        }
         var result = await _userManager.DeleteAsync(user);
-
         if (!result.Succeeded)
         {
             return BadRequest(result.Errors);
@@ -86,7 +96,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         try
         {
             if (!ModelState.IsValid)
@@ -102,7 +112,7 @@ public class AccountController : ControllerBase
             // Will create a new User with email has Username and assign the role as Patient
             var user = new User
             {
-                UserName = registerPatientDto.Name,
+                UserName = registerPatientDto.Email,
                 PhoneNumber = registerPatientDto.PhoneNumber,
                 Email = registerPatientDto.Email,
 
@@ -152,16 +162,19 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
 
+        var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginPatientDto.Email.ToLower());
 
         if (user == null)
         {
+            await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, false);
             return Unauthorized("Invalid username.");
         }
 
@@ -169,8 +182,11 @@ public class AccountController : ControllerBase
 
         if (!result.Succeeded)
         {
+            await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, false);
             return Unauthorized("Username not found or password is incorrect :(");
         }
+
+        await _gdprService.LogLoginAttemptAsync(loginPatientDto.Email, ipAddress, true);
 
         return Ok(
             new NewPatientDto
@@ -194,7 +210,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         try
         {
             if (!ModelState.IsValid)
@@ -253,16 +269,19 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
 
+        var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginBackOfficeUserDto.Email);
 
         if (user == null)
         {
+            await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, false);
             return Unauthorized("Invalid username.");
         }
 
@@ -270,9 +289,11 @@ public class AccountController : ControllerBase
 
         if (!result.Succeeded)
         {
+            await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, false);
             return Unauthorized("Username not found or password is incorrect :(");
         }
 
+        await _gdprService.LogLoginAttemptAsync(loginBackOfficeUserDto.Email, ipAddress, true);
         var roles = await _userManager.GetRolesAsync(user);
 
         var role = roles.FirstOrDefault();
@@ -320,4 +341,38 @@ public class AccountController : ControllerBase
         return Ok("Password updated successfully.");
     }
 
+    [HttpPut("update-state")]
+    public async Task<IActionResult> UpdateUserState([FromBody] UpdateUserStateRequestDto updateUserStateDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        
+        var user = await _userManager.FindByEmailAsync(updateUserStateDto.Email ?? 
+                                                       throw new InvalidOperationException("No user found."));
+
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+
+        // Convert IsActive from string to bool
+        if (!bool.TryParse(updateUserStateDto.IsActive, out var isActive))
+        {
+            return BadRequest("Invalid state value.");
+        }
+        
+        user.IsActive = isActive;
+        
+        var result = await _userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors);
+        }
+
+        return Ok("User state updated successfully.");
+    }
+    
 }

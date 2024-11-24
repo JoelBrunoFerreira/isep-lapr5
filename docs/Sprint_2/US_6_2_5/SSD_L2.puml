@@ -1,0 +1,31 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<LoginPage View>" as Frontend
+participant "<Authenticate Component>" as Component
+
+Patient -> Browser : Request to Login
+activate Browser
+    Browser -> Frontend: Open Login Modal
+    activate Frontend
+        Frontend -> Browser : Show Login Form
+        Browser -> Patient : Display Login Form
+
+        Patient -> Browser : Provide Login Credentials
+        Browser -> Frontend : Submit Login Details
+        Frontend -> Component : authenticateUser(email, password)
+
+        activate Component
+            
+            Component --> Frontend : Authentication response
+        deactivate Component
+
+        alt Login Success
+            Frontend -> Browser : Display dashboard/welcome message
+            Browser -> Patient : Access granted to appointments, medical records, and other features
+        else Login Failed
+            Frontend -> Browser : Display error message
+        end
+    deactivate Frontend
+deactivate Browser
+@enduml

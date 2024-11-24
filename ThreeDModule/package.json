@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "open": "^10.1.0",
+    "ThreeDModule": "file:",
+    "ws": "^8.18.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "name": "ThreeDModule",
+  "version": "1.0.0",
+  "main": "default_data.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

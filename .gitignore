@@ -76,15 +76,11 @@ PlanningModule/**/appsettings*.json
 # WebServer/**/launchSettings*.json
 
 
+
 # .NET Core build folders
 PlanningModule/bin/
 PlanningModule/obj/
 
-
-#GDPRModule
-GDPRModule/bin/
-GDPRModule/obj/
-GDPRModule/Migrations/
 
 #3D_Model
 ThreeDModule/three.js-master
@@ -92,3 +88,10 @@ ThreeDModule/lodash
 ThreeDModule/obj
 ThreeDModule/node_modules
 ThreeDModule/rooms/aux.txt
+
+#GDPRModule
+GDPRModule/bin/
+GDPRModule/obj/
+GDPRModule/Migrations/
+
+

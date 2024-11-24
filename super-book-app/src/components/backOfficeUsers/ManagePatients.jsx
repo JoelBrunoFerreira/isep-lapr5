@@ -20,7 +20,6 @@ function ManagePatients() {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);
 
-    // Load patients on mounting the component
     useEffect(() => {
         fetchPatients();
     });
@@ -53,7 +52,6 @@ function ManagePatients() {
         }
     };
 
-    // Update the state of the new patients
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setNewPatient({ ...newPatient, [name]: value });
@@ -69,7 +67,6 @@ function ManagePatients() {
         setSelectedPatient(null);
     };
 
-    // Delete patients by medical record number
     const handleDeletePatient = async () => {
         try {
             await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
@@ -80,20 +77,17 @@ function ManagePatients() {
         }
     };
 
-    // Open Edit Patient modal
     const handleEditClick = (patient) => {
         const combinedFullName = `${patient.firstName} ${patient.lastName}`;
         setEditPatient({ ...patient, fullName: combinedFullName });
         setIsEditModalOpen(true);
     };
 
-    // Close Edit Patient modal
     const handleCloseEditModal = () => {
         setEditPatient(null);
         setIsEditModalOpen(false);
     };
 
-    // Update patients state on edit mode
     const handleEditInputChange = (e) => {
         const { name, value } = e.target;
         setEditPatient({ ...editPatient, [name]: value });

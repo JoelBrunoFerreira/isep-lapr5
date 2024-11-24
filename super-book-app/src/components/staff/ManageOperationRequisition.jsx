@@ -8,17 +8,18 @@ function ManageOperationRequisition() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // States for the Edit Modal
     const [showEditModal, setShowEditModal] = useState(false);
     const [currentOperation, setCurrentOperation] = useState(null);
     const [editDeadlineDate, setEditDeadlineDate] = useState("");
     const [editPriority, setEditPriority] = useState(1);
     const [editStatus, setEditStatus] = useState(false);
 
+    const [showWarningModal, setShowWarningModal] = useState(false);
+    const [warningMessage, setWarningMessage] = useState("");
+
     useEffect(() => {
         const fetchData = async () => {
             try {
-                // Fetch operations
                 const operationsResponse = await fetch(
                     `${apiBaseUrl}/operation/request`
                 );
@@ -27,7 +28,6 @@ function ManageOperationRequisition() {
                 }
                 const operationsData = await operationsResponse.json();
 
-                // Fetch operation types
                 const typesResponse = await fetch(
                     `${apiBaseUrl}/operation/type`
                 );
@@ -36,7 +36,6 @@ function ManageOperationRequisition() {
                 }
                 const typesData = await typesResponse.json();
 
-                // Map operation type IDs to names
                 const typesMap = typesData.reduce((acc, type) => {
                     acc[type.id] = type.name;
                     return acc;
@@ -52,7 +51,7 @@ function ManageOperationRequisition() {
         };
 
         fetchData();
-    });
+    }, [apiBaseUrl]);
 
     const handleEdit = (operation) => {
         setCurrentOperation(operation);
@@ -99,7 +98,8 @@ function ManageOperationRequisition() {
 
     const handleDelete = async (id, status) => {
         if (status === 1) {
-            alert("Cannot delete an operation with Active status.");
+            setWarningMessage("Cannot delete an operation with Active status.");
+            setShowWarningModal(true);
             return;
         }
 
@@ -258,6 +258,37 @@ function ManageOperationRequisition() {
                                     onClick={handleSaveEdit}
                                 >
                                     Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Warning Modal */}
+            {showWarningModal && (
+                <div className="modal show d-block" tabIndex="-1" role="dialog">
+                    <div className="modal-dialog" role="document">
+                        <div className="modal-content">
+                            <div className="modal-header">
+                                <h5 className="modal-title text-danger">Warning</h5>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    aria-label="Close"
+                                    onClick={() => setShowWarningModal(false)}
+                                ></button>
+                            </div>
+                            <div className="modal-body">
+                                <p>{warningMessage}</p>
+                            </div>
+                            <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={() => setShowWarningModal(false)}
+                                >
+                                    Close
                                 </button>
                             </div>
                         </div>

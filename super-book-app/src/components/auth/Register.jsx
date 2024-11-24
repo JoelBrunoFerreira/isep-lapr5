@@ -9,6 +9,7 @@ function Register(props) {
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [acceptTerms, setAcceptTerms] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
     const [showLoginModal, setShowLoginModal] = useState(false);
@@ -16,6 +17,11 @@ function Register(props) {
     const handleRegister = async () => {
         setError(null);
         setSuccess(null);
+
+        if (!acceptTerms) {
+            setError("You must accept the terms and conditions to register.");
+            return;
+        }
 
         try {
             const response = await fetch(`${apiBaseUrl}/account/register-Patient`, {
@@ -35,6 +41,7 @@ function Register(props) {
                 setPhone('');
                 setEmail('');
                 setPassword('');
+                setAcceptTerms(false);
 
                 setShowLoginModal(true);
             } else {
@@ -56,7 +63,7 @@ function Register(props) {
                         <div className="modal-dialog modal-dialog-centered">
                             <div className="modal-content">
                                 <div className="modal-header">
-                                    <h4 className="modal-title text-info">Register</h4>
+                                    <h4 className="modal-title text-primary">Register</h4>
                                     <button
                                         type="button"
                                         className="btn-close"
@@ -117,13 +124,25 @@ function Register(props) {
                                                 required
                                             />
                                         </div>
+                                        <div className="form-check mb-3">
+                                            <input
+                                                type="checkbox"
+                                                className="form-check-input"
+                                                id="acceptTerms"
+                                                checked={acceptTerms}
+                                                onChange={(e) => setAcceptTerms(e.target.checked)}
+                                            />
+                                            <label className="form-check-label" htmlFor="acceptTerms">
+                                                I accept the terms and conditions
+                                            </label>
+                                        </div>
                                     </form>
                                 </div>
                                 <div className="modal-footer">
                                     <button type="button" className="btn btn-secondary" onClick={onClose}>
                                         Close
                                     </button>
-                                    <button type="button" className="btn btn-info" onClick={handleRegister}>
+                                    <button type="button" className="btn btn-success" onClick={handleRegister}>
                                         Register
                                     </button>
                                 </div>

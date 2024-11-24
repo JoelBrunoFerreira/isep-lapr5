@@ -6,24 +6,29 @@ function Login(props) {
     const { show, onClose } = props;
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
     const { login } = useAuth();
     const navigate = useNavigate();
 
     const handleLogin = async () => {
-        const userRole = await login(email, password);
-        if (userRole) {
-            // Redirection based on roles
-            if (userRole === 'Admin') {
-                navigate('/admin');
-            } else if (['Doctor', 'Nurse', 'Technician'].includes(userRole)) {
-                navigate('/staff');
-            } else if (userRole === 'Patient') {
-                navigate('/patient');
+        try {
+            const userRole = await login(email, password);
+            if (userRole) {
+                // Redirection based on roles
+                if (userRole === 'Admin') {
+                    navigate('/admin');
+                } else if (['Doctor', 'Nurse', 'Technician'].includes(userRole)) {
+                    navigate('/staff');
+                } else if (userRole === 'Patient') {
+                    navigate('/patient');
+                }
+                onClose();
+            } else {
+                setErrorMessage("Username doesn’t exist or password is incorrect.");
             }
-            onClose();
-        } else {
-            console.error("Login error...");
-            // Display error message...
+        } catch (error) {
+            console.error("Login error:", error);
+            setErrorMessage("An unexpected error occurred. Please try again.");
         }
     };
 
@@ -71,6 +76,12 @@ function Login(props) {
                                         onChange={(e) => setPassword(e.target.value)}
                                     />
                                 </div>
+                                {/* Display error message */}
+                                {errorMessage && (
+                                    <div className="alert alert-danger" role="alert">
+                                        {errorMessage}
+                                    </div>
+                                )}
                             </form>
                         </div>
                         <div className="modal-footer">

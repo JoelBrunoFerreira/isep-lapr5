@@ -65,6 +65,7 @@ function RequestOperation() {
     return (
         <div className="container mt-5">
             <h1 className="text-center text-secondary">Request an Operation</h1>
+            {message && <div className="alert alert-info mt-3">{message}</div>}
             <form onSubmit={handleSubmit} className="mt-4">
                 <div className="mb-3">
                     <label htmlFor="patientId" className="form-label">Patient ID</label>
@@ -147,7 +148,6 @@ function RequestOperation() {
                     Submit Request
                 </button>
             </form>
-            {message && <div className="alert alert-info mt-3">{message}</div>}
         </div>
     );
 }

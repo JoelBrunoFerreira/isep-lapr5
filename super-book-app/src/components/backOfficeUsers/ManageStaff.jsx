@@ -146,12 +146,14 @@ function ManageStaff() {
                         <td>{staff.phoneNumber}</td>
                         <td>
                             <i className="bi bi-pencil edit-icon"
+                               aria-label="Edit Profile"
                                onClick={() => handleEditStaffProfile(staff)}
                             ></i>
                         </td>
                         <td>
                             <i
                                 className="bi bi-trash delete-icon"
+                                aria-label="Delete Profile"
                                 onClick={() => handleDeleteStaff(staff.email)}
                             ></i>
                         </td>
@@ -165,8 +167,9 @@ function ManageStaff() {
             <form onSubmit={handleSubmit}>
                 <div className="row">
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">Email</label>
+                        <label htmlFor="email" className="form-label">Email</label>
                         <input
+                            id="email"
                             type="email"
                             name="email"
                             value={newStaff.email}
@@ -182,8 +185,9 @@ function ManageStaff() {
                         </div>
                     )}
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">License Number</label>
+                        <label htmlFor="licenseNumberId" className="form-label">License Number</label>
                         <input
+                            id="licenseNumberId"
                             type="text"
                             name="licenseNumberId"
                             value={newStaff.licenseNumberId}
@@ -193,8 +197,9 @@ function ManageStaff() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">First Name</label>
+                        <label htmlFor="firstName" className="form-label">First Name</label>
                         <input
+                            id="firstName"
                             type="text"
                             name="firstName"
                             value={newStaff.firstName}
@@ -204,8 +209,9 @@ function ManageStaff() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">Last Name</label>
+                        <label htmlFor="lastName" className="form-label">Last Name</label>
                         <input
+                            id="lastName"
                             type="text"
                             name="lastName"
                             value={newStaff.lastName}
@@ -215,8 +221,9 @@ function ManageStaff() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">Full Name</label>
+                        <label htmlFor="fullName" className="form-label">Full Name</label>
                         <input
+                            id="fullName"
                             type="text"
                             name="fullName"
                             value={newStaff.fullName}
@@ -226,8 +233,9 @@ function ManageStaff() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label className="form-label">Phone Number</label>
+                        <label htmlFor="phoneNumber" className="form-label">Phone Number</label>
                         <input
+                            id="phoneNumber"
                             type="tel"
                             name="phoneNumber"
                             value={newStaff.phoneNumber}

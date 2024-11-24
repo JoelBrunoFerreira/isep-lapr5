@@ -17,7 +17,7 @@ function RequestOperation() {
         const fetchOperationTypes = async () => {
             try {
                 const response = await fetch(`${apiBaseUrl}/operation/type`);
-                if (!response.ok) {
+                if (!response || !response.ok) {
                     console.log("Failed to fetch operation types");
                 }
                 const data = await response.json();
@@ -28,7 +28,7 @@ function RequestOperation() {
         };
 
         fetchOperationTypes();
-    });
+    },[]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();

@@ -22,7 +22,7 @@ function ManagePatients() {
 
     useEffect(() => {
         fetchPatients();
-    });
+    }, []);
 
     const fetchPatients = async () => {
         try {
@@ -176,6 +176,7 @@ function ManagePatients() {
                         </td>
                         <td>
                         <i className="bi bi-trash delete-icon"
+                           aria-label="Delete Patient"
                            onClick={() => openDeleteModal(patient.medicalRecordNumber)}>
                             </i>
                         </td>
@@ -189,8 +190,9 @@ function ManagePatients() {
             <form onSubmit={handleAddPatient} className="mt-3">
                 <div className="row">
                     <div className="col-md-6 mb-3">
-                        <label>Full Name</label>
+                        <label htmlFor="fullName">Full Name</label>
                         <input
+                            id="fullName"
                             type="text"
                             name="fullName"
                             className="form-control"
@@ -200,8 +202,9 @@ function ManagePatients() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Date of Birth</label>
+                        <label htmlFor="dateOfBirth">Date of Birth</label>
                         <input
+                            id="dateOfBirth"
                             type="date"
                             name="dateOfBirth"
                             className="form-control"
@@ -211,8 +214,9 @@ function ManagePatients() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Gender</label>
+                        <label htmlFor="gender">Gender</label>
                         <select
+                            id="gender"
                             name="gender"
                             className="form-control"
                             value={newPatient.gender}
@@ -225,8 +229,9 @@ function ManagePatients() {
                         </select>
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Phone Number</label>
+                        <label htmlFor="phoneNumber">Phone Number</label>
                         <input
+                            id="phoneNumber"
                             type="text"
                             name="phoneNumber"
                             className="form-control"
@@ -236,8 +241,9 @@ function ManagePatients() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Email</label>
+                        <label htmlFor="email">Email</label>
                         <input
+                            id="email"
                             type="email"
                             name="email"
                             className="form-control"
@@ -247,8 +253,9 @@ function ManagePatients() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Emergency Contact</label>
+                        <label htmlFor="emergencyContact">Emergency Contact</label>
                         <input
+                            id="emergencyContact"
                             type="text"
                             name="emergencyContact"
                             className="form-control"
@@ -258,8 +265,9 @@ function ManagePatients() {
                         />
                     </div>
                     <div className="col-md-6 mb-3">
-                        <label>Medical Record</label>
+                        <label htmlFor="medicalRecord">Medical Record</label>
                         <input
+                            id="medicalRecord"
                             type="text"
                             name="medicalRecord"
                             className="form-control"
@@ -288,7 +296,7 @@ function ManagePatients() {
                                 <button type="button" className="btn btn-secondary" onClick={closeDeleteModal}>
                                     Cancel
                                 </button>
-                                <button type="button" className="btn btn-danger" onClick={handleDeletePatient}>
+                                <button type="button" aria-label="Confirm Delete" className="btn btn-danger" onClick={handleDeletePatient}>
                                     Delete
                                 </button>
                             </div>

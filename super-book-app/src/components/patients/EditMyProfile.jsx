@@ -116,8 +116,9 @@ function EditMyProfile({ userData, setUserData }) {
                         )}
                         <form onSubmit={handleSubmit}>
                             <div className="mb-3">
-                                <label className="form-label">Full Name</label>
+                                <label htmlFor="fullName" className="form-label">Full Name</label>
                                 <input
+                                    id="fullName"
                                     type="text"
                                     className="form-control"
                                     name="fullName"
@@ -127,8 +128,9 @@ function EditMyProfile({ userData, setUserData }) {
                                 />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Date of Birth</label>
+                                <label htmlFor="dateOfBirth" className="form-label">Date of Birth</label>
                                 <input
+                                    id="dateOfBirth"
                                     type="date"
                                     className="form-control"
                                     name="dateOfBirth"
@@ -137,8 +139,9 @@ function EditMyProfile({ userData, setUserData }) {
                                 />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Phone Number</label>
+                                <label htmlFor="phoneNumber" className="form-label">Phone Number</label>
                                 <input
+                                    id="phoneNumber"
                                     type="tel"
                                     className="form-control"
                                     name="phoneNumber"
@@ -148,8 +151,9 @@ function EditMyProfile({ userData, setUserData }) {
                                 />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Email</label>
+                                <label htmlFor="email" className="form-label">Email</label>
                                 <input
+                                    id="email"
                                     type="email"
                                     className="form-control"
                                     name="email"
@@ -159,8 +163,9 @@ function EditMyProfile({ userData, setUserData }) {
                                 />
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Gender</label>
+                                <label htmlFor="gender" className="form-label">Gender</label>
                                 <select
+                                    id="gender"
                                     className="form-select"
                                     name="gender"
                                     value={formData.gender}
@@ -173,8 +178,9 @@ function EditMyProfile({ userData, setUserData }) {
                                 </select>
                             </div>
                             <div className="mb-3">
-                                <label className="form-label">Emergency Contact</label>
+                                <label htmlFor="emergencyContact" className="form-label">Emergency Contact</label>
                                 <input
+                                    id="emergencyContact"
                                     type="tel"
                                     className="form-control"
                                     name="emergencyContact"

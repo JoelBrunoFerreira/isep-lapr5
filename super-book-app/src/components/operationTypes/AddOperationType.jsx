@@ -112,8 +112,9 @@ function AddOperationType() {
 
             <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                    <label className="form-label">Name</label>
+                    <label htmlFor="name" className="form-label">Name</label>
                     <input
+                        id="name"
                         type="text"
                         name="name"
                         className="form-control"
@@ -123,8 +124,9 @@ function AddOperationType() {
                     />
                 </div>
                 <div className="mb-3">
-                    <label className="form-label">Anesthesia Preparation Duration (min)</label>
+                    <label htmlFor="anaesthesiaPreparationDuration" className="form-label">Anesthesia Preparation Duration (min)</label>
                     <input
+                        id="anaesthesiaPreparationDuration"
                         type="number"
                         name="anaesthesiaPreparationDuration"
                         className="form-control"
@@ -134,8 +136,9 @@ function AddOperationType() {
                     />
                 </div>
                 <div className="mb-3">
-                    <label className="form-label">Surgery Process Duration (min)</label>
+                    <label htmlFor="surgeryProcessDuration" className="form-label">Surgery Process Duration (min)</label>
                     <input
+                        id="surgeryProcessDuration"
                         type="number"
                         name="surgeryProcessDuration"
                         className="form-control"
@@ -145,8 +148,9 @@ function AddOperationType() {
                     />
                 </div>
                 <div className="mb-3">
-                    <label className="form-label">Cleaning Duration (min)</label>
+                    <label htmlFor="cleaningDuration" className="form-label">Cleaning Duration (min)</label>
                     <input
+                        id="cleaningDuration"
                         type="number"
                         name="cleaningDuration"
                         className="form-control"
@@ -171,8 +175,9 @@ function AddOperationType() {
                     {formData.requiredStaff.map ((staff, index) => (
                         <div key={index} className="border p-3 mb-3">
                             <div className="mb-2">
-                                <label className="form-label">Role</label>
+                                <label htmlFor="role" className="form-label">Role</label>
                                 <input
+                                    id="role"
                                     type="text"
                                     className="form-control"
                                     value={staff.role}
@@ -183,8 +188,9 @@ function AddOperationType() {
                                 />
                             </div>
                             <div className="mb-2">
-                                <label className="form-label">Quantity</label>
+                                <label htmlFor="quantity" className="form-label">Quantity</label>
                                 <input
+                                    id="quantity"
                                     type="number"
                                     className="form-control"
                                     value={staff.quantity}
@@ -195,8 +201,9 @@ function AddOperationType() {
                                 />
                             </div>
                             <div className="mb-2">
-                                <label className="form-label">Required Phases (comma-separated)</label>
+                                <label htmlFor="requiredPhases" className="form-label">Required Phases (comma-separated)</label>
                                 <input
+                                    id="requiredPhases"
                                     type="text"
                                     className="form-control"
                                     value={staff.requiredPhases}

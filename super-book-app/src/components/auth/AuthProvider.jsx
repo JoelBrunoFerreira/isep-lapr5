@@ -1,6 +1,7 @@
 import { createContext, useState, useContext } from 'react';
 
-const AuthContext = createContext();
+// eslint-disable-next-line react-refresh/only-export-components
+export const AuthContext = createContext();
 
 function AuthProvider({ children }) {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;

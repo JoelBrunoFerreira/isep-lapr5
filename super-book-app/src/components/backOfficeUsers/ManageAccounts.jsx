@@ -19,7 +19,7 @@ function ManageAccounts() {
 
     useEffect(() => {
         fetchUsers();
-    });
+    }, []);
 
     const fetchUsers = async () => {
         try {
@@ -205,8 +205,9 @@ function AddBackOfficeUserForm({ newUser, onChange, onSubmit }) {
             <h2 className="mt-4">Add New Backoffice User</h2>
             <form onSubmit={onSubmit}>
                 <div className="mb-3">
-                    <label className="form-label">Email</label>
+                    <label htmlFor="email" className="form-label">Email</label>
                     <input
+                        id="email"
                         type="email"
                         name="email"
                         value={newUser.email}
@@ -216,8 +217,9 @@ function AddBackOfficeUserForm({ newUser, onChange, onSubmit }) {
                     />
                 </div>
                 <div className="mb-3">
-                    <label className="form-label">Role</label>
+                    <label htmlFor="role" className="form-label">Role</label>
                     <select
+                        id="role"
                         name="role"
                         value={newUser.role}
                         onChange={onChange}
@@ -232,8 +234,9 @@ function AddBackOfficeUserForm({ newUser, onChange, onSubmit }) {
                     </select>
                 </div>
                 <div className="mb-3">
-                    <label className="form-label">Password</label>
+                    <label htmlFor="password" className="form-label">Password</label>
                     <input
+                        id="password"
                         type="password"
                         name="password"
                         value={newUser.password}

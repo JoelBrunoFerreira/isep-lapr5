@@ -81,4 +81,9 @@ PlanningModule/bin/
 PlanningModule/obj/
 
 #3D_Model
-3D
+ThreeDModule/three.js-master
+ThreeDModule/lodash
+ThreeDModule/obj
+ThreeDModule/node_modules
+ThreeDModule/rooms/aux.txt
+

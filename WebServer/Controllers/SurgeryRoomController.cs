@@ -90,41 +90,55 @@ public class SurgeryRoomController : ControllerBase
         string externalUrl = $"{protocol}://{host}:{port}/api/v1/server-page-url"; // Replace with your target URL
         return Redirect(externalUrl);
     }*/
-[HttpGet("3DFloor")]
-public async Task<IActionResult> Open3DFloorBrowserAsync()
-{
-    var roomCount = await _surgeryRoomService.GetRoomCount();
-    var activeRooms = await _surgeryRoomService.ActiveRoomCount();
-
-    var protocol = "http";
-    var host = "vsgate-http.dei.isep.ipp.pt";
-    var port = "10342";
-
-    // Send room data to the server
-    bool result = await _threeDService.SendRoomDataToServerAsync(roomCount, activeRooms, protocol, host, port);
-    if (!result)
+    [HttpGet("roomStats")]
+    public async Task<IActionResult> GetRoomStatsAsync()
     {
-        return StatusCode(500, "Error while sending room data.");
-    }
-
-    // URL of the Node.js page to open
-    string externalUrl = $"{protocol}://{host}:{port}/surgery_floor.html";
-
-    try
-    {
-        // Use Process.Start to open the browser on the server
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+        try
         {
-            FileName = externalUrl,
-            UseShellExecute = true // Ensures it opens in the default browser
-        });
+            var roomCount = await _surgeryRoomService.GetRoomCount();
+            var activeRooms = await _surgeryRoomService.ActiveRoomCount();
 
-        // Return a success response to the client
-        return Ok($"Browser opened with 3D floor page: {externalUrl}");
+            return Ok(new
+            {
+                totalRooms = roomCount,
+                activeRooms = activeRooms
+            });
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, "Error fetching room stats.");
+        }
     }
-    catch (Exception ex)
+
+    [HttpGet("3DFloor")]
+    public async Task<IActionResult> Open3DFloorBrowserAsync()
     {
-        return StatusCode(500, $"Error opening browser: {ex.Message}");
+        try
+        {
+            // Fetch room data
+            var roomCount = await _surgeryRoomService.GetRoomCount();
+            var activeRooms = await _surgeryRoomService.ActiveRoomCount();
+
+            // Define target server and URL
+            var protocol = "http";
+            var host = "vsgate-http.dei.isep.ipp.pt";
+            var port = "10342";
+            string externalUrl = $"{protocol}://{host}:{port}/surgery_floor.html";
+
+            // Send room data to the server
+            bool dataSent = await _threeDService.SendRoomDataToServerAsync(roomCount, activeRooms, protocol, host, port);
+            if (!dataSent)
+            {
+                return StatusCode(500, "Failed to send room data to the server.");
+            }
+
+            // Redirect the client to the external URL
+            return Redirect(externalUrl);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"An unexpected error occurred: {ex.Message}");
+        }
     }
-}
+
 }

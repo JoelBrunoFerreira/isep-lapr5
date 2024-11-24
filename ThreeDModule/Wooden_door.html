@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Wooden Door</title>
+    <link rel="icon" href="../favicon.ico" />
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #title {
+            position: absolute;
+            top: 10vh;
+            width: 100vw;
+            z-index: 1;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 6vmin;
+            color: white;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="title">
+        Wooden Door
+    </div>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "../three.js-master/build/three.module.js",
+                "three/addons/": "../three.js-master/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from "three";
+        import * as TWEEN from "three/addons/libs/tween.module.js";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+        import { GUI } from "three/addons/libs/lil-gui.module.min.js";
+
+        const frameSize = { width: 1.5, height: 1.788, depth: 0.045 };
+        const doorSize = { width: 0.654, height: 1.686, depth: 0.035, gap: 0.0465 };
+        let scene, camera, renderer, controls;
+
+        function windowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function initialize() {
+            // Create a scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x000000);
+
+            // Create a perspective camera
+            camera = new THREE.PerspectiveCamera(60.0, window.innerWidth / window.innerHeight, 0.2, 20.0);
+
+            // Create a renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            // Create the orbit controls
+            controls = new OrbitControls(camera, renderer.domElement);
+            controls.minDistance = 1.5;
+            controls.maxDistance = 15.0;
+            controls.enableDamping = true;
+
+            // Create the frame material
+            const sideMaterial = new THREE.MeshBasicMaterial({ color: 0x696969 });
+
+            // Create the frame geometry
+            let geometry = new THREE.BoxGeometry(frameSize.width, frameSize.height, frameSize.depth);
+            let texture = new THREE.TextureLoader().load("./textures/frame_front.png");
+            texture.colorSpace = THREE.SRGBColorSpace;
+            
+            let frontMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, map: texture });
+            frontMaterial.transparent = true;
+
+            texture = new THREE.TextureLoader().load("./textures/frame_back.png");
+            texture.colorSpace = THREE.SRGBColorSpace;
+            let backMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, map: texture });
+            backMaterial.transparent = true;
+
+            // Create a frame mesh
+            let mesh = new THREE.Mesh(geometry, [sideMaterial, sideMaterial, sideMaterial, sideMaterial, frontMaterial, backMaterial]);
+            scene.add(mesh);
+
+            // Create the door geometry
+            geometry = new THREE.BoxGeometry(doorSize.width, doorSize.height, doorSize.depth);
+            texture = new THREE.TextureLoader().load("./textures/door_front.png");
+            texture.colorSpace = THREE.SRGBColorSpace;
+            frontMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, map: texture });
+            //frontMaterial.transparent = true;
+            
+            texture = new THREE.TextureLoader().load("./textures/door_back.png");
+            texture.colorSpace = THREE.SRGBColorSpace;
+            backMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, map: texture });
+
+            // Create door meshes
+            mesh = new THREE.Mesh(geometry, [sideMaterial, sideMaterial, sideMaterial, sideMaterial, frontMaterial, backMaterial]);
+            mesh.translateX(doorSize.width);
+            mesh.translateY(-doorSize.gap);
+            mesh.position.set(0.323, -0.04, 0);
+
+            // Create door groups for two doors
+            const door1 = new THREE.Group();
+            door1.add(mesh);
+            door1.translateX(-doorSize.width);
+
+            const door2 = door1.clone();
+            door2.position.set(0, 0, 0);
+            door2.translateX(doorSize.width);
+            door2.rotateY(Math.PI);
+
+            // Add both doors to the scene
+            scene.add(door1);
+            scene.add(door2);
+
+            // Create and configure two tweens for both doors
+            let state1 = "close";
+            let state2 = "close";
+            const tween1 = new TWEEN.Tween(door1.rotation);
+            const tween2 = new TWEEN.Tween(door2.rotation);
+
+            // GUI for controlling the doors
+            const gui = new GUI();
+            const actions = {
+                open: () => {
+                    if (state1 != "open" && state2 != "open") {
+                        state1 = "open";
+                        state2 = "open";
+                        tween1.stop();
+                        tween2.stop();
+                        tween1.to({ y: Math.PI / 2.0 }, 2000 * (1.0 - door1.rotation.y / (Math.PI / 2.0)));
+                        tween2.to({ y: Math.PI / 2.0 }, 2000 * (1.0 - door2.rotation.y / (Math.PI / 2.0)));
+                        tween1.startFromCurrentValues();
+                        tween2.startFromCurrentValues();
+                    }
+                },
+                stop: () => {
+                    state1 = "stop";
+                    state2 = "stop";
+                    tween1.stop();
+                    tween2.stop();
+                },
+                close: () => {
+                    if (state1 != "close" && state2 != "close") {
+                        state1 = "close";
+                        state2 = "close";
+                        tween1.stop();
+                        tween2.stop();
+                        tween1.to({ y: 0.0 }, 2000 * door1.rotation.y / (Math.PI / 2.0));
+                        tween2.to({ y: 0.0 }, 2000 * door2.rotation.y / (Math.PI / 2.0));
+                        tween1.startFromCurrentValues();
+                        tween2.startFromCurrentValues();
+                    }
+                }
+            };
+
+            gui.add(actions, "open");
+            gui.add(actions, "stop");
+            gui.add(actions, "close");
+
+            // Set the camera position
+            camera.position.z = 2.5;
+
+            // Register the event handler to be called on window resize
+            window.addEventListener("resize", windowResize);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+
+            // Animate the doors
+            TWEEN.update();
+
+            // Render the scene
+            renderer.render(scene, camera);
+        }
+
+        initialize();
+    </script>
+
+</body>
+
+</html>

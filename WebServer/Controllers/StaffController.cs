@@ -1,18 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.Staff;
-
+using WebServer.Domain.ThreeDModule;
 namespace WebServer.Controllers;
 
-[Route("api/staff")]
+[Route("api/v1/staff")]
 [ApiController]
 public class StaffController : Controller
 {
   private readonly IStaffService _staffService;
   private readonly IThreeDService _threeDService;
 
-  public StaffController(IStaffService staffService)
+  public StaffController(IStaffService staffService, IThreeDService threeDService)
   {
     _staffService = staffService;
+    _threeDService = threeDService;
   }
 
   //GET Requests - Read from DB
@@ -25,15 +26,6 @@ public class StaffController : Controller
     var staff = await _staffService.GetAllAsync();
     return Ok(staff); //Retorna tudo o que for Staff
   }
- 
- //TODO
- /*[HttpGet] //3D_module
- public async Task<IActionResult> ThreeDModule()
-  {
-   //String map = _threeDService.SurgeryRoomLayout(); 
-   POST -> 3D_Module
-    return Ok();
-  }*/
 
   [HttpGet("{id:int}")] //GET by id
 
@@ -68,11 +60,11 @@ public class StaffController : Controller
   }
 
 
-  [HttpPatch("{id:int}")] //PATCH 5.1.13
+  [HttpPatch("{email}")] //PATCH 5.1.13
 
-  public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] PatchStaffRequestDto staffDto)
+  public async Task<IActionResult> Patch([FromRoute] string email, [FromBody] PatchStaffRequestDto staffDto)
   {
-    var updatedStaff = await _staffService.PatchAsync(id, staffDto);
+    var updatedStaff = await _staffService.PatchAsync(email, staffDto);
     if (updatedStaff == null)
     {
       return NotFound();
@@ -80,11 +72,11 @@ public class StaffController : Controller
     return Ok(updatedStaff);
   }
 
-  [HttpDelete("{id:int}")] //DELETE
+  [HttpDelete("{email}")] //DELETE
 
-  public async Task<IActionResult> Delete([FromRoute] int id)
+  public async Task<IActionResult> Delete([FromRoute] string email)
   {
-    var deletedStaff = await _staffService.DeleteAsync(id);
+    var deletedStaff = await _staffService.DeleteAsync(email);
     if (!deletedStaff)
     {
       return NotFound();

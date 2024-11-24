@@ -1,6 +1,6 @@
 using WebServer.Domain.OperationTypes;
 using System.ComponentModel.DataAnnotations;
-using WebServer.Domain.Surgeries;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 namespace WebServer.Domain.OperationTypes
 {
 public class RequiredStaff

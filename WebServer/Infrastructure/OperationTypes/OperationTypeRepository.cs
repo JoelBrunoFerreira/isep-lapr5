@@ -1,59 +1,93 @@
-using System.Collections.Generic;
-using System.Linq;
-using WebServer.Domain.OperationTypes;
 using Microsoft.EntityFrameworkCore;
-using WebServer.Infrastructure;
+using WebServer.Domain.OperationTypes;
+
+namespace WebServer.Infrastructure.OperationTypes;
 
 public class OperationTypeRepository : IOperationTypeRepository
 {
     private readonly ApplicationDbContext _context;
+    private readonly ILogger<OperationTypeRepository> _logger;
 
-    public OperationTypeRepository(ApplicationDbContext context)
+    public OperationTypeRepository(ApplicationDbContext context, ILogger<OperationTypeRepository> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
-    public IEnumerable<OperationType> GetAllOperationTypes()
+    public async Task<List<OperationType>> GetAllOperationTypes()
     {
-        return _context.OperationTypes.Include(o => o.RequiredStaff).ToList();
-    }
-
-    public OperationType GetOperationTypeById(int id)
-    {
-    // Start Generation Here
-    var operationType = _context.OperationTypes
-        .Include(o => o.RequiredStaff)
+        return await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
             .ThenInclude(rs => rs.StaffRequirements)
-        .FirstOrDefault(o => o.Id == id);
-    if (operationType == null)
-    {
-        throw new Exception("OperationType not found.");
-    }
-    return operationType;
-
+            .ToListAsync();
     }
 
-    public bool AddOperationType(OperationType operationType)
+    public async Task<OperationType> GetOperationTypeById(int id)
     {
-        _context.OperationTypes.Add(operationType);
-        return _context.SaveChanges() > 0;
+   
+        return await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
+            .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(o => o.Id == id) ?? throw new InvalidOperationException("No operation type found by Id.");
     }
 
-    public bool UpdateOperationTypeAsync(OperationType operationType)
+    public async Task<bool> OperationTypeExistsByNameAsync(string name)
     {
-        _context.OperationTypes.Update(operationType);
-        return _context.SaveChanges() > 0;
+        return await _context.OperationTypes.AnyAsync(ot => ot.Name == name);
     }
 
-    public bool DeleteOperationType(int id)
+    public async Task<OperationType> AddOperationType(OperationType operationType)
     {
-        var operationType = _context.OperationTypes.Find(id);
-        if (operationType != null)
+        if (await OperationTypeExistsByNameAsync(operationType.Name))
         {
-            _context.OperationTypes.Remove(operationType);
-            return _context.SaveChanges() > 0;
+            _logger.LogError($"An OperationType with the name '{operationType.Name}' already exists.");
+            throw new InvalidOperationException($"An OperationType with the name '{operationType.Name}' already exists.");
         }
-        return false;
+
+        await _context.OperationTypes.AddAsync(operationType);
+        await _context.SaveChangesAsync();
+
+        _logger.LogInformation($"OperationType with name '{operationType.Name}' added successfully.");
+
+        return operationType;
+    }
+
+    public async Task<bool> UpdateOperationTypeAsync(int id, PatchOperationTypeDTO patchOperationTypeDTO)
+    {
+        var operationType = await _context.OperationTypes.FindAsync(id);
+        if (operationType == null)
+        {   
+            return false;
+        }
+
+        operationType.Name = patchOperationTypeDTO.Name;
+
+        _context.OperationTypes.Update(operationType);
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> DeleteOperationType(int id)
+    {
+        var operationType = await _context.OperationTypes
+            .Include(ot => ot.RequiredStaff)
+            .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(ot => ot.Id == id);
+
+        if (operationType == null)
+        {
+            return false;
+        }
+
+        // Remove associated RequiredStaff and StaffRequirements
+        if (operationType.RequiredStaff != null)
+        {
+            _context.StaffRequirements.RemoveRange(operationType.RequiredStaff.StaffRequirements);
+            _context.RequiredStaff.Remove(operationType.RequiredStaff);
+        }
+
+        _context.OperationTypes.Remove(operationType);
+        await _context.SaveChangesAsync();
+        return true;
     }
 
     //PATCH - deactivate
@@ -64,9 +98,43 @@ public class OperationTypeRepository : IOperationTypeRepository
             return null;
         }
 
-        operationType.IsActive = false;
+        operationType.IsActive = operationTypeDto.IsActive;
 
         await _context.SaveChangesAsync();
         return operationType;
+    }
+
+    public async Task<OperationType> GetOperationTypeByName(string name)
+    {
+        return await _context.OperationTypes
+            .Include(o => o.RequiredStaff)
+            .ThenInclude(rs => rs.StaffRequirements)
+            .FirstOrDefaultAsync(o => o.Name.ToLower() == name.ToLower()) ?? throw new InvalidOperationException("No operation type found by name.");
+    }
+
+    public async Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
+    {
+        return await _context.OperationTypes.Where(o => o.Name == operationTypeName).Select(o => o.Id).FirstOrDefaultAsync();
+ 
+    }
+
+    public async Task<List<OperationType>> SearchOperationTypeAsync(string? name, bool? active)
+    {
+        var query = _context.Set<OperationType>().AsQueryable();
+ 
+        if (!string.IsNullOrEmpty(name))
+        {
+            query = query.Where(o => o.Name.Contains(name));
+        }
+        if (active.HasValue)
+        {
+            query = query.Where(o => o.IsActive == active);
+        }
+        return await query.Select(o => new OperationType
+        {
+            Id = o.Id,
+            Name = o.Name,
+            IsActive = o.IsActive
+        }).ToListAsync();
     }
 }

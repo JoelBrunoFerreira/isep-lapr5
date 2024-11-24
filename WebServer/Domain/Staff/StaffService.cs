@@ -35,7 +35,7 @@ public class StaffService : IStaffService
         var createdStaff = await _staffRepository.CreateAsync(staffModel);
         return createdStaff.ToStaffDto();
     }
-    
+
     // PUT
     // ---------------------------------------------------------------
     public async Task<StaffDto?> UpdateAsync(int id, UpdateStaffRequestDto updateDto)
@@ -43,7 +43,7 @@ public class StaffService : IStaffService
         var updatedStaff = await _staffRepository.UpdateAsync(id, updateDto);
         return updatedStaff?.ToStaffDto();
     }
-    
+
     // PATCH
     // ---------------------------------------------------------------
     public async Task<StaffDto?> PatchAsync(int id, PatchStaffRequestDto patchDto)
@@ -58,4 +58,25 @@ public class StaffService : IStaffService
         var deletedStaff = await _staffRepository.DeleteAsync(id);
         return deletedStaff != null;
     }
+
+    public async Task<List<StaffDto>> SearchStaff(int staffID, string licenceNumber, string firstName, string lastName, string fullName, string email, string phoneNumber)
+    {
+        // Ensure at least one search criterion is provided
+        if (string.IsNullOrWhiteSpace(licenceNumber) &&
+            string.IsNullOrWhiteSpace(firstName) &&
+            string.IsNullOrWhiteSpace(lastName) &&
+            string.IsNullOrWhiteSpace(fullName) &&
+            string.IsNullOrWhiteSpace(email) &&
+            string.IsNullOrWhiteSpace(phoneNumber) &&
+            (staffID <= 0))
+        {
+            var allStaff = await _staffRepository.GetAllAsync();
+            return allStaff.Select(StaffMapper.ToStaffDto).ToList();
+        }
+
+        // Call repository method to search for staff based on the provided criteria
+        var filteredStaff = await _staffRepository.SearchStaffAsync(staffID, licenceNumber, firstName, lastName, fullName, email, phoneNumber);
+        return filteredStaff.Select(StaffMapper.ToStaffDto).ToList();
+    }
+
 }

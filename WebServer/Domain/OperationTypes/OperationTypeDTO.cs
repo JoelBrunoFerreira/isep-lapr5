@@ -1,7 +1,5 @@
 namespace WebServer.Domain.OperationTypes;
 
-using WebServer.Domain.Surgeries;
-
 public class OperationTypeDTO
 {
     public int Id { get; set; }

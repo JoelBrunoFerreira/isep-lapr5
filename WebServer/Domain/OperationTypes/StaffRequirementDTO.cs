@@ -1,4 +1,5 @@
-using WebServer.Domain.Surgeries;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
+
 
 namespace WebServer.Domain.OperationTypes;
 

@@ -13,6 +13,15 @@ super-book-app/coverage/
 # Production
 super-book-app/build/
 
+# Editor specific directories
+# Webstorm
+super-book-app/.idea/
+super-book-app/.idea/.idea.super-book-app.*/
+# VScode
+super-book-app/.vscode/
+# Visual Studio
+super-book-app/.vs/
+
 
 # WebServer
 # -------------
@@ -27,6 +36,7 @@ WebServer/.vscode/
 # Visual Studio
 WebServer/.vs/
 .vs
+.vscode
 
 # Exclude appsettings files
 WebServer/**/appsettings*.json
@@ -41,6 +51,40 @@ WebServer/Migrations/
 WebServer/bin/
 WebServer/obj/
 
+# .NET Core build folders from xunit
+Domain.Tests/bin
+Domain.Tests/obj
+
+
+# PlanningModule
+# -------------
+# JetBrains Rider
+PlanningModule/.idea/
+PlanningModule/.idea/.idea.WebServer.*/
+PlanningModule/ *.sln.iml
+
+# VSCode
+PlanningModule/.vscode/
+
+# Visual Studio
+PlanningModule/.vs/
+
+# Exclude appsettings files
+PlanningModule/**/appsettings*.json
+
+# Exclude launchSettings files
+# WebServer/**/launchSettings*.json
+
+
+# .NET Core build folders
+PlanningModule/bin/
+PlanningModule/obj/
+
+
+#GDPRModule
+GDPRModule/bin/
+GDPRModule/obj/
+GDPRModule/Migrations/
 
 #3D_Model
 ThreeDModule/three.js-master
@@ -48,9 +92,3 @@ ThreeDModule/lodash
 ThreeDModule/obj
 ThreeDModule/node_modules
 ThreeDModule/rooms/aux.txt
-
-
-#GDPRModule
-GDPRModule/bin/
-GDPRModule/obj/
-GDPRModule/Migrations/

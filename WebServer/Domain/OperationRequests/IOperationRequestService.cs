@@ -1,10 +1,13 @@
 namespace WebServer.Domain.OperationRequests;
-
 public interface IOperationRequestService
 {
-    Task<List<OperationRequest>> GetAllOperationRequestsAsync();
-    Task<OperationRequest> GetOperationRequestByIdAsync(int id);
-    Task AddOperationRequestAsync(OperationRequestDTO operationRequestDto);
-    Task UpdateOperationRequestAsync(int id, OperationRequestDTO operationRequest);
+    Task<List<OperationRequestDTO>> GetAllOperationRequestsAsync();
+    Task<OperationRequestDTO> GetOperationRequestByIdAsync(int id);
+    Task AddOperationRequestAsync(OperationRequestDTO operationRequestDTO);
+    Task UpdateOperationRequestAsync(int id, PatchOperationRequestDTO operationRequestDto);
     Task DeleteOperationRequestAsync(int id);
+
+   // SEARCH by filters
+   Task<List<OperationRequestDTO>> SearchOperationRequests(string? patientId, int? operationTypeId,
+       PriorityLevel? priority, OperationRequestStatus? status);
 }

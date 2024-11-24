@@ -171,5 +171,19 @@ namespace WebServer.Infrastructure.Patients
             // Return the list of matching patients
             return await query.ToListAsync();
         }
+        
+        //Get patient ID by full name
+        public async Task<string> GetPatientIdByNameAsync(string fullName)
+        {
+            var patient = await _context.Set<Patient>().Where(p => p.FullName == fullName).FirstOrDefaultAsync();
+
+            if (patient == null)
+            {
+                throw new KeyNotFoundException($"Patient '{fullName}' not found.");
+            }
+
+            return patient.MedicalRecordNumber.ToString();
+        }
     }
+
 }

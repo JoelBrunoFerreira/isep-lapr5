@@ -69,9 +69,9 @@ nnnnn is a sequencial number. (e.g N202401234)
 
 ### 6.2. SSD
 
-Level 1: ![ssd_n1.svg](ssd_n1.svg)
-Level 2: ![ssd_n2.svg](ssd_n2.svg)
-Level 3: ![ssd_n3.svg](ssd_n3.svg)
+Level 1: [SSD_N1](SSD_N1.puml)
+Level 2: [SSD_N2](SSD_N2.puml)
+Level 3: [SSD_N3](SSD_N3.puml)
 
 
 ## 7. Tests

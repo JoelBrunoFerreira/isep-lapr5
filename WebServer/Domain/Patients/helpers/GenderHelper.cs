@@ -1,20 +1,19 @@
-namespace WebServer.Domain.Patients;
-public static class GenderHelper
+using System;
+
+namespace WebServer.Domain.Patients
 {
-    public static Genders GetGender(string gender)
+    public static class GenderHelper
     {
-             
-        // Try to parse the Gender string to the enum type
-        if (Enum.TryParse(gender, true, out Genders parsedGender))
+        public static Genders GetGender(string gender)
         {
-            // Check if the parsedGender is a valid enum value
-            if (Enum.IsDefined(typeof(Genders), parsedGender))
+            // Try to parse the Gender string to the enum type
+            if (Enum.TryParse(gender, true, out Genders parsedGender) && Enum.IsDefined(typeof(Genders), parsedGender))
             {
                 return parsedGender;
             }
+            
+            // Throw an exception if parsing fails or the value is not defined in the enum
+            throw new ArgumentException($"Invalid gender value provided: {gender}");
         }
-        
-        // Throw an exception if parsing fails or the value is not defined in the enum
-        throw new ArgumentException($"Invalid gender value provided: {gender}");
     }
 }

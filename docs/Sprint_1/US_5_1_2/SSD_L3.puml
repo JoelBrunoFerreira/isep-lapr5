@@ -1,0 +1,41 @@
+@startuml SSD_L3
+
+actor "Backoffice User" as User
+
+participant "AccountController" as Controller
+participant "UserManager" as Manager
+database "User Database" as DB
+
+User -> Controller: PATCH /update-password\n(UpdatePasswordRequestDto)
+Controller -> Controller: Validate UpdatePasswordRequestDto
+
+alt Invalid ModelState
+    Controller -> User: HTTP 400 Bad Request
+else User Not Found
+    Controller -> Manager: FindByEmailAsync(Email)
+    Manager -> DB: Query User by Email
+    DB --> Manager: User Not Found
+    Controller -> User: HTTP 404 Not Found
+else Valid Request
+    Controller -> Manager: FindByEmailAsync(Email)
+    Manager -> DB: Query User by Email
+    DB --> Manager: User Found
+    Manager --> Controller: Return User
+    
+    Controller -> Manager: RemovePasswordAsync(User)
+    alt Password Removal Failed
+        Controller -> User: HTTP 400 Bad Request\nError removing password
+    else Password Removed Successfully
+        Manager --> Controller: Success
+        Controller -> Manager: AddPasswordAsync(User, NewPassword)
+        
+        alt Password Addition Failed
+            Controller -> User: HTTP 400 Bad Request\nError adding password
+        else Password Added Successfully
+            Manager --> Controller: Success
+            Controller -> User: HTTP 200 OK\nPassword updated successfully
+        end
+    end
+end
+
+@enduml

@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Collections.Generic;
 using WebServer.Domain.OperationTypes;
+using System.Linq.Expressions;
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 
 namespace WebServer.Domain.OperationTypes
 
@@ -8,7 +10,7 @@ namespace WebServer.Domain.OperationTypes
     public static class OperationTypeMapper
     {
         // Maps OperationType to OperationTypeDTO
-        public static OperationTypeDTO MapToOperationTypeDTO(OperationType operationType)
+        public static OperationTypeDTO MapToDTO(OperationType operationType)
         {
             return new OperationTypeDTO
             {
@@ -17,14 +19,13 @@ namespace WebServer.Domain.OperationTypes
                 AnaesthesiaPreparationDuration = operationType.AnaesthesiaPreparationDuration,
                 SurgeryProcessDuration = operationType.SurgeryProcessDuration,
                 CleaningDuration = operationType.CleaningDuration,
-                IsActive = operationType.IsActive,
-                RequiredStaff = operationType.RequiredStaff.StaffRequirements
-                    .Select(sr => new StaffRequirementDTO
-                    {
-                        Role = sr.Role,
-                        Quantity = sr.Quantity,
-                        RequiredPhases = sr.RequiredPhases
-                    }).ToList()
+                RequiredStaff = operationType.RequiredStaff.StaffRequirements.Select(staffRequirement => new StaffRequirementDTO
+                {
+                    Role = staffRequirement.Role,
+                    Quantity = staffRequirement.Quantity,
+                    RequiredPhases = staffRequirement.RequiredPhases
+                }).ToList(),
+                IsActive = operationType.IsActive
             };
         }      
         
@@ -33,19 +34,15 @@ namespace WebServer.Domain.OperationTypes
         public static OperationType MapToOperationType(OperationTypeDTO operationTypeDTO)
         {
             var requiredStaff = new RequiredStaff
-{
-                StaffRequirements = operationTypeDTO.RequiredStaff.Select(staffDto => new StaffRequirement(staffDto.Role, staffDto.Quantity, staffDto.RequiredPhases)).ToList()
+            {
+                StaffRequirements = operationTypeDTO.RequiredStaff.Select(staffRequirementDto => new StaffRequirement(staffRequirementDto.Role, staffRequirementDto.Quantity, staffRequirementDto.RequiredPhases)).ToList()
             };
 
             return new OperationType
             {
-                Id = operationTypeDTO.Id,
                 Name = operationTypeDTO.Name,
-                AnaesthesiaPreparationDuration = operationTypeDTO.AnaesthesiaPreparationDuration,
-                SurgeryProcessDuration = operationTypeDTO.SurgeryProcessDuration,
-                CleaningDuration = operationTypeDTO.CleaningDuration,
-                IsActive = operationTypeDTO.IsActive,
-                RequiredStaff = requiredStaff
+                RequiredStaff = requiredStaff,
+                IsActive = operationTypeDTO.IsActive
             };
         }
     }

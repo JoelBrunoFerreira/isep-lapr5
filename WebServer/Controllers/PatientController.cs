@@ -25,8 +25,35 @@ namespace WebServer.Controllers
             var patients = await _patientService.GetAllPatientsAsync();
             return Ok(patients);
         }
-        // GET by MedicalRecordNumber
+        // POST
         // ----------------------------------------------------------------------------------
+        [HttpPost]
+        public async Task<ActionResult> AddPatient(PatientDTO patientDto)
+        {
+
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
+                var patientResult = await _patientService.AddPatientAsync(patientDto);
+                return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientResult);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+            catch (Exception)
+            {
+                // Return a generic error response for other exceptions
+                return StatusCode(500, new { error = "An unexpected error occurred." });
+
+            }
+
+        }
+        // GET by MedicalRecordNumber
+        // ------\----------------------------------------------------------------------------
         [HttpGet("{medicalRecordNumber}")]
         public async Task<ActionResult<GetPatientDTO>> GetPatientById(string medicalRecordNumber)
         {
@@ -37,18 +64,35 @@ namespace WebServer.Controllers
             }
             return Ok(patient);
         }
-        // POST
+        // Get by filters
         // ----------------------------------------------------------------------------------
-        [HttpPost]
-        public async Task<ActionResult> AddPatient(PatientDTO patientDto)
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchPatients([FromQuery] PatientSearchDTO dto)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return BadRequest(ModelState);
-            }
+                // Call the service to search for patients
+                List<GetPatientDTO> patients = await _patientService.SearchPatientsAsync(dto);
 
-            await _patientService.AddPatientAsync(patientDto);
-            return CreatedAtAction(nameof(GetPatientById), new { medicalRecordNumber = patientDto.FullName }, patientDto);
+                // If no patients found, return 404
+                if (patients == null || patients.Count == 0)
+                {
+                    return NotFound("No patients found matching the search criteria.");
+                }
+
+                // Return 200 OK with the list of patients
+                return Ok(patients);
+            }
+            catch (ArgumentException ex)
+            {
+                // Return 400 Bad Request if the search criteria are invalid
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                // Return 500 Internal Server Error for any unexpected issues
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
         }
         // PUT
         // ----------------------------------------------------------------------------------
@@ -80,6 +124,7 @@ namespace WebServer.Controllers
 
             return Ok(updatedPatient);
         }
+
         // DELETE
         // ----------------------------------------------------------------------------------
         [HttpDelete("{medicalRecordNumber}")]
@@ -93,37 +138,6 @@ namespace WebServer.Controllers
             catch (Exception ex)
             {
                 return NotFound(new { message = ex.Message });
-            }
-        }
-
-         // Get by filters
-        // ----------------------------------------------------------------------------------
-        [HttpGet("search")]
-        public async Task<IActionResult> SearchPatients([FromQuery] PatientSearchDTO dto)
-        {
-            try
-            {
-                // Call the service to search for patients
-                List<GetPatientDTO> patients = await _patientService.SearchPatientsAsync(dto);
-
-                // If no patients found, return 404
-                if (patients == null || patients.Count == 0)
-                {
-                    return NotFound("No patients found matching the search criteria.");
-                }
-
-                // Return 200 OK with the list of patients
-                return Ok(patients);
-            }
-            catch (ArgumentException ex)
-            {
-                // Return 400 Bad Request if the search criteria are invalid
-                return BadRequest(ex.Message);
-            }
-            catch (Exception ex)
-            {
-                // Return 500 Internal Server Error for any unexpected issues
-                return StatusCode(500, $"An error occurred: {ex.Message}");
             }
         }
     }

@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-using WebServer.Domain.Surgeries;
-
+using WebServer.Domain.OperationTypes.SurgeryPhases;
 namespace WebServer.Domain.OperationTypes
 {
 public class StaffRequirement
@@ -10,12 +9,12 @@ public class StaffRequirement
     [Required]
     public int Id { get; set; }
 
-    public string Role { get; private set; }
+    public string Role { get; set; } = string.Empty;
 
-    public int Quantity { get; private set; }
+    public int Quantity { get; set; }
 
     [Required]
-    public List<SurgeryPhase> RequiredPhases { get; private set; }
+    public List<SurgeryPhase> RequiredPhases { get; private set; } = new();
 
     public StaffRequirement() {}
 
@@ -32,6 +31,11 @@ public class StaffRequirement
         Role = role;
         Quantity = quantity;
         RequiredPhases = requiredPhases;
+    }
+
+    public StaffRequirement(string role)
+    {
+        Role = role;
     }
 }
 }

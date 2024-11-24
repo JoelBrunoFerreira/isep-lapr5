@@ -21,6 +21,7 @@ using WebServer.Domain.Staff;
 using WebServer.Infrastructure.Specialization;
 using WebServer.Infrastructure.Staffs;
 using WebServer.Domain.PatientsLog;
+using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -111,6 +112,16 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+// Cross-Origin Resource Sharing - CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowLocalhost5173",
+        policy => policy.WithOrigins("http://localhost:5173")
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+            .AllowCredentials());
+});
+
 // Dependency Injection
 builder.Services.AddScoped<IExampleRepository, ExampleRepository>();
 builder.Services.AddScoped<IExampleService, ExampleService>();
@@ -119,6 +130,7 @@ builder.Services.AddScoped<PatientFactory>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPatientRepository, PatientRepository>();
 // Patient Log
+builder.Services.AddScoped<IPatientLogService, PatientLogService>();
 builder.Services.AddScoped<IPatientLogRepository, PatientLogRepository>();
 // Surgery Room
 builder.Services.AddScoped<ISurgeryRoomService, SurgeryRoomService>();
@@ -151,6 +163,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("AllowLocalhost5173");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

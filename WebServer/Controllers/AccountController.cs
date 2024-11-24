@@ -16,7 +16,7 @@ public class AccountController : ControllerBase
     private readonly IUsersService _usersService;
     private readonly SignInManager<User> _signInManager;
     private readonly IPatientService _patientService;
-    
+
     // Constructor
     // -----------------------------------------
     public AccountController(UserManager<User> userManager, IUsersService usersService, SignInManager<User> signInManager, IPatientService patientService)
@@ -26,38 +26,90 @@ public class AccountController : ControllerBase
         _signInManager = signInManager;
         _patientService = patientService;
     }
-    
-    
+
+
     // ###########################################################################
     // ############################# For Patients ###########################
     // ###########################################################################
+
+    // GET Requests - Read from DB
+    // ------------------------------------------------------------------------------
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var users = await _userManager.Users.ToListAsync();
     
+        var userDtos = new List<object>();
+
+        foreach (var user in users)
+        {
+            var roles = await _userManager.GetRolesAsync(user);
+
+            userDtos.Add(new
+            {
+                user.UserName,
+                user.Email,
+                Role = roles.FirstOrDefault(),
+                user.IsActive
+            });
+        }
+
+        return Ok(userDtos);
+    }
+
+
+    [HttpDelete("{userName}")]
+    public async Task<IActionResult> DeleteUser([FromRoute] string userName)
+    {
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.UserName == userName);
+
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+
+        var result = await _userManager.DeleteAsync(user);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(result.Errors);
+        }
+
+        return Ok(new { message = "User deleted successfully" });
+    }
+
     // POST <-- Register new Patient
     [HttpPost("register-Patient")]
     public async Task<IActionResult> Register([FromBody] RegisterPatientDto registerPatientDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         try
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-             var getPatientDTO = await _patientService.VerifyPatientProfileExistsAsync(registerPatientDto.Email ?? string.Empty, registerPatientDto.PhoneNumber?? string.Empty);
-                if (getPatientDTO == null){
-                    return BadRequest("Patient profile doesn't exist!");
-                }
-          
+            var getPatientDTO = await _patientService.VerifyPatientProfileExistsAsync(registerPatientDto.Email ?? string.Empty, registerPatientDto.PhoneNumber ?? string.Empty);
+            if (getPatientDTO == null)
+            {
+                return BadRequest("Patient profile doesn't exist!");
+            }
+
             // Will create a new User with email has Username and assign the role as Patient
             var user = new User
             {
                 UserName = registerPatientDto.Name,
                 PhoneNumber = registerPatientDto.PhoneNumber,
                 Email = registerPatientDto.Email,
-                
+
             };
-            
+
             // Check if patient already exists in Patients repository, if not, will create the user.
-            var createdPatient = await _userManager.CreateAsync(user, registerPatientDto.Password ?? 
+            var createdPatient = await _userManager.CreateAsync(user, registerPatientDto.Password ??
                                                                       throw new InvalidOperationException("Password is empty."));
 
             // Todo send verification email...
@@ -91,23 +143,28 @@ public class AccountController : ControllerBase
             return StatusCode(500, e.Message);
         }
     }
-    
+
     // POST <-- Login for Patients
     [HttpPost("login-Patient")]
     public async Task<IActionResult> Login([FromBody] LoginPatientDto loginPatientDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginPatientDto.Email.ToLower());
 
         if (user == null)
         {
             return Unauthorized("Invalid username.");
         }
-        
+
         var result = await _signInManager.CheckPasswordSignInAsync(user, loginPatientDto.Password, false);
 
         if (!result.Succeeded)
@@ -124,36 +181,41 @@ public class AccountController : ControllerBase
                 Token = _usersService.CreateToken(user)
             });
     }
-    
+
     // ###########################################################################
     // ############################# For BackOffice ###########################
     // ###########################################################################
-    
+
     // POST <-- Register new BackOffice User
     [HttpPost("register-BackOfficeUser")]
     public async Task<IActionResult> RegisterBackOfficeUser([FromBody] RegisterBackOfficeDto registerBackOfficeDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         try
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
-            
+
             var user = new User
             {
                 UserName = registerBackOfficeDto.Email,
                 Email = registerBackOfficeDto.Email,
                 IsActive = true
-                
+
             };
-            
-            var createdUser = await _userManager.CreateAsync(user, registerBackOfficeDto.Password ?? 
+
+            var createdUser = await _userManager.CreateAsync(user, registerBackOfficeDto.Password ??
                                                                    throw new InvalidOperationException("Password is empty."));
-            
+
             if (createdUser.Succeeded)
             {
-                var assignRole = await _userManager.AddToRoleAsync(user, registerBackOfficeDto.Role ?? 
+                var assignRole = await _userManager.AddToRoleAsync(user, registerBackOfficeDto.Role ??
                                                                          throw new InvalidOperationException("Role is empty."));
 
                 if (assignRole.Succeeded)
@@ -182,33 +244,38 @@ public class AccountController : ControllerBase
             return StatusCode(500, e.Message);
         }
     }
-    
+
     // POST <-- Login for BackOffice Users
     [HttpPost("login-BackOfficeUser")]
     public async Task<IActionResult> LoginBackofficeUser([FromBody] LoginBackOfficeUserDto loginBackOfficeUserDto)
     {
+        // Allow CORS
+        Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
+        Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+        Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
+        
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
         }
-        
+
         var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == loginBackOfficeUserDto.Email);
 
         if (user == null)
         {
             return Unauthorized("Invalid username.");
         }
-        
+
         var result = await _signInManager.CheckPasswordSignInAsync(user, loginBackOfficeUserDto.Password, false);
 
         if (!result.Succeeded)
         {
             return Unauthorized("Username not found or password is incorrect :(");
         }
-        
+
         var roles = await _userManager.GetRolesAsync(user);
-        
-        var role = roles.FirstOrDefault(); 
+
+        var role = roles.FirstOrDefault();
 
         return Ok(
             new NewBackOfficeUserDto
@@ -219,9 +286,9 @@ public class AccountController : ControllerBase
                 Token = _usersService.CreateToken(user)
             });
     }
-    
+
     [HttpPatch("update-password")]
-    public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequestDto updatePasswordDto) 
+    public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequestDto updatePasswordDto)
     {
         if (!ModelState.IsValid)
         {
@@ -229,21 +296,21 @@ public class AccountController : ControllerBase
         }
 
         // Search user by email
-        var user = await _userManager.FindByEmailAsync(updatePasswordDto.Email ?? 
+        var user = await _userManager.FindByEmailAsync(updatePasswordDto.Email ??
                                                        throw new InvalidOperationException("No user found."));
 
         if (user == null)
         {
             return NotFound("User not found.");
         }
-        
+
         var result = await _userManager.RemovePasswordAsync(user);
         if (!result.Succeeded)
         {
             return BadRequest(result.Errors);
         }
-        
-        result = await _userManager.AddPasswordAsync(user, updatePasswordDto.NewPassword ?? 
+
+        result = await _userManager.AddPasswordAsync(user, updatePasswordDto.NewPassword ??
                                                            throw new InvalidOperationException("Must provide the new password."));
         if (!result.Succeeded)
         {
@@ -252,5 +319,5 @@ public class AccountController : ControllerBase
 
         return Ok("Password updated successfully.");
     }
-    
+
 }

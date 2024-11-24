@@ -4,7 +4,10 @@ namespace WebServer.Controllers
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
-    using WebServer.Domain.OperationRequests;
+    using Domain.OperationRequests;
+    using Domain.OperationTypes;
+    using Exceptions;
+    using Domain.Patients;
 
     [Route("api/v1/operation/request")]
     [ApiController]
@@ -12,9 +15,14 @@ namespace WebServer.Controllers
     {
         private readonly IOperationRequestService _operationRequestService;
 
-        public OperationRequestController(IOperationRequestService operationRequestService)
+        private readonly IPatientService _patientService;
+        private  readonly IOperationTypeService _operationTypeService;
+
+        public OperationRequestController(IOperationRequestService operationRequestService, IPatientService patientService, IOperationTypeService operationTypeService)
         {
             _operationRequestService = operationRequestService;
+            _patientService = patientService;
+            _operationTypeService = operationTypeService;
         }
 
         [HttpGet]
@@ -49,29 +57,86 @@ namespace WebServer.Controllers
                 return BadRequest();
             }
 
-            await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
-    
-            return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
+            try{
+                await _operationRequestService.AddOperationRequestAsync(operationRequestDTO);
+                return CreatedAtAction(nameof(GetOperationRequestById), new { id = operationRequestDTO.Id }, operationRequestDTO);
+            }
+            catch (OperationNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateOperationRequest(int id, [FromBody] OperationRequestDTO operationRequestDTO)
+        public async Task<IActionResult> UpdateOperationRequest(int id, [FromBody] PatchOperationRequestDTO operationRequestDTO)
         {
-            if (operationRequestDTO == null || id != operationRequestDTO.Id)
+            try
             {
-                return BadRequest();
+                await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
+                return Ok();
             }
-
-            await _operationRequestService.UpdateOperationRequestAsync(id, operationRequestDTO);
-            
-            return NoContent();
+            catch (Exception)
+            {
+                return NotFound($"OperationRequest with ID {id} not found");
+            }
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOperationRequest(int id)
         {
-            await _operationRequestService.DeleteOperationRequestAsync(id);
-            return NoContent();
+            try
+            {
+                await _operationRequestService.DeleteOperationRequestAsync(id);
+                return Ok();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound($"OperationRequest with ID {id} not found");
+            }
+        }
+
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchOperationRequest([FromQuery] OperationRequestSearchDTO dto)
+        {
+            try
+            {
+                string? patientId = null;
+                int? operationTypeId = null;
+ 
+                if (!string.IsNullOrWhiteSpace(dto.PatientFullName)){
+                    patientId = await _patientService.GetPatientIdByFullName(dto.PatientFullName);
+                }
+                if (!string.IsNullOrWhiteSpace(dto.OperationTypeName)){
+                    operationTypeId = await _operationTypeService.GetOperationTypeIdByOperationTypeNameAsync(dto.OperationTypeName);
+                }
+               
+                // Now safely call your search operation
+                var operationRequestList = await _operationRequestService.SearchOperationRequests(
+                    patientId,
+                    operationTypeId,
+                    dto.Priority,
+                    dto.Status
+                );
+ 
+                if (operationRequestList == null || operationRequestList.Count == 0)
+                {
+                    return NotFound("No operation requests found matching the search criteria.");
+                }
+ 
+                return Ok(operationRequestList);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
         }
     }
 }

@@ -18,8 +18,8 @@ activate ui
     admin -> ui : selected operation type
     ui --> admin : confirm deletion
     admin -> ui : confirm
-    ui -> controller : PUT Inactivate OperationType (id)
-        controller --> ui : operation type inactivated
+    ui -> controller : PATCH Deactivate OperationType (id)
+        controller --> ui : operation type deactivated
     deactivate controller
     ui --> admin : successful operation
 deactivate ui

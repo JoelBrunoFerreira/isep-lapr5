@@ -21,9 +21,7 @@ edit, and remove operation types.*
       
 
 ### 3.  Customer specifications and clarifications
-
-* **Q1** - Which filters the doctor can apply to the Operation Requisition search?
-* **A1** - The doctor can search and filter by operation type, patient name, patient medical record number, date range.
+   * NA
 
 
 ### 4. Acceptance criteria
@@ -44,11 +42,11 @@ edit, and remove operation types.*
 
 ### 6.2. SSD
 
-Level 1: 
+Level 1: [SSD_N1](SSD_N1.puml)
 
-Level 2: 
+Level 2: [SSD_N2](SSD_N2.puml)
 
-Level 3: 
+Level 3: [SSD_N3](SSD_N3.puml)
 
 
 ## 7. Tests

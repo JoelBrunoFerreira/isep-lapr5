@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 namespace WebServer.Domain.OperationTypes
 
 {
@@ -12,42 +10,66 @@ namespace WebServer.Domain.OperationTypes
             _repository = repository;
         }
 
-        public IEnumerable<OperationTypeDTO> GetAllOperationTypes()
+        public async Task<List<OperationTypeDTO>> GetAllOperationTypes()
         {
-            var operationTypes = _repository.GetAllOperationTypes();
-            return operationTypes.Select(OperationTypeMapper.MapToOperationTypeDTO);
+            var operationTypes = await _repository.GetAllOperationTypes();
+            return operationTypes.Select(OperationTypeMapper.MapToDTO).ToList();
         }
 
-        public OperationTypeDTO GetOperationTypeById(int id)
+        public async Task<OperationTypeDTO> GetOperationTypeById(int id)
         {
-            var operationType = _repository.GetOperationTypeById(id);
-            return OperationTypeMapper.MapToOperationTypeDTO(operationType);
+            var operationType = await _repository.GetOperationTypeById(id);
+            return OperationTypeMapper.MapToDTO(operationType);
         }
 
-        public OperationTypeDTO AddOperationType(OperationTypeDTO operationTypeDTO)
-        {
-            var operationType = OperationTypeMapper.MapToOperationType(operationTypeDTO);
-            _repository.AddOperationType(operationType);
-            return OperationTypeMapper.MapToOperationTypeDTO(operationType);
-        }
-
-        public bool UpdateOperationType(OperationTypeDTO operationTypeDTO)
+        public async Task<OperationTypeDTO> AddOperationType(OperationTypeDTO operationTypeDTO)
         {
             var operationType = OperationTypeMapper.MapToOperationType(operationTypeDTO);
-            return _repository.UpdateOperationTypeAsync(operationType);
+            var createdOperationType = await _repository.AddOperationType(operationType);
+            return OperationTypeMapper.MapToDTO(createdOperationType);
         }
 
-        public bool DeleteOperationType(int id)
+        public async Task<bool> UpdateOperationType(int id,  PatchOperationTypeDTO patchOperationTypeDTO)
         {
-            return _repository.DeleteOperationType(id);
+            //var operationType = OperationTypeMapper.MapToOperationType(updateOperationTypeDTO);
+            return await _repository.UpdateOperationTypeAsync(id, patchOperationTypeDTO);
         }
 
+        public async Task<bool> DeleteOperationType(int id)
+        {
+            return await _repository.DeleteOperationType(id);
+        }
+        
         public async Task<OperationTypeDTO?> PatchDeactivateAsync(int id, DeactivateOperationTypeDto operationTypeDto){
             var updatedOperationType = await _repository.PatchDeactivateAsync(id, operationTypeDto);
             if(updatedOperationType == null){
                 return null;
             }
-            return OperationTypeMapper.MapToOperationTypeDTO(updatedOperationType);
+            return OperationTypeMapper.MapToDTO(updatedOperationType);
+        }
+
+        public Task<int> GetOperationTypeIdByOperationTypeNameAsync(string operationTypeName)
+        {
+            return _repository.GetOperationTypeIdByOperationTypeNameAsync(operationTypeName);
+        }
+
+        public async Task<List<OperationTypeDTO>> SearchOperationTypes(string? name, bool? active)
+        {
+            if (string.IsNullOrWhiteSpace(name) &&
+                !active.HasValue)
+            {
+                var allOperationRequests = await _repository.GetAllOperationTypes();
+                return allOperationRequests.Select(OperationTypeMapper.MapToDTO).ToList();
+            }
+           
+            var operationTypes = await _repository.SearchOperationTypeAsync(name, active);
+            return operationTypes.Select(OperationTypeMapper.MapToDTO).ToList();
+        }
+
+        public async Task<OperationTypeDTO> GetOperationTypeByName(string name)
+        {
+        var operationType = await _repository.GetOperationTypeByName(name);
+        return OperationTypeMapper.MapToDTO(operationType);
         }
     }
 }

@@ -11,5 +11,7 @@ public class AvailabilitySlotDto
     public DateTime End { get; set; } = DateTime.UtcNow;
 
     public int? StaffId { get; set; }
+
+    public int? SurgeryRoomId { get; set; }
     
 }

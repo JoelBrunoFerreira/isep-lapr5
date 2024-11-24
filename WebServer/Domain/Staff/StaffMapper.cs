@@ -18,6 +18,7 @@ public static class StaffMapper
             FullName = staffModel.FullName,
             Email = staffModel.Email,
             PhoneNumber = staffModel.PhoneNumber,
+            IsActive = staffModel.IsActive,
             Specializations = staffModel.Specializations.Select(s => s.ToSpecializationDto()).ToList(),
             AvailabilitySlots = staffModel.AvailabilitySlots.Select(a => a.ToAvailabilitySlotDto()).ToList()
         };
@@ -34,6 +35,7 @@ public static class StaffMapper
             LastName = staffDto.LastName,
             FullName = staffDto.FullName,
             Email = staffDto.Email,
+            IsActive = staffDto.IsActive,
             PhoneNumber = staffDto.PhoneNumber
         };
     }

@@ -49,11 +49,11 @@
 
 ### 6.2. SSD
 
-Level 1: 
+Level 1: [SSD_N1](SSD_N1.puml)
 
-Level 2: 
+Level 2: [SSD_N2](SSD_N2.puml)
 
-Level 3: 
+Level 3: [SSD_N3](SSD_N3.puml)
 
 
 ## 7. Tests

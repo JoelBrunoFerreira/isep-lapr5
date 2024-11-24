@@ -2,43 +2,58 @@
 
 ## 1. Context
 
-*As a Patient, I want to delete my account and all associated data, so that I can
-exercise my right to be forgotten as per GDPR.*
+*As a Patient, I want to delete my account and all associated data, so that I can exercise my right to be forgotten as per GDPR.*
+
 
 ## 2. Requirements
 
-*NA*
+* Registration:
+   * Patient deactivates staff's profiles
 
-## 3. Analysis
+   * Access Control:
+      * Ensure only admin user can perform this action.
+      * Patient asks to the action to be performed.
 
-*NA*
+### 3.  Customer specifications and clarifications
 
-## 4. Design
 
-### 4.1. Realization
 
-*NA*
+### 4 Acceptance criteria
+   * **AC1:** Patients can request to delete their account through the profile settings.
+   * **AC2:** The system sends a confirmation email to the patient before proceeding with account deletion.
+   * **AC3:** Upon confirmation, all personal data is permanently deleted from the system within the legally
+required time frame (e.g., 30 days).
+   * **AC4:** Patients are notified once the deletion is complete, and the system logs the action for GDPR
+compliance.
+   * **AC5:** Some anonymized data may be retained for legal or research purposes, but all identifiable
+information is erased.
+   
+   
 
-### 4.2. Class Diagram
+## 5. Analysis
 
-*NA*
 
-### 4.3. Applied Patterns
 
-*NA*
+## 6. Design
+   
+### 6.1. Class Diagram
 
-### 4.4. Tests
 
-*NA*
+### 6.2. SSD
 
-## 5. Implementation
+Level 1: [SSD_L1](SSDL1.puml)
 
-*NA*
+Level 2: [SSD_L2](SSDL2.puml)
 
-## 6. Integration/Demonstration
+Level 3: [SSD_L3](SSDL3.puml)
 
-*NA*
 
-## 7. Observations
+## 7. Tests
+
+- Test Case 1: Ensure that the system allows patients to request account deletion.
+- Test Case 2: Ensure the patient profile is deactivated after account deletion.
+
+
+## 8. Observations
 
 *NA*

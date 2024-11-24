@@ -1,7 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System;
-using System.Threading.Tasks;
 using WebServer.Domain.OperationTypes;
 
 namespace WebServer.Controllers
@@ -18,16 +15,16 @@ namespace WebServer.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<OperationTypeDTO>>> GetAllAsync()
+        public async Task<ActionResult<List<OperationTypeDTO>>> GetAllAsync()
         {
-            var operationTypes = _service.GetAllOperationTypes();
+            var operationTypes = await _service.GetAllOperationTypes();
             return Ok(operationTypes);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<OperationTypeDTO>> GetByIdAsync(int id)
         {
-            var operationType = _service.GetOperationTypeById(id);
+            var operationType = await _service.GetOperationTypeById(id);
             if (operationType == null)
             {
                 return NotFound();
@@ -43,8 +40,15 @@ namespace WebServer.Controllers
                 return BadRequest(ModelState);
             }
 
-            var createdOperationType = _service.AddOperationType(operationTypeDTO);
-            return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
+            try
+    {
+            var createdOperationType = await _service.AddOperationType(operationTypeDTO);
+                return CreatedAtAction("GetById", new { id = createdOperationType.Id }, createdOperationType);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { message = ex.Message });
+            }
         }
 
         [HttpPatch("deactivate/{id}")]
@@ -59,19 +63,15 @@ namespace WebServer.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateAsync(int id, [FromBody] OperationTypeDTO operationTypeDTO)
+        public async Task<IActionResult> UpdateAsync(int id, [FromBody] PatchOperationTypeDTO patchOperationTypeDTO)
         {
-            if (id != operationTypeDTO.Id)
-            {
-                return BadRequest("ID mismatch");
-            }
-
+        
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var updated = _service.UpdateOperationType(operationTypeDTO);
+            var updated = await _service.UpdateOperationType(id, patchOperationTypeDTO);
             if (!updated)
             {
                 return NotFound();
@@ -83,7 +83,7 @@ namespace WebServer.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(int id)
         {
-            var deleted = _service.DeleteOperationType(id);
+            var deleted = await _service.DeleteOperationType(id);
             if (!deleted)
             {
                 return NotFound();
@@ -91,5 +91,44 @@ namespace WebServer.Controllers
 
             return NoContent();
         }
+
+                [HttpGet("search")]
+        public async Task<IActionResult> SearchOperationType([FromQuery]  string? name, bool? isActive)
+        {
+            try
+            {
+                           
+                // Now safely call your search operation
+                var operationTypeList = await _service.SearchOperationTypes(
+                    name, isActive
+                );
+
+                if (operationTypeList == null || operationTypeList.Count == 0)
+                {
+                    return NotFound("No operation types were found matching the search criteria.");
+                }
+
+                return Ok(operationTypeList);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred: {ex.Message}");
+            }
+        }
+
+	[HttpGet("name/{name}")]
+    public async Task<ActionResult<OperationTypeDTO>> GetByName(string name)
+    {
+        var operationType = await _service.GetOperationTypeByName(name);
+        if (operationType == null)
+        {
+            return NotFound($"Operation Type with name '{name}' not found.");
+        }
+        return Ok(operationType);
     }
+  }
 }

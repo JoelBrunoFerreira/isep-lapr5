@@ -43,4 +43,23 @@ public class SurgeryRoomService : ISurgeryRoomService
         var deletedRoom = await _surgeryRoomRepository.DeleteAsync(id);
         return deletedRoom != null;
     }
+
+    public async Task<int> GetRoomCount()
+    {
+        var surgeryRooms = await _surgeryRoomRepository.GetAllAsync();
+        return surgeryRooms.Count();
+    }
+
+    public async Task<int> ActiveRoomCount()
+    {
+        var surgeryRooms = await _surgeryRoomRepository.GetAllAsync();
+        var count = 0;
+        foreach (SurgeryRoom sr in surgeryRooms)
+        {
+            if(sr.CurrentStatus.Equals("Occupied")){
+                count++;
+            }
+        }
+        return count;
+    }
 }

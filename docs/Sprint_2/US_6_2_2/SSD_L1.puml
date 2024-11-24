@@ -1,0 +1,19 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<PatientPage View>" as Frontend
+
+Patient -> Browser : Request to Edit Profile
+activate Browser
+    Browser -> Frontend: Open Edit Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Edit Profile Form
+        Browser -> Patient : Display Edit Profile Form
+
+        Patient -> Browser : Provide Updated Information
+        Browser -> Frontend : Submit Profile Updates
+
+    deactivate Frontend
+    Browser -> Patient : Show updated profile
+deactivate Browser
+@enduml

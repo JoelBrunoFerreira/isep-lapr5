@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WebServer.Domain.Staff;
-
+using WebServer.Domain.ThreeDModule;
 namespace WebServer.Controllers;
 
 [Route("api/v1/staff")]
@@ -10,9 +10,10 @@ public class StaffController : Controller
   private readonly IStaffService _staffService;
   private readonly IThreeDService _threeDService;
 
-  public StaffController(IStaffService staffService)
+  public StaffController(IStaffService staffService, IThreeDService threeDService)
   {
     _staffService = staffService;
+    _threeDService = threeDService;
   }
 
   //GET Requests - Read from DB
@@ -25,15 +26,6 @@ public class StaffController : Controller
     var staff = await _staffService.GetAllAsync();
     return Ok(staff); //Retorna tudo o que for Staff
   }
- 
- //TODO
- /*[HttpGet] //3D_module
- public async Task<IActionResult> ThreeDModule()
-  {
-   //String map = _threeDService.SurgeryRoomLayout(); 
-   POST -> 3D_Module
-    return Ok();
-  }*/
 
   [HttpGet("{id:int}")] //GET by id
 

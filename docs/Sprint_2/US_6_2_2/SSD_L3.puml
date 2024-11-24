@@ -1,0 +1,34 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<PatientPage View>" as Frontend
+participant "<EditMyProfile Component>" as Component
+entity "Backend API" as Backend
+
+Patient -> Browser : Request to Edit Profile
+activate Browser
+    Browser -> Frontend: Open Edit Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Edit Profile Form
+        Browser -> Patient : Display Edit Profile Form
+
+        Patient -> Browser : Provide Updated Information
+        Browser -> Frontend : Submit Profile Updates
+        Frontend -> Component : updateProfile(fullName, dateOfBirth, phone, email, gender, emergencyContact)
+
+        activate Component
+            Component -> Backend : validateProfileUpdate(profileData)
+
+            activate Backend
+                Backend -> Backend : Check profile data (e.g., validate medical record number, ensure unique email)
+                Backend -> Backend : Update patient profile in database
+                Backend --> Component : Success response (updated profile data)
+            deactivate Backend
+            Component --> Frontend : Profile update success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Edit Profile Modal
+    deactivate Frontend
+    Browser -> Patient : Show updated profile
+deactivate Browser
+@enduml

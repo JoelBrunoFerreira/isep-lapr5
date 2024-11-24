@@ -1,0 +1,45 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<ManageOperationTypes View>" as Frontend
+participant "<ManageOperationTypes Component>" as Component
+
+Admin -> Browser : Opens Manage Operation Types Page
+activate Browser
+    Browser -> Frontend: Request to view operation types
+    activate Frontend
+        Frontend -> Component: fetchOperationTypes(filters)
+        activate Component
+            Component --> Frontend: List of operation types
+        deactivate Component
+        Frontend -> Browser: Display operation types
+        Browser -> Admin: Show operation types list
+
+        Admin -> Browser: Select operation type to edit
+        Browser -> Frontend: Open edit operation type form
+        Frontend -> Browser: Display edit form
+        Browser -> Admin: Show edit form
+
+        Admin -> Browser: Provide updates
+        Browser -> Frontend: Submit updates
+        Frontend -> Component: updateOperationType(operationTypeID, updatedData)
+        activate Component
+            Component --> Frontend: Update success response
+        deactivate Component
+        Frontend -> Browser: Show success message
+        Browser -> Admin: Updated operation type
+        
+        Admin -> Browser: Select operation type to remove
+        Browser -> Frontend: Open confirmation for removal
+        Frontend -> Browser: Display confirmation dialog
+        Browser -> Admin: Confirm removal
+        Admin -> Browser: Confirm removal
+        Browser -> Frontend: Submit remove request
+        Frontend -> Component: removeOperationType(operationTypeID)
+        activate Component
+            Component --> Frontend: Removal success response
+        deactivate Component
+        Frontend -> Browser: Show success message
+    deactivate Frontend
+deactivate Browser
+@enduml

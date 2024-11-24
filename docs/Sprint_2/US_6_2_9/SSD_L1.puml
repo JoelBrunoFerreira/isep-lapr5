@@ -1,0 +1,19 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<PatientSearch View>" as Frontend
+
+Admin -> Browser : Open Patient Search
+activate Browser
+    Browser -> Frontend: Load Search Interface
+    activate Frontend
+        Frontend -> Browser : Display Search Form
+        Browser -> Admin : Show Patient Search Form
+
+        Admin -> Browser : Enter Search Criteria
+        Browser -> Frontend : Submit Search Query
+        Frontend -> Browser : Display search results
+        Browser -> Admin : Show list of patient profiles
+    deactivate Frontend
+deactivate Browser
+@enduml

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using WebServer.Domain.Users;
+using WebServer.Domain.GDPR;
 
 namespace WebServer.Infrastructure;
 
@@ -29,6 +30,8 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
 
     public DbSet<Domain.OperationTypes.RequiredStaff> RequiredStaff { get; set; }
     public DbSet<Domain.OperationTypes.StaffRequirement> StaffRequirements { get; set; }
+
+    public DbSet<LoginAttempt> LoginAttempts { get; set; }
 
     // Defining Roles
     protected override void OnModelCreating(ModelBuilder builder)
@@ -64,6 +67,12 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
             }
         };
         builder.Entity<IdentityRole>().HasData(roles);
+
+        builder.Entity<LoginAttempt>()
+            .HasIndex(l => l.Email);
+            
+        builder.Entity<LoginAttempt>()
+            .HasIndex(l => l.Timestamp);
     }
 
     // Notes:

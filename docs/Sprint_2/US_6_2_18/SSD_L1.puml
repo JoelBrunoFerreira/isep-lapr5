@@ -1,0 +1,19 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<AddOperationType View>" as Frontend
+
+Admin -> Browser : Opens Add Operation Type Page
+activate Browser
+    Browser -> Frontend: Request to add new operation type form
+    activate Frontend
+        Frontend -> Browser : Show add new operation type form
+        Browser -> Admin : Display new operation type form
+
+        Admin -> Browser : Enter new operation type details
+        Browser -> Frontend : Submit new operation type details
+        Frontend -> Browser : Display success message
+    deactivate Frontend
+    Browser -> Admin : Confirm new operation type added
+deactivate Browser
+@enduml

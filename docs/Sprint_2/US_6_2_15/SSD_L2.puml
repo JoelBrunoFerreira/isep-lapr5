@@ -1,0 +1,32 @@
+@startuml
+actor Doctor
+participant "Presentation UI" as Browser
+participant "<ManageOperationRequisition View>" as Frontend
+participant "<EditOperationRequisition Component>" as Component
+
+Doctor -> Browser : Opens Manage Operation Requisitions
+activate Browser
+    Browser -> Frontend: Request to view operation requisitions
+    activate Frontend
+        Frontend -> Browser : Show list of operation requisitions
+        Browser -> Doctor : Display operation requisition list
+
+        Doctor -> Browser : Select operation to update
+        Browser -> Frontend : Open Edit Operation Modal
+        Frontend -> Browser : Show Edit Operation Form
+        Browser -> Doctor : Display edit form
+
+        Doctor -> Browser : Provide Updates
+        Browser -> Frontend : Submit Operation Updates
+        Frontend -> Component : updateOperationDetails(operationID, updatedData)
+
+        activate Component
+
+            Component --> Frontend : Operation update success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Edit Operation Modal
+    deactivate Frontend
+    Browser -> Doctor : Show updated operation requisition
+deactivate Browser
+@enduml

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using WebServer.Domain.Patients;
+using WebServer.Domain.Users;
 
 namespace WebServer.Controllers
 {
@@ -11,10 +12,12 @@ namespace WebServer.Controllers
     public class PatientsController : ControllerBase
     {
         private readonly IPatientService _patientService;
+        private readonly IUsersService _usersService;
 
-        public PatientsController(IPatientService patientService)
+        public PatientsController(IPatientService patientService, IUsersService usersService)
         {
             _patientService = patientService;
+            _usersService = usersService;
         }
 
         // GET ALL
@@ -132,8 +135,15 @@ namespace WebServer.Controllers
         {
             try
             {
+                var patient = await _patientService.GetPatientByIdAsync(medicalRecordNumber);
+                var deleted = await _usersService.DeleteUserByUserNameAsync(patient.Email);
+                if (!deleted)
+                {
+                    return NotFound(new { message = "User not found or could not be deleted." });
+                }
                 await _patientService.DeletePatientAsync(medicalRecordNumber);
                 return NoContent();
+
             }
             catch (Exception ex)
             {

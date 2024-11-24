@@ -1,0 +1,26 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<PatientPage View>" as Frontend
+participant "<DeleteMyAccount Component>" as Component
+
+Patient -> Browser : Request to Delete Profile
+activate Browser
+    Browser -> Frontend: Open Delete Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Delete Profile Confirmation
+        Browser -> Patient : Display Deletion Confirmation
+
+        Patient -> Browser : Confirm Deletion
+        Browser -> Frontend : Submit Deletion Request
+        Frontend -> Component : deleteProfileRequest(profileID)
+
+        activate Component
+            Component --> Frontend : Profile deletion success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Delete Profile Modal
+    deactivate Frontend
+    Browser -> Patient : Confirm profile deleted
+deactivate Browser
+@enduml

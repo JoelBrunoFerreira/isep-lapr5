@@ -23,6 +23,10 @@ using WebServer.Infrastructure.Staffs;
 using WebServer.Domain.PatientsLog;
 using WebServer.Infrastructure.OperationTypes;
 using WebServer.Infrastructure.PatientsLog;
+using WebServer.Domain.GDPR;
+using WebServer.Infrastructure.Repositories;
+using WebServer.Domain.ThreeDModule;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -65,10 +69,30 @@ builder.Services.AddSwaggerGen(option =>
     });
 });
 
-// Connection to Database
+// Connection to Database, SQL|MariaDB -> swap on appsettings.json!
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+    var useSqlServer = builder.Configuration.GetValue<bool>("UseSqlServer");
+
+    if (useSqlServer)
+    {
+        options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServerConnection"));
+    }
+    else
+    {
+        options.UseMySql(
+            builder.Configuration.GetConnectionString("MariaDbConnection"),
+                new MySqlServerVersion(new Version(10, 7, 3)),
+                mySqlOptions =>
+                {
+                    mySqlOptions.EnableRetryOnFailure(
+                        maxRetryCount: 5,
+                        maxRetryDelay: TimeSpan.FromSeconds(5),
+                        errorNumbersToAdd: null
+                    );
+                }
+            );
+    }
 });
 
 // Identity Framework
@@ -90,13 +114,13 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
 // Authentication + JWT
 builder.Services.AddAuthentication(options =>
 {
-    options.DefaultAuthenticateScheme = 
+    options.DefaultAuthenticateScheme =
     options.DefaultChallengeScheme =
-    options.DefaultForbidScheme = 
-    options.DefaultScheme =    
-    options.DefaultSignInScheme = 
-    options.DefaultSignOutScheme = JwtBearerDefaults.AuthenticationScheme;    
-    
+    options.DefaultForbidScheme =
+    options.DefaultScheme =
+    options.DefaultSignInScheme =
+    options.DefaultSignOutScheme = JwtBearerDefaults.AuthenticationScheme;
+
 }).AddJwtBearer(options =>
 {
     options.TokenValidationParameters = new TokenValidationParameters
@@ -107,7 +131,7 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = builder.Configuration["Jwt:Audience"],
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(
-            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:SigninKey"] ?? 
+            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:SigninKey"] ??
                                                throw new InvalidOperationException("JWT:SigninKey is empty."))),
     };
 });
@@ -154,6 +178,16 @@ builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 builder.Services.AddScoped<ISpecializationService, SpecializationService>();
 builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
 
+builder.Services.AddHttpClient("GDPRModule", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5293/");
+});
+builder.Services.AddScoped<IGdprService, GdprService>();
+
+builder.Services.AddScoped<ILoginAttemptRepository, LoginAttemptRepository>();
+//3D
+builder.Services.AddScoped<IThreeDService, ThreeDService>();
+builder.Services.AddHttpClient<IThreeDService, ThreeDService>();
 
 var app = builder.Build();
 

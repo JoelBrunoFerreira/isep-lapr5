@@ -38,7 +38,7 @@ public class AccountController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var users = await _userManager.Users.ToListAsync();
-    
+
         var userDtos = new List<object>();
 
         foreach (var user in users)
@@ -67,9 +67,16 @@ public class AccountController : ControllerBase
         {
             return NotFound("User not found.");
         }
-
+        var phoneNumber = user.PhoneNumber;
+        if (email != null && phoneNumber != null)
+        {
+            var isPatient = await _patientService.VerifyPatientProfileExistsAsync(email, phoneNumber);
+            if (!(isPatient == null))
+            {
+                await _patientService.DeletePatientAsync(isPatient.MedicalRecordNumber);
+            }
+        }
         var result = await _userManager.DeleteAsync(user);
-
         if (!result.Succeeded)
         {
             return BadRequest(result.Errors);
@@ -86,7 +93,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         try
         {
             if (!ModelState.IsValid)
@@ -102,7 +109,7 @@ public class AccountController : ControllerBase
             // Will create a new User with email has Username and assign the role as Patient
             var user = new User
             {
-                UserName = registerPatientDto.Name,
+                UserName = registerPatientDto.Email,
                 PhoneNumber = registerPatientDto.PhoneNumber,
                 Email = registerPatientDto.Email,
 
@@ -152,7 +159,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);
@@ -194,7 +201,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         try
         {
             if (!ModelState.IsValid)
@@ -253,7 +260,7 @@ public class AccountController : ControllerBase
         Response.Headers.Append("Access-Control-Allow-Origin", "http://localhost:5173");
         Response.Headers.Append("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         Response.Headers.Append("Access-Control-Allow-Headers", "Content-Type");
-        
+
         if (!ModelState.IsValid)
         {
             return BadRequest(ModelState);

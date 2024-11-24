@@ -1,0 +1,45 @@
+@startuml
+actor HealthcareStaff
+participant "Presentation UI" as Browser
+participant "<3D Floor View>" as Frontend
+participant "<3D Floor Component>" as Component
+entity "Floor JSON File" as FloorData
+entity "3D Asset Repository" as Assets
+
+HealthcareStaff -> Browser : Access 3D Floor Representation Page
+activate Browser
+    Browser -> Frontend : Request to display 3D floor
+    activate Frontend
+        Frontend -> FloorData : Load floor description (rooms, walls, doors)
+        activate FloorData
+            FloorData --> Frontend : Send floor configuration data
+        deactivate FloorData
+        
+        Frontend -> Component : Render 3D floor layout
+        activate Component
+            Component -> Assets : Load 3D models (walls, doors, surgical tables)
+            activate Assets
+                Assets --> Component : Provide 3D models
+            deactivate Assets
+            
+            loop For each room in floor configuration
+                Component -> Component : Add walls and door to room
+                Component -> Component : Add surgical table to room
+
+                alt Room in use
+                    Component -> Assets : Load 3D model of a human body
+                    activate Assets
+                        Assets --> Component : Provide human body model
+                    deactivate Assets
+                    Component -> Component : Place human body on surgical table
+                end
+                
+            end
+            Component --> Frontend : 3D floor visualization ready
+        deactivate Component
+
+        Frontend -> Browser : Render 3D visualization
+    deactivate Frontend
+    Browser -> HealthcareStaff : Display 3D floor representation without ceiling
+deactivate Browser
+@enduml

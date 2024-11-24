@@ -1,0 +1,26 @@
+@startuml
+actor Admin
+participant "Super-book-app UI" as Browser
+participant "<StaffPage View>" as Frontend
+participant "<DeactivateProfile Component>" as Component
+
+Admin -> Browser : Request to Deactivate Staff Profile
+activate Browser
+    Browser -> Frontend: Open Deactivate Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Deactivation Confirmation
+        Browser -> Admin : Display Deactivation Confirmation
+
+        Admin -> Browser : Confirm Deactivation
+        Browser -> Frontend : Submit Deactivation Request
+        Frontend -> Component : deactivateProfileRequest(staffID)
+
+        activate Component
+            Component --> Frontend : Profile deactivation success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Deactivate Profile Modal
+    deactivate Frontend
+    Browser -> Admin : Confirm staff profile deactivated
+deactivate Browser
+@enduml

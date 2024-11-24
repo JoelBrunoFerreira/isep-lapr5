@@ -1,0 +1,32 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<Home View>" as Frontend
+participant "<Register Component>" as Component
+
+Patient -> Browser : Register
+activate Browser
+    Browser -> Frontend: Open Registration Modal
+    activate Frontend
+        Frontend -> Browser : Show Registration Form
+        Browser -> Patient : Show Registration Form
+
+        Patient -> Browser : Provide Registration Information
+        Browser -> Frontend : Submit Registration Details
+        Frontend -> Component : registerPatient(name, phone, email, password)
+        
+        activate Component
+       alt Registration Success        
+                Component --> Frontend : Registration success response
+                Frontend -> Browser : Display success message
+                Frontend -> Browser : Show login modal
+                Browser -> Patient : Display login
+                else Registration Failed
+        Component --> Frontend : Failure response with error
+        deactivate Component
+        Frontend -> Browser : Display error message
+    deactivate Frontend
+Browser -> Patient : Display error message
+deactivate Browser
+    end
+@enduml

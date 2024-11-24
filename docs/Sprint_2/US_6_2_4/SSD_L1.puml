@@ -1,0 +1,18 @@
+@startuml
+actor "Backoffice User"
+participant "Presentation UI" as Browser
+participant "<LoginPage View>" as Frontend
+
+"Backoffice User" -> Browser : Request to Login
+activate Browser
+    Browser -> Frontend: Open Login Modal
+    activate Frontend
+        Frontend -> Browser : Show Login Form
+        Browser -> "Backoffice User" : Display Login Form
+
+        "Backoffice User" -> Browser : Provide Credentials
+        Browser -> Frontend : Submit Login Credentials
+    deactivate Frontend
+    Browser -> "Backoffice User" : Access backoffice features
+deactivate Browser
+@enduml

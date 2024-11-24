@@ -4,6 +4,8 @@ using System.Linq;
 using WebServer.Infrastructure.Patients;
 using WebServer.Domain.PatientsLog;
 using WebServer.Infrastructure.PatientsLog;
+using WebServer.Domain.Users;
+using WebServer.Controllers;
 
 namespace WebServer.Domain.Patients
 {
@@ -131,6 +133,7 @@ namespace WebServer.Domain.Patients
         // DELETE
         public async Task DeletePatientAsync(string medicalRecordNumber)
         {
+            
             if (string.IsNullOrWhiteSpace(medicalRecordNumber))
             {
                 throw new ArgumentException("Medical record number cannot be null or empty.", nameof(medicalRecordNumber));

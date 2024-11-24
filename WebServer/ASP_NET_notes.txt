@@ -23,9 +23,17 @@ $ dotnet tool update --global dotnet-ef
 
 3) Start Migrations and update DB
 ------------------------------------
-$ dotnet ef database drop
+3.1) For SqlServer: *appsettings.json !!!
 $ dotnet ef migrations add Init
-$ dotnet ef database update
+$ dotnet ef database update     
+$ dotnet ef database drop 
+ 
+*appsettings.json:
+ "UseSqlServer": true, 
+  "ConnectionStrings": {
+    "SqlServerConnection": "Server=localhost\\SQLEXPRESS;Database=superbookdb;Trusted_Connection=True;TrustServerCertificate=True",
+    "MariaDbConnection": "Server=vsgate-s1.dei.isep.ipp.pt;Port=10452;Database=superbookdb;User=root;Password=pt0Q9kuAaRoR;"
+  },
 
 
 4) Install Newton Soft JSON

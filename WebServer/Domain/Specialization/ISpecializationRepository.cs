@@ -11,6 +11,9 @@ public interface ISpecializationRepository
     // POST
     Task<Specialization> CreateAsync(Specialization specializationModel);
     
+    // PUT
+    Task<Specialization?> UpdateAsync(int staffId, UpdateSpecializationRequestDto specializationModel);
+    
     // Delete
     Task<Specialization?> DeleteAsync(int id);
 }

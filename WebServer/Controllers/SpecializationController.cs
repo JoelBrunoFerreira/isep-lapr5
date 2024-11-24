@@ -74,6 +74,30 @@ public class SpecializationController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = specializationModel.Id }, specializationModel.ToSpecializationDto());
     }
     
+    // PUT Request
+    [HttpPut("{staffId:int}")]
+    public async Task<IActionResult> Update([FromRoute] int staffId, UpdateSpecializationRequestDto updateSpecializationRequestDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        if (!await _staffRepository.StaffExists(staffId))
+        {
+            return BadRequest("Staff Id not found");
+        }
+        
+        var updatedSpecialization = await _specializationService.UpdateAsync(staffId, updateSpecializationRequestDto);
+
+        if (updatedSpecialization == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(updatedSpecialization);
+    }
+    
     // DELETE Request
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete([FromRoute] int id)

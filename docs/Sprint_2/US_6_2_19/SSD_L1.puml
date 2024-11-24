@@ -1,0 +1,24 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<EditOperationType View>" as Frontend
+
+Admin -> Browser : Opens Edit Operation Type Page
+activate Browser
+    Browser -> Frontend: Request to load operation types
+    activate Frontend
+        Frontend -> Browser : Display list of operation types
+        Browser -> Admin : Show list of operation types
+
+        Admin -> Browser : Select operation type to edit
+        Browser -> Frontend : Request edit form for operation type
+        Frontend -> Browser : Show edit operation type form
+        Browser -> Admin : Display edit form
+
+        Admin -> Browser : Enter updated details
+        Browser -> Frontend : Submit updated details
+        Frontend -> Browser : Display success message
+    deactivate Frontend
+    Browser -> Admin : Confirm operation type updated
+deactivate Browser
+@enduml

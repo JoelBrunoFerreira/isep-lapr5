@@ -3,7 +3,7 @@ name: Build, Test, and Deploy .NET8.0 WebServer in AWS
 on:
   push:
     branches:
-      - main
+      - joel
 
 jobs:
   build:
@@ -36,4 +36,42 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Run Tests
-        run: dotnet test --no-build --verbosity normal Domain.Tests
+        run: dotnet test --verbosity normal
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish API
+        run: dotnet publish -c Release -o ./publish WebServer
+
+      - name: Configure SSH Access
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+
+      - name: Copy Files to EC2
+        run: |
+          scp -r -o StrictHostKeyChecking=no ./publish ubuntu@EC2-public-IP:/home/ubuntu/WebServer
+
+      - name: Deploy WebServer on EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ubuntu@EC2-public-IP << 'EOF'
+          # Navigate to the WebServer directory
+          cd /home/ubuntu/WebServer
+          
+          # Stop the current process (if any)
+          pkill -f "dotnet WebServer.dll" || true
+          
+          # Launch application
+          nohup dotnet WebServer.dll > app.log 2>&1 &
+          EOF
+      

@@ -10,7 +10,7 @@ function Login(props) {
     const navigate = useNavigate();
 
     const handleLogin = async () => {
-        const userRole = await login(email, password); // `userRole` is now set directly by `login`
+        const userRole = await login(email, password);
         if (userRole) {
             // Redirection based on roles
             if (userRole === 'Admin') {

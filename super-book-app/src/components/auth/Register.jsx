@@ -5,7 +5,6 @@ function Register(props) {
     const { show, onClose } = props;
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
-    // Form data
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
@@ -134,7 +133,7 @@ function Register(props) {
                 </div>
             )}
 
-            {/* Modal de Login */}
+            {/* Login Modal */}
             {showLoginModal && (
                 <Login
                     show={showLoginModal}

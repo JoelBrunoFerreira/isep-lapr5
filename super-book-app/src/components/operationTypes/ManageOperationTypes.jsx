@@ -98,7 +98,7 @@ function ManageOperationTypes() {
                 setOperationTypes(prev =>
                     prev.map(op => (op.id === selectedId ? { ...op, ...editData } : op))
                 );
-                closeEditModal(); // Fecha o modal
+                closeEditModal();
             })
             .catch(error => console.error("Error updating operation type:", error));
     };
@@ -220,7 +220,7 @@ function ManageOperationTypes() {
                                         type="text"
                                         className="form-control"
                                         value={editData.name}
-                                        onChange={(e) => handleEditChange("name", e.target.value)}
+                                        onChange={(e) => handleEditChange ("name", e.target.value)}
                                     />
                                 </div>
                                 <div className="mb-3">
@@ -230,7 +230,7 @@ function ManageOperationTypes() {
                                         className="form-control"
                                         value={editData.anaesthesiaPreparationDuration}
                                         onChange={(e) =>
-                                            handleEditChange("anaesthesiaPreparationDuration", Number(e.target.value))
+                                            handleEditChange ("anaesthesiaPreparationDuration", Number (e.target.value))
                                         }
                                     />
                                 </div>
@@ -241,7 +241,7 @@ function ManageOperationTypes() {
                                         className="form-control"
                                         value={editData.surgeryProcessDuration}
                                         onChange={(e) =>
-                                            handleEditChange("surgeryProcessDuration", Number(e.target.value))
+                                            handleEditChange ("surgeryProcessDuration", Number (e.target.value))
                                         }
                                     />
                                 </div>
@@ -252,11 +252,79 @@ function ManageOperationTypes() {
                                         className="form-control"
                                         value={editData.cleaningDuration}
                                         onChange={(e) =>
-                                            handleEditChange("cleaningDuration", Number(e.target.value))
+                                            handleEditChange ("cleaningDuration", Number (e.target.value))
                                         }
                                     />
                                 </div>
-                                {/* Add similar inputs for `requiredStaff` if needed */}
+                                <div className="mb-3">
+                                    <label className="form-label">Required Staff</label>
+                                    {editData.requiredStaff.map ((staff, index) => (
+                                        <div key={index} className="mb-2">
+                                            <div className="input-group mb-1">
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    placeholder="Role"
+                                                    value={staff.role}
+                                                    onChange={(e) =>
+                                                        handleEditChange ("requiredStaff", editData.requiredStaff.map ((s, i) =>
+                                                            i === index ? {...s, role: e.target.value} : s
+                                                        ))
+                                                    }
+                                                />
+                                                <input
+                                                    type="number"
+                                                    className="form-control"
+                                                    placeholder="Quantity"
+                                                    value={staff.quantity}
+                                                    onChange={(e) =>
+                                                        handleEditChange ("requiredStaff", editData.requiredStaff.map ((s, i) =>
+                                                            i === index ? {...s, quantity: Number (e.target.value)} : s
+                                                        ))
+                                                    }
+                                                />
+                                                <button
+                                                    className="btn btn-danger"
+                                                    onClick={() =>
+                                                        handleEditChange (
+                                                            "requiredStaff",
+                                                            editData.requiredStaff.filter ((_, i) => i !== index)
+                                                        )
+                                                    }
+                                                >
+                                                    Remove
+                                                </button>
+                                            </div>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Required Phases (comma-separated)"
+                                                value={staff.requiredPhases.join (", ")}
+                                                onChange={(e) =>
+                                                    handleEditChange ("requiredStaff", editData.requiredStaff.map ((s, i) =>
+                                                        i === index
+                                                            ? {
+                                                                ...s,
+                                                                requiredPhases: e.target.value.split (",").map ((phase) => phase.trim ())
+                                                            }
+                                                            : s
+                                                    ))
+                                                }
+                                            />
+                                        </div>
+                                    ))}
+                                    <button
+                                        className="btn btn-success mt-2"
+                                        onClick={() =>
+                                            handleEditChange ("requiredStaff", [
+                                                ...editData.requiredStaff,
+                                                {role: "", quantity: 1, requiredPhases: []},
+                                            ])
+                                        }
+                                    >
+                                        Add Staff Member
+                                    </button>
+                                </div>
                             </div>
                             <div className="modal-footer">
                                 <button

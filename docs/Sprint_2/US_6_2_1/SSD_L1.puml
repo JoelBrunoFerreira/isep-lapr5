@@ -1,0 +1,25 @@
+@startuml
+actor Patient
+participant "Presentation UI" as Browser
+participant "<Home View>" as Frontend
+
+Patient -> Browser : Register
+activate Browser
+    Browser -> Frontend: Open Registration Modal
+    activate Frontend
+        Frontend -> Browser : Show Registration Form
+        Browser -> Patient : Show Registration Form
+
+        Patient -> Browser : Provide Registration Information
+        Browser -> Frontend : Submit Registration Details
+       alt Registration Success        
+               Frontend -> Browser : Display success message
+                Frontend -> Browser : Show login modal
+                Browser -> Patient : Display login
+                else Registration Failed
+        Frontend -> Browser : Display error message
+    deactivate Frontend
+Browser -> Patient : Display error message
+deactivate Browser
+    end
+@enduml

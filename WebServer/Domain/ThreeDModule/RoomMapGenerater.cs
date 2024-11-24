@@ -25,7 +25,8 @@ namespace WebServer.Domain.ThreeDModule
 
             // List of room top-left corner positions
             var roomPositions = new List<(int x, int y)>();
-
+            int active = activeRooms;
+            int roomIdentifier;
             // Randomly generate positions for rooms (2x2), avoiding boundaries and overlapping
             var rand = new Random();
             while (roomPositions.Count < numberOfRooms)
@@ -37,23 +38,17 @@ namespace WebServer.Domain.ThreeDModule
                 if (IsSpaceAvailable(map, x, y))
                 {
                     roomPositions.Add((x, y));
-                    int roomIdentifier = rand.Next(1, 5); // Assign identifiers 1-4 for inactive rooms
+                    if (active > 0)
+                    {
+                        roomIdentifier = rand.Next(5, 9);
+                        active--;
+                    }
+                    else
+                    {
+                        roomIdentifier = rand.Next(1, 5); // Assign identifiers 1-4 for inactive rooms
+                    }
                     PlaceRoom(map, x, y, roomIdentifier);
                 }
-            }
-
-            // Activate a subset of rooms
-            var activeRoomIndices = new HashSet<int>();
-            while (activeRoomIndices.Count < activeRooms)
-            {
-                activeRoomIndices.Add(rand.Next(0, roomPositions.Count));
-            }
-
-            foreach (int index in activeRoomIndices)
-            {
-                var (x, y) = roomPositions[index];
-                int activeRoomIdentifier = rand.Next(5, 9); // Assign identifiers 5-8 for active rooms
-                PlaceRoom(map, x, y, activeRoomIdentifier);
             }
 
             return new
@@ -79,10 +74,12 @@ namespace WebServer.Domain.ThreeDModule
                     {
                         map[i][j] = 11;
                     }
-                    if((j== mapSize-1)&&(i%2==0)&&(i!=mapSize-1)){
+                    if ((j == mapSize - 1) && (i % 2 == 0) && (i != mapSize - 1))
+                    {
                         map[i][j] = 14;
                     }
-                    if((i==mapSize-1)&&(j%2!=0)){
+                    if ((i == mapSize - 1) && (j % 2 != 0))
+                    {
                         map[i][j] = 12;
                     }
                 }
@@ -90,8 +87,8 @@ namespace WebServer.Domain.ThreeDModule
 
             // Example paths or special identifiers for inner boundaries
             map[0][5] = 15;
-            map[mapSize-1][1] = 16;
-            map[mapSize-1][9] = 16;
+            map[mapSize - 1][1] = 16;
+            map[mapSize - 1][9] = 16;
         }
 
         // Helper method to check if a 2x2 room fits at position (x, y)
@@ -107,9 +104,40 @@ namespace WebServer.Domain.ThreeDModule
         private static void PlaceRoom(int[][] map, int x, int y, int roomIdentifier)
         {
             map[x][y] = roomIdentifier;
-            map[x + 1][y] = -1;
-            map[x][y + 1] = -1;
-            map[x + 1][y + 1] = -1;
+            switch (roomIdentifier)
+            {
+                case 1:
+                case 5:
+                    map[x + 1][y] = -3;
+                    map[x][y + 1] = -1;
+                    map[x + 1][y + 1] = -3;
+                    break;
+                case 2:
+                case 6:
+                    map[x + 1][y] = -1;
+                    map[x][y + 1] = -3;
+                    map[x + 1][y + 1] = -1;
+                    break;
+                case 3:
+                case 7:
+                    map[x + 1][y] = -3;
+                    map[x][y + 1] = -1;
+                    map[x + 1][y + 1] = -1;
+                    break;
+                case 4:
+                case 8:
+                    map[x + 1][y] = -1;
+                    map[x][y + 1] = -3;
+                    map[x + 1][y + 1] = -3;
+                    break;
+                default:
+                    throw new ArgumentException("Invalid roomIdentifier", nameof(roomIdentifier));
+            }
+
+            /*
+                map[x + 1][y] = -1;
+                map[x][y + 1] = -1;
+                map[x + 1][y + 1] = -1;*/
         }
     }
 }

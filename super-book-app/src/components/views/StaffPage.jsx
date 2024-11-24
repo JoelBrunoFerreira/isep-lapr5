@@ -6,6 +6,7 @@ import Logout from "../auth/Logout.jsx";
 import RequestOperation from "../staff/RequestOperation.jsx";
 import ManageOperationRequisition from "../staff/ManageOperationRequisition.jsx";
 import StaffProfile from "../staff/StaffProfile.jsx";
+import SurgeryRooms from "../staff/SurgeryRoom.jsx";
 
 
 function StaffPage() {
@@ -26,6 +27,8 @@ function StaffPage() {
                 return <ManageOperationRequisition />;
             case 'Surgeries':
                 return "Not implemented yet";
+            case 'Surgery Rooms':
+                return <SurgeryRooms />;
             case 'Delete my account':
                 return "Not implemented yet";
             default:
@@ -59,13 +62,13 @@ function StaffPage() {
                                 onClick={() => handleOptionClick("StaffProfile")}
                             >
                                 <a href="#" className="nav-link text-white">
-                                    {greetStaff ()} Profile <i className="bi bi-person-circle staff-Profile"></i>
+                                    {greetStaff()} Profile <i className="bi bi-person-circle staff-Profile"></i>
                                 </a>
                             </li>
                             {/* Request Operation */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("RequestOperation")}
+                                onClick={() => handleOptionClick("RequestOperation")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Request an Operation <i className="bi bi-journal-check book-operation"></i>
@@ -75,7 +78,7 @@ function StaffPage() {
                             {/* Manage Operations */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("ManageOperations")}
+                                onClick={() => handleOptionClick("ManageOperations")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Manage Operation Requisition <i className="bi bi-gear manage-operations"></i>
@@ -85,17 +88,27 @@ function StaffPage() {
                             {/* Surgeries */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("Surgeries")}
+                                onClick={() => handleOptionClick("Surgeries")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Surgeries <i className="bi bi-bandaid manage-surgeries"></i>
                                 </a>
                             </li>
 
+                             {/* Surgery Rooms */}
+                             <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick("Surgery Rooms")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Surgery Rooms <i className="bi bi-hospital surgery-rooms"></i>
+                                </a>
+                            </li>
+
                             {/* Delete Account */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("Delete my account")}
+                                onClick={() => handleOptionClick("Delete my account")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Delete my account <i className="bi bi-trash delete-account"></i>
@@ -107,8 +120,8 @@ function StaffPage() {
                     {/* Display content */}
                     <div className="col-md-9">
                         <div className="p-3">
-                            <h1 className="text-center main-title">Welcome, {greetStaff () || 'Guest'}!</h1>
-                            {renderContent ()}
+                            <h1 className="text-center main-title">Welcome, {greetStaff() || 'Guest'}!</h1>
+                            {renderContent()}
                         </div>
                     </div>
                 </div>

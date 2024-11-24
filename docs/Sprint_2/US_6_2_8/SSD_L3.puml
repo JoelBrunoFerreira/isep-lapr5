@@ -1,0 +1,35 @@
+@startuml
+actor Admin
+participant "Admin UI" as Browser
+participant "<AdminDashboard View>" as Frontend
+participant "<DeletePatientProfile Component>" as Component
+entity "Backend API" as Backend
+
+Admin -> Browser : Search and select patient profile for deletion
+activate Browser
+    Browser -> Frontend: Open Delete Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Delete Profile Confirmation
+        Browser -> Admin : Display Deletion Confirmation
+
+        Admin -> Browser : Confirm Deletion
+        Browser -> Frontend : Submit Deletion Request
+        Frontend -> Component : deletePatientProfile(profileID)
+
+        activate Component
+            Component -> Backend : validateAndDeletePatientProfile(profileID)
+
+            activate Backend
+                Backend -> Backend : Validate authorization and existence
+                Backend -> Backend : Delete patient profile from database
+                Backend -> Backend : Generate audit log entry
+                Backend --> Component : Deletion success response
+            deactivate Backend
+            Component --> Frontend : Profile deletion success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Delete Profile Modal
+    deactivate Frontend
+    Browser -> Admin : Confirm profile deleted
+deactivate Browser
+@enduml

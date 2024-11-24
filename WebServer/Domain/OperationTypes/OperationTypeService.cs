@@ -1,7 +1,5 @@
 using WebServer.Exceptions;
 
-using WebServer.Exceptions;
-
 namespace WebServer.Domain.OperationTypes
 
 {
@@ -32,8 +30,6 @@ namespace WebServer.Domain.OperationTypes
             var createdOperationType = await _repository.AddOperationType(operationType);
             return OperationTypeMapper.MapToDTO(createdOperationType);
         }
-
-        public async Task<bool> UpdateOperationType(int id, PatchOperationTypeDTO patchOperationTypeDTO)
         public async Task<bool> UpdateOperationType(int id, PatchOperationTypeDTO patchOperationTypeDTO)
         {
             var operationType = await _repository.GetOperationTypeById(id);

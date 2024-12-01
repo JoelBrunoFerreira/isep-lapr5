@@ -6,6 +6,7 @@ function ManageStaff() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     const [staffList, setStaffList] = useState([]);
+    const [searchQuery, setSearchQuery] = useState('');
     const [newStaff, setNewStaff] = useState({
         licenseNumberId: '',
         firstName: '',
@@ -17,6 +18,7 @@ function ManageStaff() {
     const [userExists, setUserExists] = useState(null);
     const [errorMessage, setErrorMessage] = useState('');
     const [showEditModal, setShowEditModal] = useState(false);
+    const [filteredStaff, setFilteredStaff] = useState([]);
     const [editStaff, setEditStaff] = useState(null);
 
     useEffect(() => {
@@ -114,9 +116,29 @@ function ManageStaff() {
         }));
     };
 
+    const handleSearchChange = (e) => {
+        const query = e.target.value.toLowerCase();
+        setSearchQuery(query);
+        const filtered = staffList.filter((staff) =>
+            `${staff.firstName} ${staff.lastName}`.toLowerCase().includes(query) ||
+            staff.email.toLowerCase().includes(query)
+        );
+        setFilteredStaff(filtered);
+    };
+
     return (
         <div className="container">
             <h1>Manage Staff Profile</h1>
+            {/* Search Bar */}
+            <div className="mt-4 mb-3">
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search by name, email"
+                    value={searchQuery}
+                    onChange={handleSearchChange}
+                />
+            </div>
 
             {/* List all staff profiles in the hospital roster */}
             <h2 className="mt-4">Staff Profiles</h2>
@@ -133,7 +155,7 @@ function ManageStaff() {
                 </tr>
                 </thead>
                 <tbody>
-                {staffList.map((staff) => (
+                {(searchQuery ? filteredStaff : staffList).map((staff) => (
                     <tr key={staff.staffId}>
                         <td>{staff.licenseNumberId}</td>
                         <td>{staff.fullName}</td>
@@ -163,6 +185,8 @@ function ManageStaff() {
             </table>
 
             {/* Form to add new Staff profile */}
+            {!searchQuery && (
+                <>
             <h2 className="mt-4">Add New Staff Profile</h2>
             <form onSubmit={handleSubmit}>
                 <div className="row">
@@ -249,6 +273,8 @@ function ManageStaff() {
                     Add Staff
                 </button>
             </form>
+            </>
+            )}
 
             {/* Edit Modal */}
             {showEditModal && (
@@ -261,28 +287,6 @@ function ManageStaff() {
                             </div>
                             <div className="modal-body">
                                 <form>
-                                    <div className="mb-3">
-                                        <label className="form-label">First Name</label>
-                                        <input
-                                            type="text"
-                                            name="firstName"
-                                            value={editStaff.firstName}
-                                            onChange={handleEditInputChange}
-                                            className="form-control"
-                                            required
-                                        />
-                                    </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">Last Name</label>
-                                        <input
-                                            type="text"
-                                            name="lastName"
-                                            value={editStaff.lastName}
-                                            onChange={handleEditInputChange}
-                                            className="form-control"
-                                            required
-                                        />
-                                    </div>
                                     <div className="mb-3">
                                         <label className="form-label">Full Name</label>
                                         <input

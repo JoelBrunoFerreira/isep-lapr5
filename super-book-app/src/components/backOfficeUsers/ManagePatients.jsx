@@ -6,6 +6,7 @@ function ManagePatients() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     const [patients, setPatients] = useState([]);
+    const [searchQuery, setSearchQuery] = useState('');
     const [newPatient, setNewPatient] = useState({
         fullName: '',
         dateOfBirth: '',
@@ -17,6 +18,7 @@ function ManagePatients() {
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [filteredPatients, setFilteredPatients] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);
 
@@ -104,6 +106,17 @@ function ManagePatients() {
         return patchData;
     };
 
+    const handleSearchChange = (e) => {
+        const query = e.target.value.toLowerCase();
+        setSearchQuery(query);
+        const filtered = patients.filter((patient) =>
+            `${patient.firstName} ${patient.lastName}`.toLowerCase().includes(query) ||
+            patient.email.toLowerCase().includes(query) ||
+            patient.medicalRecordNumber.toString().includes(query)
+        );
+        setFilteredPatients(filtered);
+    };
+
     // PATCH changes to WebServer --> Persist data
     const handleEditPatientSubmit = async (event) => {
         event.preventDefault();
@@ -140,6 +153,16 @@ function ManagePatients() {
     return (
         <div className="container">
             <h1>Manage Patients Profile</h1>
+            {/* Search Bar */}
+            <div className="mt-4 mb-3">
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search by name, email or medical record number"
+                    value={searchQuery}
+                    onChange={handleSearchChange}
+                />
+            </div>
 
             {/* List all Patients */}
             <h2 className="mt-4">Existing Patients</h2>
@@ -159,26 +182,29 @@ function ManagePatients() {
                 </tr>
                 </thead>
                 <tbody>
-                {patients.map((patient) => (
+                {(searchQuery ? filteredPatients : patients).map((patient) => (
                     <tr key={patient.medicalRecordNumber}>
                         <td>{patient.medicalRecordNumber}</td>
                         <td>{`${patient.firstName} ${patient.lastName}`}</td>
-                        <td>{new Date (patient.dateOfBirth).toLocaleDateString ()}</td>
+                        <td>{new Date(patient.dateOfBirth).toLocaleDateString()}</td>
                         <td>{patient.gender}</td>
                         <td>{patient.phoneNumber}</td>
                         <td>{patient.email}</td>
                         <td>{patient.emergencyContact}</td>
                         <td>{patient.medicalRecord}</td>
                         <td>
-                            <i className="bi bi-pencil edit-icon"
-                                onClick={() => handleEditClick(patient)}>
-                            </i>
+                            <i
+                                className="bi bi-pencil edit-icon"
+                                aria-label="Edit Patient"
+                                onClick={() => handleEditClick(patient)}
+                            ></i>
                         </td>
                         <td>
-                        <i className="bi bi-trash delete-icon"
-                           aria-label="Delete Patient"
-                           onClick={() => openDeleteModal(patient.medicalRecordNumber)}>
-                            </i>
+                            <i
+                                className="bi bi-trash delete-icon"
+                                aria-label="Delete Patient"
+                                onClick={() => openDeleteModal(patient.medicalRecordNumber)}
+                            ></i>
                         </td>
                     </tr>
                 ))}
@@ -186,99 +212,103 @@ function ManagePatients() {
             </table>
 
             {/* Add New Patient Form */}
-            <h2 className="mt-4">Add New Patient Profile</h2>
-            <form onSubmit={handleAddPatient} className="mt-3">
-                <div className="row">
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="fullName">Full Name</label>
-                        <input
-                            id="fullName"
-                            type="text"
-                            name="fullName"
-                            className="form-control"
-                            value={newPatient.fullName}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="dateOfBirth">Date of Birth</label>
-                        <input
-                            id="dateOfBirth"
-                            type="date"
-                            name="dateOfBirth"
-                            className="form-control"
-                            value={newPatient.dateOfBirth}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="gender">Gender</label>
-                        <select
-                            id="gender"
-                            name="gender"
-                            className="form-control"
-                            value={newPatient.gender}
-                            onChange={handleInputChange}
-                            required
-                        >
-                            <option value="">Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                        </select>
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="phoneNumber">Phone Number</label>
-                        <input
-                            id="phoneNumber"
-                            type="text"
-                            name="phoneNumber"
-                            className="form-control"
-                            value={newPatient.phoneNumber}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="email">Email</label>
-                        <input
-                            id="email"
-                            type="email"
-                            name="email"
-                            className="form-control"
-                            value={newPatient.email}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="emergencyContact">Emergency Contact</label>
-                        <input
-                            id="emergencyContact"
-                            type="text"
-                            name="emergencyContact"
-                            className="form-control"
-                            value={newPatient.emergencyContact}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                    <div className="col-md-6 mb-3">
-                        <label htmlFor="medicalRecord">Medical Record</label>
-                        <input
-                            id="medicalRecord"
-                            type="text"
-                            name="medicalRecord"
-                            className="form-control"
-                            value={newPatient.medicalRecord}
-                            onChange={handleInputChange}
-                            required
-                        />
-                    </div>
-                </div>
-                <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
-            </form>
+            {!searchQuery && (
+                <>
+                    <h2 className="mt-4">Add New Patient Profile</h2>
+                    <form onSubmit={handleAddPatient} className="mt-3">
+                        <div className="row">
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="fullName">Full Name</label>
+                                <input
+                                    id="fullName"
+                                    type="text"
+                                    name="fullName"
+                                    className="form-control"
+                                    value={newPatient.fullName}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="dateOfBirth">Date of Birth</label>
+                                <input
+                                    id="dateOfBirth"
+                                    type="date"
+                                    name="dateOfBirth"
+                                    className="form-control"
+                                    value={newPatient.dateOfBirth}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="gender">Gender</label>
+                                <select
+                                    id="gender"
+                                    name="gender"
+                                    className="form-control"
+                                    value={newPatient.gender}
+                                    onChange={handleInputChange}
+                                    required
+                                >
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="phoneNumber">Phone Number</label>
+                                <input
+                                    id="phoneNumber"
+                                    type="text"
+                                    name="phoneNumber"
+                                    className="form-control"
+                                    value={newPatient.phoneNumber}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="email">Email</label>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    name="email"
+                                    className="form-control"
+                                    value={newPatient.email}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="emergencyContact">Emergency Contact</label>
+                                <input
+                                    id="emergencyContact"
+                                    type="text"
+                                    name="emergencyContact"
+                                    className="form-control"
+                                    value={newPatient.emergencyContact}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="medicalRecord">Medical Record</label>
+                                <input
+                                    id="medicalRecord"
+                                    type="text"
+                                    name="medicalRecord"
+                                    className="form-control"
+                                    value={newPatient.medicalRecord}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
+                    </form>
+                </>
+            )}
 
             {/* Modal to Confirm Deletion */}
             {showDeleteModal && (

@@ -60,9 +60,6 @@ export default class SurgeryFloor {
             this.playerParameters = merger({}, playerData, playerParameters);
             this.lightsParameters = merger({}, lightsData, lightsParameters);
 
-
-
-
             // Create a 3D scene
             this.scene3D = new THREE.Scene();
 

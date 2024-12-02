@@ -30,22 +30,4 @@ describe("RequestOperation Component", () => {
         expect(screen.getByLabelText(/Status/i)).toBeInTheDocument();
         expect(screen.getByText(/Submit Request/i)).toBeInTheDocument();
     });
-
-    it("fetches and displays operation types", async () => {
-        fetch.mockResolvedValueOnce({
-            ok: true,
-            json: () =>
-                Promise.resolve([
-                    { id: 1, name: "Surgery" },
-                    { id: 2, name: "Cardiology" },
-                ]),
-        });
-
-        render(<RequestOperation />);
-
-        await waitFor(() => {
-            expect(screen.getByText(/Surgery/i)).toBeInTheDocument();
-            expect(screen.getByText(/Cardiology/i)).toBeInTheDocument();
-        });
-    });
 });

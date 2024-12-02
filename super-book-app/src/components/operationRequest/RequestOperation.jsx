@@ -4,31 +4,38 @@ function RequestOperation() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     const [patientId, setPatientId] = useState("");
-    const [doctorId, setDoctorId] = useState(0);
+    const [doctorId, setDoctorId] = useState("");
     const [operationTypeId, setOperationTypeId] = useState(0);
     const [operationTypes, setOperationTypes] = useState([]);
+    const [patients, setPatients] = useState([]);
+    const [doctors, setDoctors] = useState([]);
     const [deadLineDate, setDeadLineDate] = useState("");
     const [priority, setPriority] = useState(1);
     const [status, setStatus] = useState(false);
     const [message, setMessage] = useState(null);
 
-    // Fetch operation types from the API
+    // Fetch operation types, patients, and doctors from the API
     useEffect(() => {
-        const fetchOperationTypes = async () => {
+        const fetchData = async () => {
             try {
-                const response = await fetch(`${apiBaseUrl}/operation/type`);
-                if (!response || !response.ok) {
-                    console.log("Failed to fetch operation types");
-                }
-                const data = await response.json();
-                setOperationTypes(data);
+                const operationTypeResponse = await fetch(`${apiBaseUrl}/operation/type`);
+                const patientResponse = await fetch(`${apiBaseUrl}/patient`);
+                const doctorResponse = await fetch(`${apiBaseUrl}/staff`);
+
+                const operationTypesData = await operationTypeResponse.json();
+                const patientsData = await patientResponse.json();
+                const staffData = await doctorResponse.json();
+
+                setOperationTypes(operationTypesData);
+                setPatients(patientsData);
+                setDoctors(staffData.filter(staff => staff.licenseNumberId.startsWith("D")));
             } catch (error) {
-                console.error("Error fetching operation types:", error);
+                console.error("Error fetching data:", error);
             }
         };
 
-        fetchOperationTypes();
-    },[apiBaseUrl]);
+        fetchData();
+    }, [apiBaseUrl]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -69,25 +76,37 @@ function RequestOperation() {
             <form onSubmit={handleSubmit} className="mt-4">
                 <div className="mb-3">
                     <label htmlFor="patientId" className="form-label">Patient ID</label>
-                    <input
-                        type="text"
+                    <select
                         id="patientId"
-                        className="form-control"
+                        className="form-select"
                         value={patientId}
                         onChange={(e) => setPatientId(e.target.value)}
                         required
-                    />
+                    >
+                        <option value="" disabled>Select a patient</option>
+                        {patients.map(patient => (
+                            <option key={patient.medicalRecordNumber} value={patient.medicalRecordNumber}>
+                                {patient.medicalRecordNumber} - {patient.firstName} {patient.lastName}
+                            </option>
+                        ))}
+                    </select>
                 </div>
                 <div className="mb-3">
                     <label htmlFor="doctorId" className="form-label">Doctor ID</label>
-                    <input
-                        type="text"
+                    <select
                         id="doctorId"
-                        className="form-control"
+                        className="form-select"
                         value={doctorId}
                         onChange={(e) => setDoctorId(e.target.value)}
                         required
-                    />
+                    >
+                        <option value="" disabled>Select a doctor</option>
+                        {doctors.map(doctor => (
+                            <option key={doctor.staffId} value={doctor.staffId}>
+                                {doctor.licenseNumberId} - {doctor.fullName}
+                            </option>
+                        ))}
+                    </select>
                 </div>
                 <div className="mb-3">
                     <label htmlFor="operationTypeId" className="form-label">Operation Type</label>
@@ -99,7 +118,7 @@ function RequestOperation() {
                         required
                     >
                         <option value="" disabled>Select an operation type</option>
-                        {operationTypes.map((type) => (
+                        {operationTypes.map(type => (
                             <option key={type.id} value={type.id}>
                                 {type.name}
                             </option>

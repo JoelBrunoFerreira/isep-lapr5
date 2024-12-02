@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
-import ManageOperationRequisition from "../../src/components/staff/ManageOperationRequisition.jsx";
+import ManageOperationRequisition from "../../src/components/operationRequest/ManageOperationRequisition.jsx";
 
 global.fetch = vi.fn();
 

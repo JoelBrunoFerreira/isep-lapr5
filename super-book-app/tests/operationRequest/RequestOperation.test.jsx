@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
-import RequestOperation from "../../src/components/staff/RequestOperation.jsx";
+import RequestOperation from "../../src/components/operationRequest/RequestOperation.jsx";
 
 global.fetch = vi.fn();
 

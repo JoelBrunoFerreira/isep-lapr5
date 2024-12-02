@@ -28,7 +28,7 @@ function RequestOperation() {
         };
 
         fetchOperationTypes();
-    },[]);
+    },[apiBaseUrl]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();

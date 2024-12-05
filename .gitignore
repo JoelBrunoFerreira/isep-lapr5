@@ -82,3 +82,12 @@ PlanningModule/obj/
 
 #3D_Model
 3D
+
+
+# node-server
+# -------------------------
+node-server/node_modules/
+node-server/.vs/
+node-server/.idea/
+noed-server/.idea/.idea.node-server.*/
+node-server/.vscode/

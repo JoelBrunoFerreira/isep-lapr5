@@ -10,7 +10,8 @@ export default ({ app }: { app: express.Application }) => {
    * @TODO Explain why they are here
    */
   app.get('/', (req, res) => {
-    res.send('<h1>This node.js server is powered by the warriors!</h1>');
+    res.send('<h1 style="text-align: center">Welcome</h1>\n' +
+             '<h2 style="text-align: center">This node.js server is powered by the warriors!</h2>');
   })
   app.get('/status', (req, res) => {
     res.status(200).end();

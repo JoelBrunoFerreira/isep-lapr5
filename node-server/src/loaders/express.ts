@@ -9,6 +9,9 @@ export default ({ app }: { app: express.Application }) => {
    * Health Check endpoints
    * @TODO Explain why they are here
    */
+  app.get('/', (req, res) => {
+    res.send('<h1>This node.js server is powered by the warriors!</h1>');
+  })
   app.get('/status', (req, res) => {
     res.status(200).end();
   });
@@ -32,14 +35,14 @@ export default ({ app }: { app: express.Application }) => {
 
   // Middleware that transforms the raw string of req.body into json
   app.use(bodyParser.json());
-  
+
 
 
   // Load API routes
   app.use(config.api.prefix, routes());
 
 
-  
+
   /// catch 404 and forward to error handler
   app.use((req, res, next) => {
     const err = new Error('Not Found');

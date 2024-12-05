@@ -276,25 +276,6 @@
         initialize();
         animate();
     </script>
-    <script>
-        // Listen for Server-Sent Events
-        const eventSource = new EventSource('/events');
-    
-        eventSource.onmessage = (event) => {
-            const data = JSON.parse(event.data);
-            console.log('Received event:', data);
-    
-            // Only refresh on relevant updates
-            if (data.type === 'update') {
-                location.reload();
-            }
-        };
-    
-        eventSource.onerror = () => {
-            console.error('SSE connection error.');
-            eventSource.close();
-        };
-    </script>
 </body>
 
 </html>

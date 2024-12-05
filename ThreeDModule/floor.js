@@ -43,7 +43,7 @@ export default class Floor {
             this.material.roughnessMap = loadedRoughness;
 
             // Log when the roughness texture is loaded
-            console.log('Roughness texture loaded');
+            //console.log('Roughness texture loaded');
         });
 
         // Create a geometry for the floor (plane)

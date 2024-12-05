@@ -75,13 +75,26 @@ PlanningModule/**/appsettings*.json
 # Exclude launchSettings files
 # WebServer/**/launchSettings*.json
 
-
 # .NET Core build folders
 PlanningModule/bin/
 PlanningModule/obj/
 
 #3D_Model
-3D
+# JetBrains IDEs
+ThreeDModule/.idea/
+# VSCode
+ThreeDModule/.vscode/
+# Visual Studio
+ThreeDModule/.vs/
+
+# Exclude Three.js libraries
+ThreeDModule/three.js-master/
+ThreeDModule/lodash/
+ThreeDModule/node_modules/
+
+# compiling folders
+ThreeDModule/bin/
+ThreeDModule/obj/
 
 
 # node-server

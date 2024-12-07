@@ -45,7 +45,7 @@ export default class Player {
         }
 
         this.onProgress = function (url, xhr) {
-            console.log("Resource '" + url + "' " + (100.0 * xhr.loaded / xhr.total).toFixed(0) + "% loaded.");
+            //console.log("Resource '" + url + "' " + (100.0 * xhr.loaded / xhr.total).toFixed(0) + "% loaded.");
         }
 
         this.onError = function (url, error) {

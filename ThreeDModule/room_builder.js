@@ -9,7 +9,7 @@ export class RoomBuilder {
             this[key] = value;
         }
         this.wall = new Wall({ textureUrl: this.description.hospitalWallTextureUrl, textureUrl2: this.description.surgeryWallTextureUrl });
-
+        this.table = null;
         // Create a container for the room
         let room = new THREE.Group();
         const y = 0.5; // Floor height adjustment (for wall and object positioning)
@@ -37,13 +37,19 @@ export class RoomBuilder {
         // Add walls
         this.addWallsToRoom(room, y);
 
-        // Add 3D objects to the room (medical equipment, furniture, etc.)
-        this.add3DObjectsToRoom(room, this.active);
-
-        // Setup raycasting for picking
-        this.setupRaycasting(room);
+        /*/ Add 3D objects to the room (medical equipment, furniture, etc.)
+        this.add3DObjectsToRoom(room, this.active);*/
+        
+        // Add 3D objects to the room and wait for all to load
+        this.add3DObjectsToRoom(room, this.active).then(() => {
+            console.log("All models loaded and added to the room.");
+            // Proceed with further steps, like adding the room to the scene
+        }).catch(error => {
+            console.error("Error loading one or more models:", error);
+        });
 
         return room; // Return the room as an object to be added to the scene
+
     }
 
     addWallsToRoom(room, y) {
@@ -61,8 +67,7 @@ export class RoomBuilder {
             room.add(roomWall);
         });
     }
-
-    add3DObjectsToRoom(room, active) {
+    /*add3DObjectsToRoom(room, active) {
         // Model definitions with path, scale, position, and rotation
         const models = [
             ...(active ? [
@@ -82,51 +87,64 @@ export class RoomBuilder {
                 object.scale.set(model.scale, model.scale, model.scale);
                 object.position.set(model.position.x, model.position.y, model.position.z);
                 object.rotateY(model.rotation);
+
+                // Store the medical table reference and make it pickable
+                if (model.name === 'Medical Table') {
+                    this.table = object.uuid;
+                    console.log(this);
+                    console.log("UUID:", object.uuid);
+                }
                 room.add(object);
 
-                // Store the medical table reference
-                if (model.name === 'Medical Table') {
-                    this.medicalTable = object;
-                    this.pickableObjects.push(this.medicalTable); // Make medical table pickable
-                }
             }, undefined, (error) => {
                 console.error(`Error loading model ${model.name}:`, error);
             });
         });
+    }*/
+    add3DObjectsToRoom(room, active) {
+        const models = [
+            ...(active ? [
+                { path: './models/gltf/patient/scene.gltf', scale: 0.005, position: { x: 0, y: 0.30, z: -0.45 }, rotation: 0, name: 'Patient' },
+                { path: './models/gltf/doctor/scene.gltf', scale: 0.004, position: { x: 0.2, y: 0, z: -0.35 }, rotation: Math.PI + Math.PI / 4, name: 'Doctor' }
+            ] : []),
+            { path: './models/gltf/medical_table/scene.gltf', scale: 0.010, position: { x: 0, y: 0, z: -0.90 }, rotation: Math.PI, name: 'Medical Table' },
+            { path: './models/gltf/heart_monitor/scene.gltf', scale: 0.009, position: { x: -0.5, y: 0.169, z: -0.55 }, rotation: Math.PI + Math.PI / 4, name: 'Heart Monitor' },
+            { path: './models/gltf/scrubbing_sink/scene.gltf', scale: 0.3, position: { x: -1, y: 0, z: 0.5 }, rotation: Math.PI / 2, name: 'Scrubbing Sink' },
+            { path: './models/gltf/trolley/scene.gltf', scale: 0.4, position: { x: 0.55, y: 0, z: -0.2 }, rotation: Math.PI / 3, name: 'Trolley' }
+        ];
+
+        // Create an array to hold promises
+        const loadPromises = models.map(model => {
+            return new Promise((resolve, reject) => {
+                this.gltfLoader.load(
+                    model.path,
+                    (gltfScene) => {
+                        const object = gltfScene.scene;
+                        object.scale.set(model.scale, model.scale, model.scale);
+                        object.position.set(model.position.x, model.position.y, model.position.z);
+                        object.rotateY(model.rotation);
+
+                        // Store the medical table reference and make it pickable
+                        if (model.name === 'Medical Table') {
+                            this.table = object.uuid;
+                            //console.log(this);
+                            //console.log("UUID:", object.uuid);
+                        }
+                        room.add(object);
+                        resolve(); // Resolve when the model is added to the room
+                    },
+                    undefined,
+                    (error) => {
+                        console.error(`Error loading model ${model.name}:`, error);
+                        reject(error); // Reject on error
+                    }
+                );
+            });
+        });
+
+        // Return a promise that resolves when all models are loaded
+        return Promise.all(loadPromises);
     }
 
-    // Raycasting setup
-    setupRaycasting(room) {
-        this.raycaster = new THREE.Raycaster();
-        this.mouse = new THREE.Vector2();
-        this.pickableObjects = []; // Array to hold objects that can be picked
 
-        // Listen for mouse click
-        window.addEventListener('click', this.onClick.bind(this), false);
-    }
-
-    onClick(event) {
-        // Calculate mouse position in normalized device coordinates
-        this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-        this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-        // Update the raycaster
-        this.raycaster.update();
-        this.raycaster.ray.origin.copy(camera.position);
-        this.raycaster.ray.direction.set(this.mouse.x, this.mouse.y, 1).unproject(camera).sub(camera.position).normalize();
-
-        // Check if we intersect with any pickable objects
-        const intersects = this.raycaster.intersectObjects(this.pickableObjects);
-
-        if (intersects.length > 0) {
-            const intersectedObject = intersects[0].object;
-
-            // Check if the object clicked is the medical table
-            if (intersectedObject === this.medicalTable) {
-                // Trigger interaction (e.g., change color to red)
-                this.medicalTable.material.color.set(0xff0000);  // Red color
-                console.log('Medical table clicked!');
-            }
-        }
-    }
 }

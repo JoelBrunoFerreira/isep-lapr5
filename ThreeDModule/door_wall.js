@@ -84,7 +84,7 @@ export default class DoorWall {
             gltfScene.scale.set(0.0031, 0.00261, 0.0025);
             gltfScene.rotateY(Math.PI);
             this.object.add(gltfScene);
-            console.log("Model loaded successfully");
+            //console.log("Model loaded successfully");
         });
     }
 

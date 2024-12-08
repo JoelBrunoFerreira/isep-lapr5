@@ -8,14 +8,14 @@ namespace WebServer.Infrastructure;
 
 public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build User Table
 {
-    
+
     // Constructor
     // -------------------------------------
     public ApplicationDbContext(DbContextOptions dbContextOptions) : base(dbContextOptions)
     {
         // Empty constructor to allow instantiation
     }
-    
+
     // Will create DB with the following tables
     // The name of the Table will be the name -> Examples
     public DbSet<Domain.Example.Example> Examples { get; set; }
@@ -30,6 +30,7 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
 
     public DbSet<Domain.OperationTypes.RequiredStaff> RequiredStaff { get; set; }
     public DbSet<Domain.OperationTypes.StaffRequirement> StaffRequirements { get; set; }
+    public DbSet<Domain.SurgeryTypes.SurgeryType> SurgeryTypes { get; set; }
 
     public DbSet<LoginAttempt> LoginAttempts { get; set; }
 
@@ -70,7 +71,7 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
 
         builder.Entity<LoginAttempt>()
             .HasIndex(l => l.Email);
-            
+
         builder.Entity<LoginAttempt>()
             .HasIndex(l => l.Timestamp);
     }
@@ -90,6 +91,6 @@ public class ApplicationDbContext : IdentityDbContext<User>  // <-- Will build U
     // 3) After implement Identity Roles... you need to run the following
     // $ dotnet ef migrations add SeedRoles
     // $ dotnet ef database update
-    
-    
+
+
 }

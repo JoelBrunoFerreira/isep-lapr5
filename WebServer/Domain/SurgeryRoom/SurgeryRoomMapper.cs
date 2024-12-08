@@ -8,7 +8,7 @@ public static class AvailabilitySlotMapper
         return new SurgeryRoomDto
         {
             RoomNumberId = surgeryRoomModel.RoomNumberId,
-            RoomType = surgeryRoomModel.RoomType,
+            SurgeryTypeId = surgeryRoomModel.SurgeryTypeId,
             Capacity = surgeryRoomModel.Capacity,
             Equipment = surgeryRoomModel.Equipment,
             CurrentStatus = surgeryRoomModel.CurrentStatus,
@@ -21,7 +21,7 @@ public static class AvailabilitySlotMapper
     {
         return new SurgeryRoom
         {
-            RoomType = surgeryRoomDto.RoomType,
+            SurgeryTypeId = surgeryRoomDto.SurgeryTypeId,
             Capacity = surgeryRoomDto.Capacity,
             Equipment = surgeryRoomDto.Equipment,
             CurrentStatus = CurrentStatus.Available,

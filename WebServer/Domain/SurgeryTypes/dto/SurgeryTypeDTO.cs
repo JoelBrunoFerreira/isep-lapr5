@@ -7,7 +7,7 @@ public class SurgeryTypeDTO
     public int? SurgeryTypeId{ get; set; }
     
     [Required]
-    [RegularExpression("^[a-zA-Z0-9-]{1,8}$", ErrorMessage = "InternalCode must be 1 to 8 characters long and only contain letters, numbers, or '-'.")]
+    [RegularExpression("^[a-zA-Z0-9-]{8}$", ErrorMessage = "InternalCode must be 8 characters long and only contain letters, numbers, or '-'.")]
     public string InternalCode { get; set; } = string.Empty;
 
     [Required]

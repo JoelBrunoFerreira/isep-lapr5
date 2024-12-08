@@ -5,7 +5,7 @@ using WebServer.Domain.SurgeryTypes;
 
 namespace WebServer.Controllers;
 
-[Route("api/v1/surgerytype")]
+[Route("api/v1/roomtype")]
 [ApiController]
 public class SurgeryTypeController : ControllerBase
 {

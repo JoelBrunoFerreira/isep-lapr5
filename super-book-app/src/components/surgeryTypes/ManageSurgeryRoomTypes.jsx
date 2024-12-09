@@ -196,8 +196,7 @@ function ManageSurgeryRoomTypes() {
                                             type="text"
                                             className="form-control"
                                             value={editSurgeryType.internalCode}
-                                            onChange={(e) =>
-                                                setEditSurgeryType({ ...editSurgeryType, internalCode: e.target.value })
+                                            onChange={(e) => setEditSurgeryType({ ...editSurgeryType, internalCode: e.target.value })
                                             }
                                         />
                                         <label>Designation</label>
@@ -205,8 +204,7 @@ function ManageSurgeryRoomTypes() {
                                             type="text"
                                             className="form-control"
                                             value={editSurgeryType.designation}
-                                            onChange={(e) =>
-                                                setEditSurgeryType({ ...editSurgeryType, designation: e.target.value })
+                                            onChange={(e) => setEditSurgeryType({ ...editSurgeryType, designation: e.target.value })
                                             }
                                         />
                                         <label>Description</label>
@@ -214,8 +212,7 @@ function ManageSurgeryRoomTypes() {
                                             type="text"
                                             className="form-control"
                                             value={editSurgeryType.description}
-                                            onChange={(e) =>
-                                                setEditSurgeryType({ ...editSurgeryType, description: e.target.value })
+                                            onChange={(e) => setEditSurgeryType({ ...editSurgeryType, description: e.target.value })
                                             }
                                         />
                                     </div>

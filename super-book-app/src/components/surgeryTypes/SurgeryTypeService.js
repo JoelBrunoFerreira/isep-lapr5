@@ -11,12 +11,8 @@ export class SurgeryTypeService {
         return await SurgeryTypeRepository.create(surgeryType);
     }
 
-    static async editSurgeryType(id, originalData, updatedData) {
-        const patchData = this.preparePatchData(originalData, updatedData);
-        if (Object.keys(patchData).length > 0) {
-            return await SurgeryTypeRepository.update(id, patchData);
-        }
-        throw new Error('No changes detected.');
+    static async editSurgeryType(id, updatedData) {
+        return await SurgeryTypeRepository.update(id, updatedData);
     }
 
     static async deleteSurgeryType(id) {

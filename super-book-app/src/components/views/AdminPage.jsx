@@ -8,6 +8,7 @@ import ManageAccounts from "../backOfficeUsers/ManageAccounts.jsx";
 import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
+import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
@@ -31,7 +32,7 @@ function AdminPage() {
             case 'Manage Operation Types':
                 return <ManageOperationTypes />;
             case 'Add Surgery Room':
-                return <AddOperationType />;
+                return <ManageSurgeryRooms />;
             case 'Manage Surgery Room Types':
                 return <ManageSurgeryRoomTypes />;
             default:

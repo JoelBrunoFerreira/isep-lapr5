@@ -1,21 +1,58 @@
 import { useState, useEffect } from 'react';
+import { SurgeryTypeService } from '../surgeryTypes/SurgeryTypeService';
+import axios from 'axios';
 
 function ManageSurgeryRooms() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     const [formData, setFormData] = useState({
-        name: "",
-        anaesthesiaPreparationDuration: "",
-        surgeryProcessDuration: "",
-        cleaningDuration: "",
-        isActive: true,
-        requiredStaff: [
-            { role: "", quantity: 0, requiredPhases: "" },
-        ],
+        surgeryTypeId: "",
+        capacity: "",
+        surgeryTypeDesignation: "",
+        hasEquipment: true
     });
 
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
+    const [surgeryRoomTypes, setSurgeryRoomTypes] = useState([]);
+
+    const [surgeryRooms, setSurgeryRooms] = useState([]);
+    const [selectedSurgeryRoomId, setSelectedSurgeryRoomId] = useState(null);
+
+    useEffect(() => {
+        loadSurgeryTypes();
+    }, []);
+
+    useEffect(() => {
+        loadSurgeryRooms();
+    }, []);
+
+    const loadSurgeryTypes = async () => {
+        try {
+            const types = await SurgeryTypeService.fetchSurgeryTypes();
+            setSurgeryRoomTypes(types);
+        } catch (error) {
+            console.error('Error fetching surgery types:', error);
+            setErrorMessage("Failed to fetch surgery types. Please try again.");
+        }
+    };
+
+    const loadSurgeryRooms = async () => {
+        try {
+            const response = await axios.get(`${apiBaseUrl}/room`);
+            const roomsWithDesignations = response.data.map((room) => {
+                const surgeryType = surgeryRoomTypes.find(type => type.surgeryTypeId === room.surgeryTypeId);
+                return {
+                    ...room,
+                    surgeryTypeDesignation: surgeryType?.designation || "Unknown Type"
+                };
+            });
+            setSurgeryRooms(roomsWithDesignations);
+        } catch (error) {
+            console.error('Error fetching surgery rooms:', error);
+            setErrorMessage("Failed to fetch surgery rooms. Please try again.");
+        }
+    };
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -28,83 +65,66 @@ function ManageSurgeryRooms() {
     const handleCheckboxChange = (e) => {
         setFormData((prevData) => ({
             ...prevData,
-            isActive: e.target.checked,
+            hasEquipment: e.target.checked
         }));
     };
 
-    const handleStaffChange = (index, field, value) => {
-        setFormData((prevData) => {
-            const updatedStaff = [...prevData.requiredStaff];
-            updatedStaff[index][field] = value;
-            return { ...prevData, requiredStaff: updatedStaff };
-        });
-    };
-
-    const handleAddStaff = () => {
-        setFormData((prevData) => ({
-            ...prevData,
-            requiredStaff: [
-                ...prevData.requiredStaff,
-                { role: "", quantity: 0, requiredPhases: "" },
-            ],
-        }));
-    };
-
-    const handleRemoveStaff = (index) => {
-        setFormData((prevData) => ({
-            ...prevData,
-            requiredStaff: prevData.requiredStaff.filter((_, i) => i !== index),
-        }));
-    };
-
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const transformedData = {
-            ...formData,
-            requiredStaff: formData.requiredStaff.map((staff) => ({
-                ...staff,
-                requiredPhases: staff.requiredPhases
-                    .split(",")
-                    .map((phase) => phase.trim())
-                    .filter((phase) => phase !== "" && !isNaN(phase))
-                    .map((phase) => parseInt(phase, 10)),
-            })),
-        };
-
-        fetch(`${apiBaseUrl}/operation/type`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(transformedData),
-        })
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Error when trying to add operation type");
-                }
-                return response.json();
-            })
-            .then(() => {
-                setSuccessMessage("Operation type added successfully!");
-                setErrorMessage("");
-                // Reset form
-                setFormData({
-                    name: "",
-                    anaesthesiaPreparationDuration: "",
-                    surgeryProcessDuration: "",
-                    cleaningDuration: "",
-                    isActive: true,
-                    requiredStaff: [{ role: "", quantity: 0, requiredPhases: "" }],
-                });
-            })
-            .catch((error) => {
-                setErrorMessage(error.message);
-                setSuccessMessage("");
+        try {
+            const response = await fetch(`${apiBaseUrl}/room`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
             });
+
+            if (!response.ok) {
+                throw new Error("Error when trying to add surgery room.");
+            }
+
+            setSuccessMessage("Surgery room added successfully!");
+            setErrorMessage("");
+            setFormData({
+                surgeryTypeId: "",
+                capacity: "",
+                hasEquipment: true
+            });
+            loadSurgeryRooms();
+        } catch (error) {
+            setErrorMessage(error.message);
+            setSuccessMessage("");
+        }
     };
 
     return (
         <div className="container mt-4">
-            <h2 className="mb-4">Add Operation Type</h2>
+            {/* List */}
+            <h2 className="mt-4">Surgery Rooms</h2>
+            <table className="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Surgery Type</th>
+                        <th>Capacity</th>
+                        <th>Equipment</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {surgeryRooms.map((room) => (
+                        <tr key={room.roomNumberId}>
+                            <td>{room.surgeryTypeDesignation || "Unknown Type"}</td>
+                            <td>{room.capacity}</td>
+                            <td>{room.hasEquipment ? "No" : "Yes"}</td>
+                            <td>{room.currentStatus || "Inactive"}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+
+
+
+            <h2 className="mb-4">Add Surgery Room</h2>
 
             {/* Display success or error messages */}
             {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
@@ -112,127 +132,49 @@ function ManageSurgeryRooms() {
 
             <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                    <label htmlFor="name" className="form-label">Name</label>
-                    <input
-                        id="name"
-                        type="text"
-                        name="name"
-                        className="form-control"
-                        value={formData.name}
+                    <label htmlFor="surgeryTypeId" className="form-label">Surgery Type</label>
+                    <select
+                        id="surgeryTypeId"
+                        name="surgeryTypeId"
+                        className="form-select"
+                        value={formData.surgeryTypeId}
                         onChange={handleInputChange}
                         required
-                    />
+                    >
+                        <option value="" disabled>Select a surgery type</option>
+                        {surgeryRoomTypes.map((type) => (
+                            <option key={type.surgeryTypeId} value={type.surgeryTypeId}>
+                                {type.designation}
+                            </option>
+                        ))}
+                    </select>
                 </div>
                 <div className="mb-3">
-                    <label htmlFor="anaesthesiaPreparationDuration" className="form-label">Anesthesia Preparation Duration (min)</label>
+                    <label htmlFor="capacity" className="form-label">Capacity</label>
                     <input
-                        id="anaesthesiaPreparationDuration"
+                        id="capacity"
                         type="number"
-                        name="anaesthesiaPreparationDuration"
+                        name="capacity"
                         className="form-control"
-                        value={formData.anaesthesiaPreparationDuration}
+                        value={formData.capacity}
                         onChange={handleInputChange}
                         required
                     />
                 </div>
-                <div className="mb-3">
-                    <label htmlFor="surgeryProcessDuration" className="form-label">Surgery Process Duration (min)</label>
-                    <input
-                        id="surgeryProcessDuration"
-                        type="number"
-                        name="surgeryProcessDuration"
-                        className="form-control"
-                        value={formData.surgeryProcessDuration}
-                        onChange={handleInputChange}
-                        required
-                    />
-                </div>
-                <div className="mb-3">
-                    <label htmlFor="cleaningDuration" className="form-label">Cleaning Duration (min)</label>
-                    <input
-                        id="cleaningDuration"
-                        type="number"
-                        name="cleaningDuration"
-                        className="form-control"
-                        value={formData.cleaningDuration}
-                        onChange={handleInputChange}
-                        required
-                    />
-                </div>
+
                 <div className="mb-3 form-check">
                     <input
                         type="checkbox"
-                        id="isActive"
+                        id="hasEquipment"
                         className="form-check-input"
-                        checked={formData.isActive}
+                        checked={formData.hasEquipment}
                         onChange={handleCheckboxChange}
                     />
-                    <label htmlFor="isActive" className="form-check-label">Is Active</label>
+                    <label htmlFor="hasEquipment" className="form-check-label">Has Equipment</label>
                 </div>
 
-                <div>
-                    <h5>Required Staff</h5>
-                    {formData.requiredStaff.map ((staff, index) => (
-                        <div key={index} className="border p-3 mb-3">
-                            <div className="mb-2">
-                                <label htmlFor="role" className="form-label">Role</label>
-                                <input
-                                    id="role"
-                                    type="text"
-                                    className="form-control"
-                                    value={staff.role}
-                                    onChange={(e) =>
-                                        handleStaffChange (index, "role", e.target.value)
-                                    }
-                                    required
-                                />
-                            </div>
-                            <div className="mb-2">
-                                <label htmlFor="quantity" className="form-label">Quantity</label>
-                                <input
-                                    id="quantity"
-                                    type="number"
-                                    className="form-control"
-                                    value={staff.quantity}
-                                    onChange={(e) =>
-                                        handleStaffChange (index, "quantity", parseInt (e.target.value, 10))
-                                    }
-                                    required
-                                />
-                            </div>
-                            <div className="mb-2">
-                                <label htmlFor="requiredPhases" className="form-label">Required Phases (comma-separated)</label>
-                                <input
-                                    id="requiredPhases"
-                                    type="text"
-                                    className="form-control"
-                                    value={staff.requiredPhases}
-                                    onChange={(e) =>
-                                        handleStaffChange (index, "requiredPhases", e.target.value)
-                                    }
-                                    placeholder="Ex: 1, 2, 3"
-                                />
-                            </div>
-                            <button
-                                type="button"
-                                className="btn btn-danger"
-                                onClick={() => handleRemoveStaff (index)}
-                            >
-                                Remove Staff
-                            </button>
-                        </div>
-                    ))}
-                    <button
-                        type="button"
-                        className="btn btn-primary"
-                        onClick={handleAddStaff}
-                    >
-                        Add Staff
-                    </button>
-                </div>
-
-                <div className="mb-2 me-auto text-end">
-                    <button type="submit" className="btn btn-success p-2">Add Operation Type</button>
+                <div className="mb-2 text-end">
+                    <button type="submit" className="btn btn-success p-2">Create Room</button>
                 </div>
             </form>
         </div>

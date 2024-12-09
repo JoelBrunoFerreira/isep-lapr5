@@ -38,9 +38,41 @@ public class SurgeryTypeService : ISurgeryTypeService
     // -------------------------------------------------------------
     public async Task<SurgeryTypeDTO> CreateAsync(SurgeryTypeDTO dto)
     {
-        var surgeryType = dto.ToSurgeryTypeFromDTO();
-        var createdSurgeryType = await _surgeryTypeRepository.CreateAsync(surgeryType);
-        return createdSurgeryType.ToSurgeryTypeDTO();
+
+        bool unique = !await _surgeryTypeRepository.SurgeryTypeICExists(dto.InternalCode);
+        if (unique)
+        {
+            var surgeryType = dto.ToSurgeryTypeFromDTO();
+            //Confirm if InternalCode is unique:
+            var createdSurgeryType = await _surgeryTypeRepository.CreateAsync(surgeryType);
+            return createdSurgeryType.ToSurgeryTypeDTO();
+        }
+        throw new ArgumentException("Internal Code must be unique.");
+    }
+
+    //PATCH
+    public async Task<SurgeryTypeDTO?> PatchAsync(int id, SurgeryTypeDTO dto)
+    {
+        if (dto == null)
+        {
+            throw new ArgumentNullException(nameof(dto), "Patch data cannot be null.");
+        }
+
+        // Retrieve the existing patient before applying patches
+        var patch = new SurgeryType
+        {
+            InternalCode = dto.InternalCode,
+            Designation = dto.Designation,
+            Description = dto.Description
+        };
+        // Apply patches
+        var patchedSurgeryType = await _surgeryTypeRepository.PatchAsync(id, patch);
+
+        if (patchedSurgeryType == null)
+        {
+            throw new KeyNotFoundException($"Surgery Type with ID '{id}' not found.");
+        }
+        return patchedSurgeryType.ToSurgeryTypeDTO();
     }
 
     // DELETE

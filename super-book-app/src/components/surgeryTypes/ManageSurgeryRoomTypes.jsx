@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { SurgeryTypeService } from './SurgeryTypeService';
 
 function ManageSurgeryRoomTypes() {
-    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-
     const [surgeryTypes, setSurgeryTypes] = useState([]);
+    const [filteredSurgeryTypes, setFilteredSurgeryTypes] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [newSurgeryType, setNewSurgeryType] = useState({
         internalCode: '',
@@ -13,132 +12,80 @@ function ManageSurgeryRoomTypes() {
     });
     const [editSurgeryType, setEditSurgeryType] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-    const [filteredSurgeryTypes, setFilteredSurgeryTypes] = useState([]);
-    const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [selectedSurgeryType, setSelectedSurgeryType] = useState(null);
+    const [selectedSurgeryTypeId, setSelectedSurgeryTypeId] = useState(null);
 
+    // Fetch surgery types on mount
     useEffect(() => {
-        fetchSurgeryTypes();
+        loadSurgeryTypes();
     }, []);
 
-    const fetchSurgeryTypes = async () => {
+    const loadSurgeryTypes = async () => {
         try {
-            const response = await axios.get(`${apiBaseUrl}/roomtype`);
-            setSurgeryTypes(response.data);
+            const types = await SurgeryTypeService.fetchSurgeryTypes();
+            setSurgeryTypes(types);
         } catch (error) {
-            console.error('Error on get surgeryTypes:', error);
+            console.error('Error fetching surgery types:', error);
         }
     };
 
-    const handleAddSurgeryType = async (event) => {
-        event.preventDefault();
+    const handleAddSurgeryType = async (e) => {
+        e.preventDefault();
         try {
-            await axios.post(`${apiBaseUrl}/roomtype`, newSurgeryType);
-            await fetchSurgeryTypes();
-            setNewSurgeryType({
-                internalCode: '',
-                designation: '',
-                description: ''
-            });
+            await SurgeryTypeService.addSurgeryType(newSurgeryType);
+            setNewSurgeryType({ internalCode: '', designation: '', description: '' });
+            loadSurgeryTypes();
         } catch (error) {
-            console.error('Error on adding new surgeryTypes:', error);
+            console.error('Error adding surgery type:', error);
         }
     };
 
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setNewSurgeryType({ ...newSurgeryType, [name]: value });
-    };
-
-    const openDeleteModal = (surgeryTypeId) => {
-        setSelectedSurgeryType(surgeryTypeId);
-        setShowDeleteModal(true);
-    };
-
-    const closeDeleteModal = () => {
-        setShowDeleteModal(false);
-        setSelectedSurgeryType(null);
-    };
-
-    const handleDeleteSurgeryType = async () => {
+    const handleEditSurgeryType = async (e) => {
+        e.preventDefault();
         try {
-            await axios.delete(`${apiBaseUrl}/roomtype/${selectedSurgeryType}`);
-            await fetchSurgeryTypes();
-            closeDeleteModal();
+            await SurgeryTypeService.editSurgeryType(
+                editSurgeryType.surgeryTypeId,
+                editSurgeryType
+            );
+            setIsEditModalOpen(false); // Close the modal
+            loadSurgeryTypes(); // Refresh the list
         } catch (error) {
-            console.error('Error when trying to delete surgeryTypes:', error);
+            console.error('Error editing surgery type:', error);
         }
     };
-
-    const handleEditClick = (surgeryType) => {
-        setEditSurgeryType({ ...surgeryType });
+    const handleCloseEditModal = () => {
+        setIsEditModalOpen(false);
+        setEditSurgeryType(null); // Clear the edit state
+    };
+    const openEditModal = (surgeryType) => {
+        setEditSurgeryType(surgeryType);
         setIsEditModalOpen(true);
     };
-
-    const handleCloseEditModal = () => {
-        setEditSurgeryType(null);
-        setIsEditModalOpen(false);
-    };
-
-    const handleEditInputChange = (e) => {
-        const { name, value } = e.target;
-        setEditSurgeryType({ ...editSurgeryType, [name]: value });
-    };
-
-    // Prepare data before PATCH --> Compare old state = original data with new state = new data
-    const preparePatchData = (originalData, updatedData) => {
-        const patchData = {};
-        for (const key in updatedData) {
-            if (originalData[key] !== updatedData[key]) {
-                patchData[key] = updatedData[key];
-            }
+    const handleDeleteSurgeryType = async () => {
+        try {
+            await SurgeryTypeService.deleteSurgeryType(selectedSurgeryTypeId);
+            setSelectedSurgeryTypeId(null);
+            loadSurgeryTypes();
+        } catch (error) {
+            console.error('Error deleting surgery type:', error);
         }
-        return patchData;
     };
 
-    const handleSearchChange = (e) => {
+    const handleSearch = (e) => {
         const query = e.target.value.toLowerCase();
         setSearchQuery(query);
-
-        const filtered = surgeryTypes.filter((surgeryType) =>
-            surgeryType.internalCode.toLowerCase().includes(searchQuery) ||
-            surgeryType.designation.toLowerCase().includes(searchQuery) ||
-            surgeryType.description.toLowerCase().includes(searchQuery)
+        setFilteredSurgeryTypes(
+            surgeryTypes.filter(type =>
+                type.internalCode.toLowerCase().includes(query) ||
+                type.designation.toLowerCase().includes(query) ||
+                type.description.toLowerCase().includes(query)
+            )
         );
-
-        setFilteredSurgeryTypes(filtered);
-    };
-    // PATCH changes to WebServer --> Persist data
-    const handleEditSurgeryTypeSubmit = async (event) => {
-        event.preventDefault();
-
-        const updatedSurgeryTypeData = {
-            ...editSurgeryType
-        };
-
-        const patchData = preparePatchData(
-            surgeryTypes.find(p => p.surgeryTypeId === editSurgeryType.surgeryTypeId),
-            updatedSurgeryTypeData
-        );
-
-        if (Object.keys(patchData).length === 0) {
-            alert("No changes detected");
-            handleCloseEditModal();
-            return;
-        }
-
-        try {
-            await axios.patch(`${apiBaseUrl}/roomtype/${editSurgeryType.surgeryTypeId}`, patchData);
-            await fetchSurgeryTypes();
-            handleCloseEditModal();
-        } catch (error) {
-            console.error('Error updating surgeryTypes:', error);
-        }
     };
 
     return (
         <div className="container">
-            <h1>Manage SurgeryTypes Profile</h1>
+            <h1>Manage Surgery Types</h1>
+
             {/* Search Bar */}
             <div className="mt-4 mb-3">
                 <input
@@ -146,10 +93,11 @@ function ManageSurgeryRoomTypes() {
                     className="form-control"
                     placeholder="Search by internal code, designation or description"
                     value={searchQuery}
-                    onChange={handleSearchChange}
+                    onChange={handleSearch}
                 />
             </div>
-            {/* List surgeryTypes */}
+
+            {/* List */}
             <h2 className="mt-4">Existing Surgery Types</h2>
             <table className="table table-striped mt-3">
                 <thead>
@@ -161,21 +109,21 @@ function ManageSurgeryRoomTypes() {
                 </thead>
                 <tbody>
                     {(searchQuery ? filteredSurgeryTypes : surgeryTypes).map((surgeryType) => (
-                        <tr key={surgeryType.internalCode}>
+                        <tr key={surgeryType.surgeryTypeId}>
                             <td>{surgeryType.internalCode}</td>
                             <td>{surgeryType.designation}</td>
                             <td>{surgeryType.description}</td>
                             <td>
                                 <i
                                     className="bi bi-pencil edit-icon"
-                                    onClick={() => handleEditClick(surgeryType)}
+                                    onClick={() => openEditModal(surgeryType)}
                                 ></i>
                             </td>
                             <td>
                                 <i
                                     className="bi bi-trash delete-icon"
                                     aria-label="Delete SurgeryType"
-                                    onClick={() => openDeleteModal(surgeryType.surgeryTypeId)}
+                                    onClick={() => setSelectedSurgeryTypeId(surgeryType.surgeryTypeId)}
                                 ></i>
                             </td>
                         </tr>
@@ -197,7 +145,7 @@ function ManageSurgeryRoomTypes() {
                                     name="internalCode"
                                     className="form-control"
                                     value={newSurgeryType.internalCode}
-                                    onChange={handleInputChange}
+                                    onChange={(e) => setNewSurgeryType({ ...newSurgeryType, internalCode: e.target.value })}
                                     required
                                 />
                             </div>
@@ -209,7 +157,7 @@ function ManageSurgeryRoomTypes() {
                                     name="designation"
                                     className="form-control"
                                     value={newSurgeryType.designation}
-                                    onChange={handleInputChange}
+                                    onChange={(e) => setNewSurgeryType({ ...newSurgeryType, designation: e.target.value })}
                                     required
                                 />
                             </div>
@@ -221,7 +169,7 @@ function ManageSurgeryRoomTypes() {
                                     name="description"
                                     className="form-control"
                                     value={newSurgeryType.description}
-                                    onChange={handleInputChange}
+                                    onChange={(e) => setNewSurgeryType({ ...newSurgeryType, description: e.target.value })}
                                     required
                                 />
                             </div>
@@ -231,20 +179,75 @@ function ManageSurgeryRoomTypes() {
                 </>
             )}
 
+            {/* Modal to Edit surgeryTypes */}
+            <div className={`modal ${isEditModalOpen ? 'show' : 'hide'}`} style={{ display: isEditModalOpen ? 'block' : 'none' }}>
+                {isEditModalOpen && editSurgeryType && (
+                    <div className="modal show" style={{ display: 'block' }}>
+                        <div className="modal-dialog">
+                            <div className="modal-content">
+                                <div className="modal-header">
+                                    <h5 className="modal-title">Edit SurgeryType</h5>
+                                    <button type="button" className="btn-close" onClick={handleCloseEditModal}></button>
+                                </div>
+                                <form onSubmit={handleEditSurgeryType}>
+                                    <div className="modal-body">
+                                        <label>Internal Code</label>
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={editSurgeryType.internalCode}
+                                            onChange={(e) =>
+                                                setEditSurgeryType({ ...editSurgeryType, internalCode: e.target.value })
+                                            }
+                                        />
+                                        <label>Designation</label>
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={editSurgeryType.designation}
+                                            onChange={(e) =>
+                                                setEditSurgeryType({ ...editSurgeryType, designation: e.target.value })
+                                            }
+                                        />
+                                        <label>Description</label>
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={editSurgeryType.description}
+                                            onChange={(e) =>
+                                                setEditSurgeryType({ ...editSurgeryType, description: e.target.value })
+                                            }
+                                        />
+                                    </div>
+                                    <div className="modal-footer">
+                                        <button type="button" className="btn btn-secondary" onClick={handleCloseEditModal}>
+                                            Close
+                                        </button>
+                                        <button type="submit" className="btn btn-primary">
+                                            Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+
             {/* Modal to Confirm Deletion */}
-            {showDeleteModal && (
+            {selectedSurgeryTypeId && (
                 <div className="modal show" style={{ display: 'block' }}>
                     <div className="modal-dialog">
                         <div className="modal-content">
                             <div className="modal-header">
                                 <h5 className="modal-title">Confirm Delete</h5>
-                                <button type="button" className="btn-close" onClick={closeDeleteModal}></button>
+                                <button type="button" className="btn-close" onClick={handleDeleteSurgeryType}></button>
                             </div>
                             <div className="modal-body">
                                 <p>Are you sure you want to delete this SurgeryType profile?</p>
                             </div>
                             <div className="modal-footer">
-                                <button type="button" className="btn btn-secondary" onClick={closeDeleteModal}>
+                                <button type="button" className="btn btn-secondary" onClick={() => setSelectedSurgeryTypeId(null)}>
                                     Cancel
                                 </button>
                                 <button type="button" aria-label="Confirm Delete" className="btn btn-danger" onClick={handleDeleteSurgeryType}>
@@ -255,59 +258,8 @@ function ManageSurgeryRoomTypes() {
                     </div>
                 </div>
             )}
-
-            {/* Modal to Edit surgeryTypes */}
-            {isEditModalOpen && editSurgeryType && (
-                <div className="modal show" style={{ display: 'block' }}>
-                    <div className="modal-dialog">
-                        <div className="modal-content">
-                            <div className="modal-header">
-                                <h5 className="modal-title">Edit SurgeryType</h5>
-                                <button type="button" className="btn-close" onClick={handleCloseEditModal}></button>
-                            </div>
-                            <form onSubmit={handleEditSurgeryTypeSubmit}>
-                                <div className="modal-body">
-                                    <label>Internal Code</label>
-                                    <input
-                                        type="text"
-                                        name="internalCode"
-                                        className="form-control"
-                                        value={editSurgeryType.internalCode}
-                                        onChange={handleEditInputChange}
-                                        required
-                                    />
-                                    <label>Designation</label>
-                                    <input
-                                        type="text"
-                                        name="designation"
-                                        className="form-control"
-                                        value={editSurgeryType.designation}
-                                        onChange={handleEditInputChange}
-                                    />
-                                    <label>Description</label>
-                                    <input
-                                        type="text"
-                                        name="description"
-                                        className="form-control"
-                                        value={editSurgeryType.description}
-                                        onChange={handleEditInputChange}
-                                        required
-                                    />
-                                </div>
-                                <div className="modal-footer">
-                                    <button type="button" className="btn btn-secondary" onClick={handleCloseEditModal}>Close</button>
-                                    <button type="submit" className="btn btn-primary">Save Changes</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
 
 export default ManageSurgeryRoomTypes;
-
-
-

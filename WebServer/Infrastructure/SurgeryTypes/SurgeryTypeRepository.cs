@@ -41,6 +41,35 @@ public class SurgeryTypeRepository : ISurgeryTypeRepository
         await _context.SaveChangesAsync();
         return surgeryType;
     }
+    // PATCH
+    public async Task<SurgeryType?> PatchAsync(int id, SurgeryType surgeryTypePatch)
+    {
+        var existingSurgeryType = await _context.SurgeryTypes.FirstOrDefaultAsync(x => x.SurgeryTypeId.Equals(id));
+
+        if (existingSurgeryType == null)
+        {
+            return null;
+        }
+
+        // Will Update only the fields that were sent in the DTO (not null)
+        if (!string.IsNullOrEmpty(surgeryTypePatch.InternalCode))
+        {
+            existingSurgeryType.InternalCode = surgeryTypePatch.InternalCode;
+        }
+
+        if (!string.IsNullOrEmpty(surgeryTypePatch.Designation))
+        {
+            existingSurgeryType.Designation = surgeryTypePatch.Designation;
+        }
+
+        if (!string.IsNullOrEmpty(surgeryTypePatch.Description))
+        {
+            existingSurgeryType.Description = surgeryTypePatch.Description;
+        }
+        await _context.SaveChangesAsync();
+        return existingSurgeryType;
+    }
+
 
     // DELETE
     public async Task<Domain.SurgeryTypes.SurgeryType?> DeleteAsync(int id)
@@ -55,6 +84,16 @@ public class SurgeryTypeRepository : ISurgeryTypeRepository
         _context.SurgeryTypes.Remove(surgeryType);
         await _context.SaveChangesAsync();
         return surgeryType;
+    }
+
+    public async Task<bool> SurgeryTypeICExists(string internalCode)
+    {
+        if (string.IsNullOrWhiteSpace(internalCode))
+        {
+            throw new ArgumentException("Internal code cannot be null or empty.", nameof(internalCode));
+        }
+
+        return await _context.SurgeryTypes.AnyAsync(x => x.InternalCode == internalCode);
     }
 
 }

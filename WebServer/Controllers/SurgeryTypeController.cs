@@ -51,6 +51,19 @@ public class SurgeryTypeController : ControllerBase
         var createdSurgeryType = await _surgeryTypeService.CreateAsync(dto);
         return CreatedAtAction(nameof(GetById), new { id = createdSurgeryType.SurgeryTypeId }, createdSurgeryType);
     }
+    // PATCH
+    [HttpPatch("{id:int}")]
+        public async Task<IActionResult> Patch([FromRoute] int id, [FromBody] SurgeryTypeDTO dto)
+        {
+            var updatedSurgeryType = await _surgeryTypeService.PatchAsync(id, dto);
+
+            if (updatedSurgeryType == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(updatedSurgeryType);
+        }
 
     // DELETE
     // --------------------------------------------------------------------

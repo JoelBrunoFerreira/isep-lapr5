@@ -3,7 +3,7 @@ name: Build, Test, and Deploy .NET8.0 WebServer in AWS
 on:
   push:
     branches:
-      - main
+      - joel
 
 jobs:
   build:

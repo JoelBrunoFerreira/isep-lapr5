@@ -57,6 +57,10 @@ export default {
       name: "RoleController",
       path: "../controllers/roleController",
     },
+    allergy: {
+      name: "AllergyController",
+      path: "../controllers/allergyController",
+    },
   },
 
   repos: {
@@ -68,12 +72,20 @@ export default {
       name: "UserRepo",
       path: "../repos/userRepo",
     },
+    allergy: {
+      name: "AllergyRepo",
+      path: "../repos/allergyRepo",
+    },
   },
 
   services: {
     role: {
       name: "RoleService",
       path: "../services/roleService",
+    },
+    allergy: {
+      name: "AllergyService",
+      path: "../services/allergyService",
     },
   },
 };

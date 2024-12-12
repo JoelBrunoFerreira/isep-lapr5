@@ -7,7 +7,7 @@ import config from '../../config';
 import IUserRepo from '../services/IRepos/IUserRepo';
 
 import { UserMap } from "../mappers/UserMap";
-import { IUserDTO } from '../dto/IUserDTO';
+import IUserDTO from '../dto/IUserDTO';
 
 
 exports.getMe = async function(req, res: Response) {

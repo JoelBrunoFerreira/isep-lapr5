@@ -9,7 +9,7 @@ import { randomBytes } from 'crypto';
 
 import IUserService from '../services/IServices/IUserService';
 import { UserMap } from "../mappers/UserMap";
-import { IUserDTO } from '../dto/IUserDTO';
+import IUserDTO from '../dto/IUserDTO';
 
 import IUserRepo from './IRepos/IUserRepo';
 import IRoleRepo from './IRepos/IRoleRepo';

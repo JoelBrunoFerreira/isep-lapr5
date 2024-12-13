@@ -17,7 +17,6 @@ function ManageSurgeryRooms() {
     const [surgeryRoomTypes, setSurgeryRoomTypes] = useState([]);
 
     const [surgeryRooms, setSurgeryRooms] = useState([]);
-    const [selectedSurgeryRoomId, setSelectedSurgeryRoomId] = useState(null);
 
     useEffect(() => {
         loadSurgeryTypes();
@@ -158,6 +157,7 @@ function ManageSurgeryRooms() {
                         className="form-control"
                         value={formData.capacity}
                         onChange={handleInputChange}
+                        min="1"
                         required
                     />
                 </div>

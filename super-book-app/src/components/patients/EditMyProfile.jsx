@@ -4,13 +4,13 @@ function EditMyProfile({ userData, setUserData }) {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
     const [formData, setFormData] = useState({
+        medicalRecordNumber: userData.medicalRecordNumber,
         fullName: `${userData.firstName} ${userData.lastName}`,
         dateOfBirth: userData.dateOfBirth,
         phoneNumber: userData.phoneNumber,
         email: userData.email,
         gender: userData.gender,
         emergencyContact: userData.emergencyContact,
-        medicalRecord: userData.medicalRecordNumber,
     });
     const [message, setMessage] = useState(null);
     const [messageType, setMessageType] = useState("");
@@ -42,7 +42,7 @@ function EditMyProfile({ userData, setUserData }) {
         setMessage(null);
         try {
             const response = await fetch(
-                `${apiBaseUrl}/patient/${formData.medicalRecord}`,
+                `${apiBaseUrl}/patient/${formData.medicalRecordNumber}`,
                 {
                     method: "PATCH",
                     headers: {
@@ -174,7 +174,6 @@ function EditMyProfile({ userData, setUserData }) {
                                 >
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
                                 </select>
                             </div>
                             <div className="mb-3">

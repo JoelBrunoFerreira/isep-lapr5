@@ -7,6 +7,7 @@ function ManagePatients() {
 
     const [patients, setPatients] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
+    const [searchQuery, setSearchQuery] = useState('');
     const [newPatient, setNewPatient] = useState({
         fullName: '',
         dateOfBirth: '',
@@ -18,6 +19,7 @@ function ManagePatients() {
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [filteredPatients, setFilteredPatients] = useState([]);
     const [filteredPatients, setFilteredPatients] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);
@@ -211,6 +213,103 @@ function ManagePatients() {
             </table>
 
             {/* Add New Patient Form */}
+            {!searchQuery && (
+                <>
+                    <h2 className="mt-4">Add New Patient Profile</h2>
+                    <form onSubmit={handleAddPatient} className="mt-3">
+                        <div className="row">
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="fullName">Full Name</label>
+                                <input
+                                    id="fullName"
+                                    type="text"
+                                    name="fullName"
+                                    className="form-control"
+                                    value={newPatient.fullName}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="dateOfBirth">Date of Birth</label>
+                                <input
+                                    id="dateOfBirth"
+                                    type="date"
+                                    name="dateOfBirth"
+                                    className="form-control"
+                                    value={newPatient.dateOfBirth}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="gender">Gender</label>
+                                <select
+                                    id="gender"
+                                    name="gender"
+                                    className="form-control"
+                                    value={newPatient.gender}
+                                    onChange={handleInputChange}
+                                    required
+                                >
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="phoneNumber">Phone Number</label>
+                                <input
+                                    id="phoneNumber"
+                                    type="text"
+                                    name="phoneNumber"
+                                    className="form-control"
+                                    value={newPatient.phoneNumber}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="email">Email</label>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    name="email"
+                                    className="form-control"
+                                    value={newPatient.email}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="emergencyContact">Emergency Contact</label>
+                                <input
+                                    id="emergencyContact"
+                                    type="text"
+                                    name="emergencyContact"
+                                    className="form-control"
+                                    value={newPatient.emergencyContact}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <label htmlFor="medicalRecord">Medical Record</label>
+                                <input
+                                    id="medicalRecord"
+                                    type="text"
+                                    name="medicalRecord"
+                                    className="form-control"
+                                    value={newPatient.medicalRecord}
+                                    onChange={handleInputChange}
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
+                    </form>
+                </>
+            )}
             {!searchQuery && (
                 <>
                     <h2 className="mt-4">Add New Patient Profile</h2>

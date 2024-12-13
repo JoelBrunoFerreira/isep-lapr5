@@ -2,7 +2,7 @@ import { Container } from 'typedi';
 
 import { Mapper } from "../core/infra/Mapper";
 
-import {IUserDTO} from "../dto/IUserDTO";
+import IUserDTO from "../dto/IUserDTO";
 
 import { User } from "../domain/user";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
@@ -40,7 +40,7 @@ export class UserMap extends Mapper<User> {
     }, new UniqueEntityID(raw.domainId))
 
     userOrError.isFailure ? console.log(userOrError.error) : '';
-    
+
     return userOrError.isSuccess ? userOrError.getValue() : null;
   }
 

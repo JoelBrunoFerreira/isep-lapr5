@@ -7,7 +7,6 @@ function ManagePatients() {
 
     const [patients, setPatients] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
-    const [searchQuery, setSearchQuery] = useState('');
     const [newPatient, setNewPatient] = useState({
         fullName: '',
         dateOfBirth: '',
@@ -19,7 +18,6 @@ function ManagePatients() {
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-    const [filteredPatients, setFilteredPatients] = useState([]);
     const [filteredPatients, setFilteredPatients] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);

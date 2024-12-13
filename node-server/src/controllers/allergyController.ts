@@ -71,7 +71,7 @@ export default class AllergyController implements IAllergyController {
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }
-      return res.status(204).send();
+      return res.status(200).json({ message: "Allergy deleted!"});
     } catch (error) {
       return next(error);
     }

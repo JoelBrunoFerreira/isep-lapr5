@@ -3,7 +3,7 @@ name: Build, Test, and Deploy .NET8.0 WebServer in AWS
 on:
   push:
     branches:
-      - joel
+      - main
 
 jobs:
   build:
@@ -60,11 +60,11 @@ jobs:
 
       - name: Copy Files to EC2
         run: |
-          scp -r -o StrictHostKeyChecking=no ./publish ubuntu@16.16.209.160:/home/ubuntu/WebServer
+          scp -r -o StrictHostKeyChecking=no ./publish ubuntu@EC2-public-IP:/home/ubuntu/WebServer
 
       - name: Deploy WebServer on EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@16.16.209.160 << 'EOF'
+          ssh -o StrictHostKeyChecking=no ubuntu@EC2-public-IP << 'EOF'
           # Navigate to the WebServer directory
           cd /home/ubuntu/WebServer
           

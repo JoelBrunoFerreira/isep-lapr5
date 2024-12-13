@@ -11,7 +11,7 @@ export default class AllergyService implements IAllergyService {
     @Inject('AllergyRepo') private allergyRepo: IAllergyRepo
   ) {}
 
-  public async getAllergies(): Promise<Result<IAllergyDTO[]>> {
+  public async getAllergies(): Promise<Result<(IAllergyDTO & { id: string })[]>> {
     const allergies = await this.allergyRepo.getAll();
     return Result.ok(allergies.map(AllergyMap.toDTO));
   }
@@ -39,6 +39,10 @@ export default class AllergyService implements IAllergyService {
   }
 
   public async deleteAllergy(id: string): Promise<Result<void>> {
+    const allergy = await this.allergyRepo.getById(id);
+    if (!allergy) {
+      return Result.fail('Allergy not found');
+    }
     await this.allergyRepo.delete(id);
     return Result.ok();
   }

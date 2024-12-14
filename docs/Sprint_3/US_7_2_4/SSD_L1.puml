@@ -1,0 +1,14 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+
+
+Admin ->> UI: Initiate creation of new surgery room Type
+activate UI
+
+UI -->> Admin: Request MedicalCondition Information
+Admin ->> UI: Provide MedicalCondition Information
+
+UI ->> Admin:MedicalCondition creation successful
+deactivate UI
+@enduml

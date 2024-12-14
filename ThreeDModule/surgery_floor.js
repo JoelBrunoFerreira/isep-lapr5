@@ -11,6 +11,7 @@
 // User interaction
 
 import * as THREE from "three";
+import * as TWEEN from 'https://unpkg.com/@tweenjs/tween.js@23.1.3/dist/tween.esm.js'
 import Stats from "three/addons/libs/stats.module.js";
 import { generalData, layoutData, playerData, lightsData } from "./default_data.js";
 import { merger } from "./merger.js";
@@ -89,8 +90,8 @@ export default class SurgeryFloor {
             this.spotLight.shadow = true;
             this.scene3D.add(this.spotLight);
             this.scene3D.add(this.spotLight.target);
-            this.spotLightHelper = new THREE.SpotLightHelper(this.spotLight);
-            this.scene3D.add(this.spotLightHelper);
+            //npthis.spotLightHelper = new THREE.SpotLightHelper(this.spotLight);
+            //this.scene3D.add(this.spotLightHelper);
 
             // Create the statistics and make its node invisible
             this.statistics = new Stats();
@@ -156,6 +157,8 @@ export default class SurgeryFloor {
             alert(error.message);
         }
     }
+    
+
     onMouseClick(event) {
         // Calculate mouse position in normalized device coordinates (-1 to +1)
         this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -186,41 +189,78 @@ export default class SurgeryFloor {
             // Get the world position of the picked object
             const pickedObjectPosition = new THREE.Vector3();
             pickedObject.getWorldPosition(pickedObjectPosition);
+            //Get the ceter of the picked object
+            const boundingBox = new THREE.Box3().setFromObject(pickedObject);
+            const center = boundingBox.getCenter(new THREE.Vector3());
+
             // Test
             //console.log('Picked object position:', pickedObjectPosition);
+            //console.log('Center object position:', center);
 
             // Define a new camera position based on the picked object's position
             const offset = new THREE.Vector3(0, 2, 0);
-            const newCameraPosition = pickedObjectPosition.clone().add(offset);
+            const newCameraPosition = center.clone().add(offset);
 
+            const spotlightHeight = 1.7; // Adjust the height of the spotlight
+            const startPosition = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
+            const targetPosition = { x: newCameraPosition.x, y: newCameraPosition.y, z: newCameraPosition.z };
+
+            new TWEEN.Tween(startPosition)
+                .to(targetPosition, 3000)
+                .onUpdate(() => {
+                    camera.position.set(startPosition.x, startPosition.y, startPosition.z);
+                    camera.lookAt(center);
+                })
+                .start();
+
+            /*  CAMERA WITHOUT TWEEN
             // Set the camera's position
             camera.position.copy(newCameraPosition);
 
             // Make the camera look at the picked object
-            camera.lookAt(pickedObjectPosition);
+            camera.lookAt(center);
+            */
 
             // Update the spotlight position above the picked object
-            const spotlightHeight = 1.7; // Adjust the height of the spotlight
-            this.spotLight.position.set(
-                pickedObjectPosition.x,
-                pickedObjectPosition.y + spotlightHeight,
-                pickedObjectPosition.z
-            );
+            
+            /* SPOTLIGHT WITHOUT TWEEN
+            this.spotLight.position.set(    
+                center.x,
+                center.y + spotlightHeight,
+                center.z
+            );*/
+
+            const spotlightStart = { x: this.spotLight.position.x, y: this.spotLight.position.y, z: this.spotLight.position.z };
+            const spotlightTarget = { x: center.x, y: center.y + spotlightHeight, z: center.z };
+
+            new TWEEN.Tween(spotlightStart)
+                .to(spotlightTarget, 2000)
+                .onUpdate(() => {
+                    this.spotLight.position.set(spotlightStart.x, spotlightStart.y, spotlightStart.z);
+                    this.spotLight.target.position.copy(center);
+                })
+                .start();
 
             // Ensure the spotlight points at the picked object
-            this.spotLight.target.position.copy(pickedObjectPosition);
-            this.spotLight.target.updateMatrixWorld();
+            /*this.spotLight.target.position.copy(center);
+            this.spotLight.target.updateMatrixWorld();*/
 
             // Update the helper to reflect the spotlight's changes
-            this.spotLightHelper.update();
+            //this.spotLightHelper.update();
 
             // Debugging: Log the new spotlight and helper positions
             //console.log("Spotlight position updated to:", this.spotLight.position);
             //console.log("Spotlight target updated to:", this.spotLight.target.position);
 
             // Update orbit controls to focus on the new target (picked object's position)
-            controls.target.copy(pickedObjectPosition);
+            controls.target.copy(center);
             controls.update();
+
+            function animate() {
+                TWEEN.update();
+                requestAnimationFrame(animate);
+            }
+            animate();
         }
     }
 

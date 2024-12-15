@@ -47,7 +47,8 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
     };
   }
 
-  public async update(id: string, medicalCondition: Partial<IMedicalConditionPersistence>): Promise<IMedicalConditionPersistence | null> {
+
+  /*public async update(id: string, medicalCondition: Partial<IMedicalConditionPersistence>): Promise<IMedicalConditionPersistence | null> {
     const updatedMedicalCondition = await MedicalCondition.findByIdAndUpdate(id, medicalCondition, { new: true });
     if (!updatedMedicalCondition) return null;
 
@@ -58,7 +59,39 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
       description: updatedMedicalCondition.description,
       symptoms: updatedMedicalCondition.symptoms,
     };
-  }
+  }*/
+    public async update(
+      id: string,
+      medicalCondition: Partial<IMedicalConditionPersistence>
+    ): Promise<IMedicalConditionPersistence | null> {
+      try {
+        // Attempt to find and update the medical condition
+        const updatedMedicalCondition = await MedicalCondition.findByIdAndUpdate(
+          id,
+          medicalCondition,
+          { new: true, runValidators: true } // Ensure we get the updated doc and run schema validations
+        );
+
+        // If not found, return null
+        if (!updatedMedicalCondition) {
+          return null;
+        }
+
+        // Map the result to IMedicalConditionPersistence
+        return {
+          _id: updatedMedicalCondition._id.toString(),
+          medicalConditionCode: updatedMedicalCondition.medicalConditionCode,
+          designation: updatedMedicalCondition.designation,
+          description: updatedMedicalCondition.description,
+          symptoms: updatedMedicalCondition.symptoms,
+        };
+      } catch (error) {
+        // Optionally, log the error or handle it
+        console.error(`Error updating medical condition with ID ${id}:`, error);
+        throw new Error('Failed to update medical condition');
+      }
+    }
+
 
   public async delete(id: string): Promise<void> {
     const deletedMedicalCondition = await MedicalCondition.findByIdAndDelete(id);

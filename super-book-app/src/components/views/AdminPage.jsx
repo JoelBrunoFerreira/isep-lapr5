@@ -9,11 +9,14 @@ import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
+import ManageMedicalConditions from '../medicalConditions/ManageMedicalConditions.jsx';
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
     const [openOperations, setOpenOperations] = useState(false);
     const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
+
+    const [openMedicalRecord, setOpenMedicalRecord] = useState(false);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -35,6 +38,10 @@ function AdminPage() {
                 return <ManageSurgeryRooms />;
             case 'Manage Surgery Room Types':
                 return <ManageSurgeryRoomTypes />;
+            case 'Manage Allergies':
+                return null; //TODO
+            case 'Manage Medical Conditions':
+                return <ManageMedicalConditions />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }
@@ -155,8 +162,48 @@ function AdminPage() {
                                     </ul>
                                 </div>
                             </li>
+
+                            {/* Manage Medical Record Info */}
+                            <li className="nav-item py-2">
+                                <a
+                                    href="#"
+                                    className="nav-link text-white"
+                                    data-bs-toggle="collapse"
+                                    role="button"
+                                    aria-expanded={openMedicalRecord}
+                                    aria-controls="rooms-submenu"
+                                    onClick={() => setOpenMedicalRecord(!openMedicalRecord)}
+                                >
+                                    Medical Record Components <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
+                                </a>
+                                <div
+                                    className={`collapse ${openMedicalRecord ? "show" : ""}`}
+                                    id="rooms-submenu"
+                                >
+                                    <ul className="nav flex-column ms-3">
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Manage Allergies")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Allergies
+                                            </a>
+                                        </li>
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Manage Medical Conditions")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Medical Conditions
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
                         </ul>
                     </div>
+
+
 
                     {/* Display content */}
                     <div className="col-md-9">

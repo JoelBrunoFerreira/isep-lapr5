@@ -1,0 +1,26 @@
+@startuml
+actor Doctor
+participant "Presentation UI" as Browser
+participant "<DoctorPage View>" as Frontend
+participant "<RequestOperation Component>" as Component
+
+Doctor -> Browser : Request to Schedule Operation
+activate Browser
+    Browser -> Frontend: Open Request Operation Modal
+    activate Frontend
+        Frontend -> Browser : Show Request Operation Form
+        Browser -> Doctor : Display Operation Form
+
+        Doctor -> Browser : Provide Operation Details
+        Browser -> Frontend : Submit Operation Request
+        Frontend -> Component : requestOperation(patientID, operationType, deadline, priority)
+
+        activate Component
+            Component --> Frontend : Operation request success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Request Operation Modal
+    deactivate Frontend
+    Browser -> Doctor : Confirm operation scheduled
+deactivate Browser
+@enduml

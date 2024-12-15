@@ -1,0 +1,21 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+
+
+Admin ->> UI: Initiate creation of new surgery room Type
+activate UI
+
+UI -->> Admin: Request SurgeryType Information
+Admin ->> UI: Provide SurgeryType Information
+
+
+UI ->> Controller: POST (SurgeryType information: code, designation, description)
+activate Controller
+        Controller -->> UI: SurgeryTypeDto
+    deactivate Controller
+
+UI ->> Admin:SurgeryType creation successful
+deactivate UI
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<AdminPage View>" as Frontend
+
+Admin -> Browser : Request to Create New Patient Profile
+activate Browser
+    Browser -> Frontend: Open Create Patient Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Create Patient Profile Form
+        Browser -> Admin : Display Patient Profile Form
+
+        Admin -> Browser : Provide Patient Information
+        Browser -> Frontend : Submit Patient Details
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Create Patient Profile Modal
+    deactivate Frontend
+    Browser -> Admin : Show newly created patient profile
+deactivate Browser
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+actor Doctor
+participant "Presentation UI" as Browser
+participant "<ManageOperationRequisition View>" as Frontend
+
+Doctor -> Browser : Opens Manage Operation Requisitions
+activate Browser
+    Browser -> Frontend: Request to view operation requisitions
+    activate Frontend
+        Frontend -> Browser: Display operation requisitions
+        Browser -> Doctor: Show operation requisition list
+
+        Doctor -> Browser: Select operation to edit
+        Browser -> Frontend: Open edit operation requisition form
+        Frontend -> Browser: Display edit form
+        Browser -> Doctor: Show edit form
+
+        Doctor -> Browser: Provide updates
+        Browser -> Frontend: Submit updates
+
+        Frontend -> Browser: Show success message
+        Browser -> Doctor: Updated operation requisition
+
+        Doctor -> Browser: Select operation to remove
+        Browser -> Frontend: Open confirmation for removal
+        Frontend -> Browser: Display confirmation dialog
+        Browser -> Doctor: Confirm removal
+        Doctor -> Browser: Confirm removal
+        Browser -> Frontend: Submit remove request
+
+        Frontend -> Browser: Show success message
+    deactivate Frontend
+deactivate Browser
+@enduml

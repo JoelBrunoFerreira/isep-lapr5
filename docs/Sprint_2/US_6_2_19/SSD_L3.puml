@@ -1,0 +1,47 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<EditOperationType View>" as Frontend
+participant "<EditOperationType Component>" as Component
+entity "Backend API" as Backend
+
+Admin -> Browser : Opens Edit Operation Type Page
+activate Browser
+    Browser -> Frontend: Request to load operation types
+    activate Frontend
+        Frontend -> Component: fetchOperationTypes()
+        
+        activate Component
+            Component -> Backend: fetchOperationTypesFromDB()
+            activate Backend
+                Backend -> Backend: Retrieve operation types
+                Backend --> Component: List of operation types
+            deactivate Backend
+            Component --> Frontend: Operation types data
+        deactivate Component
+        Frontend -> Browser : Display list of operation types
+        Browser -> Admin : Show list of operation types
+
+        Admin -> Browser : Select operation type to edit
+        Browser -> Frontend : Request edit form for operation type
+        Frontend -> Browser : Show edit operation type form
+        Browser -> Admin : Display edit form
+
+        Admin -> Browser : Enter updated details
+        Browser -> Frontend : Submit updated details
+        Frontend -> Component : updateOperationType(operationTypeID, updatedData)
+        
+        activate Component
+            Component -> Backend : validateAndUpdateOperationType(operationTypeID, updatedData)
+            
+            activate Backend
+                Backend -> Backend : Validate and update operation type
+                Backend --> Component : Success response (operation type updated)
+            deactivate Backend
+            Component --> Frontend : Update success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+    deactivate Frontend
+    Browser -> Admin : Confirm operation type updated
+deactivate Browser
+@enduml

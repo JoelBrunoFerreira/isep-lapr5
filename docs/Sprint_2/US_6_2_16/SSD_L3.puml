@@ -1,0 +1,39 @@
+@startuml
+actor Doctor
+participant "Presentation UI" as Browser
+participant "<ManageOperationRequisition View>" as Frontend
+participant "<ManageOperationRequisition Component>" as Component
+entity "Backend API" as Backend
+
+Doctor -> Browser : Opens Manage Operation Requisitions
+activate Browser
+    Browser -> Frontend: Request to view operation requisitions
+    activate Frontend
+        Frontend -> Browser : Show list of operation requisitions
+        Browser -> Doctor : Display operation requisition list
+
+        Doctor -> Browser : Select operation to remove
+        Browser -> Frontend : Open confirmation for removing operation
+        Frontend -> Browser : Show remove confirmation
+        Browser -> Doctor : Display confirmation dialog
+
+        Doctor -> Browser : Confirm removal
+        Browser -> Frontend : Submit removal request
+        Frontend -> Component : removeOperationRequest(operationID)
+
+        activate Component
+            Component -> Backend : validateAndRemoveOperation(operationID)
+            
+            activate Backend
+                Backend -> Backend : Validate operation requisition
+                Backend -> Backend : Remove operation requisition from database
+                Backend --> Component : Success response (operation removed)
+            deactivate Backend
+            Component --> Frontend : Operation removal success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close confirmation dialog
+    deactivate Frontend
+    Browser -> Doctor : Show updated operation requisition list
+deactivate Browser
+@enduml

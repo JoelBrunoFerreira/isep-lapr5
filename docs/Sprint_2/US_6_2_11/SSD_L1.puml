@@ -1,0 +1,21 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<ManageStaff View>" as Frontend
+
+
+Admin -> Browser: Request to Edit Staff Profile
+activate Browser
+    Browser -> Frontend: Open Edit Staff Profile Modal
+    activate Frontend
+        Frontend -> Browser: Show Edit Staff Profile Form
+        Browser -> Admin: Display Edit Staff Profile Form
+
+        Admin -> Browser: Provide Updated Staff Information
+        Browser -> Frontend: Submit Staff Profile Updates
+        Frontend -> Browser: Display success message
+        Frontend -> Browser: Close Edit Staff Profile Modal
+    deactivate Frontend
+    Browser -> Admin: Show updated staff profile
+deactivate Browser
+@enduml

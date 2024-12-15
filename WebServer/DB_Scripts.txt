@@ -1,0 +1,442 @@
+-- DB Scripts
+
+-- 1) Create a new database
+-- ====================================================================================
+CREATE DATABASE <DB_name>;
+SELECT Name from sys.databases;
+GO
+
+
+-- 2) Select DB and Show tables
+-- ====================================================================================
+USE <DB_name>;
+SELECT * FROM INFORMATION_SCHEMA.TABLES;
+GO
+
+
+-- 3) Show columns
+-- ====================================================================================
+SELECT name FROM sys.columns WHERE object_id = OBJECT_ID('TABLE_NAME');
+GO
+
+4) Populate DB
+-- ====================================================================================
+
+-- INSERT
+INSERT INTO Examples (Name, Job) VALUES ('Joel', 'DevOps');
+INSERT INTO Examples (Name, Job) VALUES ('Fabio', 'System Administrator');
+INSERT INTO Examples (Name, Job) VALUES ('Jorge', 'Developer');
+INSERT INTO Examples (Name, Job) VALUES ('Victor', 'Hacker');
+GO
+
+-- 5) Swagger Dataset
+-- ====================================================================================
+
+    + Account
+    ---------
+
+[
+  {
+    "userName": "T202400005@superbook.com",
+    "email": "T202400005@superbook.com",
+    "role": "Technician",
+    "isActive": true
+  },
+  {
+    "userName": "D202400001@superbook.com",
+    "email": "D202400001@superbook.com",
+    "role": "Doctor",
+    "isActive": true
+  },
+  {
+    "userName": "T202400001@superbook.com",
+    "email": "T202400001@superbook.com",
+    "role": "Technician",
+    "isActive": true
+  },
+  {
+    "userName": "Billy Bob",
+    "email": "billy@gmail.com",
+    "role": "Patient",
+    "isActive": true
+  },
+  {
+    "userName": "D202400000@superbook.com",
+    "email": "D202400000@superbook.com",
+    "role": "Doctor",
+    "isActive": true
+  },
+  {
+    "userName": "A202400001@superbook.com",
+    "email": "A202400001@superbook.com",
+    "role": "Admin",
+    "isActive": true
+  },
+  {
+    "userName": "N202400001@superbook.com",
+    "email": "N202400001@superbook.com",
+    "role": "Nurse",
+    "isActive": true
+  }
+]
+
+    + Patients
+    ----------
+    
+[
+  {
+    "medicalRecordNumber": "202411000001",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dateOfBirth": "2000-11-17T00:00:00",
+    "gender": "Male",
+    "phoneNumber": "960000002",
+    "email": "john@gmail.com",
+    "emergencyContact": "960000002",
+    "medicalRecord": "med1002"
+  },
+  {
+    "medicalRecordNumber": "202411000002",
+    "firstName": "Mary",
+    "lastName": "Jane",
+    "dateOfBirth": "2000-11-17T00:00:00",
+    "gender": "Female",
+    "phoneNumber": "960000003",
+    "email": "mary@gmail.com",
+    "emergencyContact": "960000003",
+    "medicalRecord": "med1003"
+  },
+  {
+    "medicalRecordNumber": "202411000003",
+    "firstName": "Margot",
+    "lastName": "Robbie",
+    "dateOfBirth": "2000-11-17T00:00:00",
+    "gender": "Female",
+    "phoneNumber": "960000004",
+    "email": "margot@gmail.com",
+    "emergencyContact": "960000004",
+    "medicalRecord": "med1004"
+  },
+  {
+    "medicalRecordNumber": "202411000004",
+    "firstName": "Jennifer",
+    "lastName": "Lawrence",
+    "dateOfBirth": "2000-11-17T00:00:00",
+    "gender": "Female",
+    "phoneNumber": "960000005",
+    "email": "jennifer@gmail.com",
+    "emergencyContact": "960000005",
+    "medicalRecord": "med1005"
+  },
+  {
+    "medicalRecordNumber": "202411000005",
+    "firstName": "Billy",
+    "lastName": "Bob",
+    "dateOfBirth": "2024-11-17T00:00:00",
+    "gender": "Male",
+    "phoneNumber": "960000001",
+    "email": "billy@gmail.com",
+    "emergencyContact": "960000001",
+    "medicalRecord": "med1001"
+  }
+]
+
+    + Staff
+    --------
+    
+[
+  {
+    "staffId": 1,
+    "licenseNumberId": "N0001",
+    "firstName": "Scarlett",
+    "lastName": "johansson",
+    "fullName": "Scarlett johansson",
+    "email": "N202400001@superbook.com",
+    "phoneNumber": "910000001",
+    "isActive": true,
+    "specializations": [
+      {
+        "id": 3,
+        "specializationTypes": "Obstetrics",
+        "staffId": 1
+      }
+    ],
+    "availabilitySlots": []
+  },
+  {
+    "staffId": 2,
+    "licenseNumberId": "D0001",
+    "firstName": "Doctor",
+    "lastName": "House",
+    "fullName": "Doctor House",
+    "email": "D202400001@superbook.com",
+    "phoneNumber": "910000002",
+    "isActive": true,
+    "specializations": [
+      {
+        "id": 2,
+        "specializationTypes": "Cardiology",
+        "staffId": 2
+      }
+    ],
+    "availabilitySlots": []
+  },
+  {
+    "staffId": 3,
+    "licenseNumberId": "T0001",
+    "firstName": "Elon",
+    "lastName": "Musk",
+    "fullName": "Elon Musk",
+    "email": "T202400001@superbook.com",
+    "phoneNumber": "910000003",
+    "isActive": true,
+    "specializations": [],
+    "availabilitySlots": []
+  },
+  {
+    "staffId": 4,
+    "licenseNumberId": "D0000",
+    "firstName": "Hannibal",
+    "lastName": "Lecter",
+    "fullName": "Hannibal Lecter",
+    "email": "D202400000@superbook.com",
+    "phoneNumber": "910000000",
+    "isActive": true,
+    "specializations": [
+      {
+        "id": 1,
+        "specializationTypes": "Psychiatry",
+        "staffId": 4
+      }
+    ],
+    "availabilitySlots": []
+  }
+]
+
+    + OperationType
+    ----------------
+    
+[
+  {
+    "id": 1,
+    "name": "Angioplasty",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 1,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 2,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Pacemaker",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 1,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 2,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Neuroendoscopy",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 2,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 3,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Thrombectomy",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 2,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 3,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Biopsy",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 1,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Cryosurgery",
+    "anaesthesiaPreparationDuration": 0,
+    "surgeryProcessDuration": 0,
+    "cleaningDuration": 0,
+    "isActive": true,
+    "requiredStaff": [
+      {
+        "role": "Surgeon",
+        "quantity": 1,
+        "requiredPhases": [
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Anesthesiologist",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "role": "Nurse",
+        "quantity": 1,
+        "requiredPhases": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+]            

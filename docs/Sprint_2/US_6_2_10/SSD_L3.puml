@@ -1,0 +1,34 @@
+@startuml
+actor Admin
+participant "Presentation UI" as Browser
+participant "<AdminPage View>" as Frontend
+participant "<CreateStaffProfile Component>" as Component
+entity "Backend API" as Backend
+
+Admin -> Browser : Initiate new staff profile creation
+activate Browser
+    Browser -> Frontend: Open Create Staff Profile Modal
+    activate Frontend
+        Frontend -> Browser : Show Create Staff Profile Form
+        Browser -> Admin : Display Profile Creation Form
+
+        Admin -> Browser : Enter Staff Information
+        Browser -> Frontend : Submit Staff Details
+        Frontend -> Component : createStaffProfile(firstName, lastName, fullName, licenseNumber, email, phoneNumber)
+
+        activate Component
+            Component -> Backend : validateAndSaveStaffProfile(staffData)
+
+            activate Backend
+                Backend -> Backend : Validate staff data (e.g., check unique email)
+                Backend -> Backend : Save new staff profile to database
+                Backend --> Component : Success response (new staff profile data)
+            deactivate Backend
+            Component --> Frontend : Staff profile creation success response
+        deactivate Component
+        Frontend -> Browser : Display success message
+        Frontend -> Browser : Close Staff Profile Modal
+    deactivate Frontend
+    Browser -> Admin : Confirm staff profile created
+deactivate Browser
+@enduml

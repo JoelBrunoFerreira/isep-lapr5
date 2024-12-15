@@ -1,0 +1,47 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+participant "SurgeryTypeDTO" as DTO <<dto>>
+participant "SurgeryTypeService" as SurgeryTypeService <<service>>
+participant "SurgeryType" as SurgeryType <<domain>>
+participant "Repository" as Repository <<repository>>
+database Database as Database <<database>>
+
+Admin ->> UI: Initiate creation of new surgery room Type
+activate UI
+
+UI -->> Admin: Request SurgeryType Information
+Admin ->> UI: Provide SurgeryType Information
+
+
+UI ->> Controller: POST (SurgeryType information: code, designation, description)
+activate Controller
+    Controller ->> DTO: CreateSurgeryType(SurgeryType information)
+        activate DTO
+            DTO ->> SurgeryTypeService: CreateSurgeryType(SurgeryTypeDTO)
+        deactivate DTO
+        activate SurgeryTypeService
+            SurgeryTypeService ->> SurgeryType: CreateSurgeryType(SurgeryTypeDTO)
+            activate SurgeryType
+                SurgeryType ->> Repository: CreateSurgeryType(SurgeryType)
+            deactivate SurgeryType
+            activate Repository
+                Repository ->> Database: CreateSurgeryType(SurgeryType)
+                Database -->> Repository: SurgeryType
+                Repository --> SurgeryType
+            deactivate Repository
+            activate SurgeryType
+                SurgeryType --> SurgeryTypeService  : SurgeryType
+            deactivate SurgeryType
+            SurgeryTypeService --> DTO 
+        deactivate SurgeryTypeService
+        activate DTO
+            DTO --> Controller : SurgeryTypeDto
+        deactivate DTO            
+        Controller -->> UI: SurgeryTypeDto
+    deactivate Controller
+
+UI ->> Admin:SurgeryType creation successful
+deactivate UI
+@enduml

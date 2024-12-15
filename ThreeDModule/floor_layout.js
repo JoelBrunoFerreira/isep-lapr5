@@ -19,7 +19,7 @@ export default class Floor_layout {
         for (const [key, value] of Object.entries(parameters)) {
             this[key] = value;
         }
-
+        this.rooms = [];
         this.loaded = false;
         this.scale = new THREE.Vector3(1, 1, 1); // Default scale, you can change it if required
 
@@ -62,8 +62,8 @@ export default class Floor_layout {
         this.floor = new Floor({ textureUrl: description.hospitalFloorTextureUrl, textureRoughnessUrl: description.hospitalFloorRoughTextureUrl, size: description.size });
         this.object.add(this.floor.object);
         // Add grid helper
-        this.grid = new THREE.GridHelper(description.size.width, description.size.height);
-        this.object.add(this.grid);
+        //this.grid = new THREE.GridHelper(description.size.width, description.size.height);
+        //this.object.add(this.grid);
 
         //Loader for 3D objects:
         const gltfLoader = new GLTFLoader();
@@ -71,7 +71,8 @@ export default class Floor_layout {
         // Create the outer walls and doors:
         this.outerWall = new Wall({ textureUrl: description.outerWallTextureUrl, textureUrl2: description.hospitalWallTextureUrl });
         this.outerDoorWall = new Wall({ textureUrl: description.hospitalDoorTextureUrl, textureUrl2: description.outerWallTextureUrl });
-
+        // Collect promises for all async operations
+        const loadingPromises = [];
 
         const buildWall = (mapValue, i, j) => {
             const wallData = {
@@ -109,13 +110,17 @@ export default class Floor_layout {
             room.rotation.y = rotation;
             room.position.set(i - this.size.width / 2, 0, j - this.size.height / 2);
             this.object.add(room);
+            this.rooms.push(room.table);
+            
+            console.log(room);
+            //console.log("TEST:", room.table);
         };
 
         const loadModel = (path, scale, i, j) => {
             gltfLoader.load(path, (gltfScene) => {
                 gltfScene.scene.scale.set(scale, scale, scale);
                 gltfScene.scene.position.set(
-                    i - this.size.width / 2.0+0.25,
+                    i - this.size.width / 2.0 + 0.25,
                     0.02,
                     j - this.size.height / 2.0
                 );
@@ -138,7 +143,7 @@ export default class Floor_layout {
                     loadModel("./models/gltf/chairwheel/scene.gltf", 0.05, i, j);
                 } else if (mapValue === 10) {
                     loadModel("./models/gltf/waiting_room_chairs/scene.gltf", 0.001, i, j);
-                } else if (mapValue === 15) { 
+                } else if (mapValue === 15) {
                     let door = this.outerDoorWall.object.clone();
                     door.position.set(
                         i - this.size.width / 2.0,
@@ -178,7 +183,7 @@ export default class Floor_layout {
     }
 
     onProgress(url, xhr) {
-        console.log("Resource '" + url + "' " + (100.0 * xhr.loaded / xhr.total).toFixed(0) + "% loaded.");
+        //console.log("Resource '" + url + "' " + (100.0 * xhr.loaded / xhr.total).toFixed(0) + "% loaded.");
     }
 
     onError(url, error) {

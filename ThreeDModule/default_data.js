@@ -23,6 +23,6 @@ export const playerData = {
 
 export const lightsData = {
     ambientLight: { color: 0xffffff, intensity: 10.0 },
-    spotLight: { color: 0xffffff, intensity: 10.0, distance: 0.0, angle: Math.PI / 3.0, penumbra: 0.0, position: new THREE.Vector3(0.0, 0.0, 0.0), direction: 0.0 }, // angle and direction expressed in radians
+    spotLight: { color: 0xffff00, intensity: 10.0, distance: 2.0, angle: THREE.MathUtils.degToRad(28), position: new THREE.Vector3(0.0, 2.0, 0.0), direction: Math.PI, penumbra: 0, decay: 0 }, // angle and direction expressed in radians
     directionalLight: {color: 0xffffff, intensity: 2.0, distance: 0.0, position: new THREE.Vector3(0.0, 10.0, 0.0)}
 }

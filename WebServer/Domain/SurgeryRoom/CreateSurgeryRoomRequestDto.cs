@@ -2,7 +2,7 @@ namespace WebServer.Domain.SurgeryRoom;
 
     public class CreateSurgeryRoomRequestDto{
 
-        public RoomType RoomType { get; set; }
+        public int SurgeryTypeId { get; set; }
 
         public int Capacity { get; set; }
 

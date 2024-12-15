@@ -4,7 +4,7 @@ public class SurgeryRoomDto
 {
     public int RoomNumberId { get; set; }
 
-    public RoomType RoomType { get; set; }
+    public int SurgeryTypeId { get; set; }
     
     public int Capacity { get; set; }
     

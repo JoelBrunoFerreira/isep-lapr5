@@ -7,10 +7,13 @@ import ManagePatients from "../backOfficeUsers/ManagePatients.jsx";
 import ManageAccounts from "../backOfficeUsers/ManageAccounts.jsx";
 import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
+import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
+import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
     const [openOperations, setOpenOperations] = useState(false);
+    const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -28,6 +31,10 @@ function AdminPage() {
                 return <AddOperationType />;
             case 'Manage Operation Types':
                 return <ManageOperationTypes />;
+            case 'Add Surgery Room':
+                return <ManageSurgeryRooms />;
+            case 'Manage Surgery Room Types':
+                return <ManageSurgeryRoomTypes />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }
@@ -35,7 +42,7 @@ function AdminPage() {
 
     return (
         <div>
-            <Logout/>
+            <Logout />
 
             <div className="container-fluid mt-5">
                 <div className="row">
@@ -47,7 +54,7 @@ function AdminPage() {
                             {/* Manage Users */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("ManageUsers")}
+                                onClick={() => handleOptionClick("ManageUsers")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Manage Users <i className="bi bi-person-fill-lock manage-users"></i>
@@ -56,7 +63,7 @@ function AdminPage() {
                             {/* Manage Staff */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("ManageStaff")}
+                                onClick={() => handleOptionClick("ManageStaff")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Manage Staff <i className="bi bi-people manage-staff"></i>
@@ -66,7 +73,7 @@ function AdminPage() {
                             {/* Manage Patients */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick ("ManagePatients")}
+                                onClick={() => handleOptionClick("ManagePatients")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Manage Patients <i className="bi bi-person-heart manage-patients"></i>
@@ -82,7 +89,7 @@ function AdminPage() {
                                     role="button"
                                     aria-expanded={openOperations}
                                     aria-controls="operations-submenu"
-                                    onClick={() => setOpenOperations (!openOperations)}
+                                    onClick={() => setOpenOperations(!openOperations)}
                                 >
                                     Operation Types <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
                                 </a>
@@ -93,7 +100,7 @@ function AdminPage() {
                                     <ul className="nav flex-column ms-3">
                                         <li
                                             className="nav-item py-1"
-                                            onClick={() => handleOptionClick ("Add Operation Type")}
+                                            onClick={() => handleOptionClick("Add Operation Type")}
                                         >
                                             <a href="#" className="nav-link text-white inside-option">
                                                 <i className="bi bi-clipboard-plus sub-item-1"></i> Add Operation Type
@@ -101,10 +108,48 @@ function AdminPage() {
                                         </li>
                                         <li
                                             className="nav-item py-1"
-                                            onClick={() => handleOptionClick ("Manage Operation Types")}
+                                            onClick={() => handleOptionClick("Manage Operation Types")}
                                         >
                                             <a href="#" className="nav-link text-white inside-option">
                                                 <i className="bi bi-building-gear sub-item-2"></i> Manage Operation Types
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            {/* Manage Surgery Rooms */}
+                            <li className="nav-item py-2">
+                                <a
+                                    href="#"
+                                    className="nav-link text-white"
+                                    data-bs-toggle="collapse"
+                                    role="button"
+                                    aria-expanded={openSurgeryRooms}
+                                    aria-controls="rooms-submenu"
+                                    onClick={() => setOpenSurgeryRooms(!openSurgeryRooms)}
+                                >
+                                    Surgery Rooms <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
+                                </a>
+                                <div
+                                    className={`collapse ${openSurgeryRooms ? "show" : ""}`}
+                                    id="rooms-submenu"
+                                >
+                                    <ul className="nav flex-column ms-3">
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Add Surgery Room")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Add Surgery Room
+                                            </a>
+                                        </li>
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Manage Surgery Room Types")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-building-gear sub-item-2"></i> Manage Surgery Room Types
                                             </a>
                                         </li>
                                     </ul>
@@ -117,7 +162,7 @@ function AdminPage() {
                     <div className="col-md-9">
                         <div className="p-3">
                             <h1 className="text-center main-title">Welcome, Admin</h1>
-                            {renderContent ()}
+                            {renderContent()}
                         </div>
                     </div>
                 </div>

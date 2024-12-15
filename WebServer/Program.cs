@@ -26,6 +26,8 @@ using WebServer.Infrastructure.PatientsLog;
 using WebServer.Domain.GDPR;
 using WebServer.Infrastructure.Repositories;
 using WebServer.Domain.ThreeDModule;
+using WebServer.Domain.SurgeryTypes;
+using WebServer.Infrastructure.SurgeryTypes;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -177,6 +179,9 @@ builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 // Specialization
 builder.Services.AddScoped<ISpecializationService, SpecializationService>();
 builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
+// SurgeryTypes
+builder.Services.AddScoped<ISurgeryTypeService, SurgeryTypeService>();
+builder.Services.AddScoped<ISurgeryTypeRepository, SurgeryTypeRepository>();
 
 builder.Services.AddHttpClient("GDPRModule", client =>
 {

@@ -14,7 +14,8 @@ export default class Lights {
         // Destructure parameters for clarity and easier access
         const {
             ambientLight,
-            directionalLight
+            directionalLight,
+            spotLight
         } = parameters;
 
         // Create a group of objects to hold the lights
@@ -29,9 +30,19 @@ export default class Lights {
         this.object.directionalLight.position.set(directionalLight.position.x, directionalLight.position.y, directionalLight.position.z);
         this.object.directionalLight.castShadow = true;
         this.object.add(this.object.directionalLight);
-        
         //this.object.directionalHelper = new THREE.DirectionalLightHelper( this.object.directionalLight);
         //this.object.add(this.object.directionalHelper);
+
+        /*/Create the spotlight w/helper
+        this.object.spotLight = new THREE.SpotLight(spotLight.color, spotLight.intensity, spotLight.distance, spotLight.angle, spotLight.penumbra, 2);
+        this.object.spotLight.position.set(spotLight.position.x, spotLight.position.y, spotLight.position.z);
+        this.object.spotLight.castShadow = true;
+        this.object.spotLight.target.position.set(0, 0, 0);
+        this.object.spotLight.target.updateMatrixWorld();
+        this.object.add(this.object.spotLight);
+
+        this.object.spotLightHelper = new THREE.SpotLightHelper(this.object.spotLight);
+        this.object.add(this.object.spotLightHelper);*/
 
     }
 }

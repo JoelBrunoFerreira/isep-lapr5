@@ -3,10 +3,11 @@ import './Views.css';
 import { useState } from 'react';
 import { useAuth } from "../auth/AuthProvider.jsx";
 import Logout from "../auth/Logout.jsx";
-import RequestOperation from "../staff/RequestOperation.jsx";
-import ManageOperationRequisition from "../staff/ManageOperationRequisition.jsx";
+import RequestOperation from "../operationRequest/RequestOperation.jsx";
+import ManageOperationRequisition from "../operationRequest/ManageOperationRequisition.jsx";
 import StaffProfile from "../staff/StaffProfile.jsx";
 import SurgeryRooms from "../staff/SurgeryRoom.jsx";
+import ManagePatients from "../backOfficeUsers/ManagePatients.jsx";
 
 
 function StaffPage() {
@@ -21,6 +22,8 @@ function StaffPage() {
         switch (selectedOption) {
             case 'StaffProfile':
                 return <StaffProfile />;
+            case 'ManagePatients':
+                return <ManagePatients />;
             case 'RequestOperation':
                 return <RequestOperation />;
             case 'ManageOperations':
@@ -37,11 +40,11 @@ function StaffPage() {
     };
 
     const greetStaff = () => {
-        if (userName.charAt(0) === 'D') {
+        if (userName.charAt(0) === 'D' || userName.charAt(0) === 'd') {
             return "Doctor"
-        } else if (userName.charAt(0) === 'N') {
+        } else if (userName.charAt(0) === 'N' || userName.charAt(0) === 'n') {
             return "Nurse"
-        } else if (userName.charAt(0) === 'T') {
+        } else if (userName.charAt(0) === 'T' || userName.charAt(0) === 't') {
             return "Technician"
         }
     }
@@ -65,6 +68,18 @@ function StaffPage() {
                                     {greetStaff()} Profile <i className="bi bi-person-circle staff-Profile"></i>
                                 </a>
                             </li>
+
+                            {/* Manage Patients */}
+                            <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick("ManagePatients")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Manage Patients <i className="bi bi-person-heart manage-patients"></i>
+                                </a>
+                            </li>
+
+
                             {/* Request Operation */}
                             <li
                                 className="nav-item py-2"
@@ -95,8 +110,8 @@ function StaffPage() {
                                 </a>
                             </li>
 
-                             {/* Surgery Rooms */}
-                             <li
+                            {/* Surgery Rooms */}
+                            <li
                                 className="nav-item py-2"
                                 onClick={() => handleOptionClick("Surgery Rooms")}
                             >
@@ -120,7 +135,7 @@ function StaffPage() {
                     {/* Display content */}
                     <div className="col-md-9">
                         <div className="p-3">
-                            <h1 className="text-center main-title">Welcome, {greetStaff() || 'Guest'}!</h1>
+                            <h1 className="text-center main-title">Welcome, {greetStaff() || userName}!</h1>
                             {renderContent()}
                         </div>
                     </div>

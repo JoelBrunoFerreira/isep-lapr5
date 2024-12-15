@@ -99,7 +99,7 @@ namespace WebServer.Domain.Patients
 
         }
 
-
+        //PUT
         public async Task<GetPatientDTO?> PatchAsync(string id, PatchPatientDTO patchDTO)
         {
             if (string.IsNullOrWhiteSpace(id))

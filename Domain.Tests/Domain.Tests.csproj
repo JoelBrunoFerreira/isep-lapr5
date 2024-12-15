@@ -22,6 +22,6 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\WebServer\WebServer.csproj" />
+    <ProjectReference Include="../WebServer/WebServer.csproj" />
   </ItemGroup>
 </Project>

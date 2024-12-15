@@ -15,7 +15,7 @@ function ManageSurgeryRooms() {
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
     const [surgeryRoomTypes, setSurgeryRoomTypes] = useState([]);
-
+    const [selectedId, setSelectedId] = useState(null);
     const [surgeryRooms, setSurgeryRooms] = useState([]);
 
     useEffect(() => {
@@ -23,8 +23,10 @@ function ManageSurgeryRooms() {
     }, []);
 
     useEffect(() => {
-        loadSurgeryRooms();
-    }, []);
+        if (surgeryRoomTypes.length > 0) {
+            loadSurgeryRooms();
+        }
+    }, [surgeryRoomTypes]);
 
     const loadSurgeryTypes = async () => {
         try {
@@ -95,9 +97,29 @@ function ManageSurgeryRooms() {
             setSuccessMessage("");
         }
     };
+    const handleDeleteRoom = async (roomNumberId) => {
+        try {
+            const response = await axios.delete(`${apiBaseUrl}/room/${roomNumberId}`);
+            if (response.status === 204) {
+                setSuccessMessage("Surgery room deleted successfully!");
+                setErrorMessage("");
+                loadSurgeryRooms();
+            } else {
+                throw new Error("Failed to delete surgery room.");
+            }
+        } catch (error) {
+            console.error('Error deleting surgery room:', error);
+            setErrorMessage("Failed to delete surgery room. Please try again.");
+            setSuccessMessage("");
+        }
+    };
 
     return (
         <div className="container mt-4">
+        
+            {/* Display success or error messages */}
+            {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
+            {successMessage && <div className="alert alert-success">{successMessage}</div>}
             {/* List */}
             <h2 className="mt-4">Surgery Rooms</h2>
             <table className="table table-striped mt-3">
@@ -114,20 +136,23 @@ function ManageSurgeryRooms() {
                         <tr key={room.roomNumberId}>
                             <td>{room.surgeryTypeDesignation || "Unknown Type"}</td>
                             <td>{room.capacity}</td>
-                            <td>{room.hasEquipment ? "No" : "Yes"}</td>
+                            <td>{room.hasEquipment ? "Yes" : "No"}</td>
                             <td>{room.currentStatus || "Inactive"}</td>
+                            <td>
+                                <button
+                                    className="btn btn-danger btn-sm"
+                                    onClick={() => handleDeleteRoom(room.roomNumberId)}
+                                >
+                                    Delete
+                                </button>
+                            </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
 
 
-
             <h2 className="mb-4">Add Surgery Room</h2>
-
-            {/* Display success or error messages */}
-            {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
-            {successMessage && <div className="alert alert-success">{successMessage}</div>}
 
             <form onSubmit={handleSubmit}>
                 <div className="mb-3">

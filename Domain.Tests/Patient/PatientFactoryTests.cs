@@ -1,9 +1,8 @@
-using System;
-using Xunit;
-using Moq; 
+using Moq;
 using WebServer.Domain.Patients;
+using Xunit;
 
-namespace WebServer.Tests.Domain.Patients
+namespace Domain.Tests.Patient
 {
     public class PatientFactoryTests
     {

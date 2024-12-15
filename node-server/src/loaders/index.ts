@@ -25,6 +25,11 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/allergySchema',
   };
 
+  const medicalConditionSchema = {
+    name: 'medicalConditionSchema',
+    schema: '../persistence/schemas/medicalConditionSchema.ts'
+  }
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -34,6 +39,11 @@ export default async ({ expressApp }) => {
   const allergyController = {
     name: config.controllers.allergy.name,
     path: config.controllers.allergy.path,
+  };
+
+  const medicalConditionController = {
+    name: config.controllers.medicalCondition.name,
+    path: config.controllers.medicalCondition.path,
   };
 
   // Repositories
@@ -52,6 +62,11 @@ export default async ({ expressApp }) => {
     path: config.repos.allergy.path,
   };
 
+  const medicalConditionRepo = {
+    name: config.repos.medicalCondition.name,
+    path: config.repos.medicalCondition.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -63,6 +78,11 @@ export default async ({ expressApp }) => {
     path: config.services.allergy.path,
   };
 
+  const medicalConditionService = {
+    name: config.services.medicalCondition.name,
+    path: config.services.medicalCondition.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -70,19 +90,23 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       allergySchema,
+      medicalConditionSchema,
     ],
     controllers: [
       roleController,
       allergyController,
+      medicalConditionController,
     ],
     repos: [
       roleRepo,
       userRepo,
       allergyRepo,
+      medicalConditionRepo,
     ],
     services: [
       roleService,
       allergyService,
+      medicalConditionService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

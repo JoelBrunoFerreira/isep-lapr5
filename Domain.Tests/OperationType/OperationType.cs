@@ -1,5 +1,4 @@
 using Xunit;
-using WebServer.Domain.OperationTypes;
 
 namespace Domain.Tests.OperationType
 {

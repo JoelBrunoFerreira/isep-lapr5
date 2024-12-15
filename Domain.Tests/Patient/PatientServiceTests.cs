@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Moq;
 using Xunit;
 using WebServer.Domain.Patients;
-using WebServer.Infrastructure.PatientsLog;
-using WebServer.Infrastructure.Patients;
+
 using WebServer.Domain.PatientsLog;
 
 namespace Domain.Tests.Patient

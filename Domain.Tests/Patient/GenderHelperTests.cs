@@ -1,8 +1,7 @@
-using System;
 using WebServer.Domain.Patients;
 using Xunit;
 
-namespace WebServer.Tests.Domain.Patients
+namespace Domain.Tests.Patient
 {
     public class GenderHelperTests
     {

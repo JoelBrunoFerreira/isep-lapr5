@@ -18,8 +18,7 @@ import Floor_layout from "./floor_layout.js";
 import Player from "./player.js";
 import Lights from "./lights.js";
 import UserInterface from "./user_interface.js";
-import Skybox from "./skybox.js";
-import { createOrbitControls } from './orbit_controls_setup.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /*
  * generalParameters = {
@@ -61,36 +60,43 @@ export default class SurgeryFloor {
             this.playerParameters = merger({}, playerData, playerParameters);
             this.lightsParameters = merger({}, lightsData, lightsParameters);
 
-            //PICKING
-            this.raycaster = new THREE.Raycaster(); // Raycaster for picking
-            this.mouse = new THREE.Vector2();       // Mouse position
+
+
 
             // Create a 3D scene
             this.scene3D = new THREE.Scene();
 
-            // Skybox
-            this.skybox = new Skybox();
-            this.scene3D.add(this.skybox.object);
+            // skybox        
+            let cube = new THREE.BoxGeometry(512, 512, 512);
+            let materials = [];
+            let texture_ft = new THREE.TextureLoader().load('./textures/skybox/divine_ft.jpg');
+            let texture_bk = new THREE.TextureLoader().load('./textures/skybox/divine_bk.jpg');
+            let texture_up = new THREE.TextureLoader().load('./textures/skybox/divine_up.jpg');
+            let texture_dn = new THREE.TextureLoader().load('./textures/skybox/divine_dn.jpg');
+            let texture_rt = new THREE.TextureLoader().load('./textures/skybox/divine_rt.jpg');
+            let texture_lf = new THREE.TextureLoader().load('./textures/skybox/divine_lf.jpg');
+
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_ft }));
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_bk }));
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_up }));
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_dn }));
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_rt }));
+            materials.push(new THREE.MeshBasicMaterial({ map: texture_lf }));
+
+            for (let i = 0; i < 6; i++) {
+                materials[i].side = THREE.BackSide;
+            }
+            let skybox = new THREE.Mesh(cube, materials);
+            this.scene3D.add(skybox);
 
             // Create the layout
             this.layout = new Floor_layout(this.layoutParameters);
-            console.log("Tables", this.layout.tables);
 
             // Create the player
             this.player = new Player(this.playerParameters);
 
             // Create the lights
             this.lights = new Lights(this.lightsParameters);
-
-            //SPOTLIGHT
-            const spotLightParams = this.lightsParameters.spotLight;
-            this.spotLight = new THREE.SpotLight(spotLightParams.color, spotLightParams.intensity, spotLightParams.distance, spotLightParams.angle, spotLightParams.penumbra, spotLightParams.decay);
-            this.spotLight.position.set(spotLightParams.position.x, spotLightParams.position.y, spotLightParams.position.z);
-            this.spotLight.shadow = true;
-            this.scene3D.add(this.spotLight);
-            this.scene3D.add(this.spotLight.target);
-            this.spotLightHelper = new THREE.SpotLightHelper(this.spotLight);
-            this.scene3D.add(this.spotLightHelper);
 
             // Create the statistics and make its node invisible
             this.statistics = new Stats();
@@ -108,11 +114,42 @@ export default class SurgeryFloor {
             this.renderer.setSize(window.innerWidth, window.innerHeight);
             document.body.appendChild(this.renderer.domElement);
 
-            // Camera setup
-            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 5, 5);
+            try {
 
-            controls = new createOrbitControls(camera, this.renderer.domElement);
+                camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.set(0, 5, 5);
+
+                controls = new OrbitControls(camera, this.renderer.domElement);
+                //controls.listenToKeyEvents( window ); // optional
+                //controls.addEventListener( 'change', this.renderer.render ); // call this only in static scenes (i.e., if there is no animation loop)
+
+                controls.enableDamping = true; // an animation loop is required when either damping or auto-rotation are enabled
+                controls.dampingFactor = 0.05;
+
+                controls.screenSpacePanning = false;
+
+                controls.maxPolarAngle = Math.PI / 2;
+
+                controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
+                controls.mouseButtons.MIDDLE = THREE.MOUSE.DOLLY;
+                controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE;
+
+                controls.minDistance = 1.5;
+                controls.maxDistance = 30;
+
+            } catch (error) {
+                alert(error.message);
+            }
+
+
+            // Set the mouse move action (none)
+            this.dragMiniMap = false;
+            this.changeCameraDistance = false;
+            this.changeCameraPosition = false;
+            this.changeCameraOrientation = false;
+
+            // Set the game state
+            this.gameRunning = false;
 
             // Get and configure the panel's <div> elements
             this.helpPanel = document.getElementById("help-panel");
@@ -137,6 +174,18 @@ export default class SurgeryFloor {
             // Register the event handler to be called on key release
             document.addEventListener("keyup", event => this.keyChange(event, false));
 
+            // Register the event handler to be called on mouse down
+            //this.renderer.domElement.addEventListener("mousedown", event => this.mouseDown(event));
+
+            // Register the event handler to be called on mouse move
+            //this.renderer.domElement.addEventListener("mousemove", event => this.mouseMove(event));
+
+            // Register the event handler to be called on mouse up
+            //this.renderer.domElement.addEventListener("mouseup", event => this.mouseUp(event));
+
+            // Register the event handler to be called on mouse wheel
+            //this.renderer.domElement.addEventListener("wheel", event => this.mouseWheel(event));
+
             // Register the event handler to be called on context menu
             this.renderer.domElement.addEventListener("contextmenu", event => this.contextMenu(event));
 
@@ -146,85 +195,10 @@ export default class SurgeryFloor {
             this.statisticsCheckBox.addEventListener("change", event => this.elementChange(event));
 
             this.activeElement = document.activeElement;
-
-            // Add an event listener for mouse clicks
-            this.renderer.domElement.addEventListener("click", this.onMouseClick.bind(this));
-            this.selectedObject = null; // Keep track of the currently selected object
-            this.animationMixer = null; // Optional: To manage animations if needed
-
         } catch (error) {
             alert(error.message);
         }
     }
-    onMouseClick(event) {
-        // Calculate mouse position in normalized device coordinates (-1 to +1)
-        this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-        this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-        // Update the raycaster with the mouse position and camera
-        this.raycaster.setFromCamera(this.mouse, camera);
-
-        // Find intersected objects
-        const intersects = this.raycaster.intersectObjects(this.scene3D.children, true);
-
-        if (intersects.length > 0 && intersects.length == 7) {
-            const pickedObject = intersects[0].object;
-
-            // Deselect the previously selected object, if any
-            if (this.selectedObject && this.selectedObject !== pickedObject) {
-                if (this.selectedObject.material) {
-                    this.selectedObject.material.color.set(0xffffff); // Reset to default color
-                }
-            }
-
-            // Select the new object
-            this.selectedObject = pickedObject;
-            if (pickedObject.material) {
-                pickedObject.material.color.set(0xff0000); // Highlight in red
-            }
-
-            // Get the world position of the picked object
-            const pickedObjectPosition = new THREE.Vector3();
-            pickedObject.getWorldPosition(pickedObjectPosition);
-            // Test
-            //console.log('Picked object position:', pickedObjectPosition);
-
-            // Define a new camera position based on the picked object's position
-            const offset = new THREE.Vector3(0, 2, 0);
-            const newCameraPosition = pickedObjectPosition.clone().add(offset);
-
-            // Set the camera's position
-            camera.position.copy(newCameraPosition);
-
-            // Make the camera look at the picked object
-            camera.lookAt(pickedObjectPosition);
-
-            // Update the spotlight position above the picked object
-            const spotlightHeight = 1.7; // Adjust the height of the spotlight
-            this.spotLight.position.set(
-                pickedObjectPosition.x,
-                pickedObjectPosition.y + spotlightHeight,
-                pickedObjectPosition.z
-            );
-
-            // Ensure the spotlight points at the picked object
-            this.spotLight.target.position.copy(pickedObjectPosition);
-            this.spotLight.target.updateMatrixWorld();
-
-            // Update the helper to reflect the spotlight's changes
-            this.spotLightHelper.update();
-
-            // Debugging: Log the new spotlight and helper positions
-            //console.log("Spotlight position updated to:", this.spotLight.position);
-            //console.log("Spotlight target updated to:", this.spotLight.target.position);
-
-            // Update orbit controls to focus on the new target (picked object's position)
-            controls.target.copy(pickedObjectPosition);
-            controls.update();
-        }
-    }
-
-
 
     buildHelpPanel() {
         const table = document.getElementById("help-table");
@@ -280,8 +254,84 @@ export default class SurgeryFloor {
             if (event.code == this.player.keyCodes.statistics && state) { // Display / hide statistics
                 this.setStatisticsVisibility(!this.statisticsCheckBox.checked);
             }
+            /*if (event.code == this.player.keyCodes.left) {
+                this.player.keyStates.left = state;
+            }
+            else if (event.code == this.player.keyCodes.right) {
+                this.player.keyStates.right = state;
+            }
+            if (event.code == this.player.keyCodes.backward) {
+                this.player.keyStates.backward = state;
+            }
+            else if (event.code == this.player.keyCodes.forward) {
+                this.player.keyStates.forward = state;
+            }*/
         }
     }
+
+    // mouseDown(event) {
+    //     if (event.buttons == 1 || event.buttons == 2) { // Primary or secondary button down
+    //         // Store current mouse position in window coordinates (mouse coordinate system: origin in the top-left corner; window coordinate system: origin in the bottom-left corner)
+    //         this.mousePosition = new THREE.Vector2(event.clientX, window.innerHeight - event.clientY - 1);
+    //         // Select the camera whose view is being pointed
+    //         //const cameraView = this.getPointedViewport(this.mousePosition);
+    //         //if (cameraView != "none") {
+    //             this.view.options.selectedIndex = 0;
+    //             //this.setActiveViewCamera(this.fixedViewCamera);
+    //             if (event.buttons == 1) { // Primary button down
+    //                 this.changeCameraDistance = true;
+    //             }
+    //             else { // Secondary button down
+    //                 this.changeCameraOrientation = true;
+    //             }
+    //         //}
+    //     }
+    // }
+
+    // mouseMove(event) {
+    //     if (event.buttons == 1 || event.buttons == 2) { // Primary or secondary button down
+    //         if (this.changeCameraDistance || this.changeCameraOrientation || this.dragMiniMap || this.changeCameraPosition) { // Mouse action in progress
+    //             // Compute mouse movement and update mouse position
+    //             const newMousePosition = new THREE.Vector2(event.clientX, window.innerHeight - event.clientY - 1);
+    //             const mouseIncrement = newMousePosition.clone().sub(this.mousePosition);
+    //             this.mousePosition = newMousePosition;
+    //             if (event.buttons == 1) { // Primary button down
+    //                 if (this.changeCameraDistance) {
+    //                     this.activeViewCamera.updateDistance(-0.05 * (mouseIncrement.x + mouseIncrement.y));
+    //                 }
+    //             }
+    //             else { // Secondary button down
+    //                 if (this.changeCameraOrientation) {
+    //                     this.activeViewCamera.updateOrientation(mouseIncrement.multiply(new THREE.Vector2(-0.5, 0.5)));
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+
+    // mouseUp(event) {
+    //     // Reset mouse move action
+    //     this.dragMiniMap = false;
+    //     this.changeCameraDistance = false;
+    //     this.changeCameraPosition = false;
+    //     this.changeCameraOrientation = false;
+    // }
+
+    // mouseWheel(event) {
+    //     // Prevent the mouse wheel from scrolling the document's content
+    //     event.preventDefault();
+    //     // Store current mouse position in window coordinates (mouse coordinate system: origin in the top-left corner; window coordinate system: origin in the bottom-left corner)
+    //     this.mousePosition = new THREE.Vector2(event.clientX, window.innerHeight - event.clientY - 1);
+    //     // Select the camera whose view is being pointed
+    //     /*const cameraView = this.getPointedViewport(this.mousePosition);
+    //     if (cameraView != "none" && cameraView != "mini-map") { // One of the remaining cameras selected
+    //         const cameraIndex = ["fixed", "first-person", "third-person", "top"].indexOf(cameraView);
+    //         this.view.options.selectedIndex = cameraIndex;
+    //         //const activeViewCamera = this.fixedViewCamera;
+    //         //activeViewCamera.updateZoom(-0.001 * event.deltaY);
+    //         //this.setActiveViewCamera(activeViewCamera);
+    //     }*/
+    // }
 
     contextMenu(event) {
         // Prevent the context menu from appearing when the secondary mouse button is clicked

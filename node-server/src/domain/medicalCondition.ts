@@ -38,7 +38,7 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
     super(props, id);
   }
 
-  public static create(props: MedicalConditionProps, id?: UniqueEntityID): Result<MedicalCondition> {
+  public static create(props: MedicalConditionProps, id: UniqueEntityID): Result<MedicalCondition> {
 
     const guardedProps = [
       { argument: props.medicalConditionCode, argumentName: 'medicalConditionCode' },

@@ -14,7 +14,7 @@ export default class MedicalConditionMap {
     };
   }
 
-  public static async toDomain(raw: any): Promise<MedicalCondition> {
+ /* public static async toDomain(raw: any): Promise<MedicalCondition> {
     const medicalConditionOrError = MedicalCondition.create(
       {
         medicalConditionCode: raw.medicalConditionCode,
@@ -27,8 +27,20 @@ export default class MedicalConditionMap {
 
     medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
     return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
-  }
-
+  }*/
+    public static async toDomain(raw: any): Promise<MedicalCondition> {
+      const medicalConditionOrError = MedicalCondition.create(
+        {
+          medicalConditionCode: raw.medicalConditionCode,
+          designation: raw.designation,
+          description: raw.description,
+          symptoms: raw.symptoms,
+        },
+        new UniqueEntityID(raw._id.toString())
+      );
+      medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
+      return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
+    }
 
   public static toPersistence(medicalConditionDTO: IMedicalConditionDTO): IMedicalConditionPersistence {
     return {

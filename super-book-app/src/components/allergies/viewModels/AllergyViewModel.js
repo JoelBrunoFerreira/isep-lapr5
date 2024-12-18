@@ -5,6 +5,7 @@ export function useAllergyViewModel(service) {
     const [allergies, setAllergies] = useState([]);
     const [errorMessage, setErrorMessage] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
+    const [editingAllergy, setEditingAllergy] = useState(null);
 
     const fetchAllergies = async () => {
         try {
@@ -32,6 +33,7 @@ export function useAllergyViewModel(service) {
             const updatedAllergy = await service.updateAllergy(id, dto);
             setAllergies(allergies.map(a => (a.id === id ? AllergyMapper.toModel(updatedAllergy, id) : a)));
             setSuccessMessage('Allergy updated successfully!');
+            closeEditModal(); // Fecha o modal após editar
         } catch (error) {
             setErrorMessage('Failed to update allergy.');
             console.error(error);
@@ -49,6 +51,14 @@ export function useAllergyViewModel(service) {
         }
     };
 
+    const openEditModal = (allergy) => {
+        setEditingAllergy(allergy);
+    };
+
+    const closeEditModal = () => {
+        setEditingAllergy(null);
+    };
+
     const clearMessages = () => {
         setErrorMessage('');
         setSuccessMessage('');
@@ -58,12 +68,13 @@ export function useAllergyViewModel(service) {
         allergies,
         errorMessage,
         successMessage,
+        editingAllergy,
         fetchAllergies,
         addAllergy,
         updateAllergy,
         deleteAllergy,
-        setErrorMessage,
-        setSuccessMessage,
+        openEditModal,
+        closeEditModal,
         clearMessages
     };
 }

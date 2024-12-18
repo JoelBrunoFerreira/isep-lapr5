@@ -1,17 +1,18 @@
-import {useEffect} from 'react';
+import { useEffect } from 'react';
+import EditAllergyModal from './EditAllergyModal';
 
-function ManageAllergies({viewModel}) {
-    useEffect (() => {
-        viewModel.fetchAllergies ();
+function ManageAllergies({ viewModel }) {
+    useEffect(() => {
+        viewModel.fetchAllergies();
     }, [viewModel]);
 
-    useEffect (() => {
+    useEffect(() => {
         if (viewModel.errorMessage || viewModel.successMessage) {
-            const timeout = setTimeout (() => {
-                viewModel.clearMessages ();
+            const timeout = setTimeout(() => {
+                viewModel.clearMessages();
             }, 2000);
 
-            return () => clearTimeout (timeout);
+            return () => clearTimeout(timeout);
         }
     }, [viewModel.errorMessage, viewModel.successMessage]);
 
@@ -21,7 +22,7 @@ function ManageAllergies({viewModel}) {
             {viewModel.errorMessage && <div className="alert alert-danger">{viewModel.errorMessage}</div>}
             {viewModel.successMessage && <div className="alert alert-success">{viewModel.successMessage}</div>}
             <div className="row">
-                {viewModel.allergies.map ((allergy) => (
+                {viewModel.allergies.map((allergy) => (
                     <div className="col-md-4 mb-4" key={allergy.id}>
                         <div className="card h-100 d-flex flex-column">
                             <h4 className="card-header text-primary">{allergy.designation}</h4>
@@ -32,13 +33,13 @@ function ManageAllergies({viewModel}) {
                             <div className="card-footer mt-auto d-flex justify-content-end">
                                 <button
                                     className="btn btn-warning me-2"
-                                    onClick={() => viewModel.updateAllergy (allergy.id, allergy)}
+                                    onClick={() => viewModel.openEditModal(allergy)}
                                 >
                                     Edit
                                 </button>
                                 <button
                                     className="btn btn-danger"
-                                    onClick={() => viewModel.deleteAllergy (allergy.id)}
+                                    onClick={() => viewModel.deleteAllergy(allergy.id)}
                                 >
                                     Delete
                                 </button>
@@ -47,6 +48,13 @@ function ManageAllergies({viewModel}) {
                     </div>
                 ))}
             </div>
+            {viewModel.editingAllergy && (
+                <EditAllergyModal
+                    allergy={viewModel.editingAllergy}
+                    onClose={viewModel.closeEditModal}
+                    onSave={(dto) => viewModel.updateAllergy(viewModel.editingAllergy.id, dto)}
+                />
+            )}
         </div>
     );
 }

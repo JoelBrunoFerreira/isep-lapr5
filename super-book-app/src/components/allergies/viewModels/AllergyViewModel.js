@@ -49,6 +49,11 @@ export function useAllergyViewModel(service) {
         }
     };
 
+    const clearMessages = () => {
+        setErrorMessage('');
+        setSuccessMessage('');
+    };
+
     return {
         allergies,
         errorMessage,
@@ -58,6 +63,7 @@ export function useAllergyViewModel(service) {
         updateAllergy,
         deleteAllergy,
         setErrorMessage,
-        setSuccessMessage
+        setSuccessMessage,
+        clearMessages
     };
 }

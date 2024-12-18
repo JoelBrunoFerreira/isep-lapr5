@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { AllergyMapper } from '../mappers/AllergyMapper';
 
 function AddAllergy({ viewModel }) {
@@ -7,6 +7,16 @@ function AddAllergy({ viewModel }) {
         designation: '',
         description: ''
     });
+
+    useEffect(() => {
+        if (viewModel.errorMessage || viewModel.successMessage) {
+            const timeout = setTimeout(() => {
+                viewModel.clearMessages();
+            }, 2000);
+
+            return () => clearTimeout(timeout);
+        }
+    }, [viewModel.errorMessage, viewModel.successMessage]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;

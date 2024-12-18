@@ -111,7 +111,7 @@ function ManageMedicalConditions() {
 
     const saveEdit = () => {
         fetch(`${apiBaseUrl}/medicalCondition/${selectedId}`, {
-            method: "PUT",
+            method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
             },

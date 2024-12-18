@@ -1,58 +1,39 @@
-// services/MedicalConditionService.js
-import { MedicalConditionRepository } from "./MedicalConditionRepository";
-import { MedicalConditionDTO } from "./MedicalConditionDTO";
+import MedicalConditionMapper from "./MedicalConditionMapper.js";
 
-const getAllMedicalConditions = async () => {
-    try {
-        return await MedicalConditionRepository.getAllMedicalConditions();
-    } catch (error) {
-        console.error("Service error:", error);
-        throw error;
-    }
+const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
+
+const MedicalConditionService = {
+  async fetchAllMedicalConditions() {
+    const response = await fetch(`${apiBaseUrl}/medicalCondition`);
+    const dtoList = await response.json();
+    return dtoList.map((dto) => MedicalConditionMapper.toModel(dto));
+  },
+
+  async createMedicalCondition(medicalCondition) {
+    const dto = MedicalConditionMapper.toDTO(medicalCondition);
+    const response = await fetch(`${apiBaseUrl}/medicalCondition`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dto),
+    });
+    const createdDTO = await response.json();
+    return MedicalConditionMapper.toModel(createdDTO);
+  },
+
+  async updateMedicalCondition(medicalCondition) {
+    const dto = MedicalConditionMapper.toDTO(medicalCondition);
+    await fetch(`${apiBaseUrl}/medicalCondition/${dto.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dto),
+    });
+  },
+
+  async deleteMedicalCondition(id) {
+    await fetch(`${apiBaseUrl}/medicalCondition/${id}`, {
+      method: "DELETE",
+    });
+  },
 };
 
-const createMedicalCondition = async (medicalConditionData) => {
-    const dto = new MedicalConditionDTO(
-        medicalConditionData.medicalConditionCode,
-        medicalConditionData.description,
-        medicalConditionData.designation,
-        medicalConditionData.symptoms
-    );
-    try {
-        return await MedicalConditionRepository.createMedicalCondition(dto);
-    } catch (error) {
-        console.error("Service error:", error);
-        throw error;
-    }
-};
-
-const updateMedicalCondition = async (id, medicalConditionData) => {
-    const dto = new MedicalConditionDTO(
-        medicalConditionData.medicalConditionCode,
-        medicalConditionData.description,
-        medicalConditionData.designation,
-        medicalConditionData.symptoms
-    );
-    try {
-        return await MedicalConditionRepository.updateMedicalCondition(id, dto);
-    } catch (error) {
-        console.error("Service error:", error);
-        throw error;
-    }
-};
-
-const deleteMedicalCondition = async (id) => {
-    try {
-        return await MedicalConditionRepository.deleteMedicalCondition(id);
-    } catch (error) {
-        console.error("Service error:", error);
-        throw error;
-    }
-};
-
-export const MedicalConditionService = {
-    getAllMedicalConditions,
-    createMedicalCondition,
-    updateMedicalCondition,
-    deleteMedicalCondition,
-};
+export default MedicalConditionService;

@@ -85,7 +85,6 @@ let medicalConditionRepo = class medicalConditionRepo {
             };
         }
         catch (error) {
-            // Optionally, log the error or handle it
             console.error(`Error updating medical condition with ID ${id}:`, error);
             throw new Error('Failed to update medical condition');
         }
@@ -93,7 +92,7 @@ let medicalConditionRepo = class medicalConditionRepo {
     async delete(id) {
         const deletedMedicalCondition = await medicalConditionSchema_1.default.findByIdAndDelete(id);
         if (!deletedMedicalCondition) {
-            throw new Error('Allergy not found');
+            throw new Error('Medical Condition not found');
         }
     }
 };

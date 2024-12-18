@@ -12,8 +12,19 @@ export default class MedicalConditionService implements IMedicalConditionService
   ) {}
 
   public async getMedicalConditions(): Promise<Result<(IMedicalConditionDTO & { id: string })[]>> {
-    const medicalConditions = await this.medicalConditionRepo.getAll();
-    return Result.ok(medicalConditions.map(MedicalConditionMap.toDTO));
+    try {
+      const medicalConditions = await this.medicalConditionRepo.getAll();
+
+      const medicalConditionDTOs = await Promise.all(
+        medicalConditions.map((medicalCondition) => MedicalConditionMap.toDTO(medicalCondition))
+      );
+
+      return Result.ok(medicalConditionDTOs);
+    } catch (error) {
+      // Log the error or handle it as needed
+      console.error('Error fetching medical conditions:', error);
+      return Result.fail<(IMedicalConditionDTO & { id: string })[]>('Failed to fetch medical conditions.');
+    }
   }
 
   public async getMedicalConditionById(id: string): Promise<Result<IMedicalConditionDTO>> {

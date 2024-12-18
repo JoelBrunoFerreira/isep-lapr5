@@ -3,28 +3,31 @@ import { IMedicalConditionPersistence } from '../dataschema/IMedicalConditionPer
 import { MedicalCondition } from '../domain/medicalCondition';
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
-export default class MedicalConditionMap{
-  public static toDTO(medicalCondition: IMedicalConditionPersistence): IMedicalConditionDTO & { id: string }{
+export default class MedicalConditionMap {
+  public static toDTO(medicalCondition: MedicalCondition): IMedicalConditionDTO & { id: string } {
     return {
-      id: medicalCondition._id.toString(),
+      id: medicalCondition.id.toString(),
       medicalConditionCode: medicalCondition.medicalConditionCode,
       designation: medicalCondition.designation,
       description: medicalCondition.description,
       symptoms: medicalCondition.symptoms,
     };
   }
-   public static async toDomain (raw: any): Promise<MedicalCondition> {
-      const medicalConditionOrError = MedicalCondition.create({
+
+  public static async toDomain(raw: any): Promise<MedicalCondition> {
+    const medicalConditionOrError = MedicalCondition.create(
+      {
         medicalConditionCode: raw.medicalConditionCode,
         designation: raw.designation,
         description: raw.description,
         symptoms: raw.symptoms,
-      }, new UniqueEntityID(raw.medicalConditionId))
+      },
+      new UniqueEntityID(raw._id.toString())
+    );
 
-      medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
-
-      return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
-    }
+    medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
+    return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
+  }
 
 
   public static toPersistence(medicalConditionDTO: IMedicalConditionDTO): IMedicalConditionPersistence {

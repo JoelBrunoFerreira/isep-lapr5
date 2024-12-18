@@ -1,0 +1,44 @@
+import { useEffect } from 'react';
+
+function ManageAllergies({ viewModel }) {
+    useEffect(() => {
+        viewModel.fetchAllergies();
+    }, [viewModel]);
+
+    return (
+        <div className="container mt-5">
+            <h1 className="mb-4">Manage Allergies</h1>
+            {viewModel.errorMessage && <div className="alert alert-danger">{viewModel.errorMessage}</div>}
+            {viewModel.successMessage && <div className="alert alert-success">{viewModel.successMessage}</div>}
+            <div className="row">
+                {viewModel.allergies.map((allergy) => (
+                    <div className="col-md-4 mb-4" key={allergy.id}>
+                        <div className="card h-100">
+                            <h4 className="card-header text-primary">{allergy.designation}</h4>
+                            <div className="card-body">
+                                <h6 className="card-subtitle mb-2"><strong>Code: </strong>{allergy.allergyCode}</h6>
+                                <p className="card-text"><strong>Description: </strong>{allergy.description}</p>
+                                <div className="d-flex justify-content-end">
+                                    <button
+                                        className="btn btn-warning me-2"
+                                        onClick={() => viewModel.updateAllergy(allergy.id, allergy)}
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        className="btn btn-danger"
+                                        onClick={() => viewModel.deleteAllergy(allergy.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+export default ManageAllergies;

@@ -10,10 +10,16 @@ import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
 import ManageMedicalConditions from '../medicalConditions/ManageMedicalConditions.jsx';
-import ManageAllergies from "../allergies/ManageAllergies.jsx";
-import AddAllergy from "../allergies/AddAllergy.jsx";
+import ManageAllergies from "../allergies/views/ManageAllergies.jsx";
+import AddAllergy from "../allergies/views/AddAllergy.jsx";
+import { AllergyService } from "../allergies/services/AllergyService";
+import { useAllergyViewModel } from "../allergies/viewModels/AllergyViewModel";
+
+const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
+const allergyService = new AllergyService(apiBaseUrl);
 
 function AdminPage() {
+    const allergyViewModel = useAllergyViewModel(allergyService);
     const [selectedOption, setSelectedOption] = useState('');
     const [openOperations, setOpenOperations] = useState(false);
     const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
@@ -41,9 +47,9 @@ function AdminPage() {
             case 'Manage Surgery Room Types':
                 return <ManageSurgeryRoomTypes />;
             case 'Add Allergy':
-                return <AddAllergy />;
+                return <AddAllergy viewModel={allergyViewModel} />;
             case 'Manage Allergies':
-                return <ManageAllergies />;
+                return <ManageAllergies viewModel={allergyViewModel} />;
             case 'Manage Medical Conditions':
                 return <ManageMedicalConditions />;
             default:

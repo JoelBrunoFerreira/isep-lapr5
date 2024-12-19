@@ -97,7 +97,8 @@ GDPRModule/Migrations/
 # node-server
 # -------------------------
 node-server/node_modules/
+node-server/build/
 node-server/.vs/
 node-server/.idea/
-noed-server/.idea/.idea.node-server.*/
+node-server/.idea/.idea.node-server.*/
 node-server/.vscode/

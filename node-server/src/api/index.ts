@@ -4,6 +4,7 @@ import user from './routes/userRoute';
 import role from './routes/roleRoute';
 import allergy from './routes/allergyRoute';
 import medicalCondition from './routes/medicalConditionRoute'
+import appointment from './routes/appointmentRoute';
 
 export default () => {
 	const app = Router();
@@ -13,5 +14,6 @@ export default () => {
 	role(app);
   allergy(app);
   medicalCondition(app);
+  appointment(app);
 	return app
 }

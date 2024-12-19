@@ -66,6 +66,10 @@ export default {
       name: "MedicalConditionController",
       path: "../controllers/medicalConditionController",
     },
+    appointment: {
+      name: "AppointmentController",
+      path: "../controllers/appointmentController",
+    },
   },
 
   repos: {
@@ -85,6 +89,10 @@ export default {
       name: "MedicalConditionRepo",
       path: "../repos/medicalConditionRepo",
     },
+    appointment: {
+      name: "AppointmentRepo",
+      path: "../repos/appointmentRepo",
+    },
   },
 
   services: {
@@ -99,6 +107,10 @@ export default {
     medicalCondition: {
       name: "MedicalConditionService",
       path: "../services/medicalConditionService",
+    },
+    appointment: {
+      name: "AppointmentService",
+      path: "../services/appointmentService",
     },
   },
 };

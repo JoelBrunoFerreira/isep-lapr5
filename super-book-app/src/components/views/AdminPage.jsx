@@ -10,8 +10,16 @@ import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
 import ManageMedicalConditions from '../medicalConditions/ManageMedicalConditions.jsx';
+import ManageAllergies from "../allergies/views/ManageAllergies.jsx";
+import AddAllergy from "../allergies/views/AddAllergy.jsx";
+import { AllergyService } from "../allergies/services/AllergyService";
+import { useAllergyViewModel } from "../allergies/viewModels/AllergyViewModel";
+
+const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
+const allergyService = new AllergyService(apiBaseUrl);
 
 function AdminPage() {
+    const allergyViewModel = useAllergyViewModel(allergyService);
     const [selectedOption, setSelectedOption] = useState('');
     const [openOperations, setOpenOperations] = useState(false);
     const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
@@ -38,8 +46,10 @@ function AdminPage() {
                 return <ManageSurgeryRooms />;
             case 'Manage Surgery Room Types':
                 return <ManageSurgeryRoomTypes />;
+            case 'Add Allergy':
+                return <AddAllergy viewModel={allergyViewModel} />;
             case 'Manage Allergies':
-                return null; //TODO
+                return <ManageAllergies viewModel={allergyViewModel} />;
             case 'Manage Medical Conditions':
                 return <ManageMedicalConditions />;
             default:
@@ -183,7 +193,15 @@ function AdminPage() {
                                     <ul className="nav flex-column ms-3">
                                         <li
                                             className="nav-item py-1"
-                                            onClick={() => handleOptionClick("Manage Allergies")}
+                                            onClick={() => handleOptionClick ("Add Allergy")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Add New Allergy
+                                            </a>
+                                        </li>
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick ("Manage Allergies")}
                                         >
                                             <a href="#" className="nav-link text-white inside-option">
                                                 <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Allergies
@@ -191,10 +209,11 @@ function AdminPage() {
                                         </li>
                                         <li
                                             className="nav-item py-1"
-                                            onClick={() => handleOptionClick("Manage Medical Conditions")}
+                                            onClick={() => handleOptionClick ("Manage Medical Conditions")}
                                         >
                                             <a href="#" className="nav-link text-white inside-option">
-                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Medical Conditions
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Medical
+                                                Conditions
                                             </a>
                                         </li>
                                     </ul>
@@ -204,12 +223,11 @@ function AdminPage() {
                     </div>
 
 
-
                     {/* Display content */}
                     <div className="col-md-9">
                         <div className="p-3">
                             <h1 className="text-center main-title">Welcome, Admin</h1>
-                            {renderContent()}
+                            {renderContent ()}
                         </div>
                     </div>
                 </div>

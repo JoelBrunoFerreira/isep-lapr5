@@ -33,7 +33,7 @@ export default class AppointmentRepo implements IAppointmentRepo {
 
   public async getAll(): Promise<Appointment[]> {
 
-      const foundAppointments = await this.appointmentSchema.find();
+    const foundAppointments = await this.appointmentSchema.find();
 
       const domainAppointments = await Promise.all(
         foundAppointments.map(async (rawAppointment) =>

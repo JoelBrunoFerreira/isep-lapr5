@@ -4,7 +4,6 @@ import {Result} from "../core/logic/Result";
 import {Inject, Service} from "typedi";
 import IAppointmentRepo from "./IRepos/IAppointmentRepo";
 import AppointmentMap from "../mappers/AppointmentMap";
-import AllergyMap from "../mappers/AllergyMap";
 
 @Service()
 export default class AppointmentService implements IAppointmentService{

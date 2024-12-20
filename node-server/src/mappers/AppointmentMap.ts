@@ -6,7 +6,7 @@ import {UniqueEntityID} from "../core/domain/UniqueEntityID";
 
 export default class AppointmentMap {
 
-  public static toDto(appointment: Appointment): IAppointmentDto  {
+  public static toDto(appointment: Appointment): IAppointmentDto{
     return{
       appointmentCode: appointment.appointmentCode,
       requestId: appointment.requestId,
@@ -31,7 +31,7 @@ export default class AppointmentMap {
     return appointmentOrError.isSuccess ? appointmentOrError.getValue() : null;
   }
 
-  public static toPersistence(appointment: Appointment): IAppointmentPersistence  {
+  public static toPersistence(appointment: Appointment): IAppointmentPersistence {
     return{
       appointmentCode: appointment.appointmentCode,
       requestId: appointment.requestId,

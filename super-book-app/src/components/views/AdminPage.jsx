@@ -9,7 +9,8 @@ import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
-import ManageMedicalConditions from '../medicalConditions/ManageMedicalConditions.jsx';
+//import NoOnionWorking from '../medicalConditions/NoOnionWorking.jsx'
+import ManageMedicalConditions from '../medicalConditions/views/ManageMedicalConditions.jsx';
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');

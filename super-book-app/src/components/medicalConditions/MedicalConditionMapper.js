@@ -1,7 +1,7 @@
 import MedicalConditionDTO from "./MedicalConditionDTO.js";
 import MedicalCondition from "./MedicalConditionModel.js";
 
-const MedicalConditionMapper = {
+class MedicalConditionMapper {
   toModel(dto) {
     return new MedicalCondition(
       dto.id,
@@ -10,7 +10,7 @@ const MedicalConditionMapper = {
       dto.designation,
       dto.symptoms
     );
-  },
+  }
 
   toDTO(model) {
     return new MedicalConditionDTO({
@@ -20,7 +20,7 @@ const MedicalConditionMapper = {
       designation: model.designation,
       symptoms: model.symptoms,
     });
-  },
+  }
 };
 
 export default MedicalConditionMapper;

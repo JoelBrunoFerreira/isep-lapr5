@@ -23,8 +23,8 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
   get medicalConditionCode(): string {
     return this.props.medicalConditionCode;
   }
-  set designation(value: string) {
-    this.props.designation = value;
+  get designation(): string {
+    return this.props.designation;
   }
   get description(): string {
     return this.props.description;
@@ -38,7 +38,7 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
     super(props, id);
   }
 
-  public static create(props: MedicalConditionProps, id: UniqueEntityID): Result<MedicalCondition> {
+  public static create(props: MedicalConditionProps, id?: UniqueEntityID): Result<MedicalCondition> {
 
     const guardedProps = [
       { argument: props.medicalConditionCode, argumentName: 'medicalConditionCode' },

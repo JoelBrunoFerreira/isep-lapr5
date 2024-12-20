@@ -21,7 +21,6 @@ export default class MedicalConditionService implements IMedicalConditionService
 
       return Result.ok(medicalConditionDTOs);
     } catch (error) {
-      // Log the error or handle it as needed
       console.error('Error fetching medical conditions:', error);
       return Result.fail<(IMedicalConditionDTO & { id: string })[]>('Failed to fetch medical conditions.');
     }
@@ -29,17 +28,13 @@ export default class MedicalConditionService implements IMedicalConditionService
 
   public async getMedicalConditionById(id: string): Promise<Result<IMedicalConditionDTO>> {
     const medicalCondition = await this.medicalConditionRepo.getById(id);
+    const result = MedicalConditionMap.toDTO(medicalCondition);
     if (!medicalCondition) {
       return Result.fail('MedicalCondition not found');
     }
-    return Result.ok(MedicalConditionMap.toDTO(medicalCondition));
+    return Result.ok(result);
   }
 
-  /*public async createMedicalCondition(medicalConditionDTO: IMedicalConditionDTO): Promise<Result<IMedicalConditionDTO>> {
-    const medicalCondition = MedicalConditionMap.toPersistence(medicalConditionDTO);
-    const newMedicalCondition = await this.medicalConditionRepo.create(medicalCondition);
-    return Result.ok(MedicalConditionMap.toDTO(newMedicalCondition));
-  }*/
   public async createMedicalCondition(medicalConditionDTO: IMedicalConditionDTO): Promise<Result<IMedicalConditionDTO>> {
     try {
       const medicalConditionPersistence = MedicalConditionMap.toPersistence(medicalConditionDTO);
@@ -56,13 +51,6 @@ export default class MedicalConditionService implements IMedicalConditionService
     }
   }
 
-  /*public async updateMedicalCondition(id: string, medicalConditionDTO: Partial<IMedicalConditionDTO>): Promise<Result<IMedicalConditionDTO>> {
-    const updatedMedicalCondition = await this.medicalConditionRepo.update(id, MedicalConditionMap.toPersistence(medicalConditionDTO as IMedicalConditionDTO));
-    if (!updatedMedicalCondition) {
-      return Result.fail('MedicalCondition not found');
-    }
-    return Result.ok(MedicalConditionMap.toDTO(updatedMedicalCondition));
-  }*/
   public async updateMedicalCondition(
     id: string,
     medicalConditionDTO: Partial<IMedicalConditionDTO>

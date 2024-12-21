@@ -1,0 +1,19 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+
+Doctor ->> UI: Initiate patient profile view
+activate UI
+
+UI -->> Doctor: Request Patient Profile Information
+Doctor ->> UI: Provide Patient ID
+
+UI ->> Controller: GET (PatientProfile information: Patient ID)
+activate Controller
+    Controller -->> UI: PatientProfileDTO, MedicalRecord
+deactivate Controller
+
+UI ->> Doctor: Display Patient Profile with Medical Record
+deactivate UI
+@enduml

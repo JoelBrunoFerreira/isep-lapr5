@@ -7,7 +7,7 @@
 ## 2. Requirements
 
 ### Q&A
-* Q1: What will be the Meidcal Condition fields to input when adding?
+* Q1: What will be the Medical Condition fields to input when adding?
 * A1: It consists of a code (for example following ICD (International Classification of Diseases)), a designation and a longer description as well a list of common symptoms (symptoms are free text).
 
 * Q2: Is this code automatic or is writen by the admin?

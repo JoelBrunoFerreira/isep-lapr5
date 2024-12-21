@@ -23,8 +23,8 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
   get medicalConditionCode(): string {
     return this.props.medicalConditionCode;
   }
-  set designation(value: string) {
-    this.props.designation = value;
+  get designation(): string {
+    return this.props.designation;
   }
   get description(): string {
     return this.props.description;

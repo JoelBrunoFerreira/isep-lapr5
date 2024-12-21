@@ -25,7 +25,7 @@ exports.default = (app) => {
             symptoms: celebrate_1.Joi.string().optional(),
         }),
     }), (req, res, next) => ctrl.createMedicalCondition(req, res, next));
-    route.put('/:id', (0, celebrate_1.celebrate)({
+    route.patch('/:id', (0, celebrate_1.celebrate)({
         params: celebrate_1.Joi.object({
             id: celebrate_1.Joi.string().required(),
         }),

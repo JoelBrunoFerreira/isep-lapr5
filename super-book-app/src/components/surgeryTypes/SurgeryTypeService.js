@@ -1,6 +1,13 @@
 import { SurgeryTypeRepository } from './SurgeryTypeRepository.js';
 import { SurgeryTypeDTO } from './SurgeryTypeDTO.js';
 
+
+/**
+ * Service gets direct info from http driver and passes to a DTO
+ * DTO -> mapper -> Model
+ * Model -> ViewModel -> View
+ * Model -> View
+ */
 export class SurgeryTypeService {
     static async fetchSurgeryTypes() {
         const data = await SurgeryTypeRepository.getAll();

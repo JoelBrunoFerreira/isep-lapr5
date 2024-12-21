@@ -8,13 +8,16 @@ const medicalConditionSchema = new mongoose_1.Schema({
         unique: true
     },
     designation: { type: String,
-        required: true
+        required: true,
+        maxlength: 100
     },
     description: {
-        type: String
+        type: String,
+        maxlength: 2048
     },
     symptoms: {
-        type: String
+        type: String,
+        maxlength: 2048
     },
 }, { timestamps: true });
 exports.default = (0, mongoose_1.model)('MedicalCondition', medicalConditionSchema);

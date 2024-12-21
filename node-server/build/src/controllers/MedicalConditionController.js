@@ -93,4 +93,4 @@ MedicalConditionController = __decorate([
     __metadata("design:paramtypes", [Object])
 ], MedicalConditionController);
 exports.default = MedicalConditionController;
-//# sourceMappingURL=MedicalConditionController.js.map
+//# sourceMappingURL=medicalConditionController.js.map

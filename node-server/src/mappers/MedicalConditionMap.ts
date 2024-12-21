@@ -2,37 +2,50 @@ import IMedicalConditionDTO from '../dto/IMedicalConditionDTO';
 import { IMedicalConditionPersistence } from '../dataschema/IMedicalConditionPersistence';
 import { MedicalCondition } from '../domain/medicalCondition';
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { Mapper } from '../core/infra/Mapper';
 
-export default class MedicalConditionMap{
-  public static toDTO(medicalCondition: IMedicalConditionPersistence): IMedicalConditionDTO & { id: string }{
-    return {
-      id: medicalCondition._id.toString(),
+import { Document, Model } from 'mongoose';
+import { identity } from 'lodash';
+
+export default class MedicalConditionMap extends Mapper<MedicalCondition> {
+
+  public static toDTO(medicalCondition: MedicalCondition): IMedicalConditionDTO & { id: string } {
+    const result = {
+      id: medicalCondition.id.toString(),
       medicalConditionCode: medicalCondition.medicalConditionCode,
       designation: medicalCondition.designation,
       description: medicalCondition.description,
       symptoms: medicalCondition.symptoms,
     };
+    return result;
   }
-   public static async toDomain (raw: any): Promise<MedicalCondition> {
-      const medicalConditionOrError = MedicalCondition.create({
-        medicalConditionCode: raw.medicalConditionCode,
-        designation: raw.designation,
-        description: raw.description,
-        symptoms: raw.symptoms,
-      }, new UniqueEntityID(raw.medicalConditionId))
 
-      medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
+  public static toDomain(raw: any | Model<IMedicalConditionPersistence & Document>, identity?: string): MedicalCondition {
+    try {
+      const uniqueId = new UniqueEntityID(raw._id ? raw._id.toString() : identity);
+      const medicalConditionOrError = MedicalCondition.create(
+        {
+          medicalConditionCode: raw.medicalConditionCode,
+          designation: raw.designation,
+          description: raw.description,
+          symptoms: raw.symptoms,
+        },
+        uniqueId
+      );
 
-      return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
+      return medicalConditionOrError.getValue();
+    } catch (error) {
+      console.error('Unexpected error in toDomain:', error);
+      return null;
     }
+  }
 
-
-  public static toPersistence(medicalConditionDTO: IMedicalConditionDTO): IMedicalConditionPersistence {
+  public static toPersistence(medicalCondition: Partial<MedicalCondition>): any {
     return {
-      medicalConditionCode: medicalConditionDTO.medicalConditionCode,
-      designation: medicalConditionDTO.designation,
-      description: medicalConditionDTO.description,
-      symptoms: medicalConditionDTO.symptoms,
-    } as IMedicalConditionPersistence;
+      medicalConditionCode: medicalCondition.medicalConditionCode,
+      designation: medicalCondition.designation,
+      description: medicalCondition.description,
+      symptoms: medicalCondition.symptoms,
+    }
   }
 }

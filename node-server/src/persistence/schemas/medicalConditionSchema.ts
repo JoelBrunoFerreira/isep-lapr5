@@ -1,6 +1,5 @@
 import { Schema, model, Document } from 'mongoose';
 import { IMedicalConditionPersistence } from '../../dataschema/IMedicalConditionPersistence';
-import { MedicalCondition } from '../../domain/medicalCondition';
 
 const medicalConditionSchema = new Schema<IMedicalConditionPersistence>({
   medicalConditionCode: {
@@ -11,15 +10,18 @@ const medicalConditionSchema = new Schema<IMedicalConditionPersistence>({
 
   designation:
   { type: String,
-    required: true
+    required: true,
+    maxlength: 100
   },
 
   description: {
-    type: String
+    type: String,
+    maxlength: 2048
   },
 
   symptoms: {
-    type: String
+    type: String,
+    maxlength: 2048
   },
 
 }, { timestamps: true });

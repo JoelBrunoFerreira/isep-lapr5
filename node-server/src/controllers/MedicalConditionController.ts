@@ -29,6 +29,7 @@ export default class MedicalConditionController implements IMedicalConditionCont
     try {
       const { id } = req.params;
       const result = await this.medicalConditionServiceInstance.getMedicalConditionById(id);
+      //console.log("CONTROLLER: ", result);
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }

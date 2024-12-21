@@ -49,7 +49,7 @@ export default (app: Router) => {
     (req, res, next) => ctrl.createMedicalCondition(req, res, next),
   );
 
-  route.put(
+  route.patch(
     '/:id',
     celebrate({
       params: Joi.object({

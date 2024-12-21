@@ -1,13 +1,12 @@
-import {Appointment} from "../domain/appointment";
-import IAppointmentDto from "../dto/IAppointmentDto";
-import IAppointmentPersistence from "../dataschema/IAppointmentPersistence";
-import {UniqueEntityID} from "../core/domain/UniqueEntityID";
-
+import { Appointment } from '../domain/appointment';
+import IAppointmentDto from '../dto/IAppointmentDto';
+import IAppointmentPersistence from '../dataschema/IAppointmentPersistence';
+import { UniqueEntityID } from '../core/domain/UniqueEntityID';
 
 export default class AppointmentMap {
-
-  public static toDto(appointment: Appointment): IAppointmentDto  {
-    return{
+  public static toDto(appointment: Appointment): IAppointmentDto {
+    return {
+      _id: appointment.id.toString(),
       appointmentCode: appointment.appointmentCode,
       requestId: appointment.requestId,
       roomId: appointment.roomId,
@@ -16,23 +15,25 @@ export default class AppointmentMap {
     };
   }
 
-  public static async toDomain (raw: any): Promise<Appointment> {
-
-    const appointmentOrError = Appointment.create({
-      appointmentCode: raw.appointmentCode,
-      requestId: raw.requestId,
-      roomId: raw.roomId,
-      dateTime: raw.dateTime.toString(),
-      status: raw.status,
-    }, new UniqueEntityID(raw.appointmentId))
+  public static async toDomain(raw: any): Promise<Appointment> {
+    const appointmentOrError = Appointment.create(
+      {
+        appointmentCode: raw.appointmentCode,
+        requestId: raw.requestId,
+        roomId: raw.roomId,
+        dateTime: raw.dateTime.toString(),
+        status: raw.status,
+      },
+      raw._id ? new UniqueEntityID(raw._id.toString()) : undefined,
+    );
 
     appointmentOrError.isFailure ? console.log(appointmentOrError.error) : '';
 
     return appointmentOrError.isSuccess ? appointmentOrError.getValue() : null;
   }
 
-  public static toPersistence(appointment: Appointment): IAppointmentPersistence  {
-    return{
+  public static toPersistence(appointment: Appointment): IAppointmentPersistence {
+    return {
       appointmentCode: appointment.appointmentCode,
       requestId: appointment.requestId,
       roomId: appointment.roomId,
@@ -40,5 +41,4 @@ export default class AppointmentMap {
       status: appointment.status,
     } as IAppointmentPersistence;
   }
-
 }

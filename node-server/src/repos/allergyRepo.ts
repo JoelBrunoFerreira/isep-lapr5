@@ -39,7 +39,7 @@ export default class AllergyRepo implements IAllergyRepo {
   }
 
   public async update(id: string, allergy: Partial<Allergy>): Promise<Allergy | null> {
-    const persistenceAllergy = AllergyMap.toPersistence(allergy as Allergy); // Garante o formato correto
+    const persistenceAllergy = AllergyMap.toPersistence(allergy as Allergy);
     const updatedAllergy = await this.allergySchema.findByIdAndUpdate(
       id, persistenceAllergy, { new: true }
     );

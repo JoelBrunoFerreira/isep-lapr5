@@ -7,6 +7,6 @@ export class AllergyMapper {
     }
 
     static toModel(dto, id = null) {
-        return new Allergy(id, dto.allergyCode, dto.designation, dto.description);
+        return new Allergy(id || dto._id, dto.allergyCode, dto.designation, dto.description);
     }
 }

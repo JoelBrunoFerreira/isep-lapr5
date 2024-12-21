@@ -10,7 +10,7 @@ export function useAllergyViewModel(service) {
     const fetchAllergies = async () => {
         try {
             const data = await service.fetchAllergies();
-            setAllergies(data.map(item => AllergyMapper.toModel(item, item.id)));
+            setAllergies(data.map((item) => AllergyMapper.toModel(item, item._id)));
         } catch (error) {
             setErrorMessage('Failed to fetch allergies.');
             console.error(error);
@@ -33,7 +33,7 @@ export function useAllergyViewModel(service) {
             const updatedAllergy = await service.updateAllergy(id, dto);
             setAllergies(allergies.map(a => (a.id === id ? AllergyMapper.toModel(updatedAllergy, id) : a)));
             setSuccessMessage('Allergy updated successfully!');
-            closeEditModal(); // Fecha o modal após editar
+            closeEditModal();
         } catch (error) {
             setErrorMessage('Failed to update allergy.');
             console.error(error);

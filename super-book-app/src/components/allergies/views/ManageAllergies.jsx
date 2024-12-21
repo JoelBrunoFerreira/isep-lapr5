@@ -4,7 +4,7 @@ import EditAllergyModal from './EditAllergyModal';
 function ManageAllergies({ viewModel }) {
     useEffect(() => {
         viewModel.fetchAllergies();
-    }, [viewModel]);
+    }, []);
 
     useEffect(() => {
         if (viewModel.errorMessage || viewModel.successMessage) {

@@ -46,4 +46,9 @@ export default class MedicalConditionService implements IMedicalConditionService
     await this.medicalConditionRepo.delete(id);
     return Result.ok();
   }
+
+  public async searchMedicalConditions(query: string): Promise<Result<IMedicalConditionDTO[]>> {
+    const medicalConditions = await this.medicalConditionRepo.search(query);
+    return Result.ok(medicalConditions.map(MedicalConditionMap.toDTO));
+  }
 }

@@ -100,4 +100,16 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
     }
   }
 
+  public async search(query: string): Promise<IMedicalConditionPersistence[]> {
+    const medicalConditions = await MedicalCondition.find({
+      $or: [
+        { medicalConditionCode: { $regex: query, $options: 'i' } },
+        { designation: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } }
+      ]
+    }).exec();
+    
+    return medicalConditions;
+  }
+
 }

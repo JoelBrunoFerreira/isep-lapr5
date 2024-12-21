@@ -7,4 +7,5 @@ export default interface IMedicalConditionService {
   createMedicalCondition(medicalConditionDTO: IMedicalConditionDTO): Promise<Result<IMedicalConditionDTO>>;
   updateMedicalCondition(id: string, medicalConditionDTO: Partial<IMedicalConditionDTO>): Promise<Result<IMedicalConditionDTO>>;
   deleteMedicalCondition(id: string): Promise<Result<void>>;
+  searchMedicalConditions(query: string): Promise<Result<IMedicalConditionDTO[]>>;
 }

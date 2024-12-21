@@ -17,6 +17,16 @@ export default (app: Router) => {
   );
 
   route.get(
+    '/search',
+    celebrate({
+      query: Joi.object({
+        query: Joi.string().required()
+      })
+    }),
+    (req, res, next) => ctrl.searchMedicalConditions(req, res, next)
+  );
+
+  route.get(
     '/:id',
     celebrate({
       params: Joi.object({

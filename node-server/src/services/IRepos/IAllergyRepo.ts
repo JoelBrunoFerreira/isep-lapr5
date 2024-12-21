@@ -1,9 +1,9 @@
-import { IAllergyPersistence } from '../../dataschema/IAllergyPersistence';
+import {Allergy} from "../../domain/allergy";
 
 export default interface IAllergyRepo {
-  getAll(): Promise<IAllergyPersistence[]>;
-  getById(id: string): Promise<IAllergyPersistence | null>;
-  create(allergy: IAllergyPersistence): Promise<IAllergyPersistence>;
-  update(id: string, allergy: Partial<IAllergyPersistence>): Promise<IAllergyPersistence | null>;
+  getAll(): Promise<Allergy[]>;
+  getById(id: string): Promise<Allergy | null>;
+  create(allergy: Allergy): Promise<Allergy>;
+  update(id: string, allergy: Partial<Allergy>): Promise<Allergy | null>;
   delete(id: string): Promise<void>;
 }

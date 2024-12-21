@@ -2,8 +2,6 @@ import { AggregateRoot } from "../core/domain/AggregateRoot";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 import { Guard } from "../core/logic/Guard";
 import { Result } from "../core/logic/Result";
-import { AllergyId } from "./allergyId";
-
 
 interface AllergyProps {
   allergyCode: string;
@@ -15,18 +13,21 @@ export class Allergy extends AggregateRoot<AllergyProps> {
   get id(): UniqueEntityID {
     return this._id;
   }
-  get allergyId(): AllergyId {
-    return AllergyId.caller(this.id);
-  }
 
   get allergyCode(): string {
     return this.props.allergyCode;
   }
-  set designation(value: string) {
-    this.props.designation = value;
+
+  get designation(): string {
+    return this.props.designation;
   }
+
   get description(): string {
     return this.props.description;
+  }
+
+  set designation(value: string) {
+    this.props.designation = value;
   }
 
   private constructor(props: AllergyProps, id?: UniqueEntityID) {

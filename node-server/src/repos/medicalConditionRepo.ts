@@ -37,7 +37,7 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
   public async create(medicalCondition: MedicalCondition): Promise<MedicalCondition> {
     const medicalConditionP = MedicalConditionMap.toPersistence(medicalCondition);
     const createdMedicalCondition = await this.medicalConditionSchema.create(medicalConditionP);
-    return MedicalConditionMap.toDomain(createdMedicalCondition); 
+    return MedicalConditionMap.toDomain(createdMedicalCondition);
   }
 
   public async update(id: string, medicalCondition: Partial<MedicalCondition>): Promise<MedicalCondition | null> {
@@ -73,14 +73,14 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
   }
 
   public async search(query: string): Promise<IMedicalConditionPersistence[]> {
-    const medicalConditions = await MedicalCondition.find({
+
+    const medicalConditions = await this.medicalConditionSchema.find({
       $or: [
         { medicalConditionCode: { $regex: query, $options: 'i' } },
-        { designation: { $regex: query, $options: 'i' } },
-        { description: { $regex: query, $options: 'i' } }
+        { designation: { $regex: query, $options: 'i' } }
       ]
     }).exec();
-    
+
     return medicalConditions;
   }
 

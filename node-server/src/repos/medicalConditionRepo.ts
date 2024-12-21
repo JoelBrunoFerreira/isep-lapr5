@@ -72,8 +72,7 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
     }
   }
 
-  public async search(query: string): Promise<IMedicalConditionPersistence[]> {
-
+  public async search(query: string): Promise<MedicalCondition[]> {
     const medicalConditions = await this.medicalConditionSchema.find({
       $or: [
         { medicalConditionCode: { $regex: query, $options: 'i' } },
@@ -81,7 +80,7 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
       ]
     }).exec();
 
-    return medicalConditions;
+    return medicalConditions.map((mc) => MedicalConditionMap.toDomain(mc));
   }
 
 }

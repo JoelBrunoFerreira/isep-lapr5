@@ -7,5 +7,5 @@ export default interface IMedicalConditionRepo {
   create(medicalCondition: MedicalCondition): Promise<MedicalCondition>;
   update(id: string, medicalCondition: Partial<MedicalCondition>): Promise<MedicalCondition | null>;
   delete(id: string): Promise<void>;
-  search(query: string): Promise<IMedicalConditionPersistence[]>;
+  search(query: string): Promise<MedicalCondition[]>;
 }

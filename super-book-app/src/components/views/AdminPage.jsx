@@ -9,8 +9,7 @@ import AddOperationType from "../operationTypes/AddOperationType.jsx";
 import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
-//import NoOnionWorking from '../medicalConditions/NoOnionWorking.jsx'
-import ManageMedicalConditions from '../medicalConditions/views/ManageMedicalConditions.jsx';
+import ManageMedicalConditionsView from '../medicalConditions/views/ManageMedicalConditionsView.jsx';
 
 function AdminPage() {
     const [selectedOption, setSelectedOption] = useState('');
@@ -42,7 +41,7 @@ function AdminPage() {
             case 'Manage Allergies':
                 return null; //TODO
             case 'Manage Medical Conditions':
-                return <ManageMedicalConditions />;
+                return <ManageMedicalConditionsView />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }

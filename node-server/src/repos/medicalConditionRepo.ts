@@ -8,7 +8,7 @@ import IMedicalConditionRepo from '../services/IRepos/IMedicalConditionRepo';
 import { MedicalCondition } from '../domain/medicalCondition';
 import { MedicalConditionId } from '../domain/medicalConditionId';
 
-import  MedicalConditionMap from '../mappers/MedicalConditionMap';
+import MedicalConditionMap from '../mappers/MedicalConditionMap';
 
 
 @Service()
@@ -21,7 +21,7 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
 
   public async getAll(): Promise<MedicalCondition[]> {
     const medicalConditionDocs = await this.medicalConditionSchema.find();
-    return medicalConditionDocs.map((doc)=> MedicalConditionMap.toDomain(doc));
+    return medicalConditionDocs.map((doc) => MedicalConditionMap.toDomain(doc));
   }
 
   public async getById(id: string): Promise<MedicalCondition | null> {
@@ -45,27 +45,26 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
     };
   }
 
-  public async update(id: string, medicalCondition: Partial<IMedicalConditionPersistence>): Promise<IMedicalConditionPersistence | null> {
+  public async update(id: string, medicalCondition: Partial<MedicalCondition>): Promise<MedicalCondition | null> {
     try {
+      const medicalConditionPersistence = MedicalConditionMap.toPersistence(medicalCondition);
+      const validFields = Object.entries(medicalConditionPersistence)
+        .filter(([_, value]) => value !== undefined)
+        .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {});
+
       const updatedMedicalCondition = await this.medicalConditionSchema.findByIdAndUpdate(
         id,
-        medicalCondition,
+        validFields,
         { new: true, runValidators: true }
       );
 
-      if (!updatedMedicalCondition) {
-        return null;
-      }
-
-      return {
-        _id: updatedMedicalCondition._id.toString(),
-        medicalConditionCode: updatedMedicalCondition.medicalConditionCode,
-        designation: updatedMedicalCondition.designation,
-        description: updatedMedicalCondition.description,
-        symptoms: updatedMedicalCondition.symptoms,
-      };
+      return MedicalConditionMap.toDomain(updatedMedicalCondition);
     } catch (error) {
-      console.error(`Error updating medical condition with ID ${id}:`, error);
+      console.error(`Error updating medical condition with ID ${id}:`, {
+        id,
+        medicalCondition,
+        error,
+      });
       throw new Error('Failed to update medical condition');
     }
   }

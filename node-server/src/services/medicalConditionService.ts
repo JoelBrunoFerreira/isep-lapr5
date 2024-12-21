@@ -56,16 +56,17 @@ export default class MedicalConditionService implements IMedicalConditionService
     medicalConditionDTO: Partial<IMedicalConditionDTO>
   ): Promise<Result<IMedicalConditionDTO>> {
     try {
-      const medicalConditionPersistence = MedicalConditionMap.toPersistence(medicalConditionDTO as IMedicalConditionDTO);
-      const updatedMedicalCondition = await this.medicalConditionRepo.update(id, medicalConditionPersistence);
+      const medicalCondition = MedicalConditionMap.toDomain(medicalConditionDTO, id);
+      const updatedMedicalCondition = await this.medicalConditionRepo.update(id, medicalCondition);
       if (!updatedMedicalCondition) {
+        console.error('MCS: Failed to update medical condition in repository:', { id, medicalCondition });
         return Result.fail<IMedicalConditionDTO>('Medical condition not found or update failed.');
       }
-      const domainMedicalCondition = await MedicalConditionMap.toDomain(updatedMedicalCondition);
-      if (!domainMedicalCondition) {
-        return Result.fail<IMedicalConditionDTO>('Failed to map updated medical condition to domain model.');
+      const medicalConditionResponse = MedicalConditionMap.toDTO(updatedMedicalCondition);
+      if (!medicalConditionResponse) {
+        console.error('MCS: Failed to map updated domain model to DTO:', updatedMedicalCondition);
+        return Result.fail<IMedicalConditionDTO>('Failed to map updated medical condition to DTO.');
       }
-      const medicalConditionResponse = MedicalConditionMap.toDTO(domainMedicalCondition);
       return Result.ok(medicalConditionResponse);
     } catch (error) {
       console.error('Error updating medical condition:', error);

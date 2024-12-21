@@ -5,36 +5,42 @@ import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 import { Mapper } from '../core/infra/Mapper';
 
 import { Document, Model } from 'mongoose';
+import { identity } from 'lodash';
 
 export default class MedicalConditionMap extends Mapper<MedicalCondition> {
 
   public static toDTO(medicalCondition: MedicalCondition): IMedicalConditionDTO & { id: string } {
-    console.log("Mapper MC: ", medicalCondition.description);
     const result = {
       id: medicalCondition.id.toString(),
       medicalConditionCode: medicalCondition.medicalConditionCode,
-      designation: medicalCondition.designation || "PROBLEM",
+      designation: medicalCondition.designation,
       description: medicalCondition.description,
       symptoms: medicalCondition.symptoms,
-    }
-    console.log("Mapper DTO: ", result);
+    };
     return result;
   }
-  public static toDomain(raw: any | Model<IMedicalConditionPersistence & Document>): MedicalCondition {
-    const medicalConditionOrError = MedicalCondition.create(
-      {
-        medicalConditionCode: raw.medicalConditionCode,
-        designation: raw.designation,
-        description: raw.description,
-        symptoms: raw.symptoms,
-      },
-      new UniqueEntityID(raw._id.toString())
-    );
-    medicalConditionOrError.isFailure ? console.log(medicalConditionOrError.error) : '';
-    return medicalConditionOrError.isSuccess ? medicalConditionOrError.getValue() : null;
+
+  public static toDomain(raw: any | Model<IMedicalConditionPersistence & Document>, identity?: string): MedicalCondition {
+    try {
+      const uniqueId = new UniqueEntityID(raw._id ? raw._id.toString() : identity);
+      const medicalConditionOrError = MedicalCondition.create(
+        {
+          medicalConditionCode: raw.medicalConditionCode,
+          designation: raw.designation,
+          description: raw.description,
+          symptoms: raw.symptoms,
+        },
+        uniqueId
+      );
+
+      return medicalConditionOrError.getValue();
+    } catch (error) {
+      console.error('Unexpected error in toDomain:', error);
+      return null;
+    }
   }
 
-  public static toPersistence(medicalCondition: MedicalCondition): any {
+  public static toPersistence(medicalCondition: Partial<MedicalCondition>): any {
     return {
       medicalConditionCode: medicalCondition.medicalConditionCode,
       designation: medicalCondition.designation,

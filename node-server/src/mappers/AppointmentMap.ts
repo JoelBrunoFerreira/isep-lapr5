@@ -15,7 +15,10 @@ export default class AppointmentMap {
     };
   }
 
-  public static async toDomain(raw: any): Promise<Appointment> {
+  public static async toDomain(raw: any, identity?: string): Promise<Appointment> {
+
+    const uniqueId = new UniqueEntityID(raw._id ? raw._id.toString():identity);
+
     const appointmentOrError = Appointment.create(
       {
         appointmentCode: raw.appointmentCode,
@@ -24,7 +27,7 @@ export default class AppointmentMap {
         dateTime: raw.dateTime.toString(),
         status: raw.status,
       },
-      raw._id ? new UniqueEntityID(raw._id.toString()) : undefined,
+      uniqueId,
     );
 
     appointmentOrError.isFailure ? console.log(appointmentOrError.error) : '';

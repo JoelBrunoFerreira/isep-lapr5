@@ -1,8 +1,8 @@
 import {AggregateRoot} from "../core/domain/AggregateRoot";
 import {UniqueEntityID} from "../core/domain/UniqueEntityID";
-import {AppointmentId} from "./appointmentId";
 import {Result} from "../core/logic/Result";
 import {Guard} from "../core/logic/Guard";
+import IAppointmentDto from "../dto/IAppointmentDto";
 
 interface AppointmentProps {
   appointmentCode: string;
@@ -14,10 +14,7 @@ interface AppointmentProps {
 
 export class Appointment extends AggregateRoot<AppointmentProps>{
   get id(): UniqueEntityID{
-    return this.id;
-  }
-  get appointmentId(): AppointmentId{
-    return AppointmentId.caller(this.id);
+    return this._id;
   }
 
   get appointmentCode(): string {
@@ -50,12 +47,12 @@ export class Appointment extends AggregateRoot<AppointmentProps>{
     super(props, id);
   }
 
-  public static create(props: AppointmentProps, id?: UniqueEntityID): Result<Appointment> {
+  public static create(appointmentDto: IAppointmentDto, id?: UniqueEntityID): Result<Appointment> {
     const guardedProps = [
-      { argument: props.requestId, argumentName: 'requestId' },
-      { argument: props.roomId, argumentName: 'roomId' },
-      { argument: props.dateTime, argumentName: 'dateTime' },
-      { argument: props.status, argumentName: 'status' }
+      { argument: appointmentDto.requestId, argumentName: 'requestId' },
+      { argument: appointmentDto.roomId, argumentName: 'roomId' },
+      { argument: appointmentDto.dateTime, argumentName: 'dateTime' },
+      { argument: appointmentDto.status, argumentName: 'status' }
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
@@ -64,6 +61,14 @@ export class Appointment extends AggregateRoot<AppointmentProps>{
       return Result.fail<Appointment>(guardResult.message);
     }
     else{
+      const props : AppointmentProps = {
+        appointmentCode: appointmentDto.appointmentCode,
+        requestId: appointmentDto.requestId,
+        roomId: appointmentDto.roomId,
+        dateTime: new Date(appointmentDto.dateTime),
+        status: appointmentDto.status as AppointmentStatus,
+      }
+
       const appointment = new Appointment({
         ...props
       }, id);

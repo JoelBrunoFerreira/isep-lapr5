@@ -1,20 +1,18 @@
-import {Inject, Service} from "typedi";
+import { Inject, Service } from 'typedi';
 
-import {Document, Model} from "mongoose";
+import { Document, Model } from 'mongoose';
 
-import IAppointmentRepo from "../services/IRepos/IAppointmentRepo";
-import {Appointment} from "../domain/appointment";
+import IAppointmentRepo from '../services/IRepos/IAppointmentRepo';
+import { Appointment } from '../domain/appointment';
 
-import IAppointmentPersistence from "../dataschema/IAppointmentPersistence";
-import AppointmentMap from "../mappers/AppointmentMap";
+import IAppointmentPersistence from '../dataschema/IAppointmentPersistence';
+import AppointmentMap from '../mappers/AppointmentMap';
 
 @Service()
 export default class AppointmentRepo implements IAppointmentRepo {
   private models: any;
 
-  constructor(
-    @Inject('appointmentSchema') private appointmentSchema: Model<IAppointmentPersistence & Document>,
-  ) {}
+  constructor(@Inject('appointmentSchema') private appointmentSchema: Model<IAppointmentPersistence & Document>) {}
 
   public async create(appointment: Appointment): Promise<Appointment> {
     const persistenceAppointment = AppointmentMap.toPersistence(appointment);
@@ -32,16 +30,13 @@ export default class AppointmentRepo implements IAppointmentRepo {
   }
 
   public async getAll(): Promise<Appointment[]> {
+    const foundAppointments = await this.appointmentSchema.find();
 
-      const foundAppointments = await this.appointmentSchema.find();
+    const domainAppointments = await Promise.all(
+      foundAppointments.map(async (rawAppointment) => AppointmentMap.toDomain(rawAppointment)),
+    );
 
-      const domainAppointments = await Promise.all(
-        foundAppointments.map(async (rawAppointment) =>
-          AppointmentMap.toDomain(rawAppointment)
-        )
-      );
-
-      return domainAppointments.filter((appointment) => appointment !== null);
+    return domainAppointments.filter((appointment) => appointment !== null);
   }
 
   public async getById(id: string): Promise<Appointment | null> {
@@ -51,10 +46,11 @@ export default class AppointmentRepo implements IAppointmentRepo {
   }
 
   public async update(id: string, appointment: Partial<Appointment>): Promise<Appointment | null> {
-    const updatedAppointment = await this.appointmentSchema.findByIdAndUpdate(id, appointment, { new: true });
-    if(!updatedAppointment) return null;
-
+    const persistenceAppointment = AppointmentMap.toPersistence(appointment as Appointment);
+    const updatedAppointment = await this.appointmentSchema.findByIdAndUpdate(id, persistenceAppointment, { new: true });
+    if (!updatedAppointment) {
+      throw new Error('Appointment not found');
+    }
     return AppointmentMap.toDomain(updatedAppointment);
   }
-
 }

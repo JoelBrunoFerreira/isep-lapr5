@@ -37,13 +37,12 @@ export default class MedicalConditionService implements IMedicalConditionService
 
   public async createMedicalCondition(medicalConditionDTO: IMedicalConditionDTO): Promise<Result<IMedicalConditionDTO>> {
     try {
-      const medicalConditionPersistence = MedicalConditionMap.toPersistence(medicalConditionDTO);
-      const newMedicalCondition = await this.medicalConditionRepo.create(medicalConditionPersistence);
-      const domainMedicalCondition = await MedicalConditionMap.toDomain(newMedicalCondition);
-      if (!domainMedicalCondition) {
+      const medicalCondition = MedicalConditionMap.toDomain(medicalConditionDTO);
+      const newMedicalCondition = await this.medicalConditionRepo.create(medicalCondition);
+      if (!newMedicalCondition) {
         return Result.fail<IMedicalConditionDTO>('Failed to create medical condition.');
       }
-      const medicalConditionResponse = MedicalConditionMap.toDTO(domainMedicalCondition);
+      const medicalConditionResponse = MedicalConditionMap.toDTO(newMedicalCondition);
       return Result.ok(medicalConditionResponse);
     } catch (error) {
       console.error('Error creating medical condition:', error);

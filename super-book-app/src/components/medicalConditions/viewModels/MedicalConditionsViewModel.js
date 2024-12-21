@@ -13,14 +13,14 @@ function MedicalConditionsViewModel() {
     const [selectedId, setSelectedId] = useState(null);
     const [editData, setEditData] = useState({
         medicalConditionCode: "",
-        description: "",
         designation: "",
+        description: "",
         symptoms: "",
     });
     const [newMedicalCondition, setNewMedicalCondition] = useState({
         medicalConditionCode: "",
-        description: "",
         designation: "",
+        description: "",
         symptoms: "",
     });
 
@@ -153,7 +153,7 @@ function MedicalConditionsViewModel() {
         closeModal,
         closeCreateModal,
         closeEditModal,
-        
+
     };
 }
 

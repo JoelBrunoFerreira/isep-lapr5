@@ -34,15 +34,10 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
     return MedicalConditionMap.toDomain(medicalCondition);
   }
 
-  public async create(medicalCondition: IMedicalConditionPersistence): Promise<IMedicalConditionPersistence> {
-    const createdMedicalCondition = await this.medicalConditionSchema.create(medicalCondition);
-    return {
-      _id: createdMedicalCondition._id.toString(),
-      medicalConditionCode: createdMedicalCondition.medicalConditionCode,
-      designation: createdMedicalCondition.designation,
-      description: createdMedicalCondition.description,
-      symptoms: createdMedicalCondition.symptoms,
-    };
+  public async create(medicalCondition: MedicalCondition): Promise<MedicalCondition> {
+    const medicalConditionP = MedicalConditionMap.toPersistence(medicalCondition);
+    const createdMedicalCondition = await this.medicalConditionSchema.create(medicalConditionP);
+    return MedicalConditionMap.toDomain(createdMedicalCondition); 
   }
 
   public async update(id: string, medicalCondition: Partial<MedicalCondition>): Promise<MedicalCondition | null> {

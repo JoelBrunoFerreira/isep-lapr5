@@ -1,52 +1,27 @@
+import axios from 'axios';
+import MedicalConditionMapper from '../dtos/MedicalConditionMapper';
 class MedicalConditionService {
     constructor(apiBaseUrl) {
         this.apiBaseUrl = apiBaseUrl;
     }
-
     async getAll() {
-        const response = await fetch(`${this.apiBaseUrl}/medicalCondition`);
-        if (!response.ok) {
-            throw new Error("Failed to fetch medical conditions.");
-        }
-        return response.json();
+        const response = await axios.get(`${this.apiBaseUrl}/medicalCondition`);
+        return response.data;
     }
 
-    async create(data) {
-        const response = await fetch(`${this.apiBaseUrl}/medicalCondition`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        });
-        if (!response.ok) {
-            throw new Error("Failed to create medical condition.");
-        }
-        return response.json();
+    async create(model) {
+        const dto = MedicalConditionMapper.toDTO(model);
+        const response = await axios.post(`${this.apiBaseUrl}/medicalCondition`, dto);
+        return MedicalConditionMapper.toModel(response.data);
     }
 
-    async update(id, data) {
-        const response = await fetch(`${this.apiBaseUrl}/medicalCondition/${id}`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        });
-
-        if (!response.ok) {
-            throw new Error(`Failed to update medical condition with ID: ${id}`);
-        }
-
-        return response.json();
+    async update(id, model) {
+        const dto = MedicalConditionMapper.toDTO(model);
+        const response = await axios.patch(`${this.apiBaseUrl}/medicalCondition/${id}`, dto);
+        return MedicalConditionMapper.toModel(response.data);
     }
     async delete(id) {
-        const response = await fetch(`${this.apiBaseUrl}/medicalCondition/${id}`, {
-            method: "DELETE",
-        });
-        if (!response.ok) {
-            throw new Error(`Failed to delete medical condition with ID: ${id}`);
-        }
+        await axios.delete(`${this.apiBaseUrl}/medicalCondition/${id}`);
     }
 }
 

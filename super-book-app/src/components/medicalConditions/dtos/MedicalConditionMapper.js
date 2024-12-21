@@ -1,7 +1,7 @@
 import { MedicalConditionModel } from "../models/MedicalConditionModel.js";
 import { MedicalConditionDTO } from "./MedicalConditionDTO.js";
 
-export class MedicalConditionMapper {
+export default class MedicalConditionMapper {
     static toModel(dto) {
         return new MedicalConditionModel(dto);
     }

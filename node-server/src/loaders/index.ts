@@ -30,6 +30,11 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/medicalConditionSchema.ts'
   }
 
+  const medicalRecordSchema = {
+    name: 'medicalRecordSchema',
+    schema: '../persistence/schemas/medicalRecordSchema.ts'
+  }
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -44,6 +49,11 @@ export default async ({ expressApp }) => {
   const medicalConditionController = {
     name: config.controllers.medicalCondition.name,
     path: config.controllers.medicalCondition.path,
+  };
+
+  const medicalRecordController = {
+    name: config.controllers.medicalRecord.name,
+    path: config.controllers.medicalRecord.path,
   };
 
   // Repositories
@@ -67,6 +77,11 @@ export default async ({ expressApp }) => {
     path: config.repos.medicalCondition.path,
   };
 
+  const medicalRecordRepo = {
+    name: config.repos.medicalRecord.name,
+    path: config.repos.medicalRecord.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -83,6 +98,11 @@ export default async ({ expressApp }) => {
     path: config.services.medicalCondition.path,
   };
 
+  const medicalRecordService = {
+    name: config.services.medicalRecord.name,
+    path: config.services.medicalRecord.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -91,22 +111,26 @@ export default async ({ expressApp }) => {
       roleSchema,
       allergySchema,
       medicalConditionSchema,
+      medicalRecordSchema,
     ],
     controllers: [
       roleController,
       allergyController,
       medicalConditionController,
+      medicalRecordController,
     ],
     repos: [
       roleRepo,
       userRepo,
       allergyRepo,
       medicalConditionRepo,
+      medicalRecordRepo,
     ],
     services: [
       roleService,
       allergyService,
       medicalConditionService,
+      medicalRecordService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

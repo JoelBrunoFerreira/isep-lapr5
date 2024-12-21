@@ -1,0 +1,51 @@
+import IMedicalRecordDTO from '../dto/IMedicalRecordDTO';
+import { IMedicalRecordPersistence } from '../dataschema/IMedicalRecordPersistence';
+import { MedicalRecord } from '../domain/medicalRecord';
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { IMedicalConditionPersistence } from '../dataschema/IMedicalConditionPersistence';
+import { Types } from 'mongoose';
+
+export default class MedicalRecordMap {
+  public static toDTO(medicalRecord: IMedicalRecordPersistence): IMedicalRecordDTO & { id: string } {
+    return {
+    id: medicalRecord._id.toString(),
+    patientId: medicalRecord.patientId,
+    medicalConditions: medicalRecord.medicalConditions.map(condition => {
+      if ('medicalConditionCode' in condition && 'designation' in condition) {
+        const populatedCondition = condition as unknown as IMedicalConditionPersistence;
+        return {
+          id: populatedCondition._id.toString(),
+          medicalConditionCode: populatedCondition.medicalConditionCode,
+          designation: populatedCondition.designation,
+          description: populatedCondition.description,
+          symptoms: populatedCondition.symptoms
+        };
+      }
+      return condition.toString();
+    })
+  };
+  }
+
+  public static async toDomain(raw: any): Promise<MedicalRecord> {
+    const medicalRecordOrError = MedicalRecord.create({
+      patientId: raw.patientId,
+      medicalConditions: raw.medicalConditions
+    }, new UniqueEntityID(raw.medicalRecordId))
+
+    medicalRecordOrError.isFailure ? console.log(medicalRecordOrError.error) : '';
+
+    return medicalRecordOrError.isSuccess ? medicalRecordOrError.getValue() : null;
+  }
+
+  public static toPersistence(medicalRecordDTO: IMedicalRecordDTO): IMedicalRecordPersistence {
+    return {
+      _id: new Types.ObjectId(),
+      patientId: medicalRecordDTO.patientId,
+      medicalConditions: medicalRecordDTO.medicalConditions.map(mc => 
+        typeof mc === 'string' ? new Types.ObjectId(mc) : 
+        mc instanceof Types.ObjectId ? mc :
+        'id' in mc ? new Types.ObjectId(mc.id) : new Types.ObjectId()
+      )
+    } as IMedicalRecordPersistence;
+  }
+}

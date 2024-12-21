@@ -18,7 +18,7 @@ const databaseURLs = {
   fabio: "mongodb+srv://FabioBorges:jcd6jSaxr4eV0tBB@superbookapp.4fdml.mongodb.net/superbookdb?retryWrites=true&w=majority&appName=superbookapp",
   jorge: "mongodb+srv://jorgecruz:Pa$$w0rd1234@superbookapp.krouw.mongodb.net/superbookdb?retryWrites=true&w=majority&appName=superbookapp",
   victor: "mongodb+srv://vns30:In3bHCWXLmy9dWzB@superbookapp.unbah.mongodb.net/superbookdb?retryWrites=true&w=majority&appName=superbookapp",
-  filipe: "mongodb+srv://ffc:arqsi@2024@superbookapp.qbd9x.mongodb.net/superbookdb?retryWrites=true&w=majority&appName=superbookapp",
+  filipe: "mongodb+srv://ffc:fcE_b4YwAnShD4K@superbookapp.qbd9x.mongodb.net/superbookdb?retryWrites=true&w=majority&appName=superbookapp",
 };
 
 const selectedDatabaseURL = databaseURLs[user] || "mongodb://127.0.0.1:27017/test";
@@ -66,6 +66,10 @@ export default {
       name: "MedicalConditionController",
       path: "../controllers/medicalConditionController",
     },
+    medicalRecord: {
+      name: "MedicalRecordController",
+      path: "../controllers/medicalRecordController",
+    },
   },
 
   repos: {
@@ -85,6 +89,10 @@ export default {
       name: "MedicalConditionRepo",
       path: "../repos/medicalConditionRepo",
     },
+    medicalRecord: {
+      name: "MedicalRecordRepo",
+      path: "../repos/medicalRecordRepo",
+    },
   },
 
   services: {
@@ -99,6 +107,10 @@ export default {
     medicalCondition: {
       name: "MedicalConditionService",
       path: "../services/medicalConditionService",
+    },
+    medicalRecord: {
+      name: "MedicalRecordService",
+      path: "../services/medicalRecordService",
     },
   },
 };

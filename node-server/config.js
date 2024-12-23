@@ -1,5 +1,4 @@
 import dotenv from 'dotenv';
-import medicalConditionRoute from './src/api/routes/medicalConditionRoute';
 
 // Set the NODE_ENV to 'development' by default
 process.env.NODE_ENV = process.env.NODE_ENV || 'development';
@@ -62,10 +61,6 @@ export default {
       name: "AllergyController",
       path: "../controllers/allergyController",
     },
-    medicalCondition:{
-      name: "MedicalConditionController",
-      path: "../controllers/medicalConditionController",
-    },
   },
 
   repos: {
@@ -81,10 +76,6 @@ export default {
       name: "AllergyRepo",
       path: "../repos/allergyRepo",
     },
-    medicalCondition: {
-      name: "MedicalConditionRepo",
-      path: "../repos/medicalConditionRepo",
-    },
   },
 
   services: {
@@ -95,10 +86,6 @@ export default {
     allergy: {
       name: "AllergyService",
       path: "../services/allergyService",
-    },
-    medicalCondition: {
-      name: "MedicalConditionService",
-      path: "../services/medicalConditionService",
     },
   },
 };

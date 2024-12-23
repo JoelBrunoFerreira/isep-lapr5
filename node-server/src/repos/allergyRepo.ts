@@ -1,10 +1,9 @@
 import { Service, Inject } from 'typedi';
-
 import { Document, Model } from "mongoose";
-import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
-
 import IAllergyRepo from '../services/IRepos/IAllergyRepo';
-import Allergy from '../persistence/schemas/allergySchema';
+import { Allergy } from '../domain/allergy'
+import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
+import AllergyMap from "../mappers/AllergyMap";
 
 
 @Service()
@@ -15,54 +14,47 @@ export default class AllergyRepo implements IAllergyRepo {
     @Inject('allergySchema') private allergySchema: Model<IAllergyPersistence & Document>,
   ) {}
 
-  public async getAll(): Promise<IAllergyPersistence[]> {
-    const allergies = await Allergy.find();
-    return allergies.map((allergy) => ({
-      _id: allergy._id.toString(),
-      allergyCode: allergy.allergyCode,
-      designation: allergy.designation,
-      description: allergy.description,
-    }));
+  public async getAll(): Promise<Allergy[]> {
+    const allergies = await this.allergySchema.find();
+    const domainAllergies = await Promise.all(
+      allergies.map(async (rawAllergy) =>
+        AllergyMap.toDomain(rawAllergy)
+      )
+    );
+    return domainAllergies.filter((allergy) => allergy !== null);
   }
 
-  public async getById(id: string): Promise<IAllergyPersistence | null> {
-    const allergy = await Allergy.findById(id);
-    if (!allergy) return null;
-    return {
-      _id: allergy._id.toString(),
-      allergyCode: allergy.allergyCode,
-      designation: allergy.designation,
-      description: allergy.description,
-    };
+  public async getById(id: string): Promise<Allergy | null> {
+    const allergy = await this.allergySchema.findById(id);
+    if (!allergy) {
+      throw new Error('Allergy not found');
+    }
+    return AllergyMap.toDomain(allergy);
   }
 
-  public async create(allergy: IAllergyPersistence): Promise<IAllergyPersistence> {
-    const createdAllergy = await Allergy.create(allergy);
-    return {
-      _id: createdAllergy._id.toString(),
-      allergyCode: createdAllergy.allergyCode,
-      designation: createdAllergy.designation,
-      description: createdAllergy.description,
-    };
+  public async create(allergy: Allergy): Promise<Allergy> {
+    const persistenceAllergy = AllergyMap.toPersistence(allergy);
+    const createdAllergy = await this.allergySchema.create(persistenceAllergy);
+    return AllergyMap.toDomain(createdAllergy);
   }
 
-  public async update(id: string, allergy: Partial<IAllergyPersistence>): Promise<IAllergyPersistence | null> {
-    const updatedAllergy = await Allergy.findByIdAndUpdate(id, allergy, { new: true });
-    if (!updatedAllergy) return null;
+  public async update(id: string, allergy: Partial<Allergy>): Promise<Allergy | null> {
+    const persistenceAllergy = AllergyMap.toPersistence(allergy as Allergy);
+    const updatedAllergy = await this.allergySchema.findByIdAndUpdate(
+      id, persistenceAllergy, { new: true }
+    );
 
-    return {
-      _id: updatedAllergy._id.toString(),
-      allergyCode: updatedAllergy.allergyCode,
-      designation: updatedAllergy.designation,
-      description: updatedAllergy.description,
-    };
+    if (!updatedAllergy) {
+      throw new Error('Allergy not found');
+    }
+
+    return AllergyMap.toDomain(updatedAllergy);
   }
 
   public async delete(id: string): Promise<void> {
-    const deletedAllergy = await Allergy.findByIdAndDelete(id);
-    if (!deletedAllergy) {
+    const allergy = await this.allergySchema.findByIdAndDelete(id);
+    if (!allergy) {
       throw new Error('Allergy not found');
     }
   }
-
 }

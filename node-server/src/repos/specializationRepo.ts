@@ -16,12 +16,12 @@ export default class SpecializationRepo implements ISpecializationRepo {
 
   public async getAll(): Promise<Specialization[]> {
     const specializations = await this.specializationSchema.find();
-    const domainAllergies = await Promise.all(
+    const domainSpecializations = await Promise.all(
       specializations.map(async (rawSpecialization) =>
         SpecializationMap.toDomain(rawSpecialization)
       )
     );
-    return domainAllergies.filter((specialization) => specialization !== null);
+    return domainSpecializations.filter((specialization) => specialization !== null);
   }
 
   public async getById(id: string): Promise<Specialization | null> {

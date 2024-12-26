@@ -29,7 +29,7 @@ function MedicalConditionsViewModel() {
             .getAll()
             .then(setMedicalConditions)
             .catch(error => console.error("Error fetching medical conditions.", error));
-    }, [service]);
+    }, []);
 
     const openCreateModal = () => setShowCreateModal(true);
 

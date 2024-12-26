@@ -13,8 +13,7 @@ function ManagePatients() {
         gender: '',
         phoneNumber: '',
         email: '',
-        emergencyContact: '',
-        medicalRecord: ''
+        emergencyContact: ''
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -46,8 +45,7 @@ function ManagePatients() {
                 gender: '',
                 phoneNumber: '',
                 email: '',
-                emergencyContact: '',
-                medicalRecord: ''
+                emergencyContact: ''
             });
         } catch (error) {
             console.error('Error on adding new patients:', error);
@@ -71,7 +69,9 @@ function ManagePatients() {
 
     const handleDeletePatient = async () => {
         try {
+            console.log(selectedPatient);
             await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
+            console.log("Made IT!");
             await fetchPatients();
             closeDeleteModal();
         } catch (error) {
@@ -191,7 +191,12 @@ function ManagePatients() {
                             <td>{patient.phoneNumber}</td>
                             <td>{patient.email}</td>
                             <td>{patient.emergencyContact}</td>
-                            <td>{patient.medicalRecord}</td>
+                            <td>
+                                <i
+                                    className="bi bi-clipboard2-pulse mr-icon"
+                                    onClick={() => handleEditClick(patient)}
+                                ></i>
+                            </td>
                             <td>
                                 <i
                                     className="bi bi-pencil edit-icon"
@@ -291,18 +296,6 @@ function ManagePatients() {
                                     required
                                 />
                             </div>
-                            <div className="col-md-6 mb-3">
-                                <label htmlFor="medicalRecord">Medical Record</label>
-                                <input
-                                    id="medicalRecord"
-                                    type="text"
-                                    name="medicalRecord"
-                                    className="form-control"
-                                    value={newPatient.medicalRecord}
-                                    onChange={handleInputChange}
-                                    required
-                                />
-                            </div>
                         </div>
                         <button type="submit" className="btn btn-primary mb-5">Add Patient</button>
                     </form>
@@ -398,15 +391,6 @@ function ManagePatients() {
                                         name="emergencyContact"
                                         className="form-control"
                                         value={editPatient.emergencyContact}
-                                        onChange={handleEditInputChange}
-                                        required
-                                    />
-                                    <label>Medical Record</label>
-                                    <input
-                                        type="text"
-                                        name="medicalRecord"
-                                        className="form-control"
-                                        value={editPatient.medicalRecord}
                                         onChange={handleEditInputChange}
                                         required
                                     />

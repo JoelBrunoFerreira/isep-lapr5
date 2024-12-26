@@ -60,8 +60,10 @@ public class UsersService : IUsersService
     public async Task<bool> DeleteUserByUserNameAsync(string userName)
     {
         // Find the user by username
-        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.UserName == userName) ?? throw new ArgumentException("User not found.");
-
+        var user = await _userManager.Users.FirstOrDefaultAsync(u => u.UserName == userName) ?? null;
+        if(user==null){
+            return false;
+        }
         // Delete the user
         var result = await _userManager.DeleteAsync(user);
         if (!result.Succeeded)

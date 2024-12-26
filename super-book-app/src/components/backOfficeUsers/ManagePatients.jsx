@@ -71,7 +71,9 @@ function ManagePatients() {
 
     const handleDeletePatient = async () => {
         try {
+            console.log(selectedPatient);
             await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
+            console.log("Made IT!");
             await fetchPatients();
             closeDeleteModal();
         } catch (error) {

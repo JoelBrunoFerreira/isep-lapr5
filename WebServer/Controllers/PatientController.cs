@@ -137,10 +137,6 @@ namespace WebServer.Controllers
             {
                 var patient = await _patientService.GetPatientByIdAsync(medicalRecordNumber);
                 var deleted = await _usersService.DeleteUserByUserNameAsync(patient.Email);
-                if (!deleted)
-                {
-                    return NotFound(new { message = "User not found or could not be deleted." });
-                }
                 await _patientService.DeletePatientAsync(medicalRecordNumber);
                 return NoContent();
 

@@ -10,8 +10,17 @@ import ManageOperationTypes from "../operationTypes/ManageOperationTypes.jsx";
 import ManageSurgeryRoomTypes from '../surgeryTypes/ManageSurgeryRoomTypes.jsx';
 import ManageSurgeryRooms from '../surgeryRooms/ManageSurgeryRooms.jsx';
 import ManageMedicalConditionsView from '../medicalConditions/views/ManageMedicalConditionsView.jsx';
+import ManageAllergies from "../allergies/views/ManageAllergies.jsx";
+import AddAllergy from "../allergies/views/AddAllergy.jsx";
+import { AllergyService } from "../allergies/services/AllergyService";
+import { useAllergyViewModel } from "../allergies/viewModels/AllergyViewModel";
+
+
+const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
+const allergyService = new AllergyService(apiBaseUrl);
 
 function AdminPage() {
+    const allergyViewModel = useAllergyViewModel(allergyService);
     const [selectedOption, setSelectedOption] = useState('');
     const [openOperations, setOpenOperations] = useState(false);
     const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
@@ -38,8 +47,10 @@ function AdminPage() {
                 return <ManageSurgeryRooms />;
             case 'Manage Surgery Room Types':
                 return <ManageSurgeryRoomTypes />;
+            case 'Add Allergy':
+                return <AddAllergy viewModel={allergyViewModel} />;
             case 'Manage Allergies':
-                return null; //TODO
+                return <ManageAllergies viewModel={allergyViewModel} />;
             case 'Manage Medical Conditions':
                 return <ManageMedicalConditionsView />;
             default:
@@ -181,6 +192,14 @@ function AdminPage() {
                                     id="rooms-submenu"
                                 >
                                     <ul className="nav flex-column ms-3">
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Add Allergy")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Add New Allergy
+                                            </a>
+                                        </li>
                                         <li
                                             className="nav-item py-1"
                                             onClick={() => handleOptionClick("Manage Allergies")}

@@ -1,5 +1,7 @@
 import IAllergyDTO from '../dto/IAllergyDTO';
 import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
+import { Allergy } from '../domain/allergy';
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 export default class AllergyMap {
   public static toDTO(allergy: Allergy): IAllergyDTO {
@@ -11,9 +13,6 @@ export default class AllergyMap {
     };
   }
 
-<<<<<<< HEAD
-  public static toPersistence(allergyDTO: IAllergyDTO): IAllergyPersistence {
-=======
   public static async toDomain(raw: any): Promise<Allergy> {
     const allergyOrError = Allergy.create(
       {
@@ -30,7 +29,6 @@ export default class AllergyMap {
   }
 
   public static toPersistence(allergy: Allergy): IAllergyPersistence {
->>>>>>> origin/joel
     return {
       allergyCode: allergy.allergyCode,
       designation: allergy.designation,

@@ -1,12 +1,12 @@
-//TODO import { MedicalConditionModel } from "../models/MedicalConditionModel.js";
-//TODO import { MedicalConditionDTO } from "./MedicalConditionDTO.js";
+import { MedicalRecordModel } from "../models/MedicalRecordModel.js";
+import { MedicalRecordDTO } from "./MedicalRecordDTO.js";
 
 export default class MedicalRTecordMapper {
     static toModel(dto) {
-        return new MedicalConditionModel(dto);
+        return new MedicalRecordModel(dto);
     }
 
     static toDTO(model) {
-        return new MedicalConditionDTO(model);
+        return new MedicalRecordDTO(model);
     }
 }

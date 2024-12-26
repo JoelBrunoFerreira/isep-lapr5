@@ -1,6 +1,7 @@
 import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import MedicalRecordModal from '../medicalRecord/views/MedicalRecordModal';
 
 function ManagePatients() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
@@ -20,6 +21,7 @@ function ManagePatients() {
     const [filteredPatients, setFilteredPatients] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);
+    const [showMedicalRecordModal, setShowMedicalRecordModal] = useState(false);
 
     useEffect(() => {
         fetchPatients();
@@ -151,6 +153,20 @@ function ManagePatients() {
         }
     };
 
+    const handleMedicalRecordClick = (patient) => {
+        const patientData = {
+            fullName: patient.firstName ? `${patient.firstName} ${patient.lastName}` : patient.fullName,
+            medicalRecordNumber: patient.medicalRecordNumber
+        };
+        setSelectedPatient(patientData);
+        setShowMedicalRecordModal(true);
+    };
+
+    const closeMedicalRecordModal = () => {
+        setShowMedicalRecordModal(false);
+        setSelectedPatient(null);
+    };
+
     return (
         <div className="container">
             <h1>Manage Patients Profile</h1>
@@ -194,7 +210,8 @@ function ManagePatients() {
                             <td>
                                 <i
                                     className="bi bi-clipboard2-pulse mr-icon"
-                                    onClick={() => handleEditClick(patient)}
+                                    onClick={() => handleMedicalRecordClick(patient)}
+                                    style={{ cursor: 'pointer' }}
                                 ></i>
                             </td>
                             <td>
@@ -403,6 +420,14 @@ function ManagePatients() {
                         </div>
                     </div>
                 </div>
+            )}
+
+            {showMedicalRecordModal && selectedPatient && (
+                <MedicalRecordModal 
+                    patient={selectedPatient}
+                    onClose={closeMedicalRecordModal}
+                    show={showMedicalRecordModal}
+                />
             )}
         </div>
     );

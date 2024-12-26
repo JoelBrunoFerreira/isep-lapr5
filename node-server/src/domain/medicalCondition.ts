@@ -4,6 +4,10 @@ import { Guard } from "../core/logic/Guard";
 import { Result } from "../core/logic/Result";
 import { MedicalConditionId } from "./medicalConditionId";
 
+const icd11Regex = /^[A-Z0-9]{1,4}(\.[0-9A-Z]{1,4})?$/;
+const MAX_DESIGNATION_LENGTH = 100;
+const MAX_DESCRIPTION_LENGTH = 2048;
+const MAX_SYMPTOMS_LENGTH = 2048;
 
 interface MedicalConditionProps {
   medicalConditionCode: string;
@@ -50,14 +54,27 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
     if (!guardResult.succeeded) {
-      return Result.fail<MedicalCondition>(guardResult.message)
+      return Result.fail<MedicalCondition>(guardResult.message);
     }
-    else {
-      const medicalCondition = new MedicalCondition({
-        ...props
-      }, id);
 
-      return Result.ok<MedicalCondition>(medicalCondition);
+    if (!icd11Regex.test(props.medicalConditionCode)) {
+      return Result.fail<MedicalCondition>('Invalid ICD-11 code format.');
     }
+    if (props.designation.length > MAX_DESIGNATION_LENGTH) {
+      return Result.fail<MedicalCondition>(`Designation exceeds maximum length of ${MAX_DESIGNATION_LENGTH} characters.`);
+    }
+    if (props.description && props.description.length > MAX_DESCRIPTION_LENGTH) {
+      return Result.fail<MedicalCondition>(`Description exceeds maximum length of ${MAX_DESCRIPTION_LENGTH} characters.`);
+    }
+    if (props.symptoms && props.symptoms.length > MAX_SYMPTOMS_LENGTH) {
+      return Result.fail<MedicalCondition>(`Symptoms exceeds maximum length of ${MAX_SYMPTOMS_LENGTH} characters.`);
+    }
+
+    const medicalCondition = new MedicalCondition({
+      ...props
+    }, id);
+
+    return Result.ok<MedicalCondition>(medicalCondition);
+
   }
 }

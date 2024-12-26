@@ -37,6 +37,7 @@ export default class MedicalConditionService implements IMedicalConditionService
 
   public async createMedicalCondition(medicalConditionDTO: IMedicalConditionDTO): Promise<Result<IMedicalConditionDTO>> {
     try {
+
       const medicalCondition = MedicalConditionMap.toDomain(medicalConditionDTO);
       const newMedicalCondition = await this.medicalConditionRepo.create(medicalCondition);
       if (!newMedicalCondition) {
@@ -44,9 +45,10 @@ export default class MedicalConditionService implements IMedicalConditionService
       }
       const medicalConditionResponse = MedicalConditionMap.toDTO(newMedicalCondition);
       return Result.ok(medicalConditionResponse);
+
     } catch (error) {
       console.error('Error creating medical condition:', error);
-      return Result.fail<IMedicalConditionDTO>('An unexpected error occurred.');
+      return Result.fail<IMedicalConditionDTO>(error);
     }
   }
 
@@ -86,4 +88,5 @@ export default class MedicalConditionService implements IMedicalConditionService
     const medicalConditions = await this.medicalConditionRepo.search(query);
     return Result.ok(medicalConditions.map(MedicalConditionMap.toDTO));
   }
+
 }

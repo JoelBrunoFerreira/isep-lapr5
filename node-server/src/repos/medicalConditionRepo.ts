@@ -82,5 +82,4 @@ export default class medicalConditionRepo implements IMedicalConditionRepo {
 
     return medicalConditions.map((mc) => MedicalConditionMap.toDomain(mc));
   }
-
 }

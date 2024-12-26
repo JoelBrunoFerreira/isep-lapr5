@@ -1,6 +1,8 @@
 import { Schema, model, Document } from 'mongoose';
 import { IMedicalConditionPersistence } from '../../dataschema/IMedicalConditionPersistence';
 
+const icd11Regex = /^[A-Z0-9]{1,4}(\.[0-9A-Z]{1,4})?$/;
+
 const medicalConditionSchema = new Schema<IMedicalConditionPersistence>({
   medicalConditionCode: {
     type: String,

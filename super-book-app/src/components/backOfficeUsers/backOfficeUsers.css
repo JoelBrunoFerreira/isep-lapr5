@@ -45,3 +45,18 @@
 .status-switch{
     margin-left: 50px;
 }
+
+.mr-icon{
+    color:rgb(98, 87, 255);
+    cursor: pointer;
+    font-size: 20px;
+    padding: 10px;
+    margin-left: 10px;
+}
+
+.mr-icon:hover{
+    background-color:rgb(98, 87, 255);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}

@@ -11,7 +11,7 @@ export default class AllergyService implements IAllergyService {
     @Inject('AllergyRepo') private allergyRepo: IAllergyRepo
   ) {}
 
-  public async getAllergies(): Promise<Result<(IAllergyDTO & { id: string })[]>> {
+  public async getAllergies(): Promise<Result<IAllergyDTO[]>> {
     const allergies = await this.allergyRepo.getAll();
     return Result.ok(allergies.map(AllergyMap.toDTO));
   }
@@ -25,13 +25,14 @@ export default class AllergyService implements IAllergyService {
   }
 
   public async createAllergy(allergyDTO: IAllergyDTO): Promise<Result<IAllergyDTO>> {
-    const allergy = AllergyMap.toPersistence(allergyDTO);
-    const newAllergy = await this.allergyRepo.create(allergy);
-    return Result.ok(AllergyMap.toDTO(newAllergy));
+    const allergy = await AllergyMap.toDomain(allergyDTO);
+    const createdAllergy = await this.allergyRepo.create(allergy);
+    return Result.ok(AllergyMap.toDTO(createdAllergy));
   }
 
   public async updateAllergy(id: string, allergyDTO: Partial<IAllergyDTO>): Promise<Result<IAllergyDTO>> {
-    const updatedAllergy = await this.allergyRepo.update(id, AllergyMap.toPersistence(allergyDTO as IAllergyDTO));
+    const domainAllergy = await AllergyMap.toDomain(allergyDTO);
+    const updatedAllergy = await this.allergyRepo.update(id, domainAllergy);
     if (!updatedAllergy) {
       return Result.fail('Allergy not found');
     }

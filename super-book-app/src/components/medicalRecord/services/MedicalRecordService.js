@@ -38,6 +38,26 @@ class MedicalRecordService {
         //console.log("response: ", response.data);
         return MedicalRecordMapper.toModel(response.data);
     }
+
+    async updateMedicalRecord(recordId, updatedData) {
+        try {
+            const response = await fetch(`${this.baseUrl}/medicalRecord/${recordId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(updatedData)
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to update medical record');
+            }
+            
+            return await response.json();
+        } catch (error) {
+            throw new Error(`Error updating medical record: ${error.message}`);
+        }
+    }
 }
 
 export default MedicalRecordService;

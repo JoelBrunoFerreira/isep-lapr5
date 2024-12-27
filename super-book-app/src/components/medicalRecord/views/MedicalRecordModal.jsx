@@ -10,6 +10,7 @@ function MedicalRecordModal({ patient, onClose, show }) {
     const [medicalRecord, setMedicalRecord] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [selectedCondition, setSelectedCondition] = useState('');
 
     const handleAddConditionClick = async () => {
         setShowDropdown(!showDropdown);
@@ -20,6 +21,32 @@ function MedicalRecordModal({ patient, onClose, show }) {
             } catch (error) {
                 console.error('Failed to fetch conditions:', error);
             }
+        }
+    };
+
+    const handleConditionSelect = (event) => {
+        setSelectedCondition(event.target.value);
+    };
+
+    const handleAddCondition = async () => {
+        if (!selectedCondition) return;
+        
+        try {
+            const currentConditions = medicalRecord?.medicalConditions?.map(c => c.id) || [];
+            
+            const response = await vm.medicalRecordService.updateMedicalRecord(
+                medicalRecord.id,
+                {
+                    medicalConditions: [...currentConditions, selectedCondition]
+                }
+            );
+
+            setMedicalRecord(response);
+            
+            setSelectedCondition('');
+            setShowDropdown(false);
+        } catch (error) {
+            console.error('Failed to add condition:', error);
         }
     };
 
@@ -115,7 +142,11 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                     {showDropdown && (
                                         <div className="card">
                                             <div className="card-body">
-                                                <select className="form-select mb-2">
+                                                <select 
+                                                    className="form-select mb-2"
+                                                    value={selectedCondition}
+                                                    onChange={handleConditionSelect}
+                                                >
                                                     <option value="">Select a medical condition...</option>
                                                     {availableConditions.map(condition => (
                                                         <option key={condition.id} value={condition.id}>
@@ -123,7 +154,11 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                                         </option>
                                                     ))}
                                                 </select>
-                                                <button className="btn btn-success btn-sm">
+                                                <button 
+                                                    className="btn btn-success btn-sm"
+                                                    onClick={handleAddCondition}
+                                                    disabled={!selectedCondition}
+                                                >
                                                     Add Selected Condition
                                                 </button>
                                             </div>

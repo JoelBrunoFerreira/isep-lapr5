@@ -25,6 +25,11 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/allergySchema',
   };
 
+  const specializationSchema = {
+    name: 'specializationSchema',
+    schema: '../persistence/schemas/specializationSchema',
+  };
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -34,6 +39,11 @@ export default async ({ expressApp }) => {
   const allergyController = {
     name: config.controllers.allergy.name,
     path: config.controllers.allergy.path,
+  };
+
+  const specializationController = {
+    name: config.controllers.specialization.name,
+    path: config.controllers.specialization.path,
   };
 
   // Repositories
@@ -52,6 +62,11 @@ export default async ({ expressApp }) => {
     path: config.repos.allergy.path,
   };
 
+  const specializationRepo = {
+    name: config.repos.specialization.name,
+    path: config.repos.specialization.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -63,6 +78,11 @@ export default async ({ expressApp }) => {
     path: config.services.allergy.path,
   };
 
+  const specializationService = {
+    name: config.services.specialization.name,
+    path: config.services.specialization.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -70,19 +90,23 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       allergySchema,
+      specializationSchema,
     ],
     controllers: [
       roleController,
       allergyController,
+      specializationController,
     ],
     repos: [
       roleRepo,
       userRepo,
       allergyRepo,
+      specializationRepo,
     ],
     services: [
       roleService,
       allergyService,
+      specializationService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

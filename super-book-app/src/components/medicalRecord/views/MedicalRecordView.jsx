@@ -1,63 +1,73 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import MedicalRecordViewModel from '../viewModels/MedicalRecordViewModel';
+import React from 'react';
 
-const MedicalRecordView = () => {
-    const { medicalRecordNumber } = useParams();
-    const [viewModel] = useState(new MedicalRecordViewModel());
-    const [medicalRecord, setMedicalRecord] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                await viewModel.fetchMedicalRecord(medicalRecordNumber);
-                setMedicalRecord(viewModel.medicalRecord);
-                setLoading(viewModel.loading);
-                setError(viewModel.error);
-            } catch (err) {
-                setError('Failed to fetch medical record');
-                setLoading(false);
-            }
-        };
-
-        fetchData();
-    }, [medicalRecordNumber]);
+function MedicalRecordView({ vm }) {
+    const { medicalRecord, loading, error, activeTab } = vm;
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
     if (!medicalRecord) return <div>No medical record found</div>;
 
     return (
-        <div className="medical-record-container">
-            <h2>Medical Record</h2>
-            <div className="medical-record-details">
-                <div className="record-header">
-                    <h3>Medical Record Number: {medicalRecord.medicalRecordNumber}</h3>
-                    <p>Patient ID: {medicalRecord.patientId}</p>
-                </div>
-                
-                <div className="medical-conditions">
-                    <h4>Medical Conditions</h4>
-                    {medicalRecord.medicalConditions.length > 0 ? (
-                        <ul>
-                            {medicalRecord.medicalConditions.map((condition, index) => (
-                                <li key={index}>
-                                    <strong>{condition.designation}</strong>
-                                    {condition.description && (
-                                        <p>{condition.description}</p>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    ) : (
-                        <p>No medical conditions recorded</p>
+        <div className="container mt-4">
+            <div className="medical-record-container">
+                <h2>Medical Record</h2>
+                <div className="medical-record-details">
+                    <div className="record-header">
+                        <h3>Medical Record Number: {medicalRecord.medicalRecordNumber}</h3>
+                        <p>Patient ID: {medicalRecord.patientId}</p>
+                    </div>
+
+                    {/* Tabs */}
+                    <ul className="nav nav-tabs mb-3">
+                        <li className="nav-item">
+                            <button 
+                                className={`nav-link ${activeTab === 'conditions' ? 'active' : ''}`}
+                                onClick={() => vm.handleTabChange('conditions')}
+                            >
+                                Medical Conditions
+                            </button>
+                        </li>
+                        <li className="nav-item">
+                            <button 
+                                className={`nav-link ${activeTab === 'allergies' ? 'active' : ''}`}
+                                onClick={() => vm.handleTabChange('allergies')}
+                            >
+                                Allergies
+                            </button>
+                        </li>
+                    </ul>
+
+                    {/* Content */}
+                    {activeTab === 'conditions' && (
+                        <div className="medical-conditions">
+                            <h4>Medical Conditions</h4>
+                            {medicalRecord.medicalConditions.length > 0 ? (
+                                <ul className="list-group">
+                                    {medicalRecord.medicalConditions.map((condition, index) => (
+                                        <li key={index} className="list-group-item">
+                                            <strong>{condition.designation}</strong>
+                                            {condition.description && (
+                                                <p className="mb-0 text-muted">{condition.description}</p>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p>No medical conditions recorded</p>
+                            )}
+                        </div>
+                    )}
+
+                    {activeTab === 'allergies' && (
+                        <div className="allergies">
+                            <h4>Allergies</h4>
+                            <p>No allergies recorded</p>
+                        </div>
                     )}
                 </div>
             </div>
         </div>
     );
-};
+}
 
 export default MedicalRecordView;

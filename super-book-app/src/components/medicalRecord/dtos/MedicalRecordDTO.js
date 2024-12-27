@@ -1,7 +1,7 @@
-export class MedicalConditionDTO {
-    constructor({ medicalRecordNumber, medicalConditions}) {
-        this.medicalRecordNumber = medicalRecordNumber;
-        this.medicalConditions = medicalConditions;
-        this.allergies = allergies;
+export class MedicalRecordDTO {
+    constructor({ patientId, medicalConditions}) {
+        this.patientId = patientId;
+        this.medicalConditions = medicalConditions || [];
     }
 }
+

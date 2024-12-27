@@ -6,7 +6,7 @@ import { MedicalRecordId } from "./medicalRecordId";
 
 interface MedicalRecordProps {
   patientId: string;
-  medicalConditions: UniqueEntityID[];
+  medicalConditions?: UniqueEntityID[];
 }
 
 export class MedicalRecord extends AggregateRoot<MedicalRecordProps> {

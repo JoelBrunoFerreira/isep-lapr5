@@ -2,9 +2,12 @@ import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import MedicalRecordModal from '../medicalRecord/views/MedicalRecordModal';
+import MedicalRecordService from '../medicalRecord/services/MedicalRecordService';
 
 function ManagePatients() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const apiNodeBase = import.meta.env.VITE_API_NODE_URL;
+    const service = new MedicalRecordService(apiNodeBase);
 
     const [patients, setPatients] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
@@ -23,6 +26,7 @@ function ManagePatients() {
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [showMedicalRecordModal, setShowMedicalRecordModal] = useState(false);
 
+
     useEffect(() => {
         fetchPatients();
     }, []);
@@ -39,8 +43,22 @@ function ManagePatients() {
     const handleAddPatient = async (event) => {
         event.preventDefault();
         try {
-            await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            console.log("Adding patient");
+            const response = await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            console.log("Patient added!");
             await fetchPatients();
+            const medicalRecordNumber = response.data.medicalRecordNumber;
+            
+            console.log("ID:", medicalRecordNumber);
+
+            const newMedicalRecord = {
+                patientId: medicalRecordNumber,
+                medicalConditions: []
+            };
+            console.log("MR: ", newMedicalRecord);
+
+            service.create(newMedicalRecord);
+
             setNewPatient({
                 fullName: '',
                 dateOfBirth: '',
@@ -49,6 +67,7 @@ function ManagePatients() {
                 email: '',
                 emergencyContact: ''
             });
+
         } catch (error) {
             console.error('Error on adding new patients:', error);
         }
@@ -71,9 +90,7 @@ function ManagePatients() {
 
     const handleDeletePatient = async () => {
         try {
-            console.log(selectedPatient);
             await axios.delete(`${apiBaseUrl}/patient/${selectedPatient}`);
-            console.log("Made IT!");
             await fetchPatients();
             closeDeleteModal();
         } catch (error) {
@@ -97,7 +114,6 @@ function ManagePatients() {
         setEditPatient({ ...editPatient, [name]: value });
     };
 
-    // Prepare data before PATCH --> Compare old state = original data with new state = new data
     const preparePatchData = (originalData, updatedData) => {
         const patchData = {};
         for (const key in updatedData) {
@@ -423,7 +439,7 @@ function ManagePatients() {
             )}
 
             {showMedicalRecordModal && selectedPatient && (
-                <MedicalRecordModal 
+                <MedicalRecordModal
                     patient={selectedPatient}
                     onClose={closeMedicalRecordModal}
                     show={showMedicalRecordModal}

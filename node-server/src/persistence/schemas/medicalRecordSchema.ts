@@ -11,7 +11,7 @@ const medicalRecordSchema = new Schema({
   medicalConditions: [{
     type: Schema.Types.ObjectId,
     ref: 'MedicalCondition',
-    required: true
+    required: false
   }]
 }, { timestamps: true });
 

@@ -39,7 +39,12 @@ export default class MedicalRecordController implements IMedicalRecordController
 
   public async createMedicalRecord(req: Request, res: Response, next: NextFunction) {
     try {
+      //console.log("BE:");
+
       const medicalRecordDTO = req.body as IMedicalRecordDTO;
+
+      //console.log("dto:", medicalRecordDTO);
+
       const result = await this.medicalRecordServiceInstance.createMedicalRecord(medicalRecordDTO);
       if (result.isFailure) {
         return res.status(400).json(result.error);

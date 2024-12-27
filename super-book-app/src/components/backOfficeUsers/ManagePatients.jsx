@@ -43,9 +43,9 @@ function ManagePatients() {
     const handleAddPatient = async (event) => {
         event.preventDefault();
         try {
-            console.log("Adding patient");
+            //console.log("Adding patient");
             const response = await axios.post(`${apiBaseUrl}/patient`, newPatient);
-            console.log("Patient added!");
+            //console.log("Patient added!");
             await fetchPatients();
             const medicalRecordNumber = response.data.medicalRecordNumber;
             
@@ -53,9 +53,11 @@ function ManagePatients() {
 
             const newMedicalRecord = {
                 patientId: medicalRecordNumber,
-                medicalConditions: []
+                medicalConditions: [],
+                allergies: [],
+                notes: " "
             };
-            console.log("MR: ", newMedicalRecord);
+            //console.log("MR: ", newMedicalRecord);
 
             service.create(newMedicalRecord);
 

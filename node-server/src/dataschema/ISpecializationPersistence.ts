@@ -2,5 +2,7 @@ import { ObjectId } from 'mongoose';
 
 export interface ISpecializationPersistence {
   _id: string | ObjectId;
-  specialization: string;
+  specializationCode: string;
+  designation: string;
+  description?: string;
 }

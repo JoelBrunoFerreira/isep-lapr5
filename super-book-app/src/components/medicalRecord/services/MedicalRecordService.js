@@ -18,6 +18,18 @@ class MedicalRecordService {
         }
     }
 
+    async getAllMedicalConditions() {
+        try {
+            const response = await fetch(`${this.baseUrl}/medicalCondition`);
+            if (!response.ok) {
+                throw new Error('Failed to fetch medical conditions');
+            }
+            return await response.json();
+        } catch (error) {
+            throw new Error(`Error fetching medical conditions: ${error.message}`);
+        }
+    }
+
     async create(model) {
         //console.log("FE SERVICE:");
         const dto = MedicalRecordMapper.toDTO(model);

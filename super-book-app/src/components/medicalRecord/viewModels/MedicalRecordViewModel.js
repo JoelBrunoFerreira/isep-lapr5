@@ -6,6 +6,7 @@ class MedicalRecordViewModel {
         this.medicalRecord = null;
         this.loading = false;
         this.error = null;
+        this.availableConditions = [];
     }
 
     async fetchMedicalRecord(medicalRecordNumber) {
@@ -16,9 +17,20 @@ class MedicalRecordViewModel {
             this.medicalRecord = data;
         } catch (error) {
             this.error = error.message;
-            throw error;
         } finally {
             this.loading = false;
+        }
+    }
+
+    async fetchAvailableConditions() {
+        try {
+            const conditions = await this.medicalRecordService.getAllMedicalConditions();
+            console.log('Fetched conditions:', conditions); // Debug log
+            this.availableConditions = conditions;
+            return conditions;
+        } catch (error) {
+            console.error('Error fetching conditions:', error);
+            return [];
         }
     }
 }

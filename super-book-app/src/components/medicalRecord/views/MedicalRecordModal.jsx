@@ -3,17 +3,32 @@ import MedicalRecordViewModel from '../viewModels/MedicalRecordViewModel';
 
 function MedicalRecordModal({ patient, onClose, show }) {
     const [searchQuery, setSearchQuery] = useState('');
-    const [viewModel] = useState(new MedicalRecordViewModel());
+    const [activeTab, setActiveTab] = useState('conditions');
+    const [showDropdown, setShowDropdown] = useState(false);
+    const [availableConditions, setAvailableConditions] = useState([]);
+    const [vm] = useState(() => new MedicalRecordViewModel());
     const [medicalRecord, setMedicalRecord] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const handleAddConditionClick = async () => {
+        setShowDropdown(!showDropdown);
+        if (!showDropdown && availableConditions.length === 0) {
+            try {
+                const conditions = await vm.medicalRecordService.getAllMedicalConditions();
+                setAvailableConditions(conditions);
+            } catch (error) {
+                console.error('Failed to fetch conditions:', error);
+            }
+        }
+    };
 
     useEffect(() => {
         const fetchMedicalRecord = async () => {
             if (patient?.medicalRecordNumber) {
                 try {
-                    await viewModel.fetchMedicalRecord(patient.medicalRecordNumber);
-                    setMedicalRecord(viewModel.medicalRecord);
+                    await vm.fetchMedicalRecord(patient.medicalRecordNumber);
+                    setMedicalRecord(vm.medicalRecord);
                 } catch (err) {
                     setError('Failed to fetch medical record');
                 } finally {
@@ -89,10 +104,31 @@ function MedicalRecordModal({ patient, onClose, show }) {
                         {/* Content Area */}
                         <div className="tab-content">
                             <div className="tab-pane active" id="conditions">
-                                <div className="d-flex justify-content-end mb-2">
-                                    <button className="btn btn-primary btn-sm">
-                                        <i className="bi bi-plus"></i> Add Condition
+                                <div className="d-flex flex-column mb-3">
+                                    <button 
+                                        className="btn btn-primary align-self-end mb-2"
+                                        onClick={handleAddConditionClick}
+                                    >
+                                        {showDropdown ? '- Cancel' : '+ Add Condition'}
                                     </button>
+                                    
+                                    {showDropdown && (
+                                        <div className="card">
+                                            <div className="card-body">
+                                                <select className="form-select mb-2">
+                                                    <option value="">Select a medical condition...</option>
+                                                    {availableConditions.map(condition => (
+                                                        <option key={condition.id} value={condition.id}>
+                                                            {condition.designation}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <button className="btn btn-success btn-sm">
+                                                    Add Selected Condition
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="list-group">
                                     {loading ? (

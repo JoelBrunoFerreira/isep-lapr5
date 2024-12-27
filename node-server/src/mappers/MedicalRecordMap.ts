@@ -8,9 +8,11 @@ import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
 
 export default class MedicalRecordMap {
   public static toDTO(medicalRecord: IMedicalRecordPersistence): IMedicalRecordDTO & { id: string } {
+    
     return {
       id: medicalRecord._id.toString(),
       patientId: medicalRecord.patientId,
+      notes: medicalRecord.notes,
       medicalConditions: medicalRecord.medicalConditions.map(condition => {
         if ('medicalConditionCode' in condition && 'designation' in condition) {
           const populatedCondition = condition as unknown as IMedicalConditionPersistence;
@@ -23,8 +25,7 @@ export default class MedicalRecordMap {
           };
         }
         return condition.toString();
-      }),
-      notes: medicalRecord.notes
+      })
     };
   }
 

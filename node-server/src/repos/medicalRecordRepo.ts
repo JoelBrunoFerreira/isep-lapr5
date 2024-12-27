@@ -17,7 +17,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     return medicalRecords.map((medicalRecord) => ({
       _id: medicalRecord._id,
       patientId: medicalRecord.patientId,
-      medicalConditions: medicalRecord.medicalConditions
+      medicalConditions: medicalRecord.medicalConditions,
+      allergies: medicalRecord.allergies,
+      notes: medicalRecord.notes
     }));
   }
 
@@ -27,7 +29,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     return {
       _id: medicalRecord._id,
       patientId: medicalRecord.patientId,
-      medicalConditions: medicalRecord.medicalConditions
+      medicalConditions: medicalRecord.medicalConditions,
+      allergies: medicalRecord.allergies,
+      notes: medicalRecord.notes
     };
   }
 
@@ -37,7 +41,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     return {
       _id: createdMedicalRecord._id,
       patientId: createdMedicalRecord.patientId,
-      medicalConditions: createdMedicalRecord.medicalConditions
+      medicalConditions: createdMedicalRecord.medicalConditions,
+      allergies: createdMedicalRecord.allergies,
+      notes: createdMedicalRecord.notes
     };
   }
 
@@ -61,7 +67,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
       return {
         _id: updatedMedicalRecord._id,
         patientId: updatedMedicalRecord.patientId,
-        medicalConditions: updatedMedicalRecord.medicalConditions
+        medicalConditions: updatedMedicalRecord.medicalConditions,
+        allergies: updatedMedicalRecord.allergies,
+        notes: updatedMedicalRecord.notes
       };
     } catch (error) {
       console.error('Error updating medical record:', error);
@@ -82,7 +90,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     return {
       _id: medicalRecord._id,
       patientId: medicalRecord.patientId,
-      medicalConditions: medicalRecord.medicalConditions
+      medicalConditions: medicalRecord.medicalConditions,
+      allergies:medicalRecord.allergies,
+      notes:medicalRecord.notes
     };
   }
 

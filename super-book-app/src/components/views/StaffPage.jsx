@@ -8,9 +8,15 @@ import ManageOperationRequisition from "../operationRequest/ManageOperationRequi
 import StaffProfile from "../staff/StaffProfile.jsx";
 import SurgeryRooms from "../staff/SurgeryRoom.jsx";
 import ManagePatients from "../backOfficeUsers/ManagePatients.jsx";
+import { AppointmentService } from "../appointments/services/AppointmentService.js";
+import { useAppointmentViewModel } from "../appointments/viewModels/AppointmentViewModel.js";
+import ManageAppointments from "../appointments/views/ManageAppointments.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
+const appointmentService = new AppointmentService(apiBaseUrl);
 
 function StaffPage() {
+    const appointmentViewModel = useAppointmentViewModel(appointmentService);
     const [selectedOption, setSelectedOption] = useState('');
     const { userName } = useAuth();
 
@@ -28,8 +34,8 @@ function StaffPage() {
                 return <RequestOperation />;
             case 'ManageOperations':
                 return <ManageOperationRequisition />;
-            case 'Surgeries':
-                return "Not implemented yet";
+            case 'Appointments':
+                return <ManageAppointments viewModel={appointmentViewModel} />;
             case 'Surgery Rooms':
                 return <SurgeryRooms />;
             case 'Delete my account':
@@ -103,7 +109,7 @@ function StaffPage() {
                             {/* Surgeries */}
                             <li
                                 className="nav-item py-2"
-                                onClick={() => handleOptionClick("Surgeries")}
+                                onClick={() => handleOptionClick("Appointments")}
                             >
                                 <a href="#" className="nav-link text-white">
                                     Surgeries <i className="bi bi-bandaid manage-surgeries"></i>

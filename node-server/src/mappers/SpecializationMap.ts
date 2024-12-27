@@ -15,7 +15,7 @@ export default class SpecializationMap {
   public static async toDomain(raw: any): Promise<Specialization> {
     const specializationOrError = Specialization.create(
       {
-        specialization: raw.specializationCode,
+        specialization: raw.specialization,
       },
       raw._id ? new UniqueEntityID(raw._id.toString()) : undefined
     );

@@ -63,7 +63,7 @@ export default {
     },
     specialization: {
       name: "SpecializationController",
-      path: "../controllers/SpecializationController",
+      path: "../controllers/specializationController",
     },
   },
 

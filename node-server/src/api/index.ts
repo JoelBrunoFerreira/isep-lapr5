@@ -11,7 +11,8 @@ export default () => {
 	auth(app);
 	user(app);
 	role(app);
-    allergy(app);
+  allergy(app);
 	specialization(app)
+
 	return app
 }

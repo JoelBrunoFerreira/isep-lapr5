@@ -2,6 +2,6 @@ import { Types } from 'mongoose';
 
 export interface IMedicalRecordPersistence {
   _id: Types.ObjectId;
-  patientId: number;
+  patientId: string;
   medicalConditions: Types.ObjectId[];
 }

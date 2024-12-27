@@ -31,7 +31,7 @@ export default class MedicalRecordService implements IMedicalRecordService {
       if (existing) {
         return Result.fail('A medical record already exists for this patient');
       }
-      
+
       const medicalRecord = MedicalRecordMap.toPersistence(medicalRecordDTO);
       const newMedicalRecord = await this.medicalRecordRepo.create(medicalRecord);
       return Result.ok(MedicalRecordMap.toDTO(newMedicalRecord));
@@ -47,13 +47,13 @@ export default class MedicalRecordService implements IMedicalRecordService {
     try {
       const updateData = {
         ...medicalRecordDTO,
-        medicalConditions: medicalRecordDTO.medicalConditions?.map(id => 
+        medicalConditions: medicalRecordDTO.medicalConditions?.map(id =>
           new Types.ObjectId(typeof id === 'string' ? id : id.toString())
         )
       };
 
       const updatedMedicalRecord = await this.medicalRecordRepo.update(id, updateData);
-      
+
       if (!updatedMedicalRecord) {
         return Result.fail('Medical Record not found');
       }
@@ -93,7 +93,7 @@ export default class MedicalRecordService implements IMedicalRecordService {
     }
   }
 
-  public async getMedicalRecordByPatientId(patientId: number): Promise<Result<IMedicalRecordDTO>> {
+  public async getMedicalRecordByPatientId(patientId: string): Promise<Result<IMedicalRecordDTO>> {
     try {
       const medicalRecord = await this.medicalRecordRepo.findByPatientId(patientId);
       if (!medicalRecord) {

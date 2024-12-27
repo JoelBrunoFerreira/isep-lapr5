@@ -5,7 +5,7 @@ import { Result } from "../core/logic/Result";
 import { MedicalRecordId } from "./medicalRecordId";
 
 interface MedicalRecordProps {
-  patientId: number;
+  patientId: string;
   medicalConditions: UniqueEntityID[];
 }
 
@@ -18,7 +18,7 @@ export class MedicalRecord extends AggregateRoot<MedicalRecordProps> {
     return MedicalRecordId.caller(this.id);
   }
 
-  get patientId(): number {
+  get patientId(): string {
     return this.props.patientId;
   }
 

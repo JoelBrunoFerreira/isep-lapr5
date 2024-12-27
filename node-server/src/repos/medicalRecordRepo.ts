@@ -31,6 +31,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     };
   }
 
+
   public async create(medicalRecord: IMedicalRecordPersistence): Promise<IMedicalRecordPersistence> {
     const createdMedicalRecord = await MedicalRecord.create(medicalRecord);
     return {
@@ -47,7 +48,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
       const updatedMedicalRecord = await MedicalRecord.findByIdAndUpdate(
         id,
         { $set: updateData },
-        { 
+        {
           new: true,
           runValidators: true
         }
@@ -75,7 +76,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     }
   }
 
-  public async findByPatientId(patientId: number): Promise<IMedicalRecordPersistence | null> {
+  public async findByPatientId(patientId: string): Promise<IMedicalRecordPersistence | null> {
     const medicalRecord = await MedicalRecord.findOne({ patientId }).populate('medicalConditions');
     if (!medicalRecord) return null;
     return {
@@ -107,7 +108,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
     const medicalRecords = await MedicalRecord.find({
       medicalConditions: medicalConditionId
     }).populate('medicalConditions');
-    
+
     return medicalRecords;
   }
 }

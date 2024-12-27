@@ -3,7 +3,7 @@ import { IMedicalRecordPersistence } from '../../dataschema/IMedicalRecordPersis
 
 const medicalRecordSchema = new Schema({
   patientId: {
-    type: Number,
+    type: String,
     required: true,
     unique: true
   },

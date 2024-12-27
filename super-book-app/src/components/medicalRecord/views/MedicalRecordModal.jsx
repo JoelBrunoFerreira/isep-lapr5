@@ -11,6 +11,9 @@ function MedicalRecordModal({ patient, onClose, show }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedCondition, setSelectedCondition] = useState('');
+    const [showAllergiesDropdown, setShowAllergiesDropdown] = useState(false);
+    const [availableAllergies, setAvailableAllergies] = useState([]);
+    const [selectedAllergy, setSelectedAllergy] = useState('');
 
     const handleAddConditionClick = async () => {
         setShowDropdown(!showDropdown);
@@ -47,6 +50,60 @@ function MedicalRecordModal({ patient, onClose, show }) {
             setShowDropdown(false);
         } catch (error) {
             console.error('Failed to add condition:', error);
+        }
+    };
+
+    const handleAddAllergyClick = async () => {
+        setShowAllergiesDropdown(!showAllergiesDropdown);
+        if (!showAllergiesDropdown && availableAllergies.length === 0) {
+            try {
+                const allergies = await vm.medicalRecordService.getAllAllergies();
+                setAvailableAllergies(allergies);
+            } catch (error) {
+                console.error('Failed to fetch allergies:', error);
+            }
+        }
+    };
+
+    const handleAllergySelect = (event) => {
+        setSelectedAllergy(event.target.value);
+    };
+
+    const handleAddAllergy = async () => {
+        if (!selectedAllergy) return;
+        
+        try {
+            const currentAllergies = medicalRecord?.allergies?.map(a => a.id) || [];
+            
+            const response = await vm.medicalRecordService.updateMedicalRecord(
+                medicalRecord.id,
+                {
+                    allergies: [...currentAllergies, selectedAllergy]
+                }
+            );
+
+            setMedicalRecord(response);
+            
+            setSelectedAllergy('');
+            setShowAllergiesDropdown(false);
+        } catch (error) {
+            console.error('Failed to add allergy:', error);
+        }
+    };
+
+    const handleTabChange = (tab) => {
+        setActiveTab(tab);
+        if (tab === 'allergies' && availableAllergies.length === 0) {
+            loadAllergies();
+        }
+    };
+
+    const loadAllergies = async () => {
+        try {
+            const allergies = await vm.medicalRecordService.getAllAllergies();
+            setAvailableAllergies(allergies);
+        } catch (error) {
+            console.error('Failed to fetch allergies:', error);
         }
     };
 
@@ -89,7 +146,6 @@ function MedicalRecordModal({ patient, onClose, show }) {
                         ></button>
                     </div>
                     <div className="modal-body">
-                        {/* Basic Patient Info */}
                         <div className="mb-4">
                             <h6 className="fw-bold">Patient Information</h6>
                             <div className="row">
@@ -118,19 +174,28 @@ function MedicalRecordModal({ patient, onClose, show }) {
                             </div>
                         </div>
 
-                        {/* Tabs for Medical Conditions and Allergies */}
                         <ul className="nav nav-tabs mb-3">
                             <li className="nav-item">
-                                <a className="nav-link active" href="#conditions">Medical Conditions</a>
+                                <button 
+                                    className={`nav-link ${activeTab === 'conditions' ? 'active' : ''}`}
+                                    onClick={() => handleTabChange('conditions')}
+                                >
+                                    Medical Conditions
+                                </button>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="#allergies">Allergies</a>
+                                <button 
+                                    className={`nav-link ${activeTab === 'allergies' ? 'active' : ''}`}
+                                    onClick={() => handleTabChange('allergies')}
+                                >
+                                    Allergies
+                                </button>
                             </li>
                         </ul>
 
                         {/* Content Area */}
                         <div className="tab-content">
-                            <div className="tab-pane active" id="conditions">
+                            <div className={`tab-pane ${activeTab === 'conditions' ? 'active show' : ''}`}>
                                 <div className="d-flex flex-column mb-3">
                                     <button 
                                         className="btn btn-primary align-self-end mb-2"
@@ -186,17 +251,60 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                     )}
                                 </div>
                             </div>
-                            <div className="tab-pane" id="allergies">
-                                <div className="d-flex justify-content-end mb-2">
-                                    <button className="btn btn-primary btn-sm">
-                                        <i className="bi bi-plus"></i> Add Allergy
+                            <div className={`tab-pane ${activeTab === 'allergies' ? 'active show' : ''}`}>
+                                <div className="d-flex flex-column mb-3">
+                                    <button 
+                                        className="btn btn-primary align-self-end mb-2"
+                                        onClick={handleAddAllergyClick}
+                                    >
+                                        {showAllergiesDropdown ? '- Cancel' : '+ Add Allergy'}
                                     </button>
+                                    
+                                    {showAllergiesDropdown && (
+                                        <div className="card">
+                                            <div className="card-body">
+                                                <select 
+                                                    className="form-select mb-2"
+                                                    value={selectedAllergy}
+                                                    onChange={handleAllergySelect}
+                                                >
+                                                    <option value="">Select an allergy...</option>
+                                                    {availableAllergies.map(allergy => (
+                                                        <option key={allergy.id} value={allergy.id}>
+                                                            {allergy.designation}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <button 
+                                                    className="btn btn-success btn-sm"
+                                                    onClick={handleAddAllergy}
+                                                    disabled={!selectedAllergy}
+                                                >
+                                                    Add Selected Allergy
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="list-group">
-                                    {/* Allergies will be listed here */}
-                                    <div className="list-group-item">
-                                        <p className="mb-1"><strong>No allergies recorded</strong></p>
-                                    </div>
+                                    {loading ? (
+                                        <div className="list-group-item">Loading...</div>
+                                    ) : error ? (
+                                        <div className="list-group-item text-danger">{error}</div>
+                                    ) : medicalRecord?.allergies?.length > 0 ? (
+                                        medicalRecord.allergies.map((allergy, index) => (
+                                            <div key={index} className="list-group-item">
+                                                <h6 className="mb-1">{allergy.designation}</h6>
+                                                {allergy.description && (
+                                                    <p className="mb-1 text-muted">{allergy.description}</p>
+                                                )}
+                                            </div>
+                                        ))
+                                    ) : (
+                                        <div className="list-group-item">
+                                            <p className="mb-1"><strong>No allergies recorded</strong></p>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>

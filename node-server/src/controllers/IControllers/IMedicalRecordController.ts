@@ -8,4 +8,5 @@ export default interface IMedicalRecordController {
   deleteMedicalRecord(req: Request, res: Response, next: NextFunction);
   searchMedicalRecords(req: Request, res: Response, next: NextFunction);
   findByMedicalCondition(req: Request, res: Response, next: NextFunction);
+  getMedicalRecordByPatientId(req: Request, res: Response, next: NextFunction);
 }

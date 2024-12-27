@@ -61,6 +61,10 @@ export default {
       name: "AllergyController",
       path: "../controllers/allergyController",
     },
+    specialization: {
+      name: "SpecializationController",
+      path: "../controllers/SpecializationController",
+    },
   },
 
   repos: {
@@ -76,6 +80,10 @@ export default {
       name: "AllergyRepo",
       path: "../repos/allergyRepo",
     },
+    specialization: {
+      name: "SpecializationRepo",
+      path: "../repos/specializationRepo",
+    },
   },
 
   services: {
@@ -86,6 +94,10 @@ export default {
     allergy: {
       name: "AllergyService",
       path: "../services/allergyService",
+    },
+    specialization: {
+      name: "SpecializationService",
+      path: "../services/specializationService",
     },
   },
 };

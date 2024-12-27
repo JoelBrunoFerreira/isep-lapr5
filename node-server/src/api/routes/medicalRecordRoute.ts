@@ -30,8 +30,10 @@ export default (app: Router) => {
     '/',
     celebrate({
       body: Joi.object({
-        patientId: Joi.number().required(),
-        medicalConditions: Joi.array().items(Joi.string()).required()
+        patientId: Joi.string().required(),
+        medicalConditions: Joi.array().items(Joi.string()),
+        allergies: Joi.array().items(Joi.string()),
+        notes: Joi.string(),
       }),
     }),
     (req, res, next) => ctrl.createMedicalRecord(req, res, next),
@@ -85,7 +87,7 @@ export default (app: Router) => {
     '/patient/:patientId',
     celebrate({
       params: Joi.object({
-        patientId: Joi.number().required()
+        patientId: Joi.string().required()
       })
     }),
     (req, res, next) => ctrl.getMedicalRecordByPatientId(req, res, next)

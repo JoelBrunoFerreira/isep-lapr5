@@ -7,6 +7,8 @@ import { MedicalRecordId } from "./medicalRecordId";
 interface MedicalRecordProps {
   patientId: string;
   medicalConditions?: UniqueEntityID[];
+  allergies?: UniqueEntityID[];
+  notes?: string;
 }
 
 export class MedicalRecord extends AggregateRoot<MedicalRecordProps> {
@@ -25,6 +27,13 @@ export class MedicalRecord extends AggregateRoot<MedicalRecordProps> {
   get medicalConditions(): UniqueEntityID[] {
     return this.props.medicalConditions;
   }
+  get allergies(): UniqueEntityID[] {
+    return this.props.allergies;
+  }
+
+  get notes(): string {
+    return this.props.notes;
+  }
 
   private constructor(props: MedicalRecordProps, id?: UniqueEntityID) {
     super(props, id);
@@ -33,7 +42,9 @@ export class MedicalRecord extends AggregateRoot<MedicalRecordProps> {
   public static create(props: MedicalRecordProps, id?: UniqueEntityID): Result<MedicalRecord> {
     const guardedProps = [
       { argument: props.patientId, argumentName: 'patientId' },
-      { argument: props.medicalConditions, argumentName: 'medicalConditions' }
+      { argument: props.medicalConditions, argumentName: 'medicalConditions' },
+      { argument: props.allergies, argumentName: 'allergies'},
+      { argument: props.notes, argumentName: 'notes'}
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);

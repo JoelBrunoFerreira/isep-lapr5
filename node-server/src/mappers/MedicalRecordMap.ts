@@ -4,6 +4,7 @@ import { MedicalRecord } from '../domain/medicalRecord';
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 import { IMedicalConditionPersistence } from '../dataschema/IMedicalConditionPersistence';
 import { Types } from 'mongoose';
+import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
 
 export default class MedicalRecordMap {
   public static toDTO(medicalRecord: IMedicalRecordPersistence): IMedicalRecordDTO & { id: string } {
@@ -22,7 +23,8 @@ export default class MedicalRecordMap {
           };
         }
         return condition.toString();
-      })
+      }),
+      notes: medicalRecord.notes
     };
   }
 
@@ -30,6 +32,8 @@ export default class MedicalRecordMap {
     const medicalRecordOrError = MedicalRecord.create({
       patientId: raw.patientId,
       medicalConditions: raw.medicalConditions || [],
+      allergies: raw.allergies || [],
+      notes: raw.notes
     }, new UniqueEntityID(raw.medicalRecordId))
 
     medicalRecordOrError.isFailure ? console.log(medicalRecordOrError.error) : '';
@@ -47,7 +51,15 @@ export default class MedicalRecordMap {
             mc instanceof Types.ObjectId ? mc :
               'id' in mc ? new Types.ObjectId(mc.id) : new Types.ObjectId()
         )
-        : [] // Default to an empty array if null or undefined
+        : [],
+        allergies: medicalRecordDTO.allergies
+        ? medicalRecordDTO.allergies.map(a =>
+          typeof a === 'string' ? new Types.ObjectId(a) :
+            a instanceof Types.ObjectId ? a :
+              'id' in a ? new Types.ObjectId(a.id) : new Types.ObjectId()
+        )
+        : [],
+        notes: medicalRecordDTO.notes
     } as IMedicalRecordPersistence;
   }
 }

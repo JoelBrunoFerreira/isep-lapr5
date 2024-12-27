@@ -12,7 +12,18 @@ const medicalRecordSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'MedicalCondition',
     required: false
-  }]
+  }],
+
+  allergies: [{
+    type: Schema.Types.ObjectId,
+    ref: 'Allergy',
+    required: false
+  }],
+
+  notes: {
+    type: String,
+    required: false
+  }
 }, { timestamps: true });
 
 export default model<IMedicalRecordPersistence & Document>('MedicalRecord', medicalRecordSchema);

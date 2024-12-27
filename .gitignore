@@ -100,4 +100,5 @@ node-server/node_modules/
 node-server/.vs/
 node-server/.idea/
 noed-server/.idea/.idea.node-server.*/
-node-server/.vscode/
+node-server/.vscode/~
+node-server/build

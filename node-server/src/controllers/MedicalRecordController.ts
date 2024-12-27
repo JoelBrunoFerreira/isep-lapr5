@@ -111,7 +111,7 @@ export default class MedicalRecordController implements IMedicalRecordController
   public async getMedicalRecordByPatientId(req: Request, res: Response, next: NextFunction) {
     try {
       const { patientId } = req.params;
-      const result = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(Number(patientId));
+      const result = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(patientId);
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }

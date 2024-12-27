@@ -32,7 +32,9 @@ export default (app: Router) => {
     '/',
     celebrate({
       body: Joi.object({
-        specialization: Joi.string().required(),
+        specializationCode: Joi.string().required(),
+        designation: Joi.string().required(),
+        description: Joi.string().optional(),
       }),
     }),
     (req, res, next) => ctrl.createSpecialization(req, res, next),
@@ -45,7 +47,9 @@ export default (app: Router) => {
         id: Joi.string().required(),
       }),
       body: Joi.object({
-        specialization: Joi.string().required(),
+        specializationCode: Joi.string().required(),
+        designation: Joi.string().required(),
+        description: Joi.string().optional(),
       }),
     }),
     (req, res, next) => ctrl.updateSpecialization(req, res, next),

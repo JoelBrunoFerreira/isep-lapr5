@@ -4,7 +4,9 @@ import { Guard } from "../core/logic/Guard";
 import { Result } from "../core/logic/Result";
 
 interface SpecializationProps {
-  specialization: string;
+  specializationCode: string;
+  designation: string;
+  description?: string;
   
 }
 
@@ -13,12 +15,20 @@ export class Specialization extends AggregateRoot<SpecializationProps> {
     return this._id;
   }
 
-  get specialization(): string {
-    return this.props.specialization;
+  get specializationCode(): string {
+    return this.props.specializationCode;
   }
 
- set specialization(value: string) {
-    this.props.specialization = value;
+  get designation(): string {
+    return this.props.designation;
+  }
+
+  get description(): string {
+    return this.props.description;
+  }
+
+  set designation(value: string) {
+    this.props.designation = value;
   }
 
   private constructor(props: SpecializationProps, id?: UniqueEntityID) {
@@ -28,7 +38,9 @@ export class Specialization extends AggregateRoot<SpecializationProps> {
   public static create(props: SpecializationProps, id?: UniqueEntityID): Result<Specialization> {
 
     const guardedProps = [
-      { argument: props.specialization, argumentName: 'specialization' },
+      { argument: props.specializationCode, argumentName: 'specializationCode' },
+      { argument: props.designation, argumentName: 'designation' },
+      { argument: props.description, argumentName: 'description' },
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);

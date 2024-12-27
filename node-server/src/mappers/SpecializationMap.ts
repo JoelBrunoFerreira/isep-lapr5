@@ -7,15 +7,18 @@ export default class SpecializationMap {
   public static toDTO(specialization: Specialization): ISpecializationDTO {
     return {
       _id: specialization.id.toString(),
-      specialization: specialization.specialization,
-
+      specializationCode: specialization.specializationCode,
+      designation: specialization.designation,
+      description: specialization.description,
     };
   }
 
   public static async toDomain(raw: any): Promise<Specialization> {
     const specializationOrError = Specialization.create(
       {
-        specialization: raw.specialization,
+        specializationCode: raw.specializationCode,
+        designation: raw.designation,
+        description: raw.description,
       },
       raw._id ? new UniqueEntityID(raw._id.toString()) : undefined
     );
@@ -27,7 +30,9 @@ export default class SpecializationMap {
 
   public static toPersistence(specialization: Specialization): ISpecializationPersistence {
     return {
-      specialization: specialization.specialization,
+      specializationCode: specialization.specializationCode,
+      designation: specialization.designation,
+      description: specialization.description,
     } as ISpecializationPersistence;
   }
 }

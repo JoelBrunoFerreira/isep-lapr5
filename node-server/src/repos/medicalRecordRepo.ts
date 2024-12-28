@@ -13,7 +13,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
   ) {}
 
   public async getAll(): Promise<IMedicalRecordPersistence[]> {
-    const medicalRecords = await MedicalRecord.find().populate('medicalConditions');
+    const medicalRecords = await MedicalRecord.find()
+      .populate('medicalConditions')
+      .populate('allergies');
     return medicalRecords.map((medicalRecord) => ({
       _id: medicalRecord._id,
       patientId: medicalRecord.patientId,
@@ -24,7 +26,9 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
   }
 
   public async getById(id: string): Promise<IMedicalRecordPersistence | null> {
-    const medicalRecord = await MedicalRecord.findById(id).populate('medicalConditions');
+    const medicalRecord = await MedicalRecord.findById(id)
+      .populate('medicalConditions')
+      .populate('allergies');
     if (!medicalRecord) return null;
     return {
       _id: medicalRecord._id,
@@ -58,7 +62,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
           new: true,
           runValidators: true
         }
-      ).populate('medicalConditions');
+      ).populate('medicalConditions').populate('allergies');
 
       if (!updatedMedicalRecord) {
         return null;
@@ -85,7 +89,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
   }
 
   public async findByPatientId(patientId: string): Promise<IMedicalRecordPersistence | null> {
-    const medicalRecord = await MedicalRecord.findOne({ patientId }).populate('medicalConditions');
+    const medicalRecord = await MedicalRecord.findOne({ patientId }).populate('medicalConditions').populate('allergies');
     if (!medicalRecord) return null;
     return {
       _id: medicalRecord._id,

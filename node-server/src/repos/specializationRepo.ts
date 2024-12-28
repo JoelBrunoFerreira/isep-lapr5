@@ -4,6 +4,7 @@ import ISpecializationRepo from '../services/IRepos/ISpecializationRepo';
 import { Specialization } from '../domain/specialization'
 import { ISpecializationPersistence } from '../dataschema/ISpecializationPersistence';
 import SpecializationMap from "../mappers/SpecializationMap";
+import specializationSchema from '../persistence/schemas/specializationSchema';
 
 
 @Service()
@@ -12,7 +13,7 @@ export default class SpecializationRepo implements ISpecializationRepo {
 
   constructor(
     @Inject('specializationSchema') private specializationSchema: Model<ISpecializationPersistence & Document>,
-  ) {}
+  ) { }
 
   public async getAll(): Promise<Specialization[]> {
     const specializations = await this.specializationSchema.find();
@@ -56,5 +57,12 @@ export default class SpecializationRepo implements ISpecializationRepo {
     if (!specialization) {
       throw new Error('Specialization not found');
     }
+  }
+
+  public async findByCode(specializationCode: string): Promise<Specialization | null> {
+    const specialization = await specializationSchema.findOne({ specializationCode }); // Use findOne instead of find
+    console.log("result: ", specialization);
+    if (!specialization) return null;
+    return SpecializationMap.toDomain(specialization); // Ensure the mapping is done for a single object
   }
 }

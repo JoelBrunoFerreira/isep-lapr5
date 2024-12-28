@@ -6,4 +6,5 @@ export default interface ISpecializationRepo {
   create(specialization: Specialization): Promise<Specialization>;
   update(id: string, specialization: Partial<Specialization>): Promise<Specialization | null>;
   delete(id: string): Promise<void>;
+  findByCode(code: string): Promise<Specialization | null>;
 }

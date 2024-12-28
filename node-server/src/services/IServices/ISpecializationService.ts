@@ -7,4 +7,5 @@ export default interface ISpecializationService {
   createSpecialization(specializationDTO: ISpecializationDTO): Promise<Result<ISpecializationDTO>>;
   updateSpecialization(id: string, specializationDTO: Partial<ISpecializationDTO>): Promise<Result<ISpecializationDTO>>;
   deleteSpecialization(id: string): Promise<Result<void>>;
+  getSpecializationByCode(code: string): Promise<Result<ISpecializationDTO>>;
 }

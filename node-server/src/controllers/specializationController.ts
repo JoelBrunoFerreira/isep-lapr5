@@ -9,8 +9,8 @@ import ISpecializationDTO from '../dto/ISpecializationDTO';
 @Service()
 export default class SpecializationController implements ISpecializationController {
   constructor(
-    @Inject(config.services.specialization.name) private specializationServiceInstance : ISpecializationService
-  ) {}
+    @Inject(config.services.specialization.name) private specializationServiceInstance: ISpecializationService
+  ) { }
 
   public async getSpecialization(req: Request, res: Response, next: NextFunction) {
     try {
@@ -71,7 +71,19 @@ export default class SpecializationController implements ISpecializationControll
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }
-      return res.status(200).json({ message: "Specialization deleted!"});
+      return res.status(200).json({ message: "Specialization deleted!" });
+    } catch (error) {
+      return next(error);
+    }
+  }
+  public async getSpecializationByCode(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { code } = req.params;
+      const result = await this.specializationServiceInstance.getSpecializationByCode(code);
+      if (result.isFailure) {
+        return res.status(404).json(result.error);
+      }
+      return res.status(200).json(result.getValue());
     } catch (error) {
       return next(error);
     }

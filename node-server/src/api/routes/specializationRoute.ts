@@ -64,4 +64,14 @@ export default (app: Router) => {
     }),
     (req, res, next) => ctrl.deleteSpecialization(req, res, next),
   );
+
+    route.get(
+      '/code/:code',
+      celebrate({
+        params: Joi.object({
+          code: Joi.string().required()
+        })
+      }),
+      (req, res, next) => ctrl.getSpecializationByCode(req, res, next)
+    );
 }

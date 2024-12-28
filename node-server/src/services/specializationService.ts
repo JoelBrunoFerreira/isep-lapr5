@@ -47,4 +47,16 @@ export default class SpecializationService implements ISpecializationService {
     await this.specializationRepo.delete(id);
     return Result.ok();
   }
+    public async getSpecializationByCode(code: string): Promise<Result<ISpecializationDTO>> {
+      try {
+        const specialization = await this.specializationRepo.findByCode(code);
+        if (!specialization) {
+          return Result.fail('Specialization not found.');
+        }
+        return Result.ok(SpecializationMap.toDTO(specialization));
+      } catch (error) {
+        console.error('Error getting specialization by code:', error);
+        return Result.fail('Failed to get specialization');
+      }
+    }
 }

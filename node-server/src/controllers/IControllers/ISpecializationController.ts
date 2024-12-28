@@ -6,4 +6,5 @@ export default interface IAllergyController {
   createSpecialization(req: Request, res: Response, next: NextFunction);
   updateSpecialization(req: Request, res: Response, next: NextFunction);
   deleteSpecialization(req: Request, res: Response, next: NextFunction);
+  getSpecializationByCode(req: Request, res: Response, next: NextFunction);
 }

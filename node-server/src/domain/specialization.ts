@@ -40,7 +40,7 @@ export class Specialization extends AggregateRoot<SpecializationProps> {
     const guardedProps = [
       { argument: props.specializationCode, argumentName: 'specializationCode' },
       { argument: props.designation, argumentName: 'designation' },
-      { argument: props.description, argumentName: 'description' },
+     // { argument: props.description, argumentName: 'description' },
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);

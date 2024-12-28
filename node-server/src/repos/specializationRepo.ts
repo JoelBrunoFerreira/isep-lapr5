@@ -60,9 +60,8 @@ export default class SpecializationRepo implements ISpecializationRepo {
   }
 
   public async findByCode(specializationCode: string): Promise<Specialization | null> {
-    const specialization = await specializationSchema.findOne({ specializationCode }); // Use findOne instead of find
-    console.log("result: ", specialization);
+    const specialization = await specializationSchema.findOne({ specializationCode }); 
     if (!specialization) return null;
-    return SpecializationMap.toDomain(specialization); // Ensure the mapping is done for a single object
+    return SpecializationMap.toDomain(specialization); 
   }
 }

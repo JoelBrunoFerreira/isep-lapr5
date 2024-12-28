@@ -25,6 +25,21 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/allergySchema',
   };
 
+  const medicalConditionSchema = {
+    name: 'medicalConditionSchema',
+    schema: '../persistence/schemas/medicalConditionSchema.ts'
+  }
+
+  const medicalRecordSchema = {
+    name: 'medicalRecordSchema',
+    schema: '../persistence/schemas/medicalRecordSchema.ts'
+  }
+
+  const specializationSchema = {
+    name: 'specializationSchema',
+    schema: '../persistence/schemas/specializationSchema',
+  };
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -34,6 +49,21 @@ export default async ({ expressApp }) => {
   const allergyController = {
     name: config.controllers.allergy.name,
     path: config.controllers.allergy.path,
+  };
+
+  const medicalConditionController = {
+    name: config.controllers.medicalCondition.name,
+    path: config.controllers.medicalCondition.path,
+  };
+
+  const medicalRecordController = {
+    name: config.controllers.medicalRecord.name,
+    path: config.controllers.medicalRecord.path,
+  };
+
+  const specializationController = {
+    name: config.controllers.specialization.name,
+    path: config.controllers.specialization.path,
   };
 
   // Repositories
@@ -52,6 +82,21 @@ export default async ({ expressApp }) => {
     path: config.repos.allergy.path,
   };
 
+  const medicalConditionRepo = {
+    name: config.repos.medicalCondition.name,
+    path: config.repos.medicalCondition.path,
+  };
+
+  const medicalRecordRepo = {
+    name: config.repos.medicalRecord.name,
+    path: config.repos.medicalRecord.path,
+  };
+
+  const specializationRepo = {
+    name: config.repos.specialization.name,
+    path: config.repos.specialization.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -63,6 +108,21 @@ export default async ({ expressApp }) => {
     path: config.services.allergy.path,
   };
 
+  const medicalConditionService = {
+    name: config.services.medicalCondition.name,
+    path: config.services.medicalCondition.path,
+  };
+
+  const medicalRecordService = {
+    name: config.services.medicalRecord.name,
+    path: config.services.medicalRecord.path,
+  };
+
+  const specializationService = {
+    name: config.services.specialization.name,
+    path: config.services.specialization.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -70,19 +130,31 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       allergySchema,
+      medicalConditionSchema,
+      medicalRecordSchema,
+      specializationSchema,
     ],
     controllers: [
       roleController,
       allergyController,
+      medicalConditionController,
+      medicalRecordController,
+      specializationController,
     ],
     repos: [
       roleRepo,
       userRepo,
       allergyRepo,
+      medicalConditionRepo,
+      medicalRecordRepo,
+      specializationRepo,
     ],
     services: [
       roleService,
       allergyService,
+      medicalConditionService,
+      medicalRecordService,
+      specializationService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

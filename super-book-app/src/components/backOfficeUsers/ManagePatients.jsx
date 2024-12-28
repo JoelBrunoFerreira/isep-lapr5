@@ -1,9 +1,13 @@
 import './backOfficeUsers.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import MedicalRecordModal from '../medicalRecord/views/MedicalRecordModal';
+import MedicalRecordService from '../medicalRecord/services/MedicalRecordService';
 
 function ManagePatients() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const apiNodeBase = import.meta.env.VITE_API_NODE_URL;
+    const service = new MedicalRecordService(apiNodeBase);
 
     const [patients, setPatients] = useState([]);
     const [searchQuery, setSearchQuery] = useState('');
@@ -13,14 +17,15 @@ function ManagePatients() {
         gender: '',
         phoneNumber: '',
         email: '',
-        emergencyContact: '',
-        medicalRecord: ''
+        emergencyContact: ''
     });
     const [editPatient, setEditPatient] = useState(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [filteredPatients, setFilteredPatients] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState(null);
+    const [showMedicalRecordModal, setShowMedicalRecordModal] = useState(false);
+
 
     useEffect(() => {
         fetchPatients();
@@ -38,17 +43,33 @@ function ManagePatients() {
     const handleAddPatient = async (event) => {
         event.preventDefault();
         try {
-            await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            //console.log("Adding patient");
+            const response = await axios.post(`${apiBaseUrl}/patient`, newPatient);
+            //console.log("Patient added!");
             await fetchPatients();
+            const medicalRecordNumber = response.data.medicalRecordNumber;
+            
+            console.log("ID:", medicalRecordNumber);
+
+            const newMedicalRecord = {
+                patientId: medicalRecordNumber,
+                medicalConditions: [],
+                allergies: [],
+                notes: " "
+            };
+            //console.log("MR: ", newMedicalRecord);
+
+            service.create(newMedicalRecord);
+
             setNewPatient({
                 fullName: '',
                 dateOfBirth: '',
                 gender: '',
                 phoneNumber: '',
                 email: '',
-                emergencyContact: '',
-                medicalRecord: ''
+                emergencyContact: ''
             });
+
         } catch (error) {
             console.error('Error on adding new patients:', error);
         }
@@ -95,7 +116,6 @@ function ManagePatients() {
         setEditPatient({ ...editPatient, [name]: value });
     };
 
-    // Prepare data before PATCH --> Compare old state = original data with new state = new data
     const preparePatchData = (originalData, updatedData) => {
         const patchData = {};
         for (const key in updatedData) {
@@ -151,6 +171,20 @@ function ManagePatients() {
         }
     };
 
+    const handleMedicalRecordClick = (patient) => {
+        const patientData = {
+            fullName: patient.firstName ? `${patient.firstName} ${patient.lastName}` : patient.fullName,
+            medicalRecordNumber: patient.medicalRecordNumber
+        };
+        setSelectedPatient(patientData);
+        setShowMedicalRecordModal(true);
+    };
+
+    const closeMedicalRecordModal = () => {
+        setShowMedicalRecordModal(false);
+        setSelectedPatient(null);
+    };
+
     return (
         <div className="container">
             <h1>Manage Patients Profile</h1>
@@ -191,7 +225,13 @@ function ManagePatients() {
                             <td>{patient.phoneNumber}</td>
                             <td>{patient.email}</td>
                             <td>{patient.emergencyContact}</td>
-                            <td>{patient.medicalRecord}</td>
+                            <td>
+                                <i
+                                    className="bi bi-clipboard2-pulse mr-icon"
+                                    onClick={() => handleMedicalRecordClick(patient)}
+                                    style={{ cursor: 'pointer' }}
+                                ></i>
+                            </td>
                             <td>
                                 <i
                                     className="bi bi-pencil edit-icon"
@@ -287,18 +327,6 @@ function ManagePatients() {
                                     name="emergencyContact"
                                     className="form-control"
                                     value={newPatient.emergencyContact}
-                                    onChange={handleInputChange}
-                                    required
-                                />
-                            </div>
-                            <div className="col-md-6 mb-3">
-                                <label htmlFor="medicalRecord">Medical Record</label>
-                                <input
-                                    id="medicalRecord"
-                                    type="text"
-                                    name="medicalRecord"
-                                    className="form-control"
-                                    value={newPatient.medicalRecord}
                                     onChange={handleInputChange}
                                     required
                                 />
@@ -401,15 +429,6 @@ function ManagePatients() {
                                         onChange={handleEditInputChange}
                                         required
                                     />
-                                    <label>Medical Record</label>
-                                    <input
-                                        type="text"
-                                        name="medicalRecord"
-                                        className="form-control"
-                                        value={editPatient.medicalRecord}
-                                        onChange={handleEditInputChange}
-                                        required
-                                    />
                                 </div>
                                 <div className="modal-footer">
                                     <button type="button" className="btn btn-secondary" onClick={handleCloseEditModal}>Close</button>
@@ -419,6 +438,14 @@ function ManagePatients() {
                         </div>
                     </div>
                 </div>
+            )}
+
+            {showMedicalRecordModal && selectedPatient && (
+                <MedicalRecordModal
+                    patient={selectedPatient}
+                    onClose={closeMedicalRecordModal}
+                    show={showMedicalRecordModal}
+                />
             )}
         </div>
     );

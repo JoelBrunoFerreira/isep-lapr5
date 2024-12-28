@@ -60,7 +60,7 @@ li:hover {
     margin-left: 0.5rem;
 }
 
-.staff-Profile, .manage-staff, .surgery-rooms {
+.staff-Profile, .manage-staff {
     color: #0275d8;
     font-size: 1rem;
     margin-left: 0.5rem;
@@ -76,4 +76,37 @@ li:hover {
     color: lightgray;
     font-size: 1rem;
     margin-right: 0.5rem;
+}
+
+.medical-record-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.medical-record-details {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.record-header {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.medical-conditions {
+    margin-top: 20px;
+}
+
+.medical-conditions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.medical-conditions li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
 }

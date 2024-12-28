@@ -14,6 +14,7 @@ function MedicalRecordModal({ patient, onClose, show }) {
     const [showAllergiesDropdown, setShowAllergiesDropdown] = useState(false);
     const [availableAllergies, setAvailableAllergies] = useState([]);
     const [selectedAllergy, setSelectedAllergy] = useState('');
+    const [searchTerm, setSearchTerm] = useState('');
 
     const handleAddConditionClick = async () => {
         setShowDropdown(!showDropdown);
@@ -106,6 +107,29 @@ function MedicalRecordModal({ patient, onClose, show }) {
         }
     };
 
+    const getFilteredItems = () => {
+        if (!searchTerm) return { 
+            conditions: medicalRecord?.medicalConditions || [], 
+            allergies: medicalRecord?.allergies || [] 
+        };
+        
+        const lowerSearchTerm = searchTerm.toLowerCase();
+        
+        const filteredConditions = medicalRecord?.medicalConditions?.filter(condition => 
+            condition.designation.toLowerCase().includes(lowerSearchTerm)
+        ) || [];
+
+        const filteredAllergies = medicalRecord?.allergies?.filter(allergy => 
+            allergy.designation.toLowerCase().includes(lowerSearchTerm)
+        ) || [];
+
+        return { conditions: filteredConditions, allergies: filteredAllergies };
+    };
+
+    const handleSearch = (event) => {
+        setSearchTerm(event.target.value);
+    };
+
     useEffect(() => {
         const fetchMedicalRecord = async () => {
             if (patient?.medicalRecordNumber) {
@@ -164,8 +188,8 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                     type="text"
                                     className="form-control"
                                     placeholder="Search medical conditions or allergies..."
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    value={searchTerm}
+                                    onChange={handleSearch}
                                 />
                                 <button className="btn btn-outline-secondary" type="button">
                                     <i className="bi bi-search"></i>
@@ -235,12 +259,9 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                     ) : error ? (
                                         <div className="list-group-item text-danger">{error}</div>
                                     ) : medicalRecord?.medicalConditions?.length > 0 ? (
-                                        medicalRecord.medicalConditions.map((condition, index) => (
-                                            <div key={index} className="list-group-item">
-                                                <h6 className="mb-1">{condition.designation}</h6>
-                                                {condition.description && (
-                                                    <p className="mb-1 text-muted">{condition.description}</p>
-                                                )}
+                                        getFilteredItems().conditions.map((condition) => (
+                                            <div key={condition._id} className="list-group-item">
+                                                {condition.designation}
                                             </div>
                                         ))
                                     ) : (
@@ -287,15 +308,12 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                 </div>
                                 {/* Display existing allergies */}
                                 <div className="list-group">
-                                    {medicalRecord?.allergies?.map((allergy) => (
+                                    {getFilteredItems().allergies.map((allergy) => (
                                         <div key={allergy._id} className="list-group-item">
-                                            <h6 className="mb-1">{allergy.designation}</h6>
-                                            {allergy.description && (
-                                                <p className="mb-1 text-muted">{allergy.description}</p>
-                                            )}
+                                            {allergy.designation}
                                         </div>
                                     ))}
-                                    {(!medicalRecord?.allergies || medicalRecord.allergies.length === 0) && (
+                                    {(!getFilteredItems().allergies || getFilteredItems().allergies.length === 0) && (
                                         <div className="list-group-item">No allergies recorded</div>
                                     )}
                                 </div>

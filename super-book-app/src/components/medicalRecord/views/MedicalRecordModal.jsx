@@ -17,6 +17,8 @@ function MedicalRecordModal({ patient, onClose, show }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [expandedId, setExpandedId] = useState(null);
     const [editingId, setEditingId] = useState(null);
+    const [expandedAllergyId, setExpandedAllergyId] = useState(null);
+    const [editingAllergyId, setEditingAllergyId] = useState(null);
 
     const handleAddConditionClick = async () => {
         setShowDropdown(!showDropdown);
@@ -264,12 +266,14 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                         getFilteredItems().conditions.map((condition) => (
                                             <div key={condition._id} className="list-group-item">
                                                 <div 
-                                                    className="d-flex justify-content-between align-items-center cursor-pointer"
+                                                    className="d-flex justify-content-between align-items-center"
                                                     onClick={() => setExpandedId(expandedId === condition._id ? null : condition._id)}
                                                     style={{ cursor: 'pointer' }}
                                                 >
-                                                    {condition.designation}
-                                                    <i className={`fas fa-chevron-${expandedId === condition._id ? 'up' : 'down'}`}></i>
+                                                    <div>
+                                                        {condition.designation}
+                                                        <small className="text-muted ms-2">({expandedId === condition._id ? 'click to hide details' : 'click to view details'})</small>
+                                                    </div>
                                                 </div>
                                                 
                                                 {/* Expanded Details */}
@@ -409,9 +413,77 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                 <div className="list-group">
                                     {getFilteredItems().allergies.map((allergy) => (
                                         <div key={allergy._id} className="list-group-item">
-                                            <h6 className="mb-1">{allergy.designation}</h6>
-                                            {allergy.description && (
-                                                <p className="mb-1 text-muted">{allergy.description}</p>
+                                            <div 
+                                                className="d-flex justify-content-between align-items-center"
+                                                onClick={() => setExpandedAllergyId(expandedAllergyId === allergy._id ? null : allergy._id)}
+                                                style={{ cursor: 'pointer' }}
+                                            >
+                                                <div>
+                                                    {allergy.designation} 
+                                                    <span className="text-muted ms-2">
+                                                        ({expandedAllergyId === allergy._id ? 'click to hide details' : 'click to view details'})
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            
+                                            {expandedAllergyId === allergy._id && (
+                                                <div className="mt-2">
+                                                    {editingAllergyId === allergy._id ? (
+                                                        // Edit Form
+                                                        <div className="px-3">
+                                                            <div className="mb-3">
+                                                                <label className="form-label">Description</label>
+                                                                <textarea 
+                                                                    className="form-control"
+                                                                    value={allergy.description || ''}
+                                                                    onChange={(e) => {
+                                                                        const updatedAllergies = availableAllergies.map(a => 
+                                                                            a._id === allergy._id 
+                                                                                ? { ...a, description: e.target.value }
+                                                                                : a
+                                                                        );
+                                                                        setAvailableAllergies(updatedAllergies);
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                            <div className="d-flex justify-content-end gap-2">
+                                                                <button 
+                                                                    className="btn btn-secondary btn-sm"
+                                                                    onClick={() => setEditingAllergyId(null)}
+                                                                >
+                                                                    Cancel
+                                                                </button>
+                                                                <button 
+                                                                    className="btn btn-primary btn-sm"
+                                                                    onClick={() => {
+                                                                        setEditingAllergyId(null);
+                                                                    }}
+                                                                >
+                                                                    Save
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        // View Details
+                                                        <div className="px-3">
+                                                            <div className="description">
+                                                                <strong>Description:</strong>
+                                                                <p>{allergy.description}</p>
+                                                            </div>
+                                                            <div className="text-end">
+                                                                <button 
+                                                                    className="btn btn-link btn-sm"
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        setEditingAllergyId(allergy._id);
+                                                                    }}
+                                                                >
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </div>
                                             )}
                                         </div>
                                     ))}

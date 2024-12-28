@@ -14,6 +14,7 @@ import ManageAllergies from "../allergies/views/ManageAllergies.jsx";
 import AddAllergy from "../allergies/views/AddAllergy.jsx";
 import { AllergyService } from "../allergies/services/AllergyService";
 import { useAllergyViewModel } from "../allergies/viewModels/AllergyViewModel";
+import ManageSpecializationsView from '../specializations/views/ManageSpecializationsView.jsx';
 
 
 const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
@@ -26,6 +27,7 @@ function AdminPage() {
     const [openSurgeryRooms, setOpenSurgeryRooms] = useState(false);
 
     const [openMedicalRecord, setOpenMedicalRecord] = useState(false);
+    const [openSpecialization, setOpenSpecialization] = useState(false);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -53,6 +55,8 @@ function AdminPage() {
                 return <ManageAllergies viewModel={allergyViewModel} />;
             case 'Manage Medical Conditions':
                 return <ManageMedicalConditionsView />;
+            case 'Manage Specializations':
+                return <ManageSpecializationsView />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }
@@ -219,6 +223,37 @@ function AdminPage() {
                                     </ul>
                                 </div>
                             </li>
+
+                            {/* Manage Specializations */}
+                                <li className="nav-item py-2">
+                                <a
+                                    href="#"
+                                    className="nav-link text-white"
+                                    data-bs-toggle="collapse"
+                                    role="button"
+                                    aria-expanded={openSpecialization}
+                                    aria-controls="rooms-submenu"
+                                    onClick={() => setOpenSpecialization(!openSpecialization)}
+                                >
+                                    Manage Specializations <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
+                                </a>
+                                <div
+                                    className={`collapse ${openSpecialization ? "show" : ""}`}
+                                    id="rooms-submenu"
+                                >
+                                    <ul className="nav flex-column ms-3">                                        
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Manage Specializations")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Manage Specializations
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
                         </ul>
                     </div>
 

@@ -49,6 +49,9 @@ export default class MedicalRecordService implements IMedicalRecordService {
         ...medicalRecordDTO,
         medicalConditions: medicalRecordDTO.medicalConditions?.map(id =>
           new Types.ObjectId(typeof id === 'string' ? id : id.toString())
+        ),
+        allergies: medicalRecordDTO.allergies?.map(id =>
+          new Types.ObjectId(typeof id === 'string' ? id : id.toString())
         )
       };
 

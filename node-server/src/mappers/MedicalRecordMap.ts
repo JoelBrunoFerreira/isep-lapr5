@@ -25,6 +25,18 @@ export default class MedicalRecordMap {
           };
         }
         return condition.toString();
+      }),
+      allergies: medicalRecord.allergies.map(allergy => {
+        if ('allergyCode' in allergy && 'designation' in allergy) {
+          const populatedAllergy = allergy as unknown as IAllergyPersistence;
+          return {
+            id: populatedAllergy._id.toString(),
+            allergyCode: populatedAllergy.allergyCode,
+            designation: populatedAllergy.designation,
+            description: populatedAllergy.description
+          };
+        }
+        return allergy.toString();
       })
     };
   }

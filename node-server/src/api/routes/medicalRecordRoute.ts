@@ -47,6 +47,7 @@ export default (app: Router) => {
       }),
       body: Joi.object({
         medicalConditions: Joi.array().items(Joi.string()).optional(),
+        allergies: Joi.array().items(Joi.string()).optional(),
         patientId: Joi.number().optional()
       }),
     }),

@@ -1,4 +1,3 @@
-// MedicalConditionsViewModel.js
 import { useEffect, useState } from "react";
 import MedicalConditionService from "../services/MedicalConditionService";
 
@@ -7,6 +6,8 @@ function MedicalConditionsViewModel() {
     const service = new MedicalConditionService(apiBaseUrl);
 
     const [medicalConditions, setMedicalConditions] = useState([]);
+    const [filteredMedicalConditions, setFilteredMedicalConditions] = useState([]); // New state for filtered list
+    const [searchQuery, setSearchQuery] = useState(""); // New state for search query
     const [showModal, setShowModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
     const [showCreateModal, setShowCreateModal] = useState(false);
@@ -27,9 +28,28 @@ function MedicalConditionsViewModel() {
     useEffect(() => {
         service
             .getAll()
-            .then(setMedicalConditions)
+            .then((data) => {
+                setMedicalConditions(data);
+                setFilteredMedicalConditions(data); // Initialize filtered list
+            })
             .catch(error => console.error("Error fetching medical conditions.", error));
     }, []);
+
+    useEffect(() => {
+        // Update filtered list when search query changes
+        setFilteredMedicalConditions(
+            medicalConditions.filter(medicalCondition =>
+                medicalCondition.medicalConditionCode.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                medicalCondition.designation.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                medicalCondition.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                medicalCondition.symptoms.toLowerCase().includes(searchQuery.toLowerCase())
+            )
+        );
+    }, [searchQuery, medicalConditions]);
+
+    const handleSearchChange = (query) => {
+        setSearchQuery(query); // Update search query
+    };
 
     const openCreateModal = () => setShowCreateModal(true);
 
@@ -135,7 +155,9 @@ function MedicalConditionsViewModel() {
     };
 
     return {
-        medicalConditions,
+        medicalConditions: filteredMedicalConditions, // Expose filtered list
+        searchQuery,
+        handleSearchChange,
         showModal,
         showEditModal,
         showCreateModal,
@@ -153,7 +175,6 @@ function MedicalConditionsViewModel() {
         closeModal,
         closeCreateModal,
         closeEditModal,
-
     };
 }
 

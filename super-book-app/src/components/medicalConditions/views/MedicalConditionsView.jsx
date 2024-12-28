@@ -1,4 +1,4 @@
-function MedicalConditionsView({vm}) {
+function MedicalConditionsView({ vm }) {
 
     return (
         <div className="container mt-4">
@@ -11,19 +11,27 @@ function MedicalConditionsView({vm}) {
                     Add New Medical Condition
                 </button>
             </div>
+            <input
+                type="text"
+                className="form-control"
+                placeholder="Search medical conditions..."
+                value={vm.searchQuery}
+                onChange={(e) => vm.handleSearchChange(e.target.value)}
+            />
+            
             <div className="row">
                 {vm.medicalConditions.length > 0 ? (
                     vm.medicalConditions.map(medicalCondition => (
                         <div className="col-md-4 mb-4" key={medicalCondition.id}>
                             <div className="card">
                                 <div className="card-body">
-                                    <h4 className="card-title text-primary">{medicalCondition.medicalConditionCode}</h4>
-                                    <p className="card-text">
-                                        <strong>Designation: </strong>{medicalCondition.designation} <br />
-                                        <strong>Description: </strong>{medicalCondition.description} <br />
-                                        <strong>Symptoms: </strong>{medicalCondition.symptoms}
-                                    </p>
-                                    <div className="d-flex justify-content-end">
+                                    <h4 className="card-header text-primary">{medicalCondition.medicalConditionCode}</h4>
+                                    <div className="card-body flex-grow-1">
+                                        <p className="card-subtitle mb-2"><strong>Designation: </strong>{medicalCondition.designation}</p>
+                                        <p className="card-text"><strong>Description: </strong>{medicalCondition.description}</p>
+                                        <p className="card-subtitle mb-2"><strong>Symptoms: </strong>{medicalCondition.symptoms}</p>
+                                    </div>
+                                    <div className="card-footer mt-auto d-flex justify-content-end">
                                         <button
                                             className="btn btn-warning me-2"
                                             onClick={() => vm.openEditModal(medicalCondition.id)}

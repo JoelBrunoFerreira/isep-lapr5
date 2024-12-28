@@ -15,6 +15,8 @@ function MedicalRecordModal({ patient, onClose, show }) {
     const [availableAllergies, setAvailableAllergies] = useState([]);
     const [selectedAllergy, setSelectedAllergy] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
+    const [expandedId, setExpandedId] = useState(null);
+    const [editingId, setEditingId] = useState(null);
 
     const handleAddConditionClick = async () => {
         setShowDropdown(!showDropdown);
@@ -261,7 +263,104 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                     ) : medicalRecord?.medicalConditions?.length > 0 ? (
                                         getFilteredItems().conditions.map((condition) => (
                                             <div key={condition._id} className="list-group-item">
-                                                {condition.designation}
+                                                <div 
+                                                    className="d-flex justify-content-between align-items-center cursor-pointer"
+                                                    onClick={() => setExpandedId(expandedId === condition._id ? null : condition._id)}
+                                                    style={{ cursor: 'pointer' }}
+                                                >
+                                                    {condition.designation}
+                                                    <i className={`fas fa-chevron-${expandedId === condition._id ? 'up' : 'down'}`}></i>
+                                                </div>
+                                                
+                                                {/* Expanded Details */}
+                                                {expandedId === condition._id && (
+                                                    <div className="mt-3">
+                                                        {editingId === condition._id ? (
+                                                            // Edit Form
+                                                            <div className="px-3">
+                                                                <div className="mb-3">
+                                                                    <label className="form-label">Description</label>
+                                                                    <textarea 
+                                                                        className="form-control"
+                                                                        value={condition.description || ''}
+                                                                        onChange={(e) => {
+                                                                            const updatedConditions = medicalRecord?.medicalConditions?.map(c => 
+                                                                                c._id === condition._id 
+                                                                                    ? { ...c, description: e.target.value }
+                                                                                    : c
+                                                                            );
+                                                                            setMedicalRecord({
+                                                                                ...medicalRecord,
+                                                                                medicalConditions: updatedConditions
+                                                                            });
+                                                                        }}
+                                                                    />
+                                                                </div>
+                                                                <div className="mb-3">
+                                                                    <label className="form-label">Symptoms</label>
+                                                                    <textarea 
+                                                                        className="form-control"
+                                                                        value={condition.symptoms || ''}
+                                                                        onChange={(e) => {
+                                                                            const updatedConditions = medicalRecord?.medicalConditions?.map(c => 
+                                                                                c._id === condition._id 
+                                                                                    ? { ...c, symptoms: e.target.value }
+                                                                                    : c
+                                                                            );
+                                                                            setMedicalRecord({
+                                                                                ...medicalRecord,
+                                                                                medicalConditions: updatedConditions
+                                                                            });
+                                                                        }}
+                                                                    />
+                                                                </div>
+                                                                <div className="d-flex justify-content-end gap-2">
+                                                                    <button 
+                                                                        className="btn btn-secondary btn-sm"
+                                                                        onClick={() => setEditingId(null)}
+                                                                    >
+                                                                        Cancel
+                                                                    </button>
+                                                                    <button 
+                                                                        className="btn btn-primary btn-sm"
+                                                                        onClick={() => {
+                                                                            setEditingId(null);
+                                                                        }}
+                                                                    >
+                                                                        Save
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        ) : (
+                                                            // View Details
+                                                            <div className="px-3">
+                                                                {condition.description && (
+                                                                    <div className="mb-2">
+                                                                        <strong>Description:</strong>
+                                                                        <p className="mb-1">{condition.description}</p>
+                                                                    </div>
+                                                                )}
+                                                                {condition.symptoms && (
+                                                                    <div className="mb-2">
+                                                                        <strong>Symptoms:</strong>
+                                                                        <p className="mb-1">{condition.symptoms}</p>
+                                                                    </div>
+                                                                )}
+                                                                <div className="d-flex justify-content-end">
+                                                                    <button 
+                                                                        className="btn btn-link btn-sm"
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            setEditingId(condition._id);
+                                                                        }}
+                                                                    >
+                                                                        <i className="fas fa-edit"></i> Edit
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )}
                                             </div>
                                         ))
                                     ) : (
@@ -310,7 +409,10 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                 <div className="list-group">
                                     {getFilteredItems().allergies.map((allergy) => (
                                         <div key={allergy._id} className="list-group-item">
-                                            {allergy.designation}
+                                            <h6 className="mb-1">{allergy.designation}</h6>
+                                            {allergy.description && (
+                                                <p className="mb-1 text-muted">{allergy.description}</p>
+                                            )}
                                         </div>
                                     ))}
                                     {(!getFilteredItems().allergies || getFilteredItems().allergies.length === 0) && (

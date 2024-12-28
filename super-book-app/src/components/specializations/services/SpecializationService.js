@@ -2,7 +2,7 @@ import axios from 'axios';
 import SpecializationMapper from '../dtos/SpecializationMapper';
 class SpecializationService {
     constructor(apiBaseUrl) {
-        this.url = `${apiBaseUrl}/specialization`;
+        this.url = `${apiBaseUrl}/specializations`;
     }
     async getAll() {
         const response = await axios.get(`${this.url}`);

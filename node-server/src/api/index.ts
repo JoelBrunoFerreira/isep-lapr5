@@ -5,6 +5,7 @@ import role from './routes/roleRoute';
 import allergy from './routes/allergyRoute';
 import medicalCondition from './routes/medicalConditionRoute';
 import medicalRecord from './routes/medicalRecordRoute';
+import specialization from './routes/specializationRoute';
 
 export default () => {
 	const app = Router();
@@ -13,6 +14,7 @@ export default () => {
 	user(app);
 	role(app);
     allergy(app);
+	specialization(app);
     medicalCondition(app);
     medicalRecord(app);
 	return app

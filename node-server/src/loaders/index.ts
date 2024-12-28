@@ -35,6 +35,11 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/medicalRecordSchema.ts'
   }
 
+  const specializationSchema = {
+    name: 'specializationSchema',
+    schema: '../persistence/schemas/specializationSchema',
+  };
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -54,6 +59,11 @@ export default async ({ expressApp }) => {
   const medicalRecordController = {
     name: config.controllers.medicalRecord.name,
     path: config.controllers.medicalRecord.path,
+  };
+
+  const specializationController = {
+    name: config.controllers.specialization.name,
+    path: config.controllers.specialization.path,
   };
 
   // Repositories
@@ -82,6 +92,11 @@ export default async ({ expressApp }) => {
     path: config.repos.medicalRecord.path,
   };
 
+  const specializationRepo = {
+    name: config.repos.specialization.name,
+    path: config.repos.specialization.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -103,6 +118,11 @@ export default async ({ expressApp }) => {
     path: config.services.medicalRecord.path,
   };
 
+  const specializationService = {
+    name: config.services.specialization.name,
+    path: config.services.specialization.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -112,12 +132,14 @@ export default async ({ expressApp }) => {
       allergySchema,
       medicalConditionSchema,
       medicalRecordSchema,
+      specializationSchema,
     ],
     controllers: [
       roleController,
       allergyController,
       medicalConditionController,
       medicalRecordController,
+      specializationController,
     ],
     repos: [
       roleRepo,
@@ -125,12 +147,14 @@ export default async ({ expressApp }) => {
       allergyRepo,
       medicalConditionRepo,
       medicalRecordRepo,
+      specializationRepo,
     ],
     services: [
       roleService,
       allergyService,
       medicalConditionService,
       medicalRecordService,
+      specializationService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

@@ -70,6 +70,10 @@ export default {
       name: "MedicalRecordController",
       path: "../controllers/medicalRecordController",
     },
+    specialization: {
+      name: "SpecializationController",
+      path: "../controllers/specializationController",
+    },
   },
 
   repos: {
@@ -93,6 +97,10 @@ export default {
       name: "MedicalRecordRepo",
       path: "../repos/medicalRecordRepo",
     },
+    specialization: {
+      name: "SpecializationRepo",
+      path: "../repos/specializationRepo",
+    },
   },
 
   services: {
@@ -111,6 +119,10 @@ export default {
     medicalRecord: {
       name: "MedicalRecordService",
       path: "../services/medicalRecordService",
+    },
+    specialization: {
+      name: "SpecializationService",
+      path: "../services/specializationService",
     },
   },
 };

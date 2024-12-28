@@ -39,9 +39,9 @@ class MedicalRecordService {
         return MedicalRecordMapper.toModel(response.data);
     }
 
-    async updateMedicalRecord(recordId, updatedData) {
+    async updateMedicalRecord(medicalRecordNumber, updatedData) {
         try {
-            const response = await fetch(`${this.baseUrl}/medicalRecord/${recordId}`, {
+            const response = await fetch(`${this.baseUrl}/medicalRecord/${medicalRecordNumber}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

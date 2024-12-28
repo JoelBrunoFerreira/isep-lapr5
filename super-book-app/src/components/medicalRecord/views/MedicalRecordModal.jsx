@@ -83,7 +83,6 @@ function MedicalRecordModal({ patient, onClose, show }) {
             );
 
             setMedicalRecord(response);
-            
             setSelectedAllergy('');
             setShowAllergiesDropdown(false);
         } catch (error) {
@@ -266,11 +265,11 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                                 <select 
                                                     className="form-select mb-2"
                                                     value={selectedAllergy}
-                                                    onChange={handleAllergySelect}
+                                                    onChange={(e) => setSelectedAllergy(e.target.value)}
                                                 >
                                                     <option value="">Select an allergy...</option>
                                                     {availableAllergies.map(allergy => (
-                                                        <option key={allergy.id} value={allergy.id}>
+                                                        <option key={allergy._id} value={allergy._id}>
                                                             {allergy.designation}
                                                         </option>
                                                     ))}
@@ -286,24 +285,18 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                         </div>
                                     )}
                                 </div>
+                                {/* Display existing allergies */}
                                 <div className="list-group">
-                                    {loading ? (
-                                        <div className="list-group-item">Loading...</div>
-                                    ) : error ? (
-                                        <div className="list-group-item text-danger">{error}</div>
-                                    ) : medicalRecord?.allergies?.length > 0 ? (
-                                        medicalRecord.allergies.map((allergy, index) => (
-                                            <div key={index} className="list-group-item">
-                                                <h6 className="mb-1">{allergy.designation}</h6>
-                                                {allergy.description && (
-                                                    <p className="mb-1 text-muted">{allergy.description}</p>
-                                                )}
-                                            </div>
-                                        ))
-                                    ) : (
-                                        <div className="list-group-item">
-                                            <p className="mb-1"><strong>No allergies recorded</strong></p>
+                                    {medicalRecord?.allergies?.map((allergy) => (
+                                        <div key={allergy._id} className="list-group-item">
+                                            <h6 className="mb-1">{allergy.designation}</h6>
+                                            {allergy.description && (
+                                                <p className="mb-1 text-muted">{allergy.description}</p>
+                                            )}
                                         </div>
+                                    ))}
+                                    {(!medicalRecord?.allergies || medicalRecord.allergies.length === 0) && (
+                                        <div className="list-group-item">No allergies recorded</div>
                                     )}
                                 </div>
                             </div>

@@ -10,5 +10,8 @@
   "license": "ISC",
   "devDependencies": {
     "cypress": "^13.17.0"
+  },
+  "dependencies": {
+    "cypress-e2e-tests": "file:"
   }
 }

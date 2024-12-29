@@ -24,7 +24,7 @@ function ManageAppointments({viewModel}){
                 {viewModel.appointments.map((appointment) => (
                     <div className="col-md-4 mb-4" key={appointment.id}>
                         <div className="card h-100 d-flex flex-column">
-                            <h4 className="card-header text-primary">{appointment.doctorId}</h4>
+                            <h4 className="card-header text-primary">Room: {appointment.roomId}</h4>
                             <div className="card-body flex-grow-1">
                                 <h6 className="card-subtitle mb-2"><strong>Date: </strong>{appointment.dateTime}</h6>
                                 <p className="card-text"><strong>Status: </strong>{appointment.status}</p>

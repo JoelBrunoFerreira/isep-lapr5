@@ -6,23 +6,26 @@ export class AppointmentService {
     }
     
     async fetchAppointments(){
-        const response = await axios.get(`${this.baseUrl}/appointments`)
-        console.log('Rsesponse data:', response.data); 
+        const response = await axios.get(`${this.baseUrl}/appointments`);
+        return response.data; 
     }
 
     async getAppointmentById(id){
-        const response = await axios.get(`${this.baseUrl}/appointments/${id}`)
+        const response = await axios.get(`${this.baseUrl}/appointments/${id}`);
+        return response.data;
     }
 
     async addAppointment(dto){
-        const response = await axios.post(`${this.baseUrl}/appointments`, dto)
+        const response = await axios.post(`${this.baseUrl}/appointments/`, dto);
+        return response.data;
     }
 
     async updateAppointment(id, dto){
-        const response = await axios.put(`${this.baseUrl}/appointments/${id}`, dto)
+        const response = await axios.put(`${this.baseUrl}/appointments/${id}`, dto);
+        return response.data;
     }
 
     async deleteAppointment(id){
-        const response = await axios.delete(`${this.baseUrl}/appointments/${id}`)
+        await axios.delete(`${this.baseUrl}/appointments/${id}`);
     }
 }

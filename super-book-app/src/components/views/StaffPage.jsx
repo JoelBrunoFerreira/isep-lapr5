@@ -112,7 +112,7 @@ function StaffPage() {
                                 onClick={() => handleOptionClick("Appointments")}
                             >
                                 <a href="#" className="nav-link text-white">
-                                    Surgeries <i className="bi bi-bandaid manage-surgeries"></i>
+                                Surgery Appointments <i className="bi bi-bandaid manage-surgeries"></i>
                                 </a>
                             </li>
 

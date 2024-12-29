@@ -10,8 +10,7 @@ export function useAppointmentViewModel(service){
     const fetchAppointments = async () => {
         try{
             const data = await service.fetchAppointments();
-            console.log('Fetched data:', data); 
-            setAppointments(data.map((item) => AppointmentMapper.toModel(item, item.id)));
+            setAppointments(data.map((item) => AppointmentMapper.toModel(item, item._id)));
         }catch(error){
             setErrorMessage('Failed to fetch appointments.');
             console.error(error);

@@ -1,13 +1,20 @@
 import { useState, useEffect } from "react";
+import AddOperationModal from "../appointments/views/AddAppointmentModal.jsx"
+import { AppointmentService } from "../appointments/services/AppointmentService.js";
+import { useAppointmentViewModel } from "../appointments/viewModels/AppointmentViewModel.js";
 
 function ManageOperationRequisition() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const apiNode = import.meta.env.VITE_API_NODE_URL;
+    const appointmentService = new AppointmentService(apiNode);
+    const appointmentViewModel = useAppointmentViewModel(appointmentService);
 
     const [operations, setOperations] = useState([]);
     const [operationTypes, setOperationTypes] = useState({});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const [showBookModal, setBookModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
     const [currentOperation, setCurrentOperation] = useState(null);
     const [editDeadlineDate, setEditDeadlineDate] = useState("");
@@ -121,6 +128,14 @@ function ManageOperationRequisition() {
         }
     };
 
+    const handleBook = () => {
+        setBookModal(true);
+    }
+    const handleCloseModal = () => {
+        setBookModal(false);
+    };
+
+
     if (loading) {
         return <div className="text-center mt-5">Loading...</div>;
     }
@@ -177,6 +192,18 @@ function ManageOperationRequisition() {
                                     >
                                         Edit
                                     </button>
+                                    <button
+                                        className="btn btn-success me-2"
+                                        onClick={() =>  handleBook(operation)}
+                                    >
+                                        Book
+                                    </button>
+                                    {showBookModal && (
+                                        <AddOperationModal 
+                                            requestId={operation.id} 
+                                            viewModel={appointmentViewModel} 
+                                            onClose={handleCloseModal} />
+                                    )}
                                     <button
                                         className="btn btn-danger"
                                         onClick={() => handleDelete(operation.id, operation.status)}

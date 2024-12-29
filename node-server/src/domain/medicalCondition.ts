@@ -38,7 +38,7 @@ export class MedicalCondition extends AggregateRoot<MedicalConditionProps> {
   }
 
 
-  private constructor(props: MedicalConditionProps, id?: UniqueEntityID) {
+  public constructor(props: MedicalConditionProps, id?: UniqueEntityID) {
     super(props, id);
   }
 

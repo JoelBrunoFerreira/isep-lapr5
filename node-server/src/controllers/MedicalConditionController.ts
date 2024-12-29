@@ -17,7 +17,7 @@ export default class MedicalConditionController implements IMedicalConditionCont
     try {
       const result = await this.medicalConditionServiceInstance.getMedicalConditions();
       if (result.isFailure) {
-        return res.status(400).json(result.error);
+        return res.status(404).json(result.error);
       }
       return res.status(200).json(result.getValue());
     } catch (error) {
@@ -29,7 +29,6 @@ export default class MedicalConditionController implements IMedicalConditionCont
     try {
       const { id } = req.params;
       const result = await this.medicalConditionServiceInstance.getMedicalConditionById(id);
-      //console.log("CONTROLLER: ", result);
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }
@@ -44,7 +43,7 @@ export default class MedicalConditionController implements IMedicalConditionCont
       const medicalConditionDTO = req.body as IMedicalConditionDTO;
       const result = await this.medicalConditionServiceInstance.createMedicalCondition(medicalConditionDTO);
       if (result.isFailure) {
-        return res.status(400).json(result.error);
+        return res.status(404).json(result.error);
       }
       return res.status(201).json(result.getValue());
     } catch (error) {
@@ -84,7 +83,7 @@ export default class MedicalConditionController implements IMedicalConditionCont
       const { query } = req.query;
       const result = await this.medicalConditionServiceInstance.searchMedicalConditions(query as string);
       if (result.isFailure) {
-        return res.status(400).json(result.error);
+        return res.status(404).json(result.error);
       }
       return res.status(200).json(result.getValue());
     } catch (error) {

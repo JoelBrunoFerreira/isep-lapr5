@@ -97,8 +97,19 @@ GDPRModule/Migrations/
 # node-server
 # -------------------------
 node-server/node_modules/
+node-server/build/
 node-server/.vs/
 node-server/.idea/
-noed-server/.idea/.idea.node-server.*/
-node-server/.vscode/~
-node-server/build
+node-server/.idea/.idea.node-server.*/
+node-server/.vscode/
+
+
+# Cypress-e2e-tests
+# --------------------------
+cypress-e2e-tests/node_modules/
+cypress-e2e-tests/.vs/
+cypress-e2e-tests/.idea/
+cypress-e2e-tests/.idea/.idea.cypress-e2e-tests.*/
+cypress-e2e-tests/.vscode/
+
+

@@ -6,6 +6,7 @@ import allergy from './routes/allergyRoute';
 import medicalCondition from './routes/medicalConditionRoute';
 import medicalRecord from './routes/medicalRecordRoute';
 import specialization from './routes/specializationRoute';
+import appointment from './routes/appointmentRoute';
 
 export default () => {
 	const app = Router();
@@ -17,5 +18,6 @@ export default () => {
 	specialization(app);
     medicalCondition(app);
     medicalRecord(app);
+  appointment(app);
 	return app
 }

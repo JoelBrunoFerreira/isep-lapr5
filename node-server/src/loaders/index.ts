@@ -28,7 +28,12 @@ export default async ({ expressApp }) => {
   const medicalConditionSchema = {
     name: 'medicalConditionSchema',
     schema: '../persistence/schemas/medicalConditionSchema.ts'
-  }
+  };
+
+  const appointmentSchema = {
+    name: 'appointmentSchema',
+    schema: '../persistence/schemas/appointmentSchema',
+  };
 
   const medicalRecordSchema = {
     name: 'medicalRecordSchema',
@@ -66,6 +71,11 @@ export default async ({ expressApp }) => {
     path: config.controllers.specialization.path,
   };
 
+  const appointmentController = {
+    name: config.controllers.appointment.name,
+    path: config.controllers.appointment.path,
+  };
+
   // Repositories
   const roleRepo = {
     name: config.repos.role.name,
@@ -97,6 +107,11 @@ export default async ({ expressApp }) => {
     path: config.repos.specialization.path,
   };
 
+  const appointmentRepo = {
+    name: config.repos.appointment.name,
+    path: config.repos.appointment.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -123,6 +138,11 @@ export default async ({ expressApp }) => {
     path: config.services.specialization.path,
   };
 
+  const appointmentService = {
+    name: config.services.appointment.name,
+    path: config.services.appointment.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -133,6 +153,7 @@ export default async ({ expressApp }) => {
       medicalConditionSchema,
       medicalRecordSchema,
       specializationSchema,
+      appointmentSchema,
     ],
     controllers: [
       roleController,
@@ -140,6 +161,7 @@ export default async ({ expressApp }) => {
       medicalConditionController,
       medicalRecordController,
       specializationController,
+      appointmentController,
     ],
     repos: [
       roleRepo,
@@ -148,6 +170,7 @@ export default async ({ expressApp }) => {
       medicalConditionRepo,
       medicalRecordRepo,
       specializationRepo,
+      appointmentRepo,
     ],
     services: [
       roleService,
@@ -155,6 +178,7 @@ export default async ({ expressApp }) => {
       medicalConditionService,
       medicalRecordService,
       specializationService,
+      appointmentService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

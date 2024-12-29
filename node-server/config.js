@@ -74,6 +74,10 @@ export default {
       name: "SpecializationController",
       path: "../controllers/specializationController",
     },
+    appointment: {
+      name: "AppointmentController",
+      path: "../controllers/appointmentController",
+    },
   },
 
   repos: {
@@ -101,6 +105,10 @@ export default {
       name: "SpecializationRepo",
       path: "../repos/specializationRepo",
     },
+    appointment: {
+      name: "AppointmentRepo",
+      path: "../repos/appointmentRepo",
+    },
   },
 
   services: {
@@ -123,6 +131,10 @@ export default {
     specialization: {
       name: "SpecializationService",
       path: "../services/specializationService",
+    },
+    appointment: {
+      name: "AppointmentService",
+      path: "../services/appointmentService",
     },
   },
 };

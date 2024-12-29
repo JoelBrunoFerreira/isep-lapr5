@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import EditAppointmentModal from './EditAppointmentModal';
 
 function ManageAppointments({viewModel}){
     useEffect(() => {

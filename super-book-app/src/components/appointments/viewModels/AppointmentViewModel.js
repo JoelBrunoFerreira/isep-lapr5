@@ -30,10 +30,12 @@ export function useAppointmentViewModel(service){
 
     const updateAppointment = async (id, dto) => {
         try{
-            const updatedAppointment = await service.addAppointment(dto);
+            const updatedAppointment = await service.updateAppointment(id, dto);
             setAppointments(appointments.map(a => (a.id === id ? AppointmentMapper.toModel(updatedAppointment, id) : a)));
             setSuccessMessage('Appointment updated successfully!');
+            closeEditModal();
         }catch(error){
+            closeEditModal();
             setErrorMessage('Failed to update appointment.');
             console.error(error); 
         }

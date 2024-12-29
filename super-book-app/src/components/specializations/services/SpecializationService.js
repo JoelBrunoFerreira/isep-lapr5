@@ -1,28 +1,28 @@
 import axios from 'axios';
-import SpecializationMapper from '../dtos/SpecializationMapper';
-class SpecializationService {
-    constructor(apiBaseUrl) {
-        this.url = `${apiBaseUrl}/specializations`;
+
+export class SpecializationService {
+    constructor(baseUrl) {
+        this.baseUrl = baseUrl;
     }
-    async getAll() {
-        const response = await axios.get(`${this.url}`);
+
+    async getSpecializations() {
+        const response = await axios.get(`${this.baseUrl}/specializations`);
         return response.data;
     }
 
-    async create(model) {
-        const dto = SpecializationMapper.toDTO(model);
-        const response = await axios.post(`${this.url}`, dto);
-        return SpecializationMapper.toModel(response.data);
+    async addSpecialization(dto) {
+        console.log("DTO: " ,dto);
+        
+        const response = await axios.post(`${this.baseUrl}/specializations`, dto);
+        return response.data;
     }
 
-    async update(id, model) {
-        const dto = SpecializationMapper.toDTO(model);
-        const response = await axios.patch(`${this.url}/${id}`, dto);
-        return SpecializationMapper.toModel(response.data);
+    async updateSpecialization(id, dto) {
+        const response = await axios.put(`${this.baseUrl}/specializations/${id}`, dto);
+        return response.data;
     }
-    async delete(id) {
-        await axios.delete(`${this.url}/${id}`);
+    
+    async deleteSpecialization(id) {
+        await axios.delete(`${this.baseUrl}/specializations/${id}`);
     }
 }
-
-export default SpecializationService;

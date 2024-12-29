@@ -14,11 +14,16 @@ import ManageAllergies from "../allergies/views/ManageAllergies.jsx";
 import AddAllergy from "../allergies/views/AddAllergy.jsx";
 import { AllergyService } from "../allergies/services/AllergyService";
 import { useAllergyViewModel } from "../allergies/viewModels/AllergyViewModel";
-import ManageSpecializationsView from '../specializations/views/ManageSpecializationsView.jsx';
+import ManageSpecializations from "../specializations/views/ManageSpecializations.jsx";
+import AddSpecialization from "../specializations/views/AddSpecialization.jsx";
+import { SpecializationService } from "../specializations/services/SpecializationService";
+import { useSpecializationViewModel } from "../specializations/viewModels/SpecializationViewModel";
+
 
 
 const apiBaseUrl = import.meta.env.VITE_API_NODE_URL;
 const allergyService = new AllergyService(apiBaseUrl);
+const specializationService = new SpecializationService(apiBaseUrl);
 
 function AdminPage() {
     const allergyViewModel = useAllergyViewModel(allergyService);
@@ -28,6 +33,8 @@ function AdminPage() {
 
     const [openMedicalRecord, setOpenMedicalRecord] = useState(false);
     const [openSpecialization, setOpenSpecialization] = useState(false);
+
+    const specializationViewModel = useSpecializationViewModel(specializationService);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -55,8 +62,10 @@ function AdminPage() {
                 return <ManageAllergies viewModel={allergyViewModel} />;
             case 'Manage Medical Conditions':
                 return <ManageMedicalConditionsView />;
+            case 'Add Specialization':
+                return <AddSpecialization viewModel={specializationViewModel} />;
             case 'Manage Specializations':
-                return <ManageSpecializationsView />;
+                return <ManageSpecializations viewModel={specializationViewModel} />;
             default:
                 return <h4>Select an option to see its content.</h4>;
         }
@@ -225,7 +234,7 @@ function AdminPage() {
                             </li>
 
                             {/* Manage Specializations */}
-                                <li className="nav-item py-2">
+                            <li className="nav-item py-2">
                                 <a
                                     href="#"
                                     className="nav-link text-white"
@@ -235,13 +244,21 @@ function AdminPage() {
                                     aria-controls="rooms-submenu"
                                     onClick={() => setOpenSpecialization(!openSpecialization)}
                                 >
-                                    Manage Specializations <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
+                                    Specializations <i className="bi bi-arrow-down-circle-fill down-arrow"></i>
                                 </a>
                                 <div
                                     className={`collapse ${openSpecialization ? "show" : ""}`}
                                     id="rooms-submenu"
                                 >
-                                    <ul className="nav flex-column ms-3">                                        
+                                    <ul className="nav flex-column ms-3">
+                                        <li
+                                            className="nav-item py-1"
+                                            onClick={() => handleOptionClick("Add Specialization")}
+                                        >
+                                            <a href="#" className="nav-link text-white inside-option">
+                                                <i className="bi bi-clipboard-plus sub-item-1"></i> Add New Specialization
+                                            </a>
+                                        </li>
                                         <li
                                             className="nav-item py-1"
                                             onClick={() => handleOptionClick("Manage Specializations")}
@@ -253,7 +270,6 @@ function AdminPage() {
                                     </ul>
                                 </div>
                             </li>
-
                         </ul>
                     </div>
 

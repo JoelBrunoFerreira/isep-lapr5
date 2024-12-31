@@ -1,0 +1,14 @@
+@startuml
+
+circle AdminUI
+circle StaffUI
+circle PatientsUI
+
+component Superbook {
+
+}
+AdminUI -- Superbook
+StaffUI -- Superbook
+PatientsUI -- Superbook
+
+@enduml

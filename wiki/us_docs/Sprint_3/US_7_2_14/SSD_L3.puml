@@ -1,0 +1,46 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+participant "PatientProfileDTO" as DTO <<dto>>
+participant "PatientProfileService" as PatientProfileService <<service>>
+participant "MedicalRecord" as MedicalRecord <<domain>>
+participant "Repository" as Repository <<repository>>
+database Database as Database <<database>>
+
+Doctor ->> UI: Initiate patient profile view
+activate UI
+
+UI -->> Doctor: Request Patient Profile Information
+Doctor ->> UI: Provide Patient ID
+
+UI ->> Controller: GET (PatientProfile information: Patient ID)
+activate Controller
+    Controller ->> DTO: FetchPatientProfile(Patient ID)
+        activate DTO
+            DTO ->> PatientProfileService: FetchPatientProfile(Patient ID)
+        deactivate DTO
+        activate PatientProfileService
+            PatientProfileService ->> MedicalRecord: FetchMedicalRecord(Patient ID)
+            activate MedicalRecord
+                MedicalRecord ->> Repository: GetMedicalRecord(Patient ID)
+            deactivate MedicalRecord
+            activate Repository
+                Repository ->> Database: GetMedicalRecord(Patient ID)
+                Database -->> Repository: MedicalRecord
+                Repository --> MedicalRecord
+            deactivate Repository
+            activate MedicalRecord
+                MedicalRecord --> PatientProfileService : MedicalRecord
+            deactivate MedicalRecord
+            PatientProfileService --> DTO
+        deactivate PatientProfileService
+        activate DTO
+            DTO --> Controller : PatientProfileDTO, MedicalRecord
+        deactivate DTO
+    Controller -->> UI: PatientProfileDTO, MedicalRecord
+deactivate Controller
+
+UI ->> Doctor: Display Patient Profile with Medical Record
+deactivate UI
+@enduml

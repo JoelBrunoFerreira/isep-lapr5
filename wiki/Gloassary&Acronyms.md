@@ -1,4 +1,5 @@
-﻿# Glossary
+# Glossary and Acronyms
+
 | **Term**                       | **Description**                                                                                                                                                                                                   |
 |--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 3D Visualization Module        | A component that renders the hospital floor and shows real-time room availability and occupancy.                                                                                                                  |

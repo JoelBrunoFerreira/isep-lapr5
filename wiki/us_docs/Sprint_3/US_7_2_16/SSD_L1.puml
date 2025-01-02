@@ -1,0 +1,14 @@
+@startuml SSD_L1
+actor Admin
+
+Admin -> Frontend: Access "Manage Allergies" page
+Frontend -> Admin: Display list of allergies
+Admin -> Frontend: Select an allergy to edit
+Frontend -> Admin: Display edit modal
+Admin -> Frontend: Submit updated allergy details
+Frontend -> Backend: PUT /allergies/{id} with updated data
+Backend -> MongoDB: Update allergy data
+MongoDB --> Backend: Confirmation
+Backend --> Frontend: Response (success or error)
+Frontend --> Admin: Display result (Success/Error)
+@enduml

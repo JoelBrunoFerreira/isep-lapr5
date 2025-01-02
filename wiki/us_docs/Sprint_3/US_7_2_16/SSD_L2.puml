@@ -1,0 +1,27 @@
+@startuml SSD_L2
+actor Admin
+
+Admin -> ManageAllergies: Access "Manage Allergies" page
+ManageAllergies -> AllergyService: Fetch all allergies
+AllergyService -> Backend: GET /allergies
+Backend -> MongoDB: Fetch allergies
+MongoDB --> Backend: List of allergies
+Backend --> AllergyService: List of allergies
+AllergyService --> ManageAllergies: Render list of allergies
+
+Admin -> ManageAllergies: Select an allergy to edit
+ManageAllergies -> EditAllergyModal: Open modal with current data
+Admin -> EditAllergyModal: Update Allergy details
+EditAllergyModal -> AuthProvider: Get token
+AuthProvider --> EditAllergyModal: token
+EditAllergyModal -> Backend: PUT /allergies/{id} with updated data
+Backend -> AllergyController: updateAllergy(id, DTO)
+AllergyController -> AllergyService: updateAllergy(id, DTO)
+AllergyService -> MongoDB: Update allergy data
+MongoDB --> AllergyService: Confirmation
+AllergyService --> AllergyController: Success/Failure
+AllergyController --> Backend: Response (Success/Error)
+Backend --> EditAllergyModal: Response (Success/Error)
+EditAllergyModal --> ManageAllergies: Close modal and refresh list
+ManageAllergies --> Admin: Display result
+@enduml

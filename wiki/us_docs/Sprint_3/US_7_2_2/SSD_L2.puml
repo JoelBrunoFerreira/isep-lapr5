@@ -1,0 +1,18 @@
+@startuml SSD_L2
+actor Admin
+
+Admin -> AddAllergy: Fill Allergy form (allergyCode, designation, description)
+AddAllergy -> AllergyMapper: Map form data to DTO
+AddAllergy -> AuthProvider: Get auth token
+AddAllergy -> API: POST /allergies with DTO and token
+API -> AllergyController: createAllergy(DTO)
+AllergyController -> AllergyService: createAllergy(DTO)
+AllergyService -> AllergyRepo: saveAllergy(Allergy)
+AllergyRepo -> MongoDB: Persist allergy data
+MongoDB --> AllergyRepo: Data persisted confirmation
+AllergyRepo --> AllergyService: Allergy created
+AllergyService --> AllergyController: Success response
+AllergyController --> API: Success response
+API --> AddAllergy: Display success or error
+AddAllergy --> Admin: Show result (Success/Error)
+@enduml

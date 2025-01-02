@@ -1,0 +1,25 @@
+@startuml SSD_L3
+actor Admin
+
+Admin -> ManageAllergies: Select Allergy
+ManageAllergies -> EditAllergyModal: Open modal with current data
+Admin -> EditAllergyModal: Update Allergy details (allergyCode, designation, description)
+EditAllergyModal -> AuthProvider: Get token
+AuthProvider --> EditAllergyModal: token
+EditAllergyModal -> fetch: PUT /allergies/{id} (AllergyDTO, token)
+fetch -> AllergyController: updateAllergy(id, AllergyDTO)
+AllergyController -> AllergyService: updateAllergy(id, AllergyDTO)
+AllergyService -> AllergyMap: AllergyMap.toDomain(AllergyDTO)
+AllergyMap --> AllergyService: Allergy domain object
+AllergyService -> AllergyRepo: update(id, Allergy)
+AllergyRepo -> AllergySchema: Update document by id
+AllergySchema -> MongoDB: Update data
+MongoDB --> AllergySchema: Confirmation
+AllergySchema --> AllergyRepo: Updated Allergy document
+AllergyRepo --> AllergyService: Updated Allergy domain object
+AllergyService --> AllergyController: Success response
+AllergyController --> fetch: Response (Success/Error)
+fetch --> EditAllergyModal: Response (Success/Error)
+EditAllergyModal --> ManageAllergies: Close modal and refresh allergies list
+ManageAllergies --> Admin: Display result (Success/Error)
+@enduml

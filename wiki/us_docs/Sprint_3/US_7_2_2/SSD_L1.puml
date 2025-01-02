@@ -1,0 +1,12 @@
+@startuml SSD_L1
+actor Admin
+
+Admin -> Frontend: Access "Add Allergy" page
+Frontend -> Admin: Display "Add Allergy" form
+Admin -> Frontend: Submit Allergy details (allergyCode, designation, description)
+Frontend -> Backend: POST /allergies {allergyCode, designation, description}
+Backend -> MongoDB: Persist Allergy data
+MongoDB --> Backend: Data persisted confirmation
+Backend --> Frontend: Response (success or error)
+Frontend --> Admin: Display result (Success/Error)
+@enduml

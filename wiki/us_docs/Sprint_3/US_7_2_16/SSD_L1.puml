@@ -1,4 +1,9 @@
 @startuml SSD_L1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
 actor Admin
 
 Admin -> Frontend: Access "Manage Allergies" page
@@ -7,6 +12,9 @@ Admin -> Frontend: Select an allergy to edit
 Frontend -> Admin: Display edit modal
 Admin -> Frontend: Submit updated allergy details
 Frontend -> Backend: PUT /allergies/{id} with updated data
+
+database MongoDB as MongoDB
+
 Backend -> MongoDB: Update allergy data
 MongoDB --> Backend: Confirmation
 Backend --> Frontend: Response (success or error)

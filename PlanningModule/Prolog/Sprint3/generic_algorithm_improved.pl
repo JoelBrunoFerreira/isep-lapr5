@@ -2,6 +2,7 @@
 :-dynamic population/1.
 :-dynamic prob_crossover/1.
 :-dynamic prob_mutation/1.
+:-dynamic desired_solution/1.
 
 % task(Id,ProcessTime,DueTime,PenaltyWeight).
 task(t1,2,5,1).
@@ -18,6 +19,8 @@ initialize:-write('Number of new generations: '),read(NG),
     (retract(generations(_));true), asserta(generations(NG)),
 	write('Population size: '),read(PS),
 	(retract(population(_));true), asserta(population(PS)),
+    write('Desired solution: '),read(DS),
+	(retract(desired_solution(_));true), asserta(desired_solution(DS)),
 	write('Probability of crossover (%):'), read(P1),
 	PC is P1/100, 
 	(retract(prob_crossover(_));true), 	asserta(prob_crossover(PC)),
@@ -34,7 +37,8 @@ generate:-
     write('PopValue='),write(PopValue),nl,
     order_population(PopValue,PopOrd),
     generations(NG),
-    generate_generation(0,NG,PopOrd).
+    get_time(StartTime),
+    generate_generation(0,NG,PopOrd,StartTime).
 
 generate_population(Pop):-
     population(PopSize),
@@ -99,12 +103,15 @@ bchange([X*VX,Y*VY|L1],[Y*VY|L2]):-
 
 bchange([X|L1],[X|L2]):-bchange(L1,L2).
     
-generate_generation(G,G,Pop):-!,
+generate_generation(G,G,Pop,_):-!,
+    nl, write('------------------------------------------------------------------------------------------------------------------------'),nl,
 	write('Generation '), write(G), write(':'), nl, write(Pop), nl.
-generate_generation(N,G,Pop):-
-	write('Generation '), write(N), write(':'), nl, write(Pop), nl, 
+generate_generation(N,G,Pop,StartTime):-
+    desired_solution(DesiredSolution),
+    nl, write('------------------------------------------------------------------------------------------------------------------------'),nl,
+	write('Generation '), write(N), write(':'), nl, write(Pop), nl, nl, 
     
-    write('#WARRIORS IMPROVMENTS#'), nl,
+    write('########### WARRIORS IMPROVMENTS ##########'), nl,
     random_permutation(Pop, PopPermutated), write('Pop permutated for next crossover: '), write(PopPermutated), nl,  %Avoid crossover sequence allways between elements in previously defined pairs.
     crossover(PopPermutated,NPop1),   %replace Pop by PopPermutated
 	mutation(NPop1,NPop),
@@ -113,14 +120,57 @@ generate_generation(N,G,Pop):-
 
     append(Pop, NPopOrd, MergedGenerations), 
     order_population(MergedGenerations, [Better|RestMergedOrd]), write('Merged generations: '), write([Better|RestMergedOrd]), nl,
-    write('Better: '), write(Better), nl,
-    write('#WARRIORS IMPROVMENTS#'), nl, nl,
+    write('Better: '), write(Better), write(' (PASSES TO NEXT GENERATION)'), nl,
 
-    %selection(RestMergedOrd, Selected),
-    %append(Better, Selected, NextGeneration),
+    selection(RestMergedOrd, Selected),
+    % Verify if Better is a member of Selected
+    (   (member(Better, Selected) ->  write('Better is a member of Selected'), nl,
+        write('########### WARRIORS IMPROVMENTS ##########'), nl, nl,
+        %Verify if the solution was reached: Stop condition 1.
+        get_cost(Better, Cost),
+        (Cost =< DesiredSolution ->
+            write('Solution reached: Better cost is less than or equal to the desired solution.'), nl,
+            !
+        ;   
+            %Time validation: Stop condition 2
+            get_time(CurrentTime),
+            ElapsedTime is CurrentTime - StartTime,
+                (   ElapsedTime > 10 ->
+                    write('Time limit exceeded: 10 seconds have passed.'), nl,
+                    ! 
+                ;   
+                    write('Continuing: Better cost is greater than the desired solution.'), nl,
+                    write('########### WARRIORS IMPROVMENTS ##########'), nl, nl,
+                    N1 is N+1,
+                    generate_generation(N1, G, Selected, StartTime)
+                )
+            )
+        )
+    ;   (write('Better is not a member of Selected'),nl,
+        replace_first(Better, Selected, FixedGeneration), 
+        write('Fixed Generation: '), write(FixedGeneration), nl),
+        %Verify if the solution was reached: Stop condition 1.
+        get_cost(Better, Cost),
+        (Cost =< DesiredSolution ->
+            write('Solution reached: Better cost is less than or equal to the desired solution.'), nl,
+            !
+        ;   
+            %Time validation: Stop condition 2
+            get_time(CurrentTime),
+            ElapsedTime is CurrentTime - StartTime,
+            (   ElapsedTime > 1 ->
+                write('Time limit exceeded: 10 seconds have passed.'), nl,
+                ! 
+            ;   
+                write('Continuing: Better cost is greater than the desired solution.'), nl,
+                write('########### WARRIORS IMPROVMENTS ##########'), nl, nl,
+                N1 is N+1,
+                generate_generation(N1, G, FixedGeneration, StartTime)
+            )
+        )
+    ).
 
-	N1 is N+1,
-	generate_generation(N1,G,NPopOrd).  %Change NPopOrd by NextGeneration
+
 
 generate_crossover_points(P1,P2):- generate_crossover_points1(P1,P2).
 
@@ -253,3 +303,109 @@ story:-
     write('...'), nl,nl,
 
     write('SPARTA - 2024 a.C.'), nl, nl.
+
+%NOT ELITIST SELECTION METHOD
+selection(List, Selected) :- 
+    nl, write('SELECTION METHOD (NOT ELITIST)'), nl, nl,
+    write('1st step: Remove duplicated'), nl,
+    remove_duplicated(List, ListNoDup),
+    write(ListNoDup), nl, nl,
+
+    calculate_p(P),
+    write('2nd step: Sort remaining list and pass the top '), write(P), write(' members to next generation.'), nl,
+    order_population(ListNoDup, ListNoDupSorted),
+    write('Sorted List without dups: '),write(ListNoDupSorted), nl,
+    reverse(ListNoDupSorted, ListNoDupReversed),
+    pass_top_elements(ListNoDupReversed, P, WorstPassed, Remaining),
+    order_population(WorstPassed, WorstPassedSorted),
+    order_population(Remaining, RemainingSorted),
+    write('Sorted List without first '), write(P), write(' elements: '),write(RemainingSorted), nl,
+    write('Worst elements: '), write(WorstPassedSorted), write('(PASSES TO NEXT GENERATION)'), nl, nl,
+
+    write('3rd step: Give random scores to remaining elements '), nl,
+    calculate_random_score(RemainingSorted, RemainingSortedWithRandomScore),
+    sort_by_score(RemainingSortedWithRandomScore, RemainingSortedWithRandomScoreSorted),
+    write(RemainingSortedWithRandomScoreSorted), nl,
+    population(Population),
+    N is Population - P,
+    remove_scores(RemainingSortedWithRandomScoreSorted, ListSortedByScoresWithoutScores),
+    write('List without scores: '),write(ListSortedByScoresWithoutScores),nl,nl,
+
+    write('4th step: Get first N-P elements sorted by random score. N-P is '),write(Population),write('-'), write(P), write('= '), write(N),nl,
+    get_first_elements(ListSortedByScoresWithoutScores, N, BestPassed),
+    write('Best elements by random score: '), write(BestPassed), write(' (PASSES TO NEXT GENERATION)'), nl,nl,
+
+    write('5th step: Append worst P elements with best N-P elements (according to random scores).'),nl,
+    append(WorstPassedSorted, BestPassed, Passed),
+    order_population(Passed, Selected),
+    write('Next generation: '), write(Selected), nl,
+    write('END OF SELECTION METHOD'),nl,nl.
+    
+    
+
+remove_duplicated([], []).
+
+remove_duplicated([H|T], ListNoDup) :-
+    member(H, T),
+    remove_duplicated(T, ListNoDup).
+
+remove_duplicated([H|T], [H|ListNoDup]) :-
+    \+ member(H, T),
+    remove_duplicated(T, ListNoDup).
+
+calculate_p(P) :- 
+    population(Population),
+    Temp is Population * 0.3,
+    P is round(Temp).
+
+pass_top_elements(List, 0, [], List) :- !.
+pass_top_elements([], _, [], []).
+
+pass_top_elements([H|T], P, [H|Passed], Remaining) :-
+    P > 0,
+    P1 is P - 1,
+    pass_top_elements(T, P1, Passed, Remaining).
+
+
+
+calculate_random_score([], []).
+
+calculate_random_score([List*Pen|T], [Score-List*Pen|Result]) :-
+    random(0.0, 1.0, RandomFactor),   
+    ScoreFloat  is Pen * RandomFactor, 
+    round_to_two_decimal_places(ScoreFloat, Score),
+    calculate_random_score(T, Result).
+
+round_to_two_decimal_places(Number, Rounded) :-
+    Temp is Number * 100, 
+    TempRounded is round(Temp), 
+    Rounded is TempRounded / 100.  
+
+sort_by_score(RemainingSortedWithRandomScore, SortedByScore) :-
+    map_to_key(RemainingSortedWithRandomScore, KeyValueList),
+    sort(KeyValueList, SortedKeyValueList),
+    extract_sorted(SortedKeyValueList, SortedByScore).
+
+map_to_key([], []).
+map_to_key([Score-List*Pen|T], [Score-(Score-List*Pen)|KeyValueT]) :-
+    map_to_key(T, KeyValueT).
+
+extract_sorted([], []).
+extract_sorted([_Score-(Element)|T], [Element|ResultT]) :-
+    extract_sorted(T, ResultT).
+
+remove_scores([], []).
+remove_scores([_-List*Pen | T], [List*Pen | Result]) :-
+    remove_scores(T, Result).
+
+get_first_elements(_, 0, []) :- !.            
+get_first_elements([], _, []).                
+get_first_elements([Head|Tail], N, [Head|Rest]) :-
+    N > 0,                                    
+    N1 is N - 1,                              
+    get_first_elements(Tail, N1, Rest).       
+
+replace_first(_, [], []). 
+replace_first(NewElement, [_|Tail], [NewElement|Tail]).
+
+get_cost(_*Cost, Cost).

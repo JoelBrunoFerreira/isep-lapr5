@@ -1,41 +1,23 @@
 	## Contents
 - [Views](#views)
 	- [Introduction](#introduction)
+    - [Modelo Domínio](#modelo-domínio)
 	- [Nível 1](#nível-1)
 		- [Vista Lógica](#vista-lógica)
 		- [Vista de Processos](#vista-de-processos)
 			- [SSD US1](#ssd-us1)
-			- [SSD US2](#ssd-us2)
-			- [(outros SSD arquiteturalmente relevantes)](#outros-ssd-arquiteturalmente-relevantes)
 	- [Nível 2](#nível-2)
 		- [Vista Lógica](#vista-lógica-1)
 		- [Vista de Processos](#vista-de-processos-1)
-			- [SSD US13 (Porquê esta US?)](#ssd-us13-porquê-esta-us)
-			- [(outros SSD arquiteturalmente relevantes)](#outros-ssd-arquiteturalmente-relevantes-1)
+			- [SSD US6.2.3](#ssd-us623)
 		- [Vista de Implementação](#vista-de-implementação)
 		- [Vista Física](#vista-física)
-	- [Nível 3 (MDR)](#nível-3-mdr)
+	- [Nível 3](#nível-3-mdr)
 		- [Vista Lógica](#vista-lógica-2)
 		- [Vista de Processos](#vista-de-processos-2)
-			- [SD US01](#sd-us01)
-			- [(outros SSD arquiteturalmente relevantes)](#outros-ssd-arquiteturalmente-relevantes-2)
+			- [SD US7.2.4](#ssd-us724)
 		- [Vista de Implementação](#vista-de-implementação-1)
 		- [Vista Física](#vista-física-1)
-	- [Nível 3 (UI)](#nível-3-ui)
-		- [Vista Lógica](#vista-lógica-3)
-		- [Vista de Processos](#vista-de-processos-3)
-		- [Vista de Implementação](#vista-de-implementação-2)
-		- [Vista Física](#vista-física-2)
-	- [Nível 3 (MDV)](#nível-3-mdv)
-		- [Vista Lógica](#vista-lógica-4)
-		- [Vista de Processos](#vista-de-processos-4)
-		- [Vista de Implementação](#vista-de-implementação-3)
-		- [Vista Física](#vista-física-3)
-	- [Nível 3 (Planeamento)](#nível-3-planeamento)
-		- [Vista Lógica](#vista-lógica-5)
-		- [Vista de Processos](#vista-de-processos-5)
-		- [Vista de Implementação](#vista-de-implementação-4)
-		- [Vista Física](#vista-física-4)
 
 # Views
 
@@ -63,108 +45,52 @@ Pode-se dizer que estes dois modelos se expandem ao longo de eixos distintos, se
 
 Para modelar/representar visualmente, tanto o que foi implementado como as ideias e alternativas consideradas, recorre-se à Unified Modeling Language (UML) [[UML-2020]](References.md#UML-2020) [[UMLDiagrams-2020]](References.md#UMLDiagrams-2020).
 
+
+## Modelo Domínio
+![Domain_Model.png](diagramas%2FdomainModel%2FDomain_Model.png)
+
 ## Nível 1
 ### Vista Lógica
 
-![N1-VL](diagramas/nivel1/N1-VL.png)
+![N1-VL.png](diagramas%2Fnivel1%2FN1-VL.png)
 
 ### Vista de Processos
 #### SSD US1
-![N1-VP-US1](diagramas/nivel1/N1-VP-US1.png)
+![N1-VP-US1.png](diagramas%2Fnivel1%2FN1-VP-US1.png)
 
-#### SSD US2
-![N1-VP-US2](diagramas/nivel1/N1-VP-US2.png)
-
-#### (outros SSD arquiteturalmente relevantes)
-[...]
 
 ## Nível 2
 ### Vista Lógica
-
-![N2-VL](diagramas/nivel2/N2-VL.png)
+![N2_VL.png](diagramas%2Fnivel2%2FN2_VL.png)
 
 ### Vista de Processos
+#### SSD US6.2.3
+![SSD_L2.png](us_docs%2FSprint_2%2FUS_6_2_3%2FSSD_L2.png)
 
-#### SSD US13 (Porquê esta US?)
-TBD
-
-#### (outros SSD arquiteturalmente relevantes)
-[...]
 
 ### Vista de Implementação
-![N2-VL](diagramas/nivel2/N2-VI.png)
+![N2_VI.png](diagramas%2Fnivel2%2FN2_VI.png)
 
 ### Vista Física
 
 Uma proposta muito simplificada. 
 ![N2-VL](diagramas/nivel2/N2-VF.png)
 
-De facto, deve-se ter em consideração os requisitos não funcionais ["Physical Contraints"](Background.md#Physical_Constraints).
 
-## Nível 3 (MDR)
+## Nível 3
 ### Vista Lógica
-Alternativa baseada numa arquitetura por camadas sobrepostas:
-![N3-VL-MDR-alt1](diagramas/nivel3/MDR/N3-VL-MDR-alt1.png)
-
-Alternativa baseada numa arquitetura por camadas concêntricas (Onion):
-![N3-VL-MDR-alt2](diagramas/nivel3/MDR/N3-VL-MDR-alt2.png)
-
-A alternativa Onion será a adotada.
+![N3_VL.png](diagramas%2Fnivel3%2FN3_VL.png)
 
 ### Vista de Processos
 
-#### SD US01
-TBD
-
-#### (outros SSD arquiteturalmente relevantes)
-[...]
+#### SSD US7.2.4
+![SSD_L3.png](us_docs%2FSprint_3%2FUS_7_2_4%2FSSD_L3.png)
 
 ### Vista de Implementação
-![N3-VI-MDR-alt2](diagramas/nivel3/MDR/N3-VI-MDR-alt2.png)
+![N3_VI.png](diagramas%2Fnivel3%2FN3_VI.png)
 
-Alguns detalhes mais (se existissem pais do que 4 níveis, podia ser considerado nível 4):
-
-![N3.1-VI-MDR-alt2](diagramas/nivel3/MDR/N3.1-VI-MDR-alt2.png)
 
 ### Vista Física
 
 Por agora, não existe necessidade de ser representada.
 
-## Nível 3 (UI)
-### Vista Lógica
-TBD
-
-### Vista de Processos
-TBD
-
-### Vista de Implementação
-TBD
-
-### Vista Física
-TBD
-
-## Nível 3 (MDV)
-### Vista Lógica
-TBD
-
-### Vista de Processos
-TBD
-
-### Vista de Implementação
-TBD
-
-### Vista Física
-TBD
-
-## Nível 3 (Planeamento)
-### Vista Lógica
-TBD
-
-### Vista de Processos
-TBD
-
-### Vista de Implementação
-TBD
-
-### Vista Física
-TBD

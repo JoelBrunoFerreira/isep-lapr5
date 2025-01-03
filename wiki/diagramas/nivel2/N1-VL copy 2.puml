@@ -1,36 +1,249 @@
-@startuml
+﻿@startuml
+title  Sequence Diagram - Generic DELETE
 
-circle APIBackOffice
-circle UIBackOffice
+actor "User" as user #AFEEEE
+participant "UI" as ui <<interface>>#F0E68C
+participant "Controller" as controller <<application>> #F0E68C
+participant "Service" as service <<domain>> #F0E68C
+participant "Repository" as repo <<repository>> #F0E68C
+participant "Entity" as entity <<entity>> #F0E68C
+database "Database" as db #F0E68C
 
-circle 3DVisualizationModule
+user -> ui : Asks to delete entity
+activate ui #E8E8E8
 
-circle PlanningModule
+ui -> controller: DELETE /api/resource/{id}
+activate controller #E8E8E8
 
-component Superbook {
-  component "Backoffice module" as BackofficeComponent{
-    component "Backend" as BackofficeBackEndComponent{
-    }
-    component "Database" as BackofficeDatabaseComponent{
-    }
+controller -> service: DeleteResource(id)
+activate service #E8E8E8
 
-  }
-  component "3D visualization module" as 3DVisualizationComponent{
-  }
-  component "UI module" as UIComponent{
-      }
-  component "Planning module" as PlanningComponent{
+service -> repo: FindById(id)
+activate repo #E8E8E8
+
+repo -> db: Query entity by ID
+activate db #E8E8E8
+
+db --> repo: Entity
+deactivate db
+
+repo --> service: Entity
+deactivate repo
+
+service -> repo: Remove entity
+activate repo #E8E8E8
+
+repo -> db: Delete entity
+activate db #E8E8E8
+
+db --> repo: Entity deleted
+deactivate db
+
+repo --> service: Entity
+deactivate repo
+
+service -> repo: Log deletion event
+activate repo #E8E8E8
+
+repo -> db: Insert log entry
+activate db #E8E8E8
+
+db --> repo: Log entry inserted
+deactivate db
+
+repo --> service: Log entry confirmed
+deactivate repo
+
+service --> controller: Deletion Confirmation
+deactivate service
+
+controller --> ui: 200 OK (Deletion Confirmation)
+deactivate controller
+
+ui --> user: Deletion Confirmation
+deactivate ui
+
+@enduml@startuml
+
+' === Design Arquitetural Nível 2 (C4 - Contexto) ===
+' Descrição:
+' O nível de Contexto no modelo C4 fornece uma visão macro do sistema.
+' Mostra como o sistema interage com outros sistemas e usuários (atores externos).
+' É útil para stakeholders que não precisam entender os detalhes técnicos.
+' Representação:
+' Diagramas de alto nível com usuários (atores) e sistemas externos.
+' Identificação de entradas e saídas principais.
+' Correspondência com 4+1:
+' Relaciona-se à vista lógica, destacando o propósito geral e as principais interações.
+
+actor Admin
+actor Doctor
+actor Patient
+actor IAM as "Identity Provider"
+actor GDPRAuthority as "GDPR Authority"
+
+together {
+  rectangle System {
+    rectangle Backoffice
+    rectangle Planning as "Planning/Optimization"
+    rectangle Visualization as "3D Visualization"
+    rectangle GDPRModule as "GDPR Module"
   }
 }
 
-UIBackOffice -- UIComponent
-UIComponent -- BackofficeBackEndComponent
+Admin --> Backoffice : "Gerencia usuários, dados e processos"
+Doctor --> Backoffice : "Solicita e gerencia operações"
+Patient --> Backoffice : "Gerencia perfil e consultas"
+Backoffice --> Planning : "Fornece dados operacionais"
+Planning --> Visualization : "Atualiza disponibilidade em tempo real"
+GDPRModule --> GDPRAuthority : "Relata violações e conformidade"
+Backoffice --> GDPRModule : "Envia dados sensíveis"
+IAM --> Backoffice : "Autenticação e autorização"
+Patient --> IAM : "Login e registro"
 
-APIBackOffice -- BackofficeBackEndComponent
-BackofficeDatabaseComponent -- BackofficeBackEndComponent
+@enduml
 
-3DVisualizationModule -- 3DVisualizationComponent
+@startuml
 
-PlanningModule -- PlanningComponent
+' === Design Arquitetural Nível 2 (C4 - Container) ===
+' Descrição:
+' O nível de Container detalha a arquitetura interna do sistema, identificando os principais contêineres (aplicativos, serviços, bancos de dados, APIs) e suas interações.
+' Representação:
+' Diagramas que mostram componentes de software e sua distribuição em contêineres (e.g., frontend, backend, banco de dados).
+' Inclui protocolos de comunicação e tecnologias utilizadas.
+' Correspondência com 4+1:
+' Relaciona-se à vista de desenvolvimento, mapeando como o sistema é implementado em módulos ou subsistemas.
+' Também se conecta à vista física, que define onde os contêineres serão implantados.
+
+package "Sistema de Gerenciamento de Cirurgias" {
+  package Frontend {
+    [SPA Frontend]
+  }
+  package Backend {
+    [Backend Principal]
+    [Módulo de Registro Médico] #FFDDDD
+  }
+  [Banco de Dados Principal] #DDFFDD
+  [GDPR Storage] #FFDDDD
+}
+
+[SPA Frontend] --> [Backend Principal] : "Consome APIs"
+[Backend Principal] --> [Módulo de Registro Médico] : "Gerencia histórico e alergias"
+[Backend Principal] --> [Banco de Dados Principal] : "Consulta e escreve dados"
+[Módulo de Registro Médico] --> [GDPR Storage] : "Armazena dados sensíveis"
+
+@enduml
+
+@startuml
+
+' === Design Arquitetural Nível 4 (C4 - Código) ===
+' Descrição:
+' Focado em desenvolvedores, esse nível detalha a implementação no nível de código, incluindo estrutura de classes, métodos, e organização.
+' Representação:
+' Diagramas UML detalhados.
+' Exemplos de código com padrões aplicados.
+' Correspondência com 4+1:
+' Está vinculado à vista de desenvolvimento, mapeando diretamente a estrutura do código.
+
+class API {
+  - requestHandler(req, res)
+  - validateRequest(req)
+  - sendResponse(res, data)
+}
+
+class AllergyService {
+  - addAllergy(patientId, allergyData)
+  - removeAllergy(patientId, allergyId)
+  - getAllergies(patientId)
+}
+
+class MedicalConditionService {
+  - addCondition(patientId, conditionData)
+  - removeCondition(patientId, conditionId)
+  - getConditions(patientId)
+}
+
+API --> AllergyService : "Usa para gerenciar alergias"
+API --> MedicalConditionService : "Usa para gerenciar condições"
+
+@enduml
+
+
+@startuml
+actor Admin
+actor Doctor
+actor Patient
+actor IAM as "Identity Provider"
+actor GDPRAuthority as "GDPR Authority"
+
+package System {
+    component Backoffice
+    component Planning as "Planning/Optimization"
+    component Visualization as "3D Visualization"
+    component GDPRModule as "GDPR Module"
+}
+
+Admin --> Backoffice : "Manage users, data, and processes"
+Doctor --> Planning : "Access schedules and plans"
+Patient --> Visualization : "View 3D models"
+IAM --> System : "Authenticate users"
+GDPRAuthority --> GDPRModule : "Ensure data compliance"
+@enduml
+
+@startuml
+package System {
+    node WebApp {
+        [FrontEnd] --> [BackEnd]
+    }
+    database Database {
+        [UserDB]
+        [DataStorage]
+    }
+    package Services {
+        [AuthService]
+        [NotificationService]
+    }
+}
+
+[FrontEnd] --> [AuthService]
+[BackEnd] --> [UserDB] : "Reads/Writes"
+[BackEnd] --> [DataStorage] : "Stores data"
+[AuthService] --> Database : "Access UserDB"
+@enduml
+
+
+@startuml
+package BackendComponents {
+    component Service1 {
+        [SubComponentA] --> [SubComponentB]
+    }
+    component Service2 {
+        [Handler1]
+        [Handler2]
+    }
+}
+
+[SubComponentA] --> [Handler1] : "Processes"
+[SubComponentB] --> [Handler2] : "Manages"
+@enduml
+
+
+@startuml
+actor "Admin" as admin
+actor "Doctor" as doctor
+actor "Patient" as patient
+actor "GDPR Authority" as GDPR
+
+usecase "Manage Users" as UC1
+usecase "Access Account" as UC2
+usecase "Control Visualization" as UC3
+usecase "Increase Realism" as UC4
+usecase "Compliance with GDPR" as UC5
+
+admin --> UC1 : "Perform User Management"
+patient --> UC2 : "Access and Cancel Account"
+patient --> UC3 : "Visualize in 3D"
+patient --> UC4 : "Experience First Person Navigation"
+GDPR --> UC5 : "Ensure Data Privacy Compliance"
 
 @enduml

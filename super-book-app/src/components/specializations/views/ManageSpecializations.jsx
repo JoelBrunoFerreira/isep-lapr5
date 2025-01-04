@@ -1,10 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import EditSpecializationModal from './EditSpecializationModal';
 
 function ManageSpecializations({ viewModel }) {
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filteredSpecializations, setFilteredSpecializations] = useState([]);
+
     useEffect(() => {
         viewModel.getSpecializations();
     }, []);
+
+    useEffect(() => {
+        setFilteredSpecializations(viewModel.specializations);
+    }, [viewModel.specializations]);
 
     useEffect(() => {
         if (viewModel.errorMessage || viewModel.successMessage) {
@@ -16,13 +23,37 @@ function ManageSpecializations({ viewModel }) {
         }
     }, [viewModel.errorMessage, viewModel.successMessage]);
 
+    const handleSearch = (event) => {
+        const term = event.target.value.toLowerCase();
+        setSearchTerm(term);
+
+        const filtered = viewModel.specializations.filter((specialization) =>
+            specialization.designation.toLowerCase().includes(term) ||
+            specialization.specializationCode.toLowerCase().includes(term) ||
+            specialization.description.toLowerCase().includes(term)
+        );
+
+        setFilteredSpecializations(filtered);
+    };
+
     return (
         <div className="container mt-5">
             <h1 className="mb-4">Manage Specializations</h1>
             {viewModel.errorMessage && <div className="alert alert-danger">{viewModel.errorMessage}</div>}
             {viewModel.successMessage && <div className="alert alert-success">{viewModel.successMessage}</div>}
+
+            <div className="mb-3">
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search specializations..."
+                    value={searchTerm}
+                    onChange={handleSearch}
+                />
+            </div>
+
             <div className="row">
-                {viewModel.specializations.map((specialization) => (
+                {filteredSpecializations.map((specialization) => (
                     <div className="col-md-4 mb-4" key={specialization.id}>
                         <div className="card h-100 d-flex flex-column">
                             <h4 className="card-header text-primary">{specialization.designation}</h4>
@@ -49,6 +80,7 @@ function ManageSpecializations({ viewModel }) {
                     </div>
                 ))}
             </div>
+
             {viewModel.editingSpecialization && (
                 <EditSpecializationModal
                     specialization={viewModel.editingSpecialization}

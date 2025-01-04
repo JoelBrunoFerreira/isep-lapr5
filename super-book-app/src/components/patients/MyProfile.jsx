@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import EditMyProfile from "./EditMyProfile.jsx";
+import MedicalRecordService from '../medicalRecord/services/MedicalRecordService';
 
 function MyProfile() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const medicalRecordService = new MedicalRecordService(apiBaseUrl);
 
     const { userName } = useAuth();
     const [userData, setUserData] = useState(null);
@@ -32,27 +34,9 @@ function MyProfile() {
 
     const handleDownloadMedicalRecord = async () => {
         try {
-            const response = await fetch(`http://localhost:4000/api/medicalRecord/download/patient/${userData.medicalRecordNumber}`, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to download medical record');
-            }
-
-            // Get the filename from the Content-Disposition header or use a default
-            const contentDisposition = response.headers.get('Content-Disposition');
-            const fileName = contentDisposition 
-                ? contentDisposition.split('filename=')[1].replace(/"/g, '')
-                : `medical_record_${userData.medicalRecordNumber}.json`;
-
-            // Convert response to blob
-            const blob = await response.blob();
+            const { blob, fileName } = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber);
             
-            // Create download link and trigger download
+            // Handle the download in the browser
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;

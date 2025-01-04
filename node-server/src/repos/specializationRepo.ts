@@ -6,7 +6,6 @@ import { ISpecializationPersistence } from '../dataschema/ISpecializationPersist
 import SpecializationMap from "../mappers/SpecializationMap";
 import specializationSchema from '../persistence/schemas/specializationSchema';
 
-
 @Service()
 export default class SpecializationRepo implements ISpecializationRepo {
   private models: any;
@@ -64,4 +63,16 @@ export default class SpecializationRepo implements ISpecializationRepo {
     if (!specialization) return null;
     return SpecializationMap.toDomain(specialization);
   }
+
+  public async search(query: string): Promise<Specialization[]> {
+    const specializations = await this.specializationSchema.find({
+      $or: [
+        { specializationCode: { $regex: query, $options: 'i' } },
+        { designation: { $regex: query, $options: 'i' } }
+      ]
+    }).exec();
+
+    return specializations.map((sp) => SpecializationMap.toDomain(sp));
+  }
+
 }

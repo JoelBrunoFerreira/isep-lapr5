@@ -1,3 +1,4 @@
+import { ISpecializationPersistence } from "../../dataschema/ISpecializationPersistence";
 import {Specialization} from "../../domain/specialization";
 
 export default interface ISpecializationRepo {
@@ -7,4 +8,5 @@ export default interface ISpecializationRepo {
   update(id: string, specialization: Partial<Specialization>): Promise<Specialization | null>;
   delete(id: string): Promise<void>;
   findByCode(code: string): Promise<Specialization | null>;
+  search(query: string): Promise<Specialization[]>;
 }

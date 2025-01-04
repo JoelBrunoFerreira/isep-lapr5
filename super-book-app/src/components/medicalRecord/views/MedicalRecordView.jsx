@@ -11,6 +11,18 @@ function MedicalRecordView({ vm }) {
         <div className="container mt-4">
             <div className="medical-record-container">
                 <h2>Medical Record</h2>
+                <div className="mb-4">
+                    <h4>Notes</h4>
+                    <div className="card">
+                        <div className="card-body">
+                            {medicalRecord.notes ? (
+                                <p className="mb-0">{medicalRecord.notes}</p>
+                            ) : (
+                                <p className="text-muted mb-0">No notes recorded</p>
+                            )}
+                        </div>
+                    </div>
+                </div>
                 <div className="medical-record-details">
                     <div className="record-header">
                         <h3>Medical Record Number: {medicalRecord.medicalRecordNumber}</h3>

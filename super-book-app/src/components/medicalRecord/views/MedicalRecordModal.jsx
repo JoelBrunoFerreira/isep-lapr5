@@ -134,6 +134,27 @@ function MedicalRecordModal({ patient, onClose, show }) {
         setSearchTerm(event.target.value);
     };
 
+    const handleSave = async () => {
+        try {
+            const updatedRecord = {
+                ...medicalRecord,
+                notes: medicalRecord.notes || '',
+                medicalConditions: medicalRecord.medicalConditions || [],
+                allergies: medicalRecord.allergies || []
+            };
+
+            await vm.medicalRecordService.updateMedicalRecord(
+                medicalRecord.id,
+                updatedRecord
+            );
+            
+            onClose();
+        } catch (error) {
+            console.error('Error saving medical record:', error);
+            alert('Failed to save changes. Please try again.');
+        }
+    };
+
     useEffect(() => {
         const fetchMedicalRecord = async () => {
             if (patient?.medicalRecordNumber) {
@@ -182,6 +203,25 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                 <div className="col-md-6">
                                     <p><strong>Medical Record Number:</strong> {patient.medicalRecordNumber}</p>
                                 </div>
+                            </div>
+                        </div>
+
+                        {/* Notes Section - Add this before the tabs */}
+                        <div className="mb-4">
+                            <h6 className="fw-bold">Notes</h6>
+                            <div className="form-group">
+                                <textarea
+                                    className="form-control"
+                                    rows="3"
+                                    placeholder="Add medical record notes here..."
+                                    value={medicalRecord?.notes || ''}
+                                    onChange={(e) => {
+                                        setMedicalRecord({
+                                            ...medicalRecord,
+                                            notes: e.target.value
+                                        });
+                                    }}
+                                />
                             </div>
                         </div>
 
@@ -501,6 +541,13 @@ function MedicalRecordModal({ patient, onClose, show }) {
                             onClick={onClose}
                         >
                             Close
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={handleSave}
+                        >
+                            Save Changes
                         </button>
                     </div>
                 </div>

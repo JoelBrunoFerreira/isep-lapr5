@@ -155,6 +155,59 @@ function MedicalRecordModal({ patient, onClose, show }) {
         }
     };
 
+    const handleDeleteCondition = async (conditionId) => {
+        try {
+            console.log('Deleting condition:', conditionId);
+            console.log('Current conditions:', medicalRecord.medicalConditions);
+            
+            // Get current conditions excluding the one to delete
+            const updatedConditions = medicalRecord.medicalConditions
+                .filter(c => c.id !== conditionId)
+                .map(c => c.id);
+                
+            console.log('Updated conditions:', updatedConditions);
+            
+            const response = await vm.medicalRecordService.updateMedicalRecord(
+                medicalRecord.id,
+                {
+                    medicalConditions: updatedConditions
+                }
+            );
+
+            setMedicalRecord(response);
+            setExpandedId(null);
+        } catch (error) {
+            console.error('Failed to delete condition:', error);
+            alert('Failed to delete condition. Please try again.');
+        }
+    };
+
+    const handleDeleteAllergy = async (allergyId) => {
+        try {
+            console.log('Deleting allergy:', allergyId);
+            
+            // Get current allergies excluding the one to delete
+            const updatedAllergies = medicalRecord.allergies
+                .filter(a => a.id !== allergyId)
+                .map(a => a.id);
+                
+            console.log('Updated allergies:', updatedAllergies);
+            
+            const response = await vm.medicalRecordService.updateMedicalRecord(
+                medicalRecord.id,
+                {
+                    allergies: updatedAllergies
+                }
+            );
+
+            setMedicalRecord(response);
+            setExpandedId(null);
+        } catch (error) {
+            console.error('Failed to delete allergy:', error);
+            alert('Failed to delete allergy. Please try again.');
+        }
+    };
+
     useEffect(() => {
         const fetchMedicalRecord = async () => {
             if (patient?.medicalRecordNumber) {
@@ -390,7 +443,18 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                                                         <p className="mb-1">{condition.symptoms}</p>
                                                                     </div>
                                                                 )}
-                                                                <div className="d-flex justify-content-end">
+                                                                <div className="d-flex justify-content-end gap-2">
+                                                                    <button 
+                                                                        className="btn btn-link btn-sm text-danger"
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation();
+                                                                            if (window.confirm('Are you sure you want to delete this condition?')) {
+                                                                                handleDeleteCondition(condition.id);
+                                                                            }
+                                                                        }}
+                                                                    >
+                                                                        <i className="fas fa-trash"></i> Delete
+                                                                    </button>
                                                                     <button 
                                                                         className="btn btn-link btn-sm"
                                                                         onClick={(e) => {
@@ -452,79 +516,57 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                 {/* Display existing allergies */}
                                 <div className="list-group">
                                     {getFilteredItems().allergies.map((allergy) => (
-                                        <div key={allergy._id} className="list-group-item">
-                                            <div 
-                                                className="d-flex justify-content-between align-items-center"
-                                                onClick={() => setExpandedAllergyId(expandedAllergyId === allergy._id ? null : allergy._id)}
-                                                style={{ cursor: 'pointer' }}
-                                            >
-                                                <div>
-                                                    {allergy.designation} 
-                                                    <span className="text-muted ms-2">
-                                                        ({expandedAllergyId === allergy._id ? 'click to hide details' : 'click to view details'})
-                                                    </span>
+                                        <div 
+                                            key={allergy._id}
+                                            className="card mb-2 cursor-pointer"
+                                            onClick={() => {
+                                                setExpandedId(expandedId === allergy._id ? null : allergy._id);
+                                            }}
+                                        >
+                                            <div className="card-body">
+                                                <div className="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <span>{allergy.designation}</span>
+                                                        <small className="text-muted ms-2">
+                                                            ({expandedId === allergy._id ? 'click to hide details' : 'click to view details'})
+                                                        </small>
+                                                    </div>
+                                                    <i className={`fas fa-chevron-${expandedId === allergy._id ? 'up' : 'down'}`} />
                                                 </div>
-                                            </div>
-                                            
-                                            {expandedAllergyId === allergy._id && (
-                                                <div className="mt-2">
-                                                    {editingAllergyId === allergy._id ? (
-                                                        // Edit Form
-                                                        <div className="px-3">
-                                                            <div className="mb-3">
-                                                                <label className="form-label">Description</label>
-                                                                <textarea 
-                                                                    className="form-control"
-                                                                    value={allergy.description || ''}
-                                                                    onChange={(e) => {
-                                                                        const updatedAllergies = availableAllergies.map(a => 
-                                                                            a._id === allergy._id 
-                                                                                ? { ...a, description: e.target.value }
-                                                                                : a
-                                                                        );
-                                                                        setAvailableAllergies(updatedAllergies);
-                                                                    }}
-                                                                />
-                                                            </div>
-                                                            <div className="d-flex justify-content-end gap-2">
-                                                                <button 
-                                                                    className="btn btn-secondary btn-sm"
-                                                                    onClick={() => setEditingAllergyId(null)}
-                                                                >
-                                                                    Cancel
-                                                                </button>
-                                                                <button 
-                                                                    className="btn btn-primary btn-sm"
-                                                                    onClick={() => {
-                                                                        setEditingAllergyId(null);
-                                                                    }}
-                                                                >
-                                                                    Save
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    ) : (
-                                                        // View Details
-                                                        <div className="px-3">
-                                                            <div className="description">
+                                                
+                                                {expandedId === allergy._id && (
+                                                    <div className="px-3">
+                                                        {allergy.description && (
+                                                            <div className="mb-2">
                                                                 <strong>Description:</strong>
-                                                                <p>{allergy.description}</p>
+                                                                <p className="mb-1">{allergy.description}</p>
                                                             </div>
-                                                            <div className="text-end">
-                                                                <button 
-                                                                    className="btn btn-link btn-sm"
-                                                                    onClick={(e) => {
-                                                                        e.stopPropagation();
-                                                                        setEditingAllergyId(allergy._id);
-                                                                    }}
-                                                                >
-                                                                    Edit
-                                                                </button>
-                                                            </div>
+                                                        )}
+                                                        <div className="d-flex justify-content-end gap-2">
+                                                            <button 
+                                                                className="btn btn-link btn-sm text-danger"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    if (window.confirm('Are you sure you want to delete this allergy?')) {
+                                                                        handleDeleteAllergy(allergy.id);
+                                                                    }
+                                                                }}
+                                                            >
+                                                                <i className="fas fa-trash"></i> Delete
+                                                            </button>
+                                                            <button 
+                                                                className="btn btn-link btn-sm"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    setEditingId(allergy.id);
+                                                                }}
+                                                            >
+                                                                <i className="fas fa-edit"></i> Edit
+                                                            </button>
                                                         </div>
-                                                    )}
-                                                </div>
-                                            )}
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     ))}
                                     {(!getFilteredItems().allergies || getFilteredItems().allergies.length === 0) && (

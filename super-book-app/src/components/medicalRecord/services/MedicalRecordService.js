@@ -73,7 +73,8 @@ class MedicalRecordService {
 
     async downloadMedicalRecord(medicalRecordNumber) {
         try {
-            const response = await fetch(`http://localhost:4000/api/medicalRecord/download/patient/${medicalRecordNumber}`, {
+            const nodeApiUrl = import.meta.env.VITE_API_NODE_URL;
+            const response = await fetch(`${nodeApiUrl}/medicalRecord/download/patient/${medicalRecordNumber}`, {
                 method: 'GET',
                 headers: {
                     'Accept': 'application/json'

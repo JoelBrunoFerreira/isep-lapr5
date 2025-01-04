@@ -3,13 +3,15 @@ import { useState, useEffect } from 'react';
 
 function SurgeryRooms() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const threeDModuleUrl = import.meta.env.VITE_3D_MODULE_URL;
     const [stats, setStats] = useState({ totalRooms: 0, activeRooms: 0 });
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
     const [show3DView, setShow3DView] = useState(false);
-    const threeDModuleUrl = import.meta.env.VITE_3D_MODULE_URL;
 
     useEffect(() => {
+        let isMounted = true;
+
         const fetchRoomStats = async () => {
             try {
                 const response = await fetch(`${apiBaseUrl}/room/roomStats`);
@@ -17,17 +19,28 @@ function SurgeryRooms() {
                     throw new Error('Failed to fetch room stats');
                 }
                 const data = await response.json();
-                setStats(data); 
+                if (isMounted) {
+                    setStats(data);
+                }
             } catch (err) {
-                setError(err.message);
+                if (isMounted) {
+                    setError(err.message);
+                }
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         };
 
         fetchRoomStats();
-        const interval = setInterval(fetchRoomStats, 1000);
-        return () => clearInterval(interval);
+
+        const interval = setInterval(fetchRoomStats, 30000);
+
+        return () => {
+            isMounted = false;
+            clearInterval(interval);
+        };
     }, [apiBaseUrl]);
 
     if (loading) {

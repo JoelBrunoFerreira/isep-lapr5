@@ -7,7 +7,6 @@ interface SpecializationProps {
   specializationCode: string;
   designation: string;
   description?: string;
-  
 }
 
 export class Specialization extends AggregateRoot<SpecializationProps> {

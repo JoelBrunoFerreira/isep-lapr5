@@ -1,0 +1,47 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+participant "SpecializationDTO" as DTO <<dto>>
+participant "SpecializationService" as SpecializationService <<service>>
+participant "Specialization" as Specialization <<domain>>
+participant "SpecializationRepository" as Repository <<repository>>
+database "MongoDB" as Database <<database>>
+
+Admin ->> UI: Initiate creation of new surgery room Type
+activate UI
+
+UI -->> Admin: Request Specialization Information
+Admin ->> UI: Provide Specialization Information
+
+
+UI ->> Controller: POST (Specialization information: code, designation, description)
+activate Controller
+    Controller ->> DTO: CreateSpecialization(Specialization information)
+        activate DTO
+            DTO ->> SpecializationService: CreateSpecialization(SpecializationDTO)
+        deactivate DTO
+        activate SpecializationService
+            SpecializationService ->> Specialization: CreateSpecialization(SpecializationDTO)
+            activate Specialization
+                Specialization ->> Repository: CreateSpecialization(Specialization)
+            deactivate Specialization
+            activate Repository
+                Repository ->> Database: CreateSpecialization(Specialization)
+                Database -->> Repository: Specialization
+                Repository --> Specialization
+            deactivate Repository
+            activate Specialization
+                Specialization --> SpecializationService  : Specialization
+            deactivate Specialization
+            SpecializationService --> DTO 
+        deactivate SpecializationService
+        activate DTO
+            DTO --> Controller : SpecializationDto
+        deactivate DTO            
+        Controller -->> UI: SpecializationDto
+    deactivate Controller
+
+UI ->> Admin:Specialization creation successful
+deactivate UI
+@enduml

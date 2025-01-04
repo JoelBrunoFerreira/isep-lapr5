@@ -30,6 +30,45 @@ function MyProfile() {
         fetchData();
     }, [apiBaseUrl, userName]);
 
+    const handleDownloadMedicalRecord = async () => {
+        try {
+            const response = await fetch(`http://localhost:4000/api/medicalRecord/download/patient/${userData.medicalRecordNumber}`, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to download medical record');
+            }
+
+            // Get the filename from the Content-Disposition header or use a default
+            const contentDisposition = response.headers.get('Content-Disposition');
+            const fileName = contentDisposition 
+                ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+                : `medical_record_${userData.medicalRecordNumber}.json`;
+
+            // Convert response to blob
+            const blob = await response.blob();
+            
+            // Create download link and trigger download
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            
+            // Cleanup
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(link);
+        } catch (error) {
+            console.error('Error downloading medical record:', error);
+            alert('Failed to download medical record. Please try again later.');
+        }
+    };
+
     if (loading) {
         return <div className="text-center mt-5">Loading...</div>;
     }
@@ -82,7 +121,7 @@ function MyProfile() {
                 </button>
                 <button
                     className="btn btn-primary"
-                    onClick={() => window.open(`${apiBaseUrl}/patient/medical-record/${userData.id}`, '_blank')}
+                    onClick={handleDownloadMedicalRecord}
                 >
                     Download Medical Record
                 </button>

@@ -3,12 +3,15 @@ import { useState, useEffect } from 'react';
 
 function SurgeryRooms() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-
+    const threeDModuleUrl = import.meta.env.VITE_3D_MODULE_URL;
     const [stats, setStats] = useState({ totalRooms: 0, activeRooms: 0 });
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [show3DView, setShow3DView] = useState(false);
 
     useEffect(() => {
+        let isMounted = true;
+
         const fetchRoomStats = async () => {
             try {
                 const response = await fetch(`${apiBaseUrl}/room/roomStats`);
@@ -16,25 +19,29 @@ function SurgeryRooms() {
                     throw new Error('Failed to fetch room stats');
                 }
                 const data = await response.json();
-                setStats(data); 
+                if (isMounted) {
+                    setStats(data);
+                }
             } catch (err) {
-                setError(err.message);
+                if (isMounted) {
+                    setError(err.message);
+                }
             } finally {
-                setLoading(false);
+                if (isMounted) {
+                    setLoading(false);
+                }
             }
         };
 
         fetchRoomStats();
 
-        
-        const interval = setInterval(fetchRoomStats, 1000);
-        return () => clearInterval(interval); // Cleanup on unmount
-    }, [apiBaseUrl]);
+        const interval = setInterval(fetchRoomStats, 30000);
 
-    const open3DFloor = () => {
-        const url = `${apiBaseUrl}/room/3DFloor`;
-        window.open(url, '_blank');
-    };
+        return () => {
+            isMounted = false;
+            clearInterval(interval);
+        };
+    }, [apiBaseUrl]);
 
     if (loading) {
         return (
@@ -60,10 +67,27 @@ function SurgeryRooms() {
 
             <button
                 className="btn btn-success mt-4"
-                onClick={open3DFloor}
+                onClick={() => setShow3DView(!show3DView)}
             >
-                Open 3D Floor
+                {show3DView ? 'Hide 3D Floor' : 'Show 3D Floor'}
             </button>
+
+            {show3DView && (
+                <div className="three-d-container mt-4">
+                    <iframe
+                        src={`${threeDModuleUrl}/surgery_floor.html`}
+                        title="3D Surgery Floor View"
+                        width="100%"
+                        height="600px"
+                        style={{
+                            border: 'none',
+                            borderRadius: '8px',
+                            backgroundColor: 'white',
+                            boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+                        }}
+                    />
+                </div>
+            )}
         </div>
     );
 }

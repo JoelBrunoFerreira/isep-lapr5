@@ -120,4 +120,30 @@ export default class MedicalRecordController implements IMedicalRecordController
       return next(error);
     }
   }
+
+  public async downloadMedicalRecord(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { id: patientId } = req.params;
+      
+      // Use the same logic as getMedicalRecordByPatientId
+      const medicalRecord = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(patientId);
+      
+      if (!medicalRecord) {
+        return res.status(404).json({
+          errors: [{
+            message: `No medical record found for patient ID ${patientId}`
+          }]
+        });
+      }
+
+      const fileName = `medical_record_patient_${patientId}.json`;
+
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Content-Disposition', `attachment; filename=${fileName}`);
+      return res.json(medicalRecord);
+    } catch (error) {
+      console.log('Download error:', error);
+      return next(error);
+    }
+  }
 }

@@ -62,7 +62,7 @@ export default class medicalRecordRepo implements IMedicalRecordRepo {
           new: true,
           runValidators: true
         }
-      ).populate('medicalConditions').populate('allergies');
+      ).populate('medicalConditions').populate('allergies').populate('notes');
 
       if (!updatedMedicalRecord) {
         return null;

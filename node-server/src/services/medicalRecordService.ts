@@ -52,7 +52,8 @@ export default class MedicalRecordService implements IMedicalRecordService {
         ),
         allergies: medicalRecordDTO.allergies?.map(id =>
           new Types.ObjectId(typeof id === 'string' ? id : id.toString())
-        )
+        ),
+        notes: medicalRecordDTO.notes
       };
 
       const updatedMedicalRecord = await this.medicalRecordRepo.update(id, updateData);

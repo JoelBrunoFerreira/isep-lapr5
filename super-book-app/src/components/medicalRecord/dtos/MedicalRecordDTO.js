@@ -3,7 +3,7 @@ export class MedicalRecordDTO {
         this.patientId = patientId;
         this.medicalConditions = medicalConditions || [];
         this.allergies = allergies || [];
-        this.notes = notes;
+        this.notes = notes || '';
     }
 }
 

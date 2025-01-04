@@ -93,4 +93,14 @@ export default (app: Router) => {
     }),
     (req, res, next) => ctrl.getMedicalRecordByPatientId(req, res, next)
   );
+
+  route.get(
+    '/download/patient/:id',
+    celebrate({
+      params: Joi.object({
+        id: Joi.string().required(),
+      }),
+    }),
+    (req, res, next) => ctrl.downloadMedicalRecord(req, res, next)
+  );
 }

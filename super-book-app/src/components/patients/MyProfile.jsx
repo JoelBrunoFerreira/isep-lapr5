@@ -72,13 +72,21 @@ function MyProfile() {
                     </p>
                 </div>
             </div>
-            <button
-                className="btn btn-warning mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#editProfileModal"
-            >
-                Edit profile
-            </button>
+            <div className="mt-3">
+                <button
+                    className="btn btn-warning me-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editProfileModal"
+                >
+                    Edit profile
+                </button>
+                <button
+                    className="btn btn-primary"
+                    onClick={() => window.open(`${apiBaseUrl}/patient/medical-record/${userData.id}`, '_blank')}
+                >
+                    Download Medical Record
+                </button>
+            </div>
 
             <EditMyProfile userData={userData} setUserData={setUserData} />
         </div>

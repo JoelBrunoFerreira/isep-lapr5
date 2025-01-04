@@ -1,5 +1,4 @@
 import dotenv from 'dotenv';
-import medicalConditionRoute from './src/api/routes/medicalConditionRoute';
 
 // Set the NODE_ENV to 'development' by default
 process.env.NODE_ENV = process.env.NODE_ENV || 'development';

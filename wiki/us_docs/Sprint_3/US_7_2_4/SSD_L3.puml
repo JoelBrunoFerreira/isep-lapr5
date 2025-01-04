@@ -8,7 +8,7 @@ participant "MedicalCondition" as MedicalCondition <<domain>>
 participant "MedicalConditionRepository" as Repository <<repository>>
 database "MongoDB" as Database <<database>>
 
-Admin ->> UI: Initiate creation of new surgery room Type
+Admin ->> UI: Initiate creation of new medical "MedicalCondition"
 activate UI
 
 UI -->> Admin: Request MedicalCondition Information

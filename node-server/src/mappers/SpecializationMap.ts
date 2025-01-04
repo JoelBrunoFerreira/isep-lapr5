@@ -2,18 +2,25 @@ import ISpecializationDTO from '../dto/ISpecializationDTO';
 import { ISpecializationPersistence } from '../dataschema/ISpecializationPersistence';
 import { Specialization } from '../domain/specialization';
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { Mapper } from '../core/infra/Mapper';
 
-export default class SpecializationMap {
-  public static toDTO(specialization: Specialization): ISpecializationDTO {
-    return {
+import { Document, Model } from 'mongoose';
+import { identity } from 'lodash';
+
+
+export default class SpecializationMap extends Mapper<Specialization> {
+  public static toDTO(specialization: Specialization): ISpecializationDTO & { _id: string } {
+    const result = {
       _id: specialization.id.toString(),
       specializationCode: specialization.specializationCode,
       designation: specialization.designation,
       description: specialization.description,
     };
+    return result;
   }
 
-  public static async toDomain(raw: any): Promise<Specialization> {
+  public static toDomain(raw: any | Model<ISpecializationPersistence & Document>): Specialization {
+ 
     const specializationOrError = Specialization.create(
       {
         specializationCode: raw.specializationCode,
@@ -22,8 +29,6 @@ export default class SpecializationMap {
       },
       raw._id ? new UniqueEntityID(raw._id.toString()) : undefined
     );
-
-    specializationOrError.isFailure ? console.log(specializationOrError.error) : '';
 
     return specializationOrError.isSuccess ? specializationOrError.getValue() : null;
   }

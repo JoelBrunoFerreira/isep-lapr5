@@ -28,6 +28,16 @@ export default (app: Router) => {
     (req, res, next) => ctrl.getSpecializationById(req, res, next),
   );
 
+route.get(
+    '/search/search',
+    celebrate({
+      query: Joi.object({
+        query: Joi.string().required()
+      })
+    }),
+    (req, res, next) => ctrl.searchSpecializations(req, res, next)
+  );
+
   route.post(
     '/',
     celebrate({
@@ -65,13 +75,4 @@ export default (app: Router) => {
     (req, res, next) => ctrl.deleteSpecialization(req, res, next),
   );
 
-    route.get(
-      '/code/:code',
-      celebrate({
-        params: Joi.object({
-          code: Joi.string().required()
-        })
-      }),
-      (req, res, next) => ctrl.getSpecializationByCode(req, res, next)
-    );
 }

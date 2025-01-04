@@ -76,6 +76,7 @@ export default class SpecializationController implements ISpecializationControll
       return next(error);
     }
   }
+
   public async getSpecializationByCode(req: Request, res: Response, next: NextFunction) {
     try {
       const { code } = req.params;
@@ -88,4 +89,20 @@ export default class SpecializationController implements ISpecializationControll
       return next(error);
     }
   }
+
+  public async searchSpecializations(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { query } = req.query;
+      const result = await this.specializationServiceInstance.searchSpecializations(query as string);
+      if (result.isFailure) {
+        return res.status(404).json(result.error);
+      }
+      return res.status(200).json(result.getValue());
+    } catch (error) {
+      return next(error);
+    }
+  }
+
+
+
 }

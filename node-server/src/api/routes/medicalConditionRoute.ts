@@ -56,8 +56,8 @@ export default (app: Router) => {
         id: Joi.string().required(),
       }),
       body: Joi.object({
-        medicalConditionCode: Joi.string().required(),
-        designation: Joi.string().required(),
+        medicalConditionCode: Joi.string().optional(),
+        designation: Joi.string().optional(),
         description: Joi.string().optional(),
         symptoms: Joi.string().optional(),
       }),

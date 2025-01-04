@@ -20,7 +20,7 @@
 
 ### Inputs & Outputs
 *  Input:
-    - Admin must input the following details for a new medical condition:
+    - Admin must input the following details for a new specialization:
     - Code: Must conform to the selected classification system (e.g., SNOMED CT, ICD-11).
     - Designation: A short name for the designation, e.g. Cardiology.
     - Description: A detailed explanation of what the specialization consists.
@@ -30,7 +30,7 @@
     - A saved specialization is visible in the system.
 
 ### Domain Concepts
-* Specialization: Represents a clinical diagnosis or health issue with attributes such as a code, designation, description, and symptoms.
+* Specialization: Represents a clinical diagnosis or health issue with attributes such as a code, designation, description.
 * Admin: A user role responsible for managing the system, he's resposible for specialization creation.
 
 ### Rules:

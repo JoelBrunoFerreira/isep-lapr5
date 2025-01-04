@@ -1,0 +1,20 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+
+Admin ->> UI: Initiate creation of new specialization Type
+activate UI
+
+UI -->> Admin: Request Specialization Information
+Admin ->> UI: Provide Specialization Information
+
+
+UI ->> Controller: POST (Specialization information: code, designation, description)
+activate Controller         
+        Controller -->> UI: specializationDto
+    deactivate Controller
+
+UI ->> Admin:Specialization creation successful
+deactivate UI
+@enduml

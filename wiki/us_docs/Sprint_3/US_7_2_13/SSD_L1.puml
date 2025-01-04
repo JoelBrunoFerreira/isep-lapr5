@@ -1,0 +1,14 @@
+@startuml 
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+
+
+Admin ->> UI: Initiate creation of new Specialization
+activate UI
+
+UI -->> Admin: Request Specialization Information
+Admin ->> UI: Provide Specialization Information
+
+UI ->> Admin:Specialization creation successful
+deactivate UI
+@enduml

@@ -3,24 +3,24 @@ import 'reflect-metadata';
 import * as sinon from 'sinon';
 import { Response, Request, NextFunction } from 'express';
 import { Container } from 'typedi';
-import { Result } from '../src/core/logic/Result';
-import IAllergyService from "../src/services/IServices/IAllergyService";
-import AllergyController from "../src/controllers/allergyController";
-import IAllergyDTO from '../src/dto/IAllergyDTO';
+import { Result } from '../../src/core/logic/Result';
+import IAllergyService from "../../src/services/IServices/IAllergyService";
+import AllergyController from "../../src/controllers/allergyController";
+import IAllergyDTO from '../../src/dto/IAllergyDTO';
 
 describe('allergy controller', function () {
   const sandbox = sinon.createSandbox();
 
   beforeEach(async function() {
     Container.reset();
-    let allergySchemaInstance = require("../src/persistence/schemas/allergySchema").default;
+    let allergySchemaInstance = require("../../src/persistence/schemas/allergySchema").default;
     Container.set("allergySchema", allergySchemaInstance);
 
-    let allergyRepoClass = require("../src/repos/allergyRepo").default;
+    let allergyRepoClass = require("../../src/repos/allergyRepo").default;
     let allergyRepoInstance = Container.get(allergyRepoClass);
     Container.set("AllergyRepo", allergyRepoInstance);
 
-    let allergyServiceClass = require("../src/services/allergyService").default;
+    let allergyServiceClass = require("../../src/services/allergyService").default;
     let allergyServiceInstance = Container.get(allergyServiceClass);
     Container.set("AllergyService", allergyServiceInstance);
   });

@@ -3,24 +3,24 @@ import 'reflect-metadata';
 import * as sinon from 'sinon';
 import { Response, Request, NextFunction } from 'express';
 import { Container } from 'typedi';
-import { Result } from '../src/core/logic/Result';
-import ISpecializationService from "../src/services/IServices/ISpecializationService";
-import SpecializationController from "../src/controllers/specializationController";
-import ISpecializationDTO from '../src/dto/ISpecializationDTO';
+import { Result } from '../../src/core/logic/Result';
+import ISpecializationService from "../../src/services/IServices/ISpecializationService";
+import SpecializationController from "../../src/controllers/specializationController";
+import ISpecializationDTO from '../../src/dto/ISpecializationDTO';
 
 describe('specialization controller', function () {
   const sandbox = sinon.createSandbox();
 
   beforeEach(async function() {
     Container.reset();
-    let specializationSchemaInstance = require("../src/persistence/schemas/specializationSchema").default;
+    let specializationSchemaInstance = require("../../src/persistence/schemas/specializationSchema").default;
     Container.set("specializationSchema", specializationSchemaInstance);
 
-    let specializationRepoClass = require("../src/repos/specializationRepo").default;
+    let specializationRepoClass = require("../../src/repos/specializationRepo").default;
     let specializationRepoInstance = Container.get(specializationRepoClass);
     Container.set("SpecializationRepo", specializationRepoInstance);
 
-    let specializationServiceClass = require("../src/services/specializationService").default;
+    let specializationServiceClass = require("../../src/services/specializationService").default;
     let specializationServiceInstance = Container.get(specializationServiceClass);
     Container.set("SpecializationService", specializationServiceInstance);
   });
@@ -77,7 +77,7 @@ describe('specialization controller', function () {
     // Assert
     sinon.assert.calledOnce(res.json);
     sinon.assert.calledWith(res.json, sinon.match({
-      _id: "1", specializationCode: "SP001", designation: "Cardiology", description: "Heart deseases" 
+      _id: "1", specializationCode: "SP001", designation: "Cardiology", description: "Heart deseases"
     }));
   });
 

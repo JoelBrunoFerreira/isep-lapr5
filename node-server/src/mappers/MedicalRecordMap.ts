@@ -8,7 +8,7 @@ import { IAllergyPersistence } from '../dataschema/IAllergyPersistence';
 
 export default class MedicalRecordMap {
   public static toDTO(medicalRecord: IMedicalRecordPersistence): IMedicalRecordDTO & { id: string } {
-    
+
     return {
       id: medicalRecord._id.toString(),
       patientId: medicalRecord.patientId,
@@ -60,19 +60,23 @@ export default class MedicalRecordMap {
       patientId: medicalRecordDTO.patientId,
       medicalConditions: medicalRecordDTO.medicalConditions
         ? medicalRecordDTO.medicalConditions.map(mc =>
-          typeof mc === 'string' ? new Types.ObjectId(mc) :
+            typeof mc === 'string' ? new Types.ObjectId(mc) :
             mc instanceof Types.ObjectId ? mc :
-              'id' in mc ? new Types.ObjectId(mc.id) : new Types.ObjectId()
-        )
+            'id' in mc && isValidId(mc.id) ? new Types.ObjectId(mc.id) : new Types.ObjectId()  // Added the isValidId check here
+          )
         : [],
-        allergies: medicalRecordDTO.allergies
+      allergies: medicalRecordDTO.allergies
         ? medicalRecordDTO.allergies.map(a =>
-          typeof a === 'string' ? new Types.ObjectId(a) :
+            typeof a === 'string' ? new Types.ObjectId(a) :
             a instanceof Types.ObjectId ? a :
-              'id' in a ? new Types.ObjectId(a.id) : new Types.ObjectId()
-        )
+            'id' in a && isValidId(a.id) ? new Types.ObjectId(a.id) : new Types.ObjectId()  // Added the isValidId check here
+          )
         : [],
-        notes: medicalRecordDTO.notes
+      notes: medicalRecordDTO.notes
     } as IMedicalRecordPersistence;
   }
 }
+function isValidId(id: unknown): id is string | Types.ObjectId {
+  return typeof id === 'string' || id instanceof Types.ObjectId;
+}
+

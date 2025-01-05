@@ -3,24 +3,24 @@ import 'reflect-metadata';
 import * as sinon from 'sinon';
 import { Response, Request, NextFunction } from 'express';
 import { Container } from 'typedi';
-import { Result } from '../src/core/logic/Result';
-import IAppointmentService from "../src/services/IServices/IAppointmentService";
-import AppointmentController from "../src/controllers/appointmentController";
-import IAppointmentDto from '../src/dto/IAppointmentDto';
+import { Result } from '../../src/core/logic/Result';
+import IAppointmentService from "../../src/services/IServices/IAppointmentService";
+import AppointmentController from "../../src/controllers/appointmentController";
+import IAppointmentDto from '../../src/dto/IAppointmentDto';
 
 describe('appointment controller', function () {
   const sandbox = sinon.createSandbox();
 
   beforeEach(async function () {
     Container.reset();
-    let appointmentSchemaInstance = require("../src/persistence/schemas/appointmentSchema").default;
+    let appointmentSchemaInstance = require("../../src/persistence/schemas/appointmentSchema").default;
     Container.set("appointmentSchema", appointmentSchemaInstance);
 
-    let appointmentRepoClass = require("../src/repos/appointmentRepo").default;
+    let appointmentRepoClass = require("../../src/repos/appointmentRepo").default;
     let appointmentRepoInstance = Container.get(appointmentRepoClass);
     Container.set("AppointmentRepo", appointmentRepoInstance);
 
-    let appointmentServiceClass = require("../src/services/appointmentService").default;
+    let appointmentServiceClass = require("../../src/services/appointmentService").default;
     let appointmentServiceInstance = Container.get(appointmentServiceClass);
     Container.set("AppointmentService", appointmentServiceInstance);
   });

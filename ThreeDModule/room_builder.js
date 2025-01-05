@@ -107,7 +107,7 @@ export class RoomBuilder {
                 { path: './models/gltf/patient/scene.gltf', scale: 0.005, position: { x: 0, y: 0.30, z: -0.45 }, rotation: 0, name: 'Patient' },
                 { path: './models/gltf/doctor/scene.gltf', scale: 0.004, position: { x: 0.2, y: 0, z: -0.35 }, rotation: Math.PI + Math.PI / 4, name: 'Doctor' }
             ] : []),
-            { path: './models/gltf/medical_table/scene.gltf', scale: 0.010, position: { x: 0, y: 0, z: -0.90 }, rotation: Math.PI, name: 'Medical Table' },
+            { path: './models/gltf/medical_table/scene.gltf', scale: 0.010, position: { x: 0, y: 0, z: -0.90 }, rotation: Math.PI, name: 'Medical Table', isMedicalTable: true},
             { path: './models/gltf/heart_monitor/scene.gltf', scale: 0.009, position: { x: -0.5, y: 0.169, z: -0.55 }, rotation: Math.PI + Math.PI / 4, name: 'Heart Monitor' },
             { path: './models/gltf/scrubbing_sink/scene.gltf', scale: 0.3, position: { x: -1, y: 0, z: 0.5 }, rotation: Math.PI / 2, name: 'Scrubbing Sink' },
             { path: './models/gltf/trolley/scene.gltf', scale: 0.4, position: { x: 0.55, y: 0, z: -0.2 }, rotation: Math.PI / 3, name: 'Trolley' }
@@ -123,12 +123,10 @@ export class RoomBuilder {
                         object.scale.set(model.scale, model.scale, model.scale);
                         object.position.set(model.position.x, model.position.y, model.position.z);
                         object.rotateY(model.rotation);
-
-                        // Store the medical table reference and make it pickable
-                        if (model.name === 'Medical Table') {
-                            this.table = object.uuid;
-                            //console.log(this);
-                            //console.log("UUID:", object.uuid);
+                        
+                        if (model.isMedicalTable) {
+                            object.userData.isMedicalTable = true;
+                            console.log('Medical table loaded with UUID:', object.uuid);
                         }
                         room.add(object);
                         resolve(); // Resolve when the model is added to the room

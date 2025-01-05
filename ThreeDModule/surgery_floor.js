@@ -153,6 +153,19 @@ export default class SurgeryFloor {
             this.selectedObject = null; // Keep track of the currently selected object
             this.animationMixer = null; // Optional: To manage animations if needed
 
+            this.selectedTable = null;
+            this.tableInfoOverlay = document.getElementById('table-info-overlay');
+            if (!this.tableInfoOverlay) {
+                console.error('Table info overlay element not found!');
+            }
+            
+            const closeButton = document.getElementById('close-info');
+            if (closeButton) {
+                closeButton.addEventListener('click', () => {
+                    this.tableInfoOverlay.style.display = 'none';
+                });
+            }
+
         } catch (error) {
             alert(error.message);
         }
@@ -170,8 +183,40 @@ export default class SurgeryFloor {
         // Find intersected objects
         const intersects = this.raycaster.intersectObjects(this.scene3D.children, true);
 
+        if (intersects.length === 0 || intersects.length !== 7) {
+            if (this.tableInfoOverlay) {
+                this.tableInfoOverlay.style.display = 'none';
+            }
+            
+            this.selectedTable = null;
+            
+            const helpPanel = document.getElementById('help-panel');
+            if (this.helpCheckBox && this.helpCheckBox.checked) {
+                helpPanel.style.visibility = 'visible';
+            }
+            
+            return;
+        }
+
         if (intersects.length > 0 && intersects.length == 7) {
             const pickedObject = intersects[0].object;
+
+            let tableObject = pickedObject;
+            while (tableObject.parent && !tableObject.userData.isMedicalTable) {
+                tableObject = tableObject.parent;
+            }
+
+            if (tableObject.userData.isMedicalTable) {
+                this.selectedTable = tableObject;
+                const helpPanel = document.getElementById('help-panel');
+                helpPanel.style.visibility = 'hidden';
+            } else {
+                this.selectedTable = null;
+                if (this.helpCheckBox && this.helpCheckBox.checked) {
+                    const helpPanel = document.getElementById('help-panel');
+                    helpPanel.style.visibility = 'visible';
+                }
+            }
 
             // Deselect the previously selected object, if any
             if (this.selectedObject && this.selectedObject !== pickedObject) {
@@ -320,6 +365,13 @@ export default class SurgeryFloor {
             if (event.code == this.player.keyCodes.statistics && state) { // Display / hide statistics
                 this.setStatisticsVisibility(!this.statisticsCheckBox.checked);
             }
+
+            if (event.code === 'KeyI' && state) {
+                if (this.selectedTable) {
+                    this.toggleTableInfo();
+                    event.preventDefault();
+                }
+            }
         }
     }
 
@@ -375,6 +427,23 @@ export default class SurgeryFloor {
             }
         } catch (error) {
             alert(error.message);
+        }
+    }
+
+    toggleTableInfo() {
+        if (this.selectedTable && this.tableInfoOverlay) {
+            const currentDisplay = this.tableInfoOverlay.style.display;
+            this.tableInfoOverlay.style.display = currentDisplay === 'none' || currentDisplay === '' ? 'block' : 'none';
+            
+            const helpPanel = document.getElementById('help-panel');
+            if (helpPanel) {
+                helpPanel.style.visibility = 'hidden';
+            }
+        } else {
+            if (this.helpCheckBox && this.helpCheckBox.checked) {
+                const helpPanel = document.getElementById('help-panel');
+                helpPanel.style.visibility = 'visible';
+            }
         }
     }
 }

@@ -30,7 +30,7 @@ export class Specialization extends AggregateRoot<SpecializationProps> {
     this.props.designation = value;
   }
 
-  private constructor(props: SpecializationProps, id?: UniqueEntityID) {
+  public constructor(props: SpecializationProps, id?: UniqueEntityID) {
     super(props, id);
   }
 

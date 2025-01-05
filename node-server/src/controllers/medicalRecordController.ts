@@ -1,10 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
 import { Inject, Service } from 'typedi';
 import config from "../../config";
+import archiver from 'archiver';
+import archiverZipEncrypted from 'archiver-zip-encrypted';
 
 import IMedicalRecordService from '../services/IServices/IMedicalRecordService';
 import IMedicalRecordDTO from '../dto/IMedicalRecordDTO';
 import IMedicalRecordController from './IControllers/IMedicalRecordController';
+
+archiver.registerFormat('zip-encrypted', archiverZipEncrypted);
 
 @Service()
 export default class MedicalRecordController implements IMedicalRecordController {
@@ -143,6 +147,43 @@ export default class MedicalRecordController implements IMedicalRecordController
       return res.json(medicalRecord);
     } catch (error) {
       console.log('Download error:', error);
+      return next(error);
+    }
+  }
+
+  public async downloadMedicalRecordAsZip(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { id: patientId } = req.params;
+
+      const result = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(patientId);
+      
+      if (result.isFailure) {
+        return res.status(404).json(result.error);
+      }
+
+      const medicalRecord = result.getValue();
+      const fileName = `medical_record_${patientId}.zip`;
+
+      // Create the archive with encryption
+      const archive = archiver.create('zip-encrypted', {
+        zlib: { level: 9 },
+        encryptionMethod: 'aes256',
+        password: medicalRecord.patientId 
+      });
+
+      archive.on('ready', () => {
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+        res.setHeader('Content-Transfer-Encoding', 'binary');
+      });
+
+      archive.pipe(res);
+
+      archive.append(JSON.stringify(medicalRecord, null, 2), { name: 'medical_record.json' });
+
+      await archive.finalize();
+
+    } catch (error) {
       return next(error);
     }
   }

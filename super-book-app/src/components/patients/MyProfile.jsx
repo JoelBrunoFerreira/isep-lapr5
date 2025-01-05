@@ -34,22 +34,21 @@ function MyProfile() {
 
     const handleDownloadMedicalRecord = async () => {
         try {
-            const { blob, fileName } = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber);
+            const { blob, fileName } = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber, {
+                responseType: 'blob'
+            });
             
-            // Handle the download in the browser
-            const url = window.URL.createObjectURL(blob);
+            // Create a download link
+            const url = window.URL.createObjectURL(new Blob([blob]));
             const link = document.createElement('a');
             link.href = url;
-            link.download = fileName;
+            link.setAttribute('download', `medical_record_${userData.medicalRecordNumber}.zip`); // Force .zip extension
             document.body.appendChild(link);
             link.click();
-            
-            // Cleanup
+            link.remove();
             window.URL.revokeObjectURL(url);
-            document.body.removeChild(link);
         } catch (error) {
-            console.error('Error downloading medical record:', error);
-            alert('Failed to download medical record. Please try again later.');
+            console.error('Download failed:', error);
         }
     };
 

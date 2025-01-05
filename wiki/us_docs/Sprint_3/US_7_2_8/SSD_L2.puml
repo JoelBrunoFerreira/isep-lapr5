@@ -1,0 +1,21 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+
+
+Doctor ->> UI: Initiate creation of surgery appointment
+activate UI
+
+UI -->> Doctor: Request patient and surgery details
+Doctor ->> UI: Provide patient, date, and surgery details
+
+UI ->> Controller: POST (Surgery Appointment details: patient, date, time)
+activate Controller
+
+        Controller -->> UI: Surgery Appointment created successfully
+    deactivate Controller
+
+UI ->> Doctor: Surgery appointment creation successful
+deactivate UI
+@enduml

@@ -54,7 +54,7 @@ As an Admin, I want to search for existing allergies in the Hospital Roster.
 1. **Validation**:
    - Ensure the search query is sanitized to prevent injection attacks.
    - Support case-insensitive and partial matching for user convenience.
-2. **Error Handling**:
+1. **Validation**:
    - Display user-friendly messages for scenarios like "No results found" or system errors.
 3. **Testing**:
    - Unit tests for search query validation (frontend and backend).

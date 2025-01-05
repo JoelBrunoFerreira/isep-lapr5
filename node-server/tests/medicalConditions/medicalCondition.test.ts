@@ -2,7 +2,7 @@ import { MedicalCondition } from '../../src/domain/medicalCondition';
 import { Result } from '../../src/core/logic/Result';
 import sinon from 'sinon';
 
-describe('MedicalCondition', function () {
+describe('Medical Condition', function () {
   afterEach(() => {
     sinon.restore(); // Restore original methods after each test
   });

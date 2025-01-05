@@ -3,6 +3,7 @@ import {UniqueEntityID} from "../core/domain/UniqueEntityID";
 import {Result} from "../core/logic/Result";
 import {Guard} from "../core/logic/Guard";
 import IAppointmentDto from "../dto/IAppointmentDto";
+import { AppointmentStatus } from "./appointmentStatus"
 
 interface AppointmentProps {
   appointmentCode: string;

@@ -1,5 +1,7 @@
+import '../rgpd/Rgpd.css';
 import { useState } from 'react';
 import Login from './Login';
+import PrivacyPolicy from "../rgpd/PrivacyPolicy.jsx";
 
 function Register(props) {
     const { show, onClose } = props;
@@ -9,17 +11,26 @@ function Register(props) {
     const [phone, setPhone] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [acceptTerms, setAcceptTerms] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
     const [showLoginModal, setShowLoginModal] = useState(false);
+    const [showRGPDModal, setShowRGPDModal] = useState(false);
+
+    const [terms, setTerms] = useState({
+        platform: false,
+        healthcare: false,
+        management: false,
+        contact: false,
+    });
+
+    const allTermsAccepted = Object.values(terms).every(Boolean);
 
     const handleRegister = async () => {
         setError(null);
         setSuccess(null);
 
-        if (!acceptTerms) {
-            setError("You must accept the terms and conditions to register.");
+        if (!allTermsAccepted) {
+            setError("You must accept all terms and conditions to register.");
             return;
         }
 
@@ -41,7 +52,7 @@ function Register(props) {
                 setPhone('');
                 setEmail('');
                 setPassword('');
-                setAcceptTerms(false);
+                setTerms({ platform: false, healthcare: false, management: false, contact: false });
 
                 setShowLoginModal(true);
             } else {
@@ -52,6 +63,13 @@ function Register(props) {
             console.error("Network error", error);
             setError("Network error or server issue.");
         }
+    };
+
+    const handleTermsChange = (term) => {
+        setTerms((prev) => ({
+            ...prev,
+            [term]: !prev[term],
+        }));
     };
 
     return (
@@ -71,7 +89,6 @@ function Register(props) {
                                     ></button>
                                 </div>
                                 <div className="modal-body">
-                                    {/* Display error or success messages */}
                                     {error && <div className="alert alert-danger">{error}</div>}
                                     {success && <div className="alert alert-success">{success}</div>}
 
@@ -84,7 +101,7 @@ function Register(props) {
                                                 id="name"
                                                 placeholder="Enter your name"
                                                 value={name}
-                                                onChange={(e) => setName(e.target.value)}
+                                                onChange={(e) => setName (e.target.value)}
                                                 required
                                             />
                                         </div>
@@ -96,7 +113,7 @@ function Register(props) {
                                                 id="phone"
                                                 placeholder="Enter your phone number"
                                                 value={phone}
-                                                onChange={(e) => setPhone(e.target.value)}
+                                                onChange={(e) => setPhone (e.target.value)}
                                                 required
                                             />
                                         </div>
@@ -108,7 +125,7 @@ function Register(props) {
                                                 id="email"
                                                 placeholder="Enter your email"
                                                 value={email}
-                                                onChange={(e) => setEmail(e.target.value)}
+                                                onChange={(e) => setEmail (e.target.value)}
                                                 required
                                             />
                                         </div>
@@ -120,21 +137,81 @@ function Register(props) {
                                                 id="password"
                                                 placeholder="Enter your password"
                                                 value={password}
-                                                onChange={(e) => setPassword(e.target.value)}
+                                                onChange={(e) => setPassword (e.target.value)}
                                                 required
                                             />
                                         </div>
-                                        <div className="form-check mb-3">
-                                            <input
-                                                type="checkbox"
-                                                className="form-check-input"
-                                                id="acceptTerms"
-                                                checked={acceptTerms}
-                                                onChange={(e) => setAcceptTerms(e.target.checked)}
-                                            />
-                                            <label className="form-check-label" htmlFor="acceptTerms">
-                                                I accept the terms and conditions
-                                            </label>
+                                        {/* Checkbox */}
+                                        <div style={{maxHeight: '130px', overflowY: 'scroll'}}>
+                                            <div className="form-check mb-3">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    id="platform"
+                                                    checked={terms.platform}
+                                                    onChange={() => handleTermsChange ('platform')}
+                                                />
+                                                <label className="form-check-label" htmlFor="platform">
+                                                    <strong>Registo na Plataforma</strong>
+                                                </label>
+                                                    <p>No caso dos registos de utilizador, para proporcionar acesso e
+                                                        utilização
+                                                        da plataforma digital
+                                                        SuperBook.</p>
+                                            </div>
+                                            <div className="form-check mb-3">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    id="healthcare"
+                                                    checked={terms.healthcare}
+                                                    onChange={() => handleTermsChange ('healthcare')}
+                                                />
+                                                <label className="form-check-label" htmlFor="healthcare">
+                                                    <strong>Prestação de Cuidados de Saúde</strong>
+                                                </label>
+                                                    <p>De forma a podermos prestar os nossos serviços, utilizamos os
+                                                        dados
+                                                        pessoais para efeitos de medicina
+                                                        preventiva,
+                                                        marcação de consultas, marcação de exames, acesso ao historial
+                                                        médico,
+                                                        diagnóstico e marcação de
+                                                        cirurgias.</p>
+                                            </div>
+                                            <div className="form-check mb-3">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    id="management"
+                                                    checked={terms.management}
+                                                    onChange={() => handleTermsChange ('management')}
+                                                />
+                                                <label className="form-check-label" htmlFor="management">
+                                                    <strong>Gestão de Sistemas e Serviços Hospitalares</strong>
+                                                </label>
+                                                    <p>Processamento de dados para operações administrativas, como
+                                                        acesso à
+                                                        ficha do paciente e recuperação de
+                                                        palavra-passe do utilizador.</p>
+                                            </div>
+                                            <div className="form-check mb-3">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    id="contact"
+                                                    checked={terms.contact}
+                                                    onChange={() => handleTermsChange ('contact')}
+                                                />
+                                                <label className="form-check-label" htmlFor="contact">
+                                                    <strong>Contacto</strong>
+                                                </label>
+                                                    <p>De forma a o podermos contactar, por e-mail ou por telefone, para
+                                                        fins
+                                                        relacionados com a prestação do serviço de saúde. Não existem
+                                                        quaisquer contactos com a finalidade de marketing por parte da
+                                                        SuperBook.</p>
+                                            </div>
                                         </div>
                                     </form>
                                 </div>
@@ -142,7 +219,12 @@ function Register(props) {
                                     <button type="button" className="btn btn-secondary" onClick={onClose}>
                                         Close
                                     </button>
-                                    <button type="button" className="btn btn-success" onClick={handleRegister}>
+                                    <button
+                                        type="button"
+                                        className="btn btn-success"
+                                        onClick={handleRegister}
+                                        disabled={!allTermsAccepted}
+                                    >
                                         Register
                                     </button>
                                 </div>
@@ -152,12 +234,33 @@ function Register(props) {
                 </div>
             )}
 
-            {/* Login Modal */}
             {showLoginModal && (
                 <Login
                     show={showLoginModal}
-                    onClose={() => setShowLoginModal(false)}
+                    onClose={() => setShowLoginModal (false)}
                 />
+            )}
+
+            {showRGPDModal && (
+                <div>
+                    <div className="modal-backdrop fade show"></div>
+                    <div className="modal d-block" tabIndex="-1" style={{display: 'block'}}>
+                        <div className="modal-dialog modal-lg modal-dialog-centered">
+                            <div className="modal-content">
+                                <div className="modal-header">
+                                <button
+                                        type="button"
+                                        className="btn-close"
+                                        onClick={() => setShowRGPDModal(false)}
+                                    ></button>
+                                </div>
+                                <div className="modal-body">
+                                    <PrivacyPolicy />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             )}
         </>
     );

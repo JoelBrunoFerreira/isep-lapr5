@@ -1,0 +1,30 @@
+@startuml SSD_L3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin
+
+Admin -> AddAllergy: Fill form data (allergyCode, designation, description)
+AddAllergy -> AllergyMapper: AllergyMapper.toDTO(formData)
+AllergyMapper --> AddAllergy: AllergyDTO
+AddAllergy -> fetch: POST /allergies (AllergyDTO)
+fetch -> AllergyController: createAllergy(AllergyDTO)
+AllergyController -> AllergyService: createAllergy(AllergyDTO)
+AllergyService -> AllergyMap: AllergyMap.toDomain(AllergyDTO)
+AllergyMap --> AllergyService: Allergy domain object
+AllergyService -> AllergyRepo: saveAllergy(Allergy)
+AllergyRepo -> AllergySchema: Create document
+
+database MongoDB as MongoDB
+
+AllergySchema -> MongoDB: Insert data
+MongoDB --> AllergySchema: Confirmation
+AllergySchema --> AllergyRepo: Allergy document
+AllergyRepo --> AllergyService: Persisted Allergy
+AllergyService --> AllergyController: Success
+AllergyController --> fetch: Response (Success/Error)
+fetch --> AddAllergy: Response (Success/Error)
+AddAllergy --> Admin: Show result (Success/Error)
+@enduml

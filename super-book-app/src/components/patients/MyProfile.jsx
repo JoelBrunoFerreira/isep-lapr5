@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import EditMyProfile from "./EditMyProfile.jsx";
+import MedicalRecordService from '../medicalRecord/services/MedicalRecordService';
 
 function MyProfile() {
     const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+    const medicalRecordService = new MedicalRecordService(apiBaseUrl);
 
     const { userName } = useAuth();
     const [userData, setUserData] = useState(null);
@@ -29,6 +31,27 @@ function MyProfile() {
 
         fetchData();
     }, [apiBaseUrl, userName]);
+
+    const handleDownloadMedicalRecord = async () => {
+        try {
+            const { blob, fileName } = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber);
+            
+            // Handle the download in the browser
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            
+            // Cleanup
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(link);
+        } catch (error) {
+            console.error('Error downloading medical record:', error);
+            alert('Failed to download medical record. Please try again later.');
+        }
+    };
 
     if (loading) {
         return <div className="text-center mt-5">Loading...</div>;
@@ -72,13 +95,21 @@ function MyProfile() {
                     </p>
                 </div>
             </div>
-            <button
-                className="btn btn-warning mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#editProfileModal"
-            >
-                Edit profile
-            </button>
+            <div className="mt-3">
+                <button
+                    className="btn btn-warning me-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editProfileModal"
+                >
+                    Edit profile
+                </button>
+                <button
+                    className="btn btn-primary"
+                    onClick={handleDownloadMedicalRecord}
+                >
+                    Download Medical Record
+                </button>
+            </div>
 
             <EditMyProfile userData={userData} setUserData={setUserData} />
         </div>

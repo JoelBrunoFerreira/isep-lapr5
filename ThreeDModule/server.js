@@ -7,7 +7,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// Add these lines to serve static files
+// Serve static files from the current directory
 app.use(express.static(path.join(__dirname)));
 
 // Redirect root to surgery_floor.html
@@ -15,10 +15,10 @@ app.get('/', (req, res) => {
     res.redirect('/surgery_floor.html');
 });
 
-// SSE clients
+// SSE clients list
 let clients = [];
 
-// SSE endpoint to establish connection and manage updates
+// SSE endpoint to establish connection and send updates
 app.get('/events', (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
@@ -27,16 +27,19 @@ app.get('/events', (req, res) => {
     // Send initial connection message
     res.write(`data: ${JSON.stringify({ type: 'connected', message: 'Connected to SSE' })}\n\n`);
 
-    // Add client to the list
+    // Add the client to the list
     clients.push(res);
 
-    // Handle client disconnects
+    console.log('New SSE client connected.');
+
+    // Remove the client on disconnect
     req.on('close', () => {
         clients = clients.filter(client => client !== res);
+        console.log('SSE client disconnected.');
     });
 });
 
-// Notify clients function
+// Function to notify clients
 const notifyClients = (update) => {
     clients.forEach(client => {
         client.write(`data: ${JSON.stringify(update)}\n\n`);
@@ -68,6 +71,7 @@ app.post('/api/v1/rooms/schedule', (req, res) => {
         // Notify connected clients with an update
         notifyClients({ type: 'update', message: 'Map updated successfully', map: existingData.map });
 
+        // Respond to the POST request
         res.status(200).json({ 
             message: 'Map updated successfully',
             data: existingData
@@ -78,26 +82,7 @@ app.post('/api/v1/rooms/schedule', (req, res) => {
     }
 });
 
-/*/ GET LOCALHOST test on postman 
-app.get('/api/v1/server-page-url', async (req, res) => {
-    const protocol = req.protocol; // 'http' or 'https'
-    const host = req.get('host');  // e.g., 'localhost:3000'
-    const pageUrl = `${protocol}://${host}/surgery_floor.html`;
-
-    // Automatically open the URL in the default browser using dynamic import
-    try {
-        const open = await import('open');
-        await open.default(pageUrl);
-        res.status(200).json({ 
-            message: 'Server webpage URL opened in browser', 
-            url: pageUrl 
-        });
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to open the page automatically' });
-    }
-});*/
-
-// Start server
+// Start the server
 const IP_ADDRESS = process.env.IP_ADDRESS || 'localhost';
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, IP_ADDRESS, () => {

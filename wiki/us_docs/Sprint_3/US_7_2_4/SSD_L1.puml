@@ -3,7 +3,7 @@ actor Admin
 participant "Healthcare Application" as UI <<presentation>>
 
 
-Admin ->> UI: Initiate creation of new surgery room Type
+Admin ->> UI: Initiate creation of new medical condition
 activate UI
 
 UI -->> Admin: Request MedicalCondition Information

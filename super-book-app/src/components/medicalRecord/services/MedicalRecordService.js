@@ -70,6 +70,34 @@ class MedicalRecordService {
             throw new Error(`Error fetching allergies: ${error.message}`);
         }
     }
+
+    async downloadMedicalRecord(medicalRecordNumber) {
+        try {
+            const nodeApiUrl = import.meta.env.VITE_API_NODE_URL;
+            const response = await fetch(`${nodeApiUrl}/medicalRecord/download/patient/${medicalRecordNumber}`, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                console.error('Response status:', response.status);
+                throw new Error('Failed to download medical record');
+            }
+
+            const contentDisposition = response.headers.get('Content-Disposition');
+            const fileName = contentDisposition 
+                ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+                : `medical_record_${medicalRecordNumber}.json`;
+
+            const blob = await response.blob();
+            return { blob, fileName };
+        } catch (error) {
+            console.error('Download error details:', error);
+            throw new Error(`Error downloading medical record: ${error.message}`);
+        }
+    }
 }
 
 export default MedicalRecordService;

@@ -33,6 +33,8 @@ class MedicalRecordViewModel {
             return [];
         }
     }
+
+    
 }
 
 export default MedicalRecordViewModel;

@@ -70,26 +70,6 @@ public class SurgeryRoomController : ControllerBase
         return NoContent();
     }
 
-    /*/ GET: Redirect to external website 3D Module
-    // --------------------------------------------------------------------
-    [HttpGet("3DFloor")]
-    public async Task<IActionResult> RedirectToExternalWebsiteAsync()
-    {
-        var roomCount = await _surgeryRoomService.GetRoomCount();
-        var activeRooms = await _surgeryRoomService.ActiveRoomCount();
-
-        var protocol = "http";
-        var host = "localhost";
-        var port = "3000";
-
-        bool result = await _threeDService.SendRoomDataToServerAsync(roomCount, activeRooms, protocol, host, port);
-        if (!result)
-        {
-            return StatusCode(500, "Error while sending room data.");
-        }
-        string externalUrl = $"{protocol}://{host}:{port}/api/v1/server-page-url"; // Replace with your target URL
-        return Redirect(externalUrl);
-    }*/
     [HttpGet("roomStats")]
     public async Task<IActionResult> GetRoomStatsAsync()
     {

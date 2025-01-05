@@ -52,7 +52,8 @@ export default class MedicalRecordService implements IMedicalRecordService {
         ),
         allergies: medicalRecordDTO.allergies?.map(id =>
           new Types.ObjectId(typeof id === 'string' ? id : id.toString())
-        )
+        ),
+        notes: medicalRecordDTO.notes
       };
 
       const updatedMedicalRecord = await this.medicalRecordRepo.update(id, updateData);
@@ -108,4 +109,18 @@ export default class MedicalRecordService implements IMedicalRecordService {
       return Result.fail('Failed to get medical record');
     }
   }
+
+  public async downloadMedicalRecord(id: string): Promise<Result<IMedicalRecordDTO>> {
+    try {
+      const medicalRecord = await this.medicalRecordRepo.getById(id);
+      if (!medicalRecord) {
+        return Result.fail('Medical Record not found');
+      }
+      return Result.ok(MedicalRecordMap.toDTO(medicalRecord));
+    } catch (error) {
+      console.error('Error downloading medical record:', error);
+      return Result.fail('Failed to download medical record');
+    }
+  }
+
 }

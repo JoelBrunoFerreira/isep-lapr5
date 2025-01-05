@@ -6,6 +6,7 @@ import Logout from "../auth/Logout.jsx";
 import Footer from "../layout/Footer.jsx";
 import DeleteMyAccount from "../patients/DeleteMyAccount.jsx";
 import MyProfile from "../patients/MyProfile.jsx";
+import PrivacyPolicy from "../rgpd/PrivacyPolicy.jsx";
 
 function PatientPage() {
     const [selectedOption, setSelectedOption] = useState('');
@@ -22,6 +23,8 @@ function PatientPage() {
                 return <MyProfile />;
             case 'Delete my account':
                 return <DeleteMyAccount />;
+            case 'Privacy policy':
+                return <PrivacyPolicy />;
             case 'Check my appointments':
                 return 'Not implemented yet';
             case 'Schedule an appointment':
@@ -108,6 +111,16 @@ function PatientPage() {
                             >
                                 <a href="#" className="nav-link text-white">
                                     Delete my account <i className="bi bi-trash delete-account"></i>
+                                </a>
+                            </li>
+
+                            {/* Privacy Policy */}
+                            <li
+                                className="nav-item py-2"
+                                onClick={() => handleOptionClick("Privacy policy")}
+                            >
+                                <a href="#" className="nav-link text-white">
+                                    Privacy Policy <i className="bi bi-file-earmark-medical privacy-policy"></i>
                                 </a>
                             </li>
                         </ul>

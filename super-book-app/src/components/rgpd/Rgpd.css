@@ -1,0 +1,5 @@
+.terms-and-conditions:hover {
+    text-decoration: underline;
+    cursor: pointer;
+    color: #0275d8;
+}

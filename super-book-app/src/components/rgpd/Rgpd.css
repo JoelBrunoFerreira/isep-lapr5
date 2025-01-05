@@ -1,5 +1,12 @@
+.terms-and-conditions {
+    font-size: 14px;
+}
 .terms-and-conditions:hover {
     text-decoration: underline;
     cursor: pointer;
     color: #0275d8;
+}
+
+.terms-text {
+    font-size: 12px;
 }

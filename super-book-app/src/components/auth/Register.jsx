@@ -141,6 +141,16 @@ function Register(props) {
                                                 required
                                             />
                                         </div>
+                                        {/* Privacy Policy Modal */}
+                                        <div
+                                            className="terms-and-conditions"
+                                            onClick={() => setShowRGPDModal (true)}
+                                        >
+                                            Please read our <strong>Privacy Policy</strong> and accept the terms and
+                                            conditions
+                                            in order to be able to register in our application.
+                                        </div>
+                                        <hr/>
                                         {/* Checkbox */}
                                         <div style={{maxHeight: '130px', overflowY: 'scroll'}}>
                                             <div className="form-check mb-3">
@@ -154,10 +164,11 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="platform">
                                                     <strong>Registo na Plataforma</strong>
                                                 </label>
-                                                    <p>No caso dos registos de utilizador, para proporcionar acesso e
-                                                        utilização
-                                                        da plataforma digital
-                                                        SuperBook.</p>
+                                                <p className="terms-text">No caso dos registos de utilizador, para
+                                                    proporcionar acesso e
+                                                    utilização
+                                                    da plataforma digital
+                                                    SuperBook.</p>
                                             </div>
                                             <div className="form-check mb-3">
                                                 <input
@@ -170,14 +181,15 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="healthcare">
                                                     <strong>Prestação de Cuidados de Saúde</strong>
                                                 </label>
-                                                    <p>De forma a podermos prestar os nossos serviços, utilizamos os
-                                                        dados
-                                                        pessoais para efeitos de medicina
-                                                        preventiva,
-                                                        marcação de consultas, marcação de exames, acesso ao historial
-                                                        médico,
-                                                        diagnóstico e marcação de
-                                                        cirurgias.</p>
+                                                <p className="terms-text">De forma a podermos prestar os nossos
+                                                    serviços, utilizamos os
+                                                    dados
+                                                    pessoais para efeitos de medicina
+                                                    preventiva,
+                                                    marcação de consultas, marcação de exames, acesso ao historial
+                                                    médico,
+                                                    diagnóstico e marcação de
+                                                    cirurgias.</p>
                                             </div>
                                             <div className="form-check mb-3">
                                                 <input
@@ -190,10 +202,11 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="management">
                                                     <strong>Gestão de Sistemas e Serviços Hospitalares</strong>
                                                 </label>
-                                                    <p>Processamento de dados para operações administrativas, como
-                                                        acesso à
-                                                        ficha do paciente e recuperação de
-                                                        palavra-passe do utilizador.</p>
+                                                <p className="terms-text">Processamento de dados para operações
+                                                    administrativas, como
+                                                    acesso à
+                                                    ficha do paciente e recuperação de
+                                                    palavra-passe do utilizador.</p>
                                             </div>
                                             <div className="form-check mb-3">
                                                 <input
@@ -206,11 +219,12 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="contact">
                                                     <strong>Contacto</strong>
                                                 </label>
-                                                    <p>De forma a o podermos contactar, por e-mail ou por telefone, para
-                                                        fins
-                                                        relacionados com a prestação do serviço de saúde. Não existem
-                                                        quaisquer contactos com a finalidade de marketing por parte da
-                                                        SuperBook.</p>
+                                                <p className="terms-text">De forma a o podermos contactar, por e-mail ou
+                                                    por telefone, para
+                                                    fins
+                                                    relacionados com a prestação do serviço de saúde. Não existem
+                                                    quaisquer contactos com a finalidade de marketing por parte da
+                                                    SuperBook.</p>
                                             </div>
                                         </div>
                                     </form>

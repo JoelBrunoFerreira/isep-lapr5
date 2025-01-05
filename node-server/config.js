@@ -61,6 +61,10 @@ export default {
       name: "AllergyController",
       path: "../controllers/allergyController",
     },
+    appointment: {
+      name: "AppointmentController",
+      path: "../controllers/appointmentController",
+    },
   },
 
   repos: {
@@ -76,6 +80,10 @@ export default {
       name: "AllergyRepo",
       path: "../repos/allergyRepo",
     },
+    appointment: {
+      name: "AppointmentRepo",
+      path: "../repos/appointmentRepo",
+    },
   },
 
   services: {
@@ -86,6 +94,10 @@ export default {
     allergy: {
       name: "AllergyService",
       path: "../services/allergyService",
+    },
+    appointment: {
+      name: "AppointmentService",
+      path: "../services/appointmentService",
     },
   },
 };

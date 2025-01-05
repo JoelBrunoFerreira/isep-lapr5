@@ -25,6 +25,11 @@ export default async ({ expressApp }) => {
     schema: '../persistence/schemas/allergySchema',
   };
 
+  const appointmentSchema = {
+    name: 'appointmentSchema',
+    schema: '../persistence/schemas/appointmentSchema',
+  };
+
   // Controllers
   const roleController = {
     name: config.controllers.role.name,
@@ -34,6 +39,11 @@ export default async ({ expressApp }) => {
   const allergyController = {
     name: config.controllers.allergy.name,
     path: config.controllers.allergy.path,
+  };
+
+  const appointmentController = {
+    name: config.controllers.appointment.name,
+    path: config.controllers.appointment.path,
   };
 
   // Repositories
@@ -52,6 +62,11 @@ export default async ({ expressApp }) => {
     path: config.repos.allergy.path,
   };
 
+  const appointmentRepo = {
+    name: config.repos.appointment.name,
+    path: config.repos.appointment.path,
+  };
+
   // Services
   const roleService = {
     name: config.services.role.name,
@@ -63,6 +78,11 @@ export default async ({ expressApp }) => {
     path: config.services.allergy.path,
   };
 
+  const appointmentService = {
+    name: config.services.appointment.name,
+    path: config.services.appointment.path,
+  };
+
   // Dependency Injector
   dependencyInjectorLoader({
     mongoConnection,
@@ -70,19 +90,23 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       allergySchema,
+      appointmentSchema,
     ],
     controllers: [
       roleController,
       allergyController,
+      appointmentController,
     ],
     repos: [
       roleRepo,
       userRepo,
       allergyRepo,
+      appointmentRepo,
     ],
     services: [
       roleService,
       allergyService,
+      appointmentService,
     ],
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

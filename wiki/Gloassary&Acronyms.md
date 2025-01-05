@@ -39,3 +39,7 @@
 | Technician                     | A Health Technician is a specialized professional who provides support in various healthcare settings by performing technical tasks related to patient care, diagnostics, and the operation of medical equipment. |
 | User                           | A person interacting with the system, including admins, healthcare staff (doctors, nurses, technicians), and patients.                                                                                            |
 | Web Application                | An interactive software application that is accessed and used via a web browser over the internet or an intranet.                                                                                                 |
+
+
+
+[Home](./Home.md)

@@ -164,7 +164,7 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="platform">
                                                     <strong>Registo na Plataforma</strong>
                                                 </label>
-                                                <p className="terms-text">No caso dos registos de utilizador, para
+                                                <p className="terms-text" data-testid="plataforma">No caso dos registos de utilizador, para
                                                     proporcionar acesso e
                                                     utilização
                                                     da plataforma digital
@@ -181,7 +181,7 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="healthcare">
                                                     <strong>Prestação de Cuidados de Saúde</strong>
                                                 </label>
-                                                <p className="terms-text">De forma a podermos prestar os nossos
+                                                <p className="terms-text" data-testid="health">De forma a podermos prestar os nossos
                                                     serviços, utilizamos os
                                                     dados
                                                     pessoais para efeitos de medicina
@@ -202,7 +202,7 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="management">
                                                     <strong>Gestão de Sistemas e Serviços Hospitalares</strong>
                                                 </label>
-                                                <p className="terms-text">Processamento de dados para operações
+                                                <p className="terms-text" data-testid="gestao">Processamento de dados para operações
                                                     administrativas, como
                                                     acesso à
                                                     ficha do paciente e recuperação de
@@ -219,7 +219,7 @@ function Register(props) {
                                                 <label className="form-check-label" htmlFor="contact">
                                                     <strong>Contacto</strong>
                                                 </label>
-                                                <p className="terms-text">De forma a o podermos contactar, por e-mail ou
+                                                <p className="terms-text" data-testid="contact">De forma a o podermos contactar, por e-mail ou
                                                     por telefone, para
                                                     fins
                                                     relacionados com a prestação do serviço de saúde. Não existem

@@ -135,7 +135,7 @@ module.exports = {
 
   // The glob patterns Jest uses to detect test files
   testMatch: [
-    // '**/?(*.)+(spec|test).js?(x)',
+    '**/?(*.)+(spec|test).js?(x)',
     '**/?(*.)+(spec|test).ts?(x)',
   ],
 

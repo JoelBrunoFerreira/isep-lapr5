@@ -1,0 +1,46 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+participant "SurgeryAppointmentDTO" as DTO <<dto>>
+participant "SurgeryAppointmentService" as Service <<service>>
+participant "SurgeryAppointment" as Domain <<domain>>
+participant "AppointmentRepository" as Repository <<repository>>
+database Database as Database <<database>>
+
+Doctor ->> UI: Initiate update of surgery appointment
+activate UI
+
+UI -->> Doctor: Request updated appointment details
+Doctor ->> UI: Provide updated date, time, or details
+
+UI ->> Controller: PUT (Updated Surgery Appointment details: ID, patient, date, time)
+activate Controller
+    Controller ->> DTO: UpdateSurgeryAppointment(SurgeryAppointment details)
+        activate DTO
+            DTO ->> Service: UpdateSurgeryAppointment(SurgeryAppointmentDTO)
+        deactivate DTO
+        activate Service
+            Service ->> Domain: UpdateSurgeryAppointment(SurgeryAppointmentDTO)
+            activate Domain
+                Domain ->> Repository: UpdateSurgeryAppointment(SurgeryAppointment)
+            deactivate Domain
+            activate Repository
+                Repository ->> Database: Update Surgery Appointment data
+                Database -->> Repository: Surgery Appointment updated
+                Repository --> Domain: Updated Surgery Appointment saved
+            deactivate Repository
+            activate Domain
+                Domain --> Service: Surgery Appointment updated
+            deactivate Domain
+            Service --> DTO: Updated Surgery AppointmentDTO
+        deactivate Service
+        activate DTO
+            DTO --> Controller: Updated Surgery AppointmentDTO
+        deactivate DTO
+        Controller -->> UI: Surgery Appointment updated successfully
+    deactivate Controller
+
+UI ->> Doctor: Surgery appointment update successful
+deactivate UI
+@enduml

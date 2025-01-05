@@ -1,0 +1,15 @@
+@startuml
+actor Doctor
+participant "Healthcare Application" as UI <<presentation>>
+
+
+
+Doctor ->> UI: Initiate update of surgery appointment
+activate UI
+
+UI -->> Doctor: Request updated appointment details
+Doctor ->> UI: Provide updated date, time, or details
+
+UI ->> Doctor: Surgery appointment update successful
+deactivate UI
+@enduml

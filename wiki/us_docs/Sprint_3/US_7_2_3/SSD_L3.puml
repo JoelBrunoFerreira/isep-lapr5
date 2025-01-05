@@ -1,0 +1,34 @@
+@startuml SSD_L3
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin
+
+Admin -> ManageAllergies: Access "Manage Allergies" page
+ManageAllergies -> AllergyService: Fetch all allergies
+AllergyService -> AuthProvider: Get token
+AuthProvider --> AllergyService: token
+AllergyService -> fetch: GET /allergies with token
+fetch -> AllergyController: getAllergies()
+AllergyController -> AllergyService: getAllergies()
+AllergyService -> AllergyRepo: getAll()
+AllergyRepo -> AllergySchema: Fetch all documents
+
+database MongoDB as MongoDB
+
+AllergySchema -> MongoDB: Retrieve all data
+MongoDB --> AllergySchema: Return data
+AllergySchema --> AllergyRepo: Return documents
+AllergyRepo --> AllergyService: Return domain objects
+AllergyService --> AllergyController: Return DTO list
+AllergyController --> fetch: Return response
+fetch --> AllergyService: Return list
+AllergyService --> ManageAllergies: Render allergies list
+
+Admin -> ManageAllergies: Enter search query
+ManageAllergies -> AllergyService: Filter allergies locally
+AllergyService --> ManageAllergies: Return filtered results
+ManageAllergies --> Admin: Display search results
+@enduml

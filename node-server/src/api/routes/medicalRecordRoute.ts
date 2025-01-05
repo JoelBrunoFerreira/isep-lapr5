@@ -102,6 +102,6 @@ export default (app: Router) => {
         id: Joi.string().required(),
       }),
     }),
-    (req, res, next) => ctrl.downloadMedicalRecordAsZip(req, res, next)
+    (req, res, next) => ctrl.downloadMedicalRecord(req, res, next)
   );
 }

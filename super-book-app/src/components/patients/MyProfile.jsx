@@ -34,21 +34,43 @@ function MyProfile() {
 
     const handleDownloadMedicalRecord = async () => {
         try {
-            const { blob, fileName } = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber, {
-                responseType: 'blob'
-            });
+            const response = await medicalRecordService.downloadMedicalRecord(userData.medicalRecordNumber);
             
-            // Create a download link
-            const url = window.URL.createObjectURL(new Blob([blob]));
+            if (!response || !response.blob) {
+                throw new Error('Invalid response received');
+            }
+
+            // Read the blob content
+            const text = await response.blob.text();
+            const medicalData = JSON.parse(text);
+            
+            // Safely access user data with defaults
+            const combinedData = {
+                personalInformation: {
+                    firstName: userData?.firstName || '',
+                    lastName: userData?.lastName || '',
+                    email: userData?.email || '',
+                    phoneNumber: userData?.phoneNumber || '',
+                    dateOfBirth: userData?.dateOfBirth || '',
+                    gender: userData?.gender || '',
+                    emergencyContact: userData?.emergencyContact || ''
+                },
+                medicalRecord: medicalData
+            };
+            
+            // Create a new blob with the combined data
+            const formattedBlob = new Blob([JSON.stringify(combinedData, null, 2)], { type: 'application/json' });
+            const url = window.URL.createObjectURL(formattedBlob);
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', `medical_record_${userData.medicalRecordNumber}.zip`); // Force .zip extension
+            link.setAttribute('download', `medical_record_${userData?.medicalRecordNumber || 'download'}.json`);
             document.body.appendChild(link);
             link.click();
             link.remove();
             window.URL.revokeObjectURL(url);
         } catch (error) {
             console.error('Download failed:', error);
+            alert('Failed to download medical record: ' + error.message);
         }
     };
 

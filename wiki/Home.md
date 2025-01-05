@@ -5,5 +5,6 @@ This wiki is the Software Architecture Document (SAD) of the application request
 - [Views](Views.md)
 - [Mapping Between Views](Mapping.md)
 - [Glossary and Acronyms](Gloassary&Acronyms.md)
+- [User Story Documentation](us_docs/us_docs.md)
 
 This SAD is based on: [Software+Architecture+Documentation+Template](https://wiki.sei.cmu.edu/confluence/display/SAD/Software+Architecture+Documentation+Template)

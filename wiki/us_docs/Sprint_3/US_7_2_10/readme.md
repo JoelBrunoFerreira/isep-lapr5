@@ -54,7 +54,13 @@
     * Current Status (available, occupied, under maintenance)
     * Maintenance slots (the slots defined for room maintenance)
 
-### SSD
+### Vista de Processo (SSD)
+#### N1
+![SSD_L1.png](SSD_L1.png)
+#### N2
+![SSD_L2.png](SSD_L2.png)
+#### N3
+![SSD_L3.png](SSD_L3.png)
 
 
 ### Tests

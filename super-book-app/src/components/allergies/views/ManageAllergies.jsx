@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import EditAllergyModal from './EditAllergyModal';
 
 function ManageAllergies({ viewModel }) {
+    const [searchTerm, setSearchTerm] = useState("");
+
     useEffect(() => {
         viewModel.fetchAllergies();
     }, []);
@@ -16,13 +18,30 @@ function ManageAllergies({ viewModel }) {
         }
     }, [viewModel.errorMessage, viewModel.successMessage]);
 
+    const filteredAllergies = viewModel.allergies.filter((allergy) =>
+        allergy.allergyCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        allergy.designation.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <div className="container mt-5">
             <h1 className="mb-4">Manage Allergies</h1>
             {viewModel.errorMessage && <div className="alert alert-danger">{viewModel.errorMessage}</div>}
             {viewModel.successMessage && <div className="alert alert-success">{viewModel.successMessage}</div>}
+
+            {/* Search bar */}
+            <div className="mb-4">
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search by allergy code or designation..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+
             <div className="row">
-                {viewModel.allergies.map((allergy) => (
+                {filteredAllergies.map((allergy) => (
                     <div className="col-md-4 mb-4" key={allergy.id}>
                         <div className="card h-100 d-flex flex-column">
                             <h4 className="card-header text-primary">{allergy.designation}</h4>

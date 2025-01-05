@@ -1,0 +1,20 @@
+@startuml
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+
+
+Admin ->> UI: Initiate update of medical condition
+activate UI
+
+UI -->> Admin: Request MedicalCondition Information
+Admin ->> UI: Provide updated MedicalCondition details
+
+UI ->> Controller: PUT (MedicalCondition details: code, designation, description, symptoms)
+activate Controller
+        Controller -->> UI: Updated MedicalConditionDTO
+    deactivate Controller
+
+UI ->> Admin: Medical condition update successful
+deactivate UI
+@enduml

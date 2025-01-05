@@ -44,6 +44,7 @@
     "mongodb": "^6.11.0",
     "mongoose": "^8.8.3",
     "morgan": "^1.10.0",
+    "node-server": "file:",
     "nodemon": "^3.1.7",
     "reflect-metadata": "^0.2.2",
     "shallow-equal-object": "^1.1.1",

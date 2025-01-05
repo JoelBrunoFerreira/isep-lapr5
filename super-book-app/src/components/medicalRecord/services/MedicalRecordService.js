@@ -41,18 +41,20 @@ class MedicalRecordService {
 
     async updateMedicalRecord(medicalRecordNumber, updatedData) {
         try {
+            const data = {
+                notes: updatedData.notes
+            };
             const response = await fetch(`${this.baseUrl}/medicalRecord/${medicalRecordNumber}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(updatedData)
+                body: JSON.stringify(data)
             });
-            
             if (!response.ok) {
                 throw new Error('Failed to update medical record');
             }
-            
+
             return await response.json();
         } catch (error) {
             throw new Error(`Error updating medical record: ${error.message}`);
@@ -87,7 +89,7 @@ class MedicalRecordService {
             }
 
             const contentDisposition = response.headers.get('Content-Disposition');
-            const fileName = contentDisposition 
+            const fileName = contentDisposition
                 ? contentDisposition.split('filename=')[1].replace(/"/g, '')
                 : `medical_record_${medicalRecordNumber}.json`;
 

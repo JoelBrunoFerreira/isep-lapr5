@@ -1,0 +1,263 @@
+{
+	"info": {
+		"_postman_id": "f301aa97-781e-42ae-99a4-66ce7a2797ff",
+		"name": "3D Module",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38957857"
+	},
+	"item": [
+		{
+			"name": "server",
+			"item": [
+				{
+					"name": "load_INACTIVE_surgery_floor_conf",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n    [\r\n      13,\r\n      11,\r\n      0,\r\n      11,\r\n      0,\r\n      15,\r\n      0,\r\n      11,\r\n      0,\r\n      11,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      4,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      3,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      10,\r\n      0,\r\n      2,\r\n      0,\r\n      10,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      1,\r\n      0,\r\n      10,\r\n      0,\r\n      1,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      0,\r\n      16,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      16,\r\n      0\r\n    ]\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://vsgate-http.dei.isep.ipp.pt:10342/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"vsgate-http",
+								"dei",
+								"isep",
+								"ipp",
+								"pt"
+							],
+							"port": "10342",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "load_ACTIVE_surgery_floor_conf",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n    [\r\n      13,\r\n      11,\r\n      0,\r\n      11,\r\n      0,\r\n      15,\r\n      0,\r\n      11,\r\n      0,\r\n      11,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      4,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      3,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      10,\r\n      0,\r\n      2,\r\n      0,\r\n      10,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      5,\r\n      0,\r\n      10,\r\n      0,\r\n      5,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      0,\r\n      16,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      16,\r\n      0\r\n    ]\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://vsgate-http.dei.isep.ipp.pt:10342/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"vsgate-http",
+								"dei",
+								"isep",
+								"ipp",
+								"pt"
+							],
+							"port": "10342",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CLEAN_surgery_floor_config",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://vsgate-http.dei.isep.ipp.pt:10342/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"vsgate-http",
+								"dei",
+								"isep",
+								"ipp",
+								"pt"
+							],
+							"port": "10342",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SHOW_surgery_floor",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://vsgate-http.dei.isep.ipp.pt:10342/surgery_floor.html",
+							"protocol": "http",
+							"host": [
+								"vsgate-http",
+								"dei",
+								"isep",
+								"ipp",
+								"pt"
+							],
+							"port": "10342",
+							"path": [
+								"surgery_floor.html"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "localhost",
+			"item": [
+				{
+					"name": "SHOW_surgery_floor Copy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5212/api/v1/room/3DFloor",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5212",
+							"path": [
+								"api",
+								"v1",
+								"room",
+								"3DFloor"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "load_INACTIVE_surgery_floor_conf",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n    [\r\n      13,\r\n      11,\r\n      0,\r\n      11,\r\n      0,\r\n      15,\r\n      0,\r\n      11,\r\n      0,\r\n      11,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      4,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      3,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      10,\r\n      0,\r\n      2,\r\n      0,\r\n      10,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      9,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      1,\r\n      0,\r\n      10,\r\n      0,\r\n      1,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      13,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      14\r\n    ],\r\n    [\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0,\r\n      0\r\n    ],\r\n    [\r\n      0,\r\n      16,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      12,\r\n      0,\r\n      16,\r\n      0\r\n    ]\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "load_ACTIVE_surgery_floor_conf",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n        [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],        \r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CLEAN_surgery_floor_config",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"map\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/rooms/schedule",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"rooms",
+								"schedule"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

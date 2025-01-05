@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "316e7c43-9db6-4440-9424-31cd7e786dc9",
-		"name": "superbookdb",
+		"name": "WebServer",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "38957857"
 	},
@@ -1248,7 +1248,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n  \"fullName\": \"Patient Profile\",\r\n  \"dateOfBirth\": \"2024-10-23\",\r\n  \"gender\": \"female\",\r\n  \"phoneNumber\": \"987654321\",\r\n  \"email\": \"patient1@example.com\",\r\n  \"emergencyContact\": \"912345678\",\r\n  \"medicalRecord\": \"Medical Record ...\"\r\n}",
+									"raw": "{\r\n  \"fullName\": \"Albert Einstein\",\r\n  \"dateOfBirth\": \"1879-03-14\",\r\n  \"gender\": \"male\",\r\n  \"phoneNumber\": \"987654312\",\r\n  \"email\": \"albertEinstein@superbook.pt\",\r\n  \"emergencyContact\": \"912345678\",\r\n  \"medicalRecord\": \"Medical Record ...\"\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1425,7 +1425,7 @@
 								"method": "DELETE",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:5212/api/v1/patient/{{id}}",
+									"raw": "http://localhost:5212/api/v1/patient/{{id}}1",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -1435,7 +1435,7 @@
 										"api",
 										"v1",
 										"patient",
-										"{{id}}"
+										"{{id}}1"
 									]
 								}
 							},
@@ -2534,7 +2534,7 @@
 								"method": "DELETE",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:5212/api/v1/patient/202410000000",
+									"raw": "http://localhost:5212/api/v1/patient/202412000002",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -2544,7 +2544,7 @@
 										"api",
 										"v1",
 										"patient",
-										"202410000000"
+										"202412000002"
 									]
 								}
 							},
@@ -3236,7 +3236,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:5212/api/staff",
+							"raw": "http://localhost:5212/api/v1/staff",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -3244,6 +3244,7 @@
 							"port": "5212",
 							"path": [
 								"api",
+								"v1",
 								"staff"
 							]
 						}
@@ -3989,7 +3990,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:5212/api/staff/{{id}}",
+							"raw": "http://localhost:5212/api/v1/staff/2",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -3997,8 +3998,9 @@
 							"port": "5212",
 							"path": [
 								"api",
+								"v1",
 								"staff",
-								"{{id}}"
+								"2"
 							]
 						}
 					},

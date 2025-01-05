@@ -455,15 +455,6 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                                                     >
                                                                         <i className="fas fa-trash"></i> Delete
                                                                     </button>
-                                                                    <button 
-                                                                        className="btn btn-link btn-sm"
-                                                                        onClick={(e) => {
-                                                                            e.stopPropagation();
-                                                                            setEditingId(condition._id);
-                                                                        }}
-                                                                    >
-                                                                        <i className="fas fa-edit"></i> Edit
-                                                                    </button>
                                                                 </div>
                                                             </div>
                                                         )}
@@ -553,15 +544,6 @@ function MedicalRecordModal({ patient, onClose, show }) {
                                                                 }}
                                                             >
                                                                 <i className="fas fa-trash"></i> Delete
-                                                            </button>
-                                                            <button 
-                                                                className="btn btn-link btn-sm"
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation();
-                                                                    setEditingId(allergy.id);
-                                                                }}
-                                                            >
-                                                                <i className="fas fa-edit"></i> Edit
                                                             </button>
                                                         </div>
                                                     </div>

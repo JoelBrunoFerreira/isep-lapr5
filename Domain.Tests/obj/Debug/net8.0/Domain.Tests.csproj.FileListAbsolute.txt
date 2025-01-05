@@ -1,7 +1,0 @@
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\bin\Debug\net8.0\CoverletSourceRootsMapping_Domain.Tests
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.csproj.AssemblyReference.cache
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.AssemblyInfoInputs.cache
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.AssemblyInfo.cs
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.csproj.CoreCompileInputs.cache
-C:\Users\vns30\Documents\ISEP\LEI_3\1o_Semestre\sem5_pi2425_3na_g76\Domain.Tests\obj\Debug\net8.0\Domain.Tests.sourcelink.json

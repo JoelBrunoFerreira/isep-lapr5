@@ -55,8 +55,13 @@
     - Description: String
     - Symptoms: List of String
 
-### SSD
-
+### Vista de Processo (SSD)
+#### N1
+![SSD_L1.png](SSD_L1.png)
+#### N2
+![SSD_L2.png](SSD_L2.png)
+#### N3
+![SSD_L3.png](SSD_L3.png)
 
 ### Tests
 * Unit Tests

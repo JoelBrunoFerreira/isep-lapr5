@@ -1,0 +1,46 @@
+@startuml
+actor Admin
+participant "Healthcare Application" as UI <<presentation>>
+participant "Controller" as Controller <<application>>
+participant "MedicalConditionDTO" as DTO <<dto>>
+participant "MedicalConditionService" as Service <<service>>
+participant "MedicalCondition" as Domain <<domain>>
+participant "Repository" as Repository <<repository>>
+database Database as Database <<database>>
+
+Admin ->> UI: Initiate update of medical condition
+activate UI
+
+UI -->> Admin: Request MedicalCondition Information
+Admin ->> UI: Provide updated MedicalCondition details
+
+UI ->> Controller: PUT (MedicalCondition details: code, designation, description, symptoms)
+activate Controller
+    Controller ->> DTO: UpdateMedicalCondition(MedicalCondition details)
+        activate DTO
+            DTO ->> Service: UpdateMedicalCondition(MedicalConditionDTO)
+        deactivate DTO
+        activate Service
+            Service ->> Domain: UpdateMedicalCondition(MedicalConditionDTO)
+            activate Domain
+                Domain ->> Repository: UpdateMedicalCondition(MedicalCondition)
+            deactivate Domain
+            activate Repository
+                Repository ->> Database: UpdateMedicalCondition(MedicalCondition)
+                Database -->> Repository: Updated MedicalCondition
+                Repository --> Domain: Updated MedicalCondition
+            deactivate Repository
+            activate Domain
+                Domain --> Service: Updated MedicalCondition
+            deactivate Domain
+            Service --> DTO: Updated MedicalConditionDTO
+        deactivate Service
+        activate DTO
+            DTO --> Controller: Updated MedicalConditionDTO
+        deactivate DTO
+        Controller -->> UI: Updated MedicalConditionDTO
+    deactivate Controller
+
+UI ->> Admin: Medical condition update successful
+deactivate UI
+@enduml

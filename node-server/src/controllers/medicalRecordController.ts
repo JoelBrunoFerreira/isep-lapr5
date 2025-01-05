@@ -43,11 +43,8 @@ export default class MedicalRecordController implements IMedicalRecordController
 
   public async createMedicalRecord(req: Request, res: Response, next: NextFunction) {
     try {
-      //console.log("BE:");
 
       const medicalRecordDTO = req.body as IMedicalRecordDTO;
-
-      //console.log("dto:", medicalRecordDTO);
 
       const result = await this.medicalRecordServiceInstance.createMedicalRecord(medicalRecordDTO);
       if (result.isFailure) {
@@ -128,10 +125,10 @@ export default class MedicalRecordController implements IMedicalRecordController
   public async downloadMedicalRecord(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: patientId } = req.params;
-      
+
       // Use the same logic as getMedicalRecordByPatientId
       const medicalRecord = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(patientId);
-      
+
       if (!medicalRecord) {
         return res.status(404).json({
           errors: [{
@@ -156,7 +153,7 @@ export default class MedicalRecordController implements IMedicalRecordController
       const { id: patientId } = req.params;
 
       const result = await this.medicalRecordServiceInstance.getMedicalRecordByPatientId(patientId);
-      
+
       if (result.isFailure) {
         return res.status(404).json(result.error);
       }
@@ -168,7 +165,7 @@ export default class MedicalRecordController implements IMedicalRecordController
       const archive = archiver.create('zip-encrypted', {
         zlib: { level: 9 },
         encryptionMethod: 'aes256',
-        password: medicalRecord.patientId 
+        password: medicalRecord.patientId
       });
 
       archive.on('ready', () => {

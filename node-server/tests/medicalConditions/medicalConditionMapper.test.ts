@@ -2,7 +2,7 @@ import sinon from 'sinon';
 import MedicalConditionMap from '../../src/mappers/MedicalConditionMap';
 import { MedicalCondition } from '../../src/domain/medicalCondition';
 
-describe('MedicalConditionMap', function () {
+describe('Medical Condition Mapper', function () {
   afterEach(() => {
     sinon.restore(); // Restore Sinon spies/stubs/mocks after each test
   });

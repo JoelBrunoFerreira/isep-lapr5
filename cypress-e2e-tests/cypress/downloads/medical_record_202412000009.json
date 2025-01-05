@@ -1,0 +1,155 @@
+{
+  "personalInformation": {
+    "firstName": "Jaqueline",
+    "lastName": "Adamastor",
+    "email": "ff2@gmail.com",
+    "phoneNumber": "919991111",
+    "dateOfBirth": "1986-11-01T00:00:00",
+    "gender": "Male",
+    "emergencyContact": "919999112"
+  },
+  "medicalRecord": {
+    "isSuccess": true,
+    "isFailure": false,
+    "error": null,
+    "_value": {
+      "id": "676f7c6109eedeec4a3c7f2c",
+      "patientId": "202412000009",
+      "notes": "teste",
+      "medicalConditions": [
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        },
+        {
+          "id": "676ef4073e897aba459b3a5a",
+          "medicalConditionCode": "FLU.004",
+          "designation": "Gripe",
+          "description": "Common viral infection affecting respiratory system",
+          "symptoms": "Fever, cough, fatigue, body aches"
+        }
+      ],
+      "allergies": [
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        },
+        {
+          "id": "676d8dd06d3ad8f9395dd727",
+          "allergyCode": "A001",
+          "designation": "Camarao",
+          "description": "Falta de ar"
+        }
+      ]
+    }
+  }
+}

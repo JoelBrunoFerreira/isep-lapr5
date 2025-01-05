@@ -1,0 +1,20 @@
+@startuml SSD_L1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin
+
+Admin -> Frontend: Access "Add Allergy" page
+Frontend -> Admin: Display "Add Allergy" form
+Admin -> Frontend: Submit Allergy details (allergyCode, designation, description)
+Frontend -> Backend: POST /allergies {allergyCode, designation, description}
+
+database MongoDB as MongoDB
+
+Backend -> MongoDB: Persist Allergy data
+MongoDB --> Backend: Data persisted confirmation
+Backend --> Frontend: Response (success or error)
+Frontend --> Admin: Display result (Success/Error)
+@enduml

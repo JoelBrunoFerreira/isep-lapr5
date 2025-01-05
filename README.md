@@ -13,4 +13,4 @@ management requirements.
 
 ## 2. Planning and Technical Documentation
 
-[Planning and Technical Documentation](docs/readme.md)
+[Planning and Technical Documentation](wiki/Home.md)

@@ -10,4 +10,5 @@ export default interface IMedicalRecordController {
   findByMedicalCondition(req: Request, res: Response, next: NextFunction);
   getMedicalRecordByPatientId(req: Request, res: Response, next: NextFunction);
   downloadMedicalRecord(req: Request, res: Response, next: NextFunction);
+  downloadMedicalRecordAsZip(req: Request, res: Response, next: NextFunction);
 }

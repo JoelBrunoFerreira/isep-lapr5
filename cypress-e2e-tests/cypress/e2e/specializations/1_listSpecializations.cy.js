@@ -4,8 +4,8 @@ describe('List Medical Conditions', () => {
   
       // Log in
       cy.get('.btn-outline-light').click();
-      cy.get('#email').type('A202400001@superbook.com');
-      cy.get('#password').type('Pa$$w0rd1234');
+      cy.get('#email').type('admin@superbook.pt');
+      cy.get('#password').type('Pa$$word2425');
       cy.get('.btn-success').click();
   
       // Navigate to the page

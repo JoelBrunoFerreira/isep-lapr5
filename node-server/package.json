@@ -7,11 +7,7 @@
     "build": "tsc",
     "start": "nodemon",
     "inspect": "nodemon --inspect src/app.ts",
-<<<<<<< HEAD
-    "test": "mocha -r ts-node/register --timeout 10000 **/*.test.ts",
-=======
-    "test": "mocha -r ts-node/register --timeout 5000 'tests/**/*.test.ts'",
->>>>>>> origin/victor
+    "test": "mocha -r ts-node/register --timeout 10000 'tests/**/*.test.ts'",
     "lint": "npm run lint:js ",
     "lint:eslint": "eslint --ignore-path .gitignore --ext .ts",
     "lint:js": "npm run lint:eslint src/",
@@ -56,11 +52,7 @@
   },
   "devDependencies": {
     "@types/agenda": "^3.0.2",
-<<<<<<< HEAD
-    "@types/bcrypt-nodejs": "^0.0.31",
-=======
     "@types/chai": "^5.0.1",
->>>>>>> origin/victor
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/jest": "^29.5.14",

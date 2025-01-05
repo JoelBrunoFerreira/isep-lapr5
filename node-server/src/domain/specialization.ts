@@ -35,24 +35,32 @@ export class Specialization extends AggregateRoot<SpecializationProps> {
   }
 
   public static create(props: SpecializationProps, id?: UniqueEntityID): Result<Specialization> {
-
+    // Check for null or undefined
     const guardedProps = [
       { argument: props.specializationCode, argumentName: 'specializationCode' },
       { argument: props.designation, argumentName: 'designation' },
       { argument: props.description, argumentName: 'description' },
     ];
-
+  
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
-
+  
     if (!guardResult.succeeded) {
-      return Result.fail<Specialization>(guardResult.message)
+      return Result.fail<Specialization>(guardResult.message);
     }
-    else {
-      const specialization = new Specialization({
-        ...props
-      }, id);
-
-      return Result.ok<Specialization>(specialization);
+  
+    // Additional check for empty strings
+    if (props.specializationCode.trim() === '') {
+      return Result.fail<Specialization>('Empty specialization code.');
     }
+  
+    const specialization = new Specialization(
+      {
+        ...props,
+      },
+      id,
+    );
+  
+    return Result.ok<Specialization>(specialization);
   }
+  
 }

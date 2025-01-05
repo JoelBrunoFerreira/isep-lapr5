@@ -1,0 +1,25 @@
+@startuml SSD_L2
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin
+
+Admin -> AddAllergy: Fill Allergy form (allergyCode, designation, description)
+AddAllergy -> AllergyMapper: Map form data to DTO
+AddAllergy -> Backend: POST /allergies with DTO
+Backend -> AllergyController: createAllergy(DTO)
+AllergyController -> AllergyService: createAllergy(DTO)
+AllergyService -> AllergyRepo: saveAllergy(Allergy)
+
+database MongoDB as MongoDB
+
+AllergyRepo -> MongoDB: Persist allergy data
+MongoDB --> AllergyRepo: Data persisted confirmation
+AllergyRepo --> AllergyService: Allergy created
+AllergyService --> AllergyController: Success response
+AllergyController --> Backend: Success response
+Backend --> AddAllergy: Display success or error
+AddAllergy --> Admin: Show result (Success/Error)
+@enduml

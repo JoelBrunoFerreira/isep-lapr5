@@ -1,0 +1,20 @@
+@startuml SSD_L1
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam defaultFontName FG Virgil
+skinparam shadowing true
+
+actor Admin
+
+Admin -> Frontend: Access "Manage Allergies" page
+Frontend -> Admin: Display allergies list and search bar
+Admin -> Frontend: Enter search query (allergyCode or designation)
+Frontend -> Backend: GET /allergies
+
+database MongoDB as MongoDB
+
+Backend -> MongoDB: Fetch allergies matching query
+MongoDB --> Backend: Return filtered allergies
+Backend --> Frontend: Return filtered list
+Frontend --> Admin: Display search results
+@enduml

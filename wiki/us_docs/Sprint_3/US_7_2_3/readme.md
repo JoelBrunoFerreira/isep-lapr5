@@ -1,8 +1,7 @@
 # US 7.2.3
 
 ## 1 - Context
-As a Doctor, I want to search for Allergies, so that I can use it to update the Patient
-Medical Record.
+As a Admin, I want to search for Allergies.
 
 
 ## 2 - Requirements Engineering

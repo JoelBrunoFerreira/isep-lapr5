@@ -41,10 +41,10 @@ From the client clarifications:
         - IsActive (boolean)
         - Token (string)
 
-### 3.3 - Success Scenario (Backoffice User Registration)
+### 3.3 - Success Scenario (Add new Allergy)
     Http status code 200 - Success
 
-### 3.4 - Failure Scenarios (Backoffice User Registration)
+### 3.4 - Failure Scenarios (Add new Allergy)
     Http status code 400 - Bad Request
     Messages:
     - Invalid email format
@@ -61,10 +61,3 @@ From the client clarifications:
 ![Sequence Diagram - Level 2](SSD_L2.puml)
 #### Logic View - Level 3
 ![Sequence Diagram - Level 3](SSD_L3.puml)
-
-
-## 5 - Tests
-
-
-## 7 - Observations
-*NA*
